@@ -1,7 +1,7 @@
 ---
 title: "Daily AI News Archive"
 description: "Monthly archive of every daily AI news issue."
-date: 2026-11-29
+date: 2026-11-30
 tags: [news, news-digest, ai, archive]
 publish: true
 content-classes: [news-digest-note, news-digest-archive-note]
@@ -13,14 +13,14 @@ content-classes: [news-digest-note, news-digest-archive-note]
       <h1>Daily AI News Archive</h1>
       <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>
       <div class="news-digest-actions" role="group" aria-label="Archive actions">
-        <a class="post-cta-link" href="/posts/2026-11-29-ai-news-digest/">Latest issue</a>
+        <a class="post-cta-link" href="/posts/2026-11-30-ai-news-digest/">Latest issue</a>
         <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
       </div>
     </div>
     <div class="news-digest-meta-grid">
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Updated</span>
-        <strong><time datetime="2026-11-29T07:09:06.754557+09:00">Nov 29, 2026 · 7:09 AM KST</time></strong>
+        <strong><time datetime="2026-11-30T07:10:23.392893+09:00">Nov 30, 2026 · 7:10 AM KST</time></strong>
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Issues</span>
@@ -28,7 +28,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Latest issue</span>
-        <strong><time datetime="2026-11-29">Nov 29, 2026</time></strong>
+        <strong><time datetime="2026-11-30">Nov 30, 2026</time></strong>
       </div>
     </div>
   </section>
@@ -36,12 +36,17 @@ content-classes: [news-digest-note, news-digest-archive-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Monthly View</p>
       <h2>Digest archive</h2>
-      <p class="news-digest-section-description">GitHub velocity is led by OpenHands/OpenHands; paper attention is clustering around Revisiting LLMs as Context Engineers; social attention is tilting toward AI가 온라인 보안을 무용지물로 만들기 직전이라는 수학자들의 우려. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description">GitHub velocity is led by multica-ai/multica; paper attention is clustering around What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Mo…; social attention is tilting toward Why I can&#x27;t sell my email box for 1 euro a month. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
     <div class="news-digest-month-groups">
       <details class="news-digest-month-group" open>
-        <summary class="news-digest-month-summary"><span>November 2026</span><span class="news-digest-month-count">28 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>November 2026</span><span class="news-digest-month-count">29 digests</span></summary>
         <div class="news-digest-month-list">
+          <a class="news-digest-archive-item" href="/posts/2026-11-30-ai-news-digest/">
+            <span class="news-digest-archive-date">2026-11-30</span>
+            <strong>AI News Brief — 2026-11-30</strong>
+            <span>GitHub velocity is currently led by multica-ai/multica, while a paper on time-series forecasting leaderboards garners academic attention, and social discussion centers on email monetization.</span>
+          </a>
           <a class="news-digest-archive-item" href="/posts/2026-11-29-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-29</span>
             <strong>AI News Brief — 2026-11-29</strong>
@@ -185,7 +190,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
         </div>
       </details>
       <details class="news-digest-month-group">
-        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">26 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">25 digests</span></summary>
         <div class="news-digest-month-list">
           <a class="news-digest-archive-item" href="/posts/2026-10-26-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-26</span>
@@ -311,11 +316,6 @@ content-classes: [news-digest-note, news-digest-archive-note]
             <span class="news-digest-archive-date">2026-10-02</span>
             <strong>AI News Brief — 2026-10-02</strong>
             <span>Today&#x27;s AI landscape highlights strong momentum in agent development, new research in visual reasoning, and increased regulatory scrutiny on leading AI firms.</span>
-          </a>
-          <a class="news-digest-archive-item" href="/posts/2026-10-01-ai-news-digest/">
-            <span class="news-digest-archive-date">2026-10-01</span>
-            <strong>AI News Brief — 2026-10-01</strong>
-            <span>Today&#x27;s AI landscape highlights advancements in LLM inference, new benchmarks for multimodal memory, and growing community discussion on market competition.</span>
           </a>
         </div>
       </details>
