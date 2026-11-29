@@ -21,15 +21,15 @@ publish: true
 **mudplot** is a Python plotting library built on Matplotlib for publication figures, paired with a local Rust (`Axum + Askama`) figure editor. Its core goal is to make multi-series research figures stay distinguishable under greyscale printing and colour-vision deficiency without sacrificing explicit, serializable figure state.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="mudplot">
+  <noscript data-project-demo="mudplot" data-cut="4">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mudplot-compact-dark.mp4?cut=3">
-      <source media="(max-width: 600px)" src="/assets/media/mudplot-compact.mp4?cut=3">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/mudplot-dark.mp4?cut=3">
-      <source src="/assets/media/mudplot.mp4?cut=3">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mudplot-compact-dark.mp4?cut=4">
+      <source media="(max-width: 600px)" src="/assets/media/mudplot-compact.mp4?cut=4">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/mudplot-dark.mp4?cut=4">
+      <source src="/assets/media/mudplot.mp4?cut=4">
     </video>
   </noscript>
-  <figcaption>Stripes and dots keep the two methods distinct in grayscale. The values come from the <a href="/posts/mwc26-ai-ran-beamforming/">MWC’26 beamforming benchmark</a>.</figcaption>
+  <figcaption>Same <a href="/posts/mwc26-ai-ran-beamforming/">VIAVI measurements</a>, two prints: <a href="/assets/media/mudplot-print-plain.pdf">plain PDF</a> on the left, <a href="/assets/media/mudplot-print-hatched.pdf">hatched PDF</a> on the right. Stripes mark conventional beamforming; dots mark predictive beamforming.</figcaption>
 </figure>
 
 ## LCH Perceptual Colour Engine
@@ -50,13 +50,15 @@ Every figure is stored as a declarative, JSON-serializable `FigureSpec` (`.mplot
 ```python
 import mudplot as mp
 
-fig = (
-    mp.figure(size=(3.5, 2.4), dpi=300)
-      .palette("ieee-okabe", colorblind_check=True)
-      .line(x=epochs, y=baseline, label="Baseline")
-      .line(x=epochs, y=proposed, label="Proposed")
-      .save("ablation.pdf", layout_policy="smart")
-)
+proof = mp.plot({
+    "scenario": ["Irregular UE reports", "Regional interference"] * 2,
+    "method": ["Conventional"] * 2 + ["Predictive"] * 2,
+    "mbps": [7.03, 8.04, 16.45, 10.12],
+}).barplot("scenario", "mbps", group="method", orient="h", errorbar=None,
+           color="#bcbcbc", edge_color="#242424").labels(x="Downlink throughput (Mbps)")
+
+proof.encoding(redundant_encoding=False).save("plain.pdf")
+proof.encoding(redundant_encoding=True, hatches=["//", "."]).save("hatched.pdf")
 ```
 
 - **Functional core / imperative shell**: `reduce(state, action) -> state'` keeps undo/redo, JSON snapshots, and validation deterministic across CLI and editor workflows.

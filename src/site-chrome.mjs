@@ -64,7 +64,7 @@ function getSafeStorage() {
 function mountProjectDemo(fallback) {
   const base = `/assets/media/${encodeURIComponent(fallback.dataset.projectDemo)}`;
   // Fetch the poster and movie from the same published cut.
-  const revision = '?cut=3';
+  const revision = `?cut=${encodeURIComponent(fallback.dataset.cut ?? '3')}`;
   const video = document.createElement('video');
   video.controls = video.playsInline = video.loop = true;
   video.defaultMuted = video.muted = true;

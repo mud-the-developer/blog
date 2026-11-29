@@ -51,9 +51,11 @@ The wide MP4 is 1920×1080; the square MP4 is 960×960. Each has a PNG poster ta
 
 Rendering loads pinned Inter and JetBrains Mono webfonts before capturing any frame; the finished videos do not need a font download.
 
-Use [`posts/projects/mudplot.md`](../posts/projects/mudplot.md) as the figure template. With JavaScript enabled, the player loads only the matching movie and poster, and keeps the playhead when the screen or theme changes. Without JavaScript, the native `<source media>` list selects the layout and system appearance; the first video frame serves as the poster. When replacing published files, update the `cut` query in the player and all native sources together.
+Use [`posts/projects/mudplot.md`](../posts/projects/mudplot.md) as the figure template. With JavaScript enabled, the player loads only the matching movie and poster and keeps the playhead when the screen or theme changes. Without JavaScript, the native `<source media>` list selects the layout and system appearance. To replace just one film, set `data-cut` on its `<noscript>` and use that same `?cut=` value on all four native sources. Unchanged films retain revision 3.
 
 The player downloads the selected MP4 into a browser Blob before playback. This keeps seeking and theme switches working when a static host returns the whole file instead of a byte range. Keep `blob:` in the site's `media-src` policy; no server function is needed for the videos.
+
+The mudplot film uses two registered PDF exports, not a diagram redrawn in Remotion. To regenerate the plates, run `python video/export-mudplot-print.py` with the mudplot revision named in the script, its rendering dependencies, and Poppler's `pdftocairo`. The script writes the downloadable PDFs to `static/media/` and rasterizes those exact pages into `video/public/mudplot-print/`. Normal film renders use these checked-in plates and do not need Python.
 
 ## 2. Writing Notes, Code & Math
 
