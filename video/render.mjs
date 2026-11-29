@@ -6,7 +6,7 @@ const demos = new Map([
   ['mwc25', ['Mwc25DrlDemo', 'mwc25-drl-beamforming', 218]],
   ['cfp', ['CfpPipelineDemo', 'cfp-radar-system', 127]],
   ['news', ['AiNewsDigestDemo', 'ai-news-digest-system', 40]],
-  ['mudplot', ['MudplotDemo', 'mudplot', 238]],
+  ['mudplot', ['MudplotDemo', 'mudplot', 122]],
   ['rusty-note', ['RustyNoteDemo', 'rusty-note', 178]],
   ['fido2', ['LicheeRvFido2Demo', 'licheerv-nano-fido2', 120]],
   ['hwp', ['HwpEditorDemo', 'hwp-editor-public', 184]],
