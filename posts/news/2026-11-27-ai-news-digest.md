@@ -13,7 +13,7 @@ content-classes: [news-digest-note]
       <h1 data-pretext-target>AI Beta Brief: November 27, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in browser-based AI agents, advancements in efficient image restoration research, and community discussions regarding OpenAI&#x27;s operational costs.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/cd967fb7d81b217675d70bf86b880ef4e4b7e61181a1133548eb875b661b43fa.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-27T08:20:14.405142+09:00">Nov 27, 2026 · 8:20 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong momentum in agent-based GitHub projects, new research in interactive video generation, and community discussion around GitHub service disruptions.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development landscape on October 20, 2026, saw significant activity across several key areas. GitHub repositories continued to be dominated by agent-centric projects, with NousResearch&#x27;s hermes-agent leading in velocity. Concurrently, academic attention gravitated towards novel approaches in interactive video generation, particularly speculative sampling techniques. Community discourse also centered on reports of service availability issues affecting GitHub Actions, Pages, and Webhooks.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/201dfafee15b85d4bf80dfa302d98f7a7fb563d183b1cda80636b66c2fcf3f53.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-20T05:15:02.684019+09:00">Oct 20, 2026 · 5:15 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

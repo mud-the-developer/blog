@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>GitHub activity highlights adaptable AI agents, while new open-source LLMs and specialized coding models draw attention in research and social discourse.</p>
       <p class="news-digest-section-description" data-pretext-target>On November 18, 2026, the AI landscape saw significant activity across several key areas. GitHub velocity was notably driven by the `NousResearch/hermes-agent`, indicating continued interest in adaptable AI agent frameworks. Concurrently, new research surfaced with `K2-Horizon: A Frontier Fleet of Open Source Language Models` capturing attention, alongside social discussions gravitating towards specialized coding models like `MAI Code 2` and `Code 2 Flash`.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/cb5aa6346bdf9175030a6213046e9a8e8b6fc0a1b37cd78e2b2e2421bdb70b66.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-18T07:39:37.603558+09:00">Nov 18, 2026 · 7:39 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

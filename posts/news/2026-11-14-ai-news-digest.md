@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI beta brief highlights leading activity in agent development, physics-aware video generation research, and community discussions on system programming, drawn from 30 key items across GitHub, papers, and social platforms.</p>
       <p class="news-digest-section-description" data-pretext-target>As of November 14, 2026, the AI landscape shows concentrated activity in several key areas. GitHub velocity is notably led by NousResearch/hermes-agent, indicating continued strong interest in adaptable AI agents. Concurrently, paper attention is clustering around advancements in video generation, with PhysLoop exploring how large language models can enhance physics awareness in models. Social discussions are also tilting toward system programming choices, specifically the reasons for selecting Zig over C.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/e1d467698401bfd305fddfe7a5cab1c77ba80c25cf886291f00b6f31a39dc0c0.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-14T06:04:14.607482+09:00">Nov 14, 2026 · 6:04 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

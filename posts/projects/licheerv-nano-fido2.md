@@ -10,6 +10,8 @@ featured: false
 themes: [systems]
 stack: [Go, RISC-V, Linux USB HID Gadget, FIDO2 / CTAP2, Buildroot]
 repo: https://github.com/mud-the-developer/licheerv-nano-fido2
+demo_url: https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/TEST-STATUS.md
+demo_label: Read USB test evidence
 tags: [project, oss, go, embedded, security, fido2]
 description: Experimental Go USB FIDO2/CTAP2 authenticator running on a RISC-V LicheeRV Nano via Linux HID gadget, with physical USER-button approval and explicit security boundaries.
 publish: true
@@ -28,8 +30,10 @@ publish: true
       <source src="/assets/media/licheerv-nano-fido2.mp4?cut=3">
     </video>
   </noscript>
-  <figcaption>The experimental USB key waits for a press of its USER button before returning a signed response.</figcaption>
+  <figcaption>Illustration: The experimental key waits for a press of its USER button before returning a signed response.</figcaption>
 </figure>
+
+The [operator’s Token2 screenshot](https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/images/token2-demo-success.png) shows successful browser registration and login. It does not identify the browser, browser version or authenticator. The [separate physical USB test](https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/TEST-STATUS.md#physical-user-test-on-2026-10-15) records three on-board USER presses: registration, authentication and authentication after restart.
 
 > This is a research and engineering experiment, not a FIDO-certified hardware key. The Linux host OS is explicitly documented as outside commercial tamper-resistance boundaries.
 

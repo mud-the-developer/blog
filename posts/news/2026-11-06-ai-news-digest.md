@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape saw significant activity in open-source LLM gateways, emotional video generation research, and community discussions around practical tools and foundational protocols.</p>
       <p class="news-digest-section-description" data-pretext-target>GitHub velocity was notably led by BerriAI/litellm, an AI gateway gaining traction for its broad LLM API support and robust feature set. In research, EmoReward emerged as a key paper exploring self-evolving reward calibration for emotional video generation via reinforcement learning. Community discussions, meanwhile, showed interest in utility tools like YouTube video downloaders and deeper dives into AI application protocols.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/106f0f585cb875794e6886e9b7e11f3bb78586f705c07836fd466fadcf8e8f11.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-06T06:17:24.457710+09:00">Nov 6, 2026 · 6:17 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

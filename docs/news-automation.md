@@ -25,7 +25,7 @@ The function uses selected searched candidates first, adds deployed blog assets 
 - Cross-site browser requests are rejected. A per-client, per-isolate burst guard allows **20 searches / 6 drafts per minute**, returning 429 and `Retry-After`. This is a local safeguard, **not a distributed or account-wide spending quota**: configure Cloudflare WAF rate limits on both API paths and provider-side budget controls before relying on public AI access at scale. No WAF resources are provisioned by the code change.
 - The Rust local preview caps bodies at 32 KiB and has a shared process-wide 20-search/6-draft per-minute budget. It is intended for trusted development networks, not an Internet-facing production API.
 - Model/source links and thumbnails accept HTTP(S) or site-relative destinations only. Invalid links remain plain text. New requests cancel preceding UI requests, and request IDs prevent late responses from overwriting current results.
-- PDF export opens the browser print flow in a script-disabled, same-origin iframe. Choose **Save as PDF** in the print dialog; the UI no longer downloads HTML under the PDF action.
+- PDF export uses the browser print dialog; choose **Save as PDF**. The printout separates the generated draft from its selected source cards. Those cards are evidence to review, not verification of the draft's claims.
 - Generated Markdown/JSON/cache text is read and written as UTF-8 on all platforms. Raw `mempalace_context` is never included in public hub JSON; local memory may still be sent intentionally to the configured AI provider as editorial context. Use `--no-mempalace` to disable that enrichment.
 
 ## Daily issue
@@ -35,10 +35,16 @@ GitHub Actions runs `.github/workflows/update-news-digest.yml` every day at `20 
 1. refreshes the private `blog_news` source when `NEWS_REPO_TOKEN` is available,
 2. validates source freshness and coverage,
 3. runs `python3 scripts/generate_news_digest.py`,
-4. writes `posts/news/<YYYY-MM-DD>-ai-news-digest.md`, `posts/news/news-digest-archive.md`, `data/news/latest.json`, and the raw source snapshot,
+4. writes `posts/news/<YYYY-MM-DD>-ai-news-digest.md`, updates the monthly archive and `data/news/latest.json`, and publishes both the issue's immutable source snapshot and the rolling `/news/data/latest.json` feed,
 5. commits the changed news artifacts to `main`; the Cloudflare Pages workflow then runs from the completed news workflow (`workflow_run`) and deploys after its build/test/lint gates pass. This extra trigger is required because GitHub suppresses normal `push` workflow triggers for commits created with the default `GITHUB_TOKEN`.
 
 The freshness/coverage gate is intentionally kept before generation: source data must be under 36 hours old, must not include GitHub/rate-limit hard errors, and must include at least 8 GitHub items plus 8 paper items.
+
+Each issue links to `/news/data/snapshots/<sha256>.json`, using the hash of the exact public bytes. The link shows when the feed was captured in KST; that can be earlier than the issue date. These snapshots are the published, trimmed feed, not the full vendor candidate pool, model drafts, private memory, or caches. The archive and landing page label their rolling feed **Latest source snapshot**.
+
+Daily and beta issues older than the 60-calendar-day window are pruned, along with old snapshots no remaining issue links to. A snapshot shared by multiple issues stays available while any of them links to it. Regenerating an issue with different bytes creates a different snapshot URL. `--prune-only` applies retention without loading a feed.
+
+The initial archive contains 54 issues (October 3–December 1, 2026) and 53 exact public snapshots recovered from the commits that created the issues. October 26 used the October 25, 02:38 KST capture; the Oct 26 commit `a5165208` retained the same blob and its hub records match that capture. November 29, November 30, and December 1 come from the public commits `bafacad524b6`, `dfbe0c963959`, and `d2f6e319b997`, respectively.
 
 Local equivalent:
 
@@ -50,20 +56,20 @@ python scripts/generate_news_digest.py
 
 ## Keyword + date issue
 
-Use this when you want a focused issue for a specific topic/date without replacing the daily `latest.json` hub.
+Use this when you want a focused issue without replacing the daily hub or rolling source feed. A past KST date uses the immutable snapshot linked by that day's retained daily issue; if no such snapshot exists, generation stops rather than borrowing a newer feed. Historical generation cannot necessarily reproduce the original editorial output from the trimmed public snapshot.
 
 ```bash
-npm run news:keyword -- --date 2026-04-14 --keywords "open RAN, Gemma 4"
+npm run news:keyword -- --date 2026-11-29 --keywords "open RAN, Gemma 4"
 # or multiple flags
-python scripts/generate_news_digest.py --date 2026-04-14 --keyword "open RAN" --keyword "Gemma 4"
+python scripts/generate_news_digest.py --date 2026-11-29 --keyword "open RAN" --keyword "Gemma 4"
 ```
 
 This writes:
 
-- `posts/news/2026-04-14-open-ran-gemma-4-news-digest.md`
-- `data/news/2026-04-14-open-ran-gemma-4-news-digest.json`
+- `posts/news/2026-11-29-open-ran-gemma-4-<focus-id>-news-digest.md`
+- `data/news/2026-11-29-open-ran-gemma-4-<focus-id>-news-digest.json`
 
-The monthly archive is only regenerated for normal daily runs, so one-off keyword issues do not pollute the default daily archive.
+The focus ID distinguishes keyword lists that format to the same slug, including `ai`, which would otherwise collide with the daily issue. Keyword and historical runs leave the rolling feed, daily hub, and monthly archive untouched.
 
 ## NVIDIA NIM with Gemini fallback
 

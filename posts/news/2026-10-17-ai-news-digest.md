@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI beta landscape highlights advancements in LLM token compression, new research in policy shift distillation, and community interest in novel programming paradigms.</p>
       <p class="news-digest-section-description" data-pretext-target>The latest daily AI beta brief reveals significant activity across development repositories, academic papers, and community discussions. A new tool for LLM token compression, `headroomlabs-ai/headroom`, is driving GitHub velocity by promising substantial reductions in token usage for coding agents and JSON. Concurrently, research attention is converging on &#x27;Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation&#x27; for its approach to improving policy-shift distillation. On social platforms, a novel programming language named &#x27;Folders,&#x27; which structures code based on containing relationships, is generating considerable interest.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/bca63a25c82a009963405c24d2d1892abb24166f8b21c5381ce6ec960d07d1a5.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-17T03:22:21.266223+09:00">Oct 17, 2026 · 3:22 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

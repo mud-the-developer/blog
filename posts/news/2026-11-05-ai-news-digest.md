@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights continued momentum in agentic development, significant new research in open agent foundation models, and emerging community discussion around user data practices in commercial AI services.</p>
       <p class="news-digest-section-description" data-pretext-target>Agentic AI development continues to drive significant activity on GitHub, with NousResearch&#x27;s hermes-agent leading velocity metrics. Concurrently, new research is drawing attention to open agent foundation models, exemplified by the &#x27;Axion 1.0&#x27; paper. Meanwhile, community discussions are surfacing concerns regarding data privacy, specifically centered on reports about Gemini&#x27;s use of paid subscriber chat history for training.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/caf93e4f38e11000aa6b2e79abe2fddf4efeca98850ecbb9f3b1a02228f53f44.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-05T05:58:20.987953+09:00">Nov 5, 2026 · 5:58 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

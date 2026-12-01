@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights robust GitHub activity around the LiteLLM gateway, emerging research in time series and spatial intelligence, and notable community discussion including a 3D asteroid video by Brian May.</p>
       <p class="news-digest-section-description" data-pretext-target>On November 22, 2026, the AI development landscape saw significant velocity around the BerriAI/litellm gateway, a Rust-core Python SDK for diverse LLM APIs. Concurrently, academic attention was drawn to new research in Time Series Structure Learning with Local Causal Parent Discovery. In community discussions, a unique three-dimensional video of Hera&#x27;s asteroid, enhanced by Brian May, captured widespread interest.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/5fb7c70bded9122391eeadb625d2a265cb9f638d2ace382218e4593cdff40b3f.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-22T05:43:44.855765+09:00">Nov 22, 2026 · 5:43 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

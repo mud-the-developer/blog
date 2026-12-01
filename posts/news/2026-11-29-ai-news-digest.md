@@ -13,7 +13,7 @@ content-classes: [news-digest-note]
       <h1 data-pretext-target>Daily AI Brief: Agentic Development Leads, Context Engineering Explored, Security Concerns Emerge</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights strong momentum in agentic development, new research into LLM context engineering, and growing concerns among mathematicians regarding AI&#x27;s impact on online security.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/0be3a5aff4fb58657d5006f6356b25225f31ff9dfe4dab579f45c41310f06771.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-29T06:56:52.807981+09:00">Nov 29, 2026 · 6:56 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

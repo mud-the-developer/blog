@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>New tools for LLM token compression are driving GitHub activity, while research focuses on advanced 3D generation, and community discussions highlight Anthropic&#x27;s engagement with religious scholars.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development front on October 5, 2026, is marked by a strong focus on efficiency and advanced generative capabilities. GitHub velocity is currently led by `headroomlabs-ai/headroom`, a project designed to significantly compress tool outputs and RAG chunks, promising up to 95% fewer tokens for JSON. Concurrently, academic attention is clustering around `SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation`, a paper exploring new methods for complex 3D content creation. Social discourse, meanwhile, is tilting towards ethical and societal implications, exemplified by the &#x27;Religious Scholars Meet Anthropic&#x27; discussion.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/ba59c496f0383f4c87d7d95e86e4a4310c06c764647b905b1137daf968c99db7.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-05T03:26:33.214662+09:00">Oct 5, 2026 · 3:26 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

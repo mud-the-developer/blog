@@ -51,19 +51,32 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Select news source
+        id: issue
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${INPUT_DATE:-}" && "$INPUT_DATE" < "$(date +%F)" ]]; then
+            echo "historical=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "historical=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Refresh private news source
-        if: ${{ env.NEWS_REPO_TOKEN != '' }}
+        if: ${{ steps.issue.outputs.historical == 'false' && env.NEWS_REPO_TOKEN != '' }}
         run: |
           set -euo pipefail
           rm -rf vendor/blog_news
           git clone --depth 1 "https://x-access-token:${NEWS_REPO_TOKEN}@github.com/mud-the-developer/blog_news.git" vendor/blog_news
 
       - name: Use committed news snapshot fallback
-        if: ${{ env.NEWS_REPO_TOKEN == '' }}
+        if: ${{ steps.issue.outputs.historical == 'false' && env.NEWS_REPO_TOKEN == '' }}
         run: |
           echo "::warning::NEWS_REPO_TOKEN is not configured. Generating the digest from the committed snapshot fallback."
 
       - name: Validate news source freshness
+        if: ${{ steps.issue.outputs.historical == 'false' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'

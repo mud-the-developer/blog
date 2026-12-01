@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by significant advancements in agentic systems across GitHub and research papers, alongside community discussions regarding OpenAI&#x27;s data policies.</p>
       <p class="news-digest-section-description" data-pretext-target>The artificial intelligence sector continues to see rapid development, with a notable emphasis on agentic architectures. GitHub activity highlights new tools for autonomous agents, while academic research explores the integration of agents into complex tasks like video generation and multimodal reasoning. Concurrently, community discourse is centered on shifts in OpenAI&#x27;s data handling practices, particularly concerning model training.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/48fbdffa50164cd018a7d3f8e088a6c5634decc79e8691fbf16326cddef31ca2.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-04T05:42:03.998966+09:00">Nov 4, 2026 · 5:42 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

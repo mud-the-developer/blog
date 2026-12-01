@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong GitHub velocity in AI gateway solutions, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</p>
       <p class="news-digest-section-description" data-pretext-target>As of October 15, 2026, the artificial intelligence landscape shows active development across key areas. GitHub repositories are seeing significant momentum in AI gateway solutions, while academic research continues to advance the capabilities of agentic AI. Concurrently, community discussions are increasingly centered on practical methods for optimizing front-end AI applications.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/ddeefea05f0173d57bc554fdee1ee0f59be1fa28c5d4e85356dfe3aeff88b968.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-15T03:57:09.423232+09:00">Oct 15, 2026 · 3:57 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in LLM gateway development, advancements in time series structure learning, and emerging open-source alternatives to AI coding agents.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development sphere on November 23, 2026, is marked by a surge in LLM gateway innovation, with BerriAI/litellm leading GitHub velocity. Concurrently, academic attention is drawn to new research in time series structure learning, while community discussions focus on open-source alternatives to established AI coding tools. This daily brief covers 10 key repository signals, 9 paper selections, and 5 community discussions from the past 24-72 hours.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/99b284477d8dd66b9f6f17fe5551cd63ea37437b0f1d8abec2ece9b331548620.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-23T05:53:59.602735+09:00">Nov 23, 2026 · 5:53 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

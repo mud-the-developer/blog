@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Agentic AI development, cross-tokenizer distillation research, and cybersecurity concerns shaped today&#x27;s AI landscape, with 30 key items identified across repositories, papers, and community discussions.</p>
       <p class="news-digest-section-description" data-pretext-target>October 8, 2026 — Today&#x27;s AI beta brief highlights significant activity in agentic AI development, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Research attention is drawn to advancements in cross-tokenizer on-policy distillation, focusing on alignment and reliability. Concurrently, community discussions are noting cybersecurity issues, specifically concerning fake TLS certificates, alongside broader debates on AI&#x27;s societal integration.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/8a8fa3ee803f05a3eeef3ed8f37f9e226b4aedcd0bba404bfd9f75edc3066d00.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-08T05:14:22.376987+09:00">Oct 8, 2026 · 5:14 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

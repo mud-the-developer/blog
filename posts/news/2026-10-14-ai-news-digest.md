@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by significant activity in agentic GitHub projects, new research on attention mechanisms, and community discussion around OpenAI&#x27;s Fourier transform claims.</p>
       <p class="news-digest-section-description" data-pretext-target>Agent development continues to drive significant velocity on GitHub, with NousResearch&#x27;s hermes-agent registering the highest signal today. In research, new papers exploring multi-stream attention residuals are gaining traction, indicating a focus on refining core model architectures. Concurrently, community discourse is focused on the mathematical underpinnings of OpenAI&#x27;s recent claims regarding faster Fourier transforms.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/fb0cba7f43e71842869ccafac34767474c1f74fbbe3cb97110be4bc8de87c6dd.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-14T05:26:23.903931+09:00">Oct 14, 2026 · 5:26 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

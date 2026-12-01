@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by robust agentic system development, advancements in multimodal reasoning, and significant community discussion regarding Anthropic&#x27;s internal AI operational costs.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI sector continues to see strong momentum in agentic system development, exemplified by NousResearch&#x27;s hermes-agent leading GitHub velocity. Parallel to this, new research is pushing the boundaries of multimodal models through continuous latent reasoning. Concurrently, community attention has gravitated towards Anthropic, specifically discussions around its internal AI usage and broader financial disclosures.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/ec70a25911e985b81de59a7ab17b8f5c5144610afa7a1665a58baa5695d3f423.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-03T07:56:23.095299+09:00">Nov 3, 2026 · 7:56 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

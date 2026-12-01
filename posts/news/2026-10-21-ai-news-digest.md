@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Agentic systems continue to drive GitHub development, while new research explores multimodal memory and visual agentic tool-use. Community discussions include cloud infrastructure stability and open-source inference engines.</p>
       <p class="news-digest-section-description" data-pretext-target>Today&#x27;s AI landscape is marked by sustained activity in agentic systems, with NousResearch&#x27;s &#x27;hermes-agent&#x27; maintaining its position as a leading project in GitHub development velocity. Concurrently, new research is highlighting advancements in multimodal memory and visual agentic tool-use, notably with the &#x27;OpenVLHarness&#x27; paper. Broader community discussions also reflect concerns over infrastructure stability, following reports of banking service interruptions linked to a Google Cloud failure.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/a07de6692ccbb3c555c27ab8a9dc579a55938908bce7140c8b6d67896a4de408.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-21T03:44:30.156627+09:00">Oct 21, 2026 · 3:44 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

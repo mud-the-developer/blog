@@ -1,0 +1,36 @@
+<div class="study-results">
+  <p>Compare conventional and one-step-ahead predictive beamforming in two VIAVI TeraVM AI RSG scenarios. Each value is a published aggregate, not an individual run.</p>
+  <nav id="comparison-index" class="study-jumps" aria-label="Jump to a measurement">
+    <p class="study-label">Jump to a comparison</p>
+    {% for scenario in scenarios %}
+    <div><a class="scenario-jump" href="#{{ scenario.id }}">{{ scenario.name }}</a>
+      <ul>{% for comparison in scenario.comparisons %}<li><a href="#{{ comparison.id }}">{{ comparison.measured.metric.label() }}</a></li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </nav>
+  <p><strong>Reading the gains.</strong> Reported gains are transcribed from the <a href="{{ source.case_study }}">original results table</a>. “From displayed” is 100 × (predictive − conventional) / conventional, rounded to two decimal places from the displayed endpoints.</p>
+  {% for scenario in scenarios %}
+  <section class="study-scenario" aria-labelledby="{{ scenario.id }}">
+    <div class="scenario-heading">
+      <h3 id="{{ scenario.id }}"><a href="#{{ scenario.id }}">{{ scenario.name }}</a></h3>
+      <a href="#comparison-index">Back to comparisons</a>
+    </div>
+    <div class="comparison-grid">
+      {% for comparison in scenario.comparisons %}
+      <table class="comparison-table" id="{{ comparison.id }}">
+        <caption><a href="#{{ comparison.id }}">{{ comparison.measured.metric.label() }}<span class="sr-only"> · {{ scenario.name }}</span></a><span class="study-unit">{{ comparison.measured.unit }}</span></caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Conventional</th><td>{{ comparison.measured.conventional }}</td></tr>
+          <tr><th scope="row">Predictive</th><td>{{ comparison.measured.predictive }}</td></tr>
+          <tr class="gain-start"><th scope="row">Reported gain</th><td>+{{ comparison.measured.reported_gain_pct }}%</td></tr>
+          <tr><th scope="row">From displayed</th><td>{{ comparison.calculated_gain }}</td></tr>
+        </tbody>
+      </table>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <aside class="study-note" aria-label="Unresolved discrepancy"><strong>Unresolved discrepancy</strong><p>{{ source.discrepancy }}</p></aside>
+  <p class="study-source"><strong>Provenance.</strong> {{ source.scope }} The <a href="{{ source.demo }}">AI-RAN Alliance demonstration</a> provides context; it is not an independent check of the measurements.</p>
+</div>

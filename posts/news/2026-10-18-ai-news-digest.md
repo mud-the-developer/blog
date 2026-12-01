@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI landscape on October 18, 2026, shows continued momentum in agent development, notably led by the NousResearch/hermes-agent project on GitHub. Research attention is converging on advanced reinforcement learning techniques, with Waypoint-OPD emerging as a key paper exploring policy shifts. Meanwhile, community discourse is increasingly addressing the challenges of low-quality AI content, as highlighted by discussions around &#x27;The incoherence trap&#x27;.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/09757e7c084756f029107591c3a07765f587d6e87421eec4c7ef13a21604e723.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-18T02:36:37.348843+09:00">Oct 18, 2026 · 2:36 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

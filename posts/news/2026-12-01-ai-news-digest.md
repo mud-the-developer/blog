@@ -13,7 +13,7 @@ content-classes: [news-digest-note]
       <h1 data-pretext-target>AI Daily Brief: Agentic Code, Medical QA, and Grid Cipher Discussion</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by advancements in agentic coding practices, the introduction of a new multimodal medical question-answering benchmark, and active community discussion surrounding Anthropic&#x27;s grid cipher research.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/8b1e222882600e4b137ba491125be2f9b3dfe332a266178bef71fe1eed99f954.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-12-01T14:00:28.083079+09:00">Dec 1, 2026 · 2:00 PM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

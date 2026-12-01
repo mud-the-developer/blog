@@ -3056,38 +3056,6 @@
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/ai-empowered-underwater-wireless-optical-communications-science-exploration-and-defense-applications"
     },
     {
-      "title": "ACM International Conference on Emerging Networking Experiments and Technologies",
-      "acronym": "CoNEXT",
-      "venueType": "Conference",
-      "track": "Networking / Systems",
-      "url": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "note": "Official CoNEXT 2027 submission call. Automatically resolved from https://conferences2.sigcomm.org/co-next/2026/partials/cfp.html.",
-      "tags": [
-        "networking",
-        "systems",
-        "edge"
-      ],
-      "configuredDeadline": "2026-12-04",
-      "daysUntilDeadline": 3,
-      "deadlineStatus": "due in 3 days",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission: December 4, 2026",
-        "Paper Submission: June 4, 2027"
-      ],
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-01T06:01:36Z",
-      "evidenceUrl": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html"
-    },
-    {
       "title": "ACM International Conference on Mobile Systems, Applications, and Services",
       "acronym": "MobiSys",
       "venueType": "Conference",
@@ -3118,6 +3086,40 @@
       "deadlineVerified": true,
       "lastVerifiedAt": "2026-12-01T06:01:36Z",
       "evidenceUrl": "https://www.sigmobile.org/mobisys/2027/"
+    },
+    {
+      "title": "ACM International Conference on Emerging Networking Experiments and Technologies",
+      "acronym": "CoNEXT",
+      "venueType": "Conference",
+      "track": "Networking / Systems",
+      "url": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "N/A — conference; use CORE/field reputation instead",
+      "impactFactorYear": "N/A for conferences",
+      "note": "Official CoNEXT 2027 submission call. Automatically resolved from https://conferences2.sigcomm.org/co-next/2026/partials/cfp.html.",
+      "tags": [
+        "networking",
+        "systems",
+        "edge"
+      ],
+      "configuredDeadline": "2026-12-04",
+      "deadlineCutoff": "2026-12-04T23:59:00-12:00",
+      "daysUntilDeadline": 4,
+      "deadlineStatus": "due in 4 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper Submission: December 4, 2026",
+        "Paper Submission: June 4, 2027",
+        "All deadline times are at 23:59 Anywhere on Earth (AoE)."
+      ],
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-01T06:01:36Z",
+      "evidenceUrl": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html"
     },
     {
       "title": "IEEE International Symposium on Dynamic Spectrum Access Networks",

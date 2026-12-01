@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in agentic model development, particularly for collaborative coding, alongside notable policy adjustments from major LLM providers regarding content generation.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development sector today shows continued momentum in agentic models, with NousResearch/hermes-agent registering significant velocity on GitHub. Research attention is notably drawn to new evaluation benchmarks for multimodal collaborative coding, exemplified by the &#x27;Co-Design Bench&#x27; paper. Concurrently, social discourse reflects shifts in large language model content policies, as Anthropic implements new restrictions on Claude&#x27;s ability to re-implement existing games.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/83a0ea7418edd56431cab6fd78059a269a9b92a2f876f6095d500711277b2068.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-02T04:13:51.073078+09:00">Nov 2, 2026 · 4:13 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong development velocity in AI agents, new research in high-resolution 3D generation, and community discussion on historical market origins.</p>
       <p class="news-digest-section-description" data-pretext-target>AI agent development continues to show significant velocity, led by projects like NousResearch/hermes-agent on GitHub. Concurrently, new research is emerging in high-resolution 3D generation, exemplified by the SILSA paper. Community discussions today also touched on diverse topics, including the historical origins of bond markets.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/2b7cd9428780bb48ed1872cc05533f9ab0de6ed98b73bb5b2c44e891c24cb8e8.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-04T03:11:51.928577+09:00">Oct 4, 2026 · 3:11 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>
