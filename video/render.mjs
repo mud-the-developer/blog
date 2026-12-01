@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const demos = new Map([
-  ['mwc26', ['Mwc26AiRanDemo', 'mwc26-ai-ran-beamforming', 220]],
+  ['mwc26', ['Mwc26AiRanDemo', 'mwc26-ai-ran-beamforming', 198]],
   ['mwc25', ['Mwc25DrlDemo', 'mwc25-drl-beamforming', 218]],
   ['cfp', ['CfpPipelineDemo', 'cfp-radar-system', 127]],
   ['news', ['AiNewsDigestDemo', 'ai-news-digest-system', 40]],

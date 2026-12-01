@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in LLM gateway development, novel image editing research, and community discussions on AI ethics and regulation.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development community is actively engaging with tools designed to streamline large language model integration, with BerriAI/litellm leading GitHub velocity. Concurrently, new research is emerging in semantic image editing, exemplified by &quot;ThinkDrag,&quot; which explores visual reasoning for intuitive manipulation. Social channels are buzzing with discussions surrounding the legal and ethical implications of AI, particularly concerning potential &quot;hacking&quot; by AI companies.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/75231bc048892012e4b4dda3269fb52e2b3a366b006cb8df7508fde14ec8e70d.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-13T07:16:56.082377+09:00">Oct 13, 2026 · 7:16 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

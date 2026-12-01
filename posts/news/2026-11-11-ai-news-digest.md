@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant advancements in agentic AI, particularly with NousResearch/hermes-agent, alongside new research into metacognitive architectures and the launch of Gemini 4 Carbon for enhanced agent operations.</p>
       <p class="news-digest-section-description" data-pretext-target>Agent development continues to drive GitHub activity, with NousResearch/hermes-agent leading in repository velocity. Meanwhile, academic attention is drawn to novel approaches in scientific discovery, exemplified by the Sage-Taiyi metacognitive architecture. Community discussions also note the launch of Gemini 4 Carbon, poised to enhance complex long-term agent operations and cybersecurity capabilities.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/1fd53cdffb4472bcada6c858b4cd07360d1bd4aff1354136e7f160471733d823.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-11T06:04:37.040222+09:00">Nov 11, 2026 · 6:04 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

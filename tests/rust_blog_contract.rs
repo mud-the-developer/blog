@@ -52,6 +52,65 @@ fn parses_windows_and_unix_frontmatter_identically() {
     assert_eq!(windows.html, unix.html);
 }
 
+#[test]
+fn directory_supports_new_categories_and_an_unlabelled_resource() -> mud_blog::BlogResult<()> {
+    let mut project = parse_markdown_post(
+        "---\ntitle: Format converter\ncategory: formats\ndemo_url: /convert/\nrepo: /convert/\n---\nConvert files.",
+        "converter",
+    );
+    project.folder = "projects".into();
+    let projects = [project];
+    let directory = mud_blog::render_projects_page(&projects)?;
+    let reader = mud_blog::render_post_page(&projects[0], &projects)?;
+    for html in [&directory, &reader] {
+        assert!(html.contains("Project resource<span class=\"sr-only\"> for Format converter"));
+        assert_eq!(html.matches("href=\"/convert/\"").count(), 1);
+    }
+    assert!(directory.contains("data-category=\"formats\""));
+    assert!(!directory.contains("id=\"proof-title\""));
+    Ok(())
+}
+
+#[tokio::test]
+async fn project_readers_and_directory_publish_the_same_primary_resources()
+-> mud_blog::BlogResult<()> {
+    let root = test_output_dir("project-actions");
+    let dir = root.join("projects");
+    fs::create_dir_all(&dir)?;
+    for entry in fs::read_dir("posts/projects")? {
+        let entry = entry?;
+        if entry.path().extension().is_some_and(|ext| ext == "md") {
+            fs::copy(entry.path(), dir.join(entry.file_name()))?;
+        }
+    }
+    let posts = mud_blog::load_posts(&root).await?;
+    let directory = mud_blog::render_projects_page(&posts)?;
+    assert!(directory.contains("id=\"proof-title\""));
+    let actions =
+        scraper::Selector::parse(".project-action, .v3-post-project-meta .v3-mini-action").unwrap();
+    for post in &posts {
+        assert!(
+            !post.demo_url.is_empty() && !post.demo_label.is_empty(),
+            "{}",
+            post.slug
+        );
+        let reader = mud_blog::render_post_page(post, &posts)?;
+        for html in [&directory, &reader] {
+            let document = scraper::Html::parse_document(html);
+            assert!(
+                document.select(&actions).any(|a| {
+                    a.value().attr("href") == Some(post.demo_url.as_str())
+                        && a.text().any(|text| text.contains(&post.demo_label))
+                }),
+                "missing resource for {}",
+                post.slug
+            );
+        }
+    }
+    fs::remove_dir_all(root)?;
+    Ok(())
+}
+
 #[tokio::test]
 async fn heading_links_have_unique_ids_without_changing_cfp_rendering()
 -> Result<(), Box<dyn std::error::Error>> {
@@ -200,7 +259,29 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(projects_html.contains("Call for Papers"));
     assert!(!projects_html.contains("Live Systems"));
     assert!(!projects_html.contains("v3-shape"));
-    assert!(projects_html.contains("posts/projects/"));
+    assert!(projects_html.contains("data-directory-controls hidden"));
+    assert!(projects_html.contains("/posts/mwc26-ai-ran-beamforming/#experimental-highlights"));
+    assert!(projects_html.contains("/posts/mudplot/#inspect-the-print"));
+    for file in [
+        "projects.css",
+        "projects.mjs",
+        "project-study.css",
+        "print-inspector.css",
+        "print-inspector.mjs",
+        "media/mwc26-kit/kit.zip",
+    ] {
+        assert!(
+            out_dir.join("assets").join(file).is_file(),
+            "missing {file}"
+        );
+    }
+    for plate in ["plain.png", "hatched.png"] {
+        assert_eq!(
+            fs::read(out_dir.join("assets/proofs/mudplot").join(plate))?,
+            fs::read(root.join("video/public/mudplot-print").join(plate))?,
+            "published {plate} must preserve the canonical raster"
+        );
+    }
 
     let cv_html = fs::read_to_string(out_dir.join("cv/index.html"))?;
     assert!(cv_html.contains("data-askama-template=\"cv\""));
@@ -512,6 +593,10 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(index_html.contains(&format!("/assets/style.css?v={asset_v}")));
     assert!(index_html.contains(&format!("/assets/site-chrome.mjs?v={asset_v}")));
     assert!(mudplot_post.contains(&format!("/assets/post-reader.css?v={asset_v}")));
+    for asset in ["print-inspector.css", "print-inspector.mjs"] {
+        assert!(mudplot_post.contains(&format!("/assets/{asset}?v={asset_v}")));
+        assert!(!projects_html.contains(asset));
+    }
     let not_found_html = fs::read_to_string(out_dir.join("404.html"))?;
     assert!(not_found_html.contains(&format!("/assets/style.css?v={asset_v}")));
 

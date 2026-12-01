@@ -25,6 +25,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
   <link rel="stylesheet" href="/assets/post-reader.css?v={{ asset_v }}" />
+  {% if post.folder == "projects" && (post.slug == "mudplot" || post.slug == "mwc26-ai-ran-beamforming") %}
+  <link rel="stylesheet" href="/assets/project-study.css?v={{ asset_v }}" />
+  {% endif %}
+  {% if post.folder == "projects" && post.slug == "mudplot" %}
+  <link rel="stylesheet" href="/assets/print-inspector.css?v={{ asset_v }}" />
+  {% endif %}
 </head>
 <body data-layout="reader-post" data-folder="{{ post.folder }}" data-palette="pair-07">
   <header class="site-header v3-glass-bar">
@@ -83,13 +89,13 @@
         </div>
         {% endif %}
         <div class="v3-work-actions">
-          {% if !post.demo_url.is_empty() %}
-          <a class="v3-mini-action" href="{{ post.demo_url }}"><span class="ui-icon" data-icon="external-link" aria-hidden="true"></span><span>Open Page</span></a>
+          {% if !post.demo_url.is_empty() && post.demo_url != post.url %}
+          <a class="v3-mini-action" href="{{ post.demo_url }}">{% if post.demo_label.is_empty() %}Project resource<span class="sr-only"> for {{ post.title }}</span>{% else %}{{ post.demo_label }}{% endif %}</a>
           {% endif %}
-          {% if !post.paper_url.is_empty() %}
+          {% if !post.paper_url.is_empty() && post.paper_url != post.demo_url %}
           <a class="v3-mini-action" href="{{ post.paper_url }}" target="_blank" rel="noopener noreferrer"><span class="ui-icon" data-icon="book-open" aria-hidden="true"></span><span>Paper</span></a>
           {% endif %}
-          {% if !post.repo.is_empty() %}
+          {% if !post.repo.is_empty() && post.repo != post.demo_url && post.repo != post.paper_url %}
           <a class="v3-mini-action" href="{{ post.repo }}" target="_blank" rel="noopener noreferrer"><span class="ui-icon" data-icon="github" aria-hidden="true"></span><span>GitHub</span></a>
           {% endif %}
         </div>
@@ -160,6 +166,9 @@
   <script id="command-index-data" type="application/json">{{ command_index_json|safe }}</script>
   {% if post.folder == "cfp" %}
   <script type="module" src="/assets/cfp-deadlines.mjs?v={{ asset_v }}"></script>
+  {% endif %}
+  {% if post.folder == "projects" && post.slug == "mudplot" %}
+  <script type="module" src="/assets/print-inspector.mjs?v={{ asset_v }}"></script>
   {% endif %}
   <script type="module" src="/assets/site-chrome.mjs?v={{ asset_v }}"></script>
   <script type="module" src="/assets/pretext-stage.mjs?v={{ asset_v }}"></script>

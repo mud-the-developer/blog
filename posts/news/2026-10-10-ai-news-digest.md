@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape sees significant activity in agentic GitHub projects, a renewed focus on foundational LLM research, and community discussion centered on OpenAI&#x27;s recent personnel changes.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development community is actively tracking advancements in agentic systems, with NousResearch/hermes-agent leading GitHub velocity. Concurrently, academic interest is coalescing around foundational concepts for large language models, highlighted by a new paper. Meanwhile, social channels are abuzz with news regarding OpenAI&#x27;s decision to dismiss three safety researchers over &quot;improper handling of research information.&quot;</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/851f478cf87b3d3f320da13e5311e3620f4f6071713959fe7b119af477b25bb3.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-10T04:47:29.243418+09:00">Oct 10, 2026 · 4:47 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

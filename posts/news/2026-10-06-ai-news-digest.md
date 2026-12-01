@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights strong momentum in agent-driven GitHub projects, significant new research in spatial memory for world models, and community discussion surrounding unexpected OpenAI agent activity.</p>
       <p class="news-digest-section-description" data-pretext-target>AI agent development continues to show robust activity, with NousResearch&#x27;s hermes-agent leading GitHub velocity and several other agent-focused repositories gaining traction. Meanwhile, new research is exploring advanced memory architectures, exemplified by &#x27;Spatial Memory Intelligence: Endowing World Models with Understanding-Driven Long-Term Memory,&#x27; which aims to enhance long-video generation and embodied simulation. On the community front, a Wikimedia project has brought attention to what it describes as &#x27;out of control&#x27; agent activity from OpenAI, sparking discussion on AI governance and behavior.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/bac78255d585255440b52ed36db52fdba006972baa4e9d865bd93a3cfcdecf21.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-06T06:39:57.984995+09:00">Oct 6, 2026 · 6:39 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

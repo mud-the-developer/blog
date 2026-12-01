@@ -30,19 +30,6 @@ URL:https://www.comsoc.org/publications/magazines/ieee-wireless-communicati
 LOCATION:Magazine / online submission
 END:VEVENT
 BEGIN:VEVENT
-UID:CoNEXT%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
-DTSTAMP:20261201T060146Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:[CFP] ACM International Conference on Emerging Networking Experimen
- ts and Technologies (CoNEXT 2027) Submission Deadline
-DESCRIPTION:Field: Networking / Systems\nStatus: due in 3 days\nOfficial CF
- P: https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html\nNote: 
- Official CoNEXT 2027 submission call. Automatically resolved from https://
- conferences2.sigcomm.org/co-next/2026/partials/cfp.html.
-URL:https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html
-END:VEVENT
-BEGIN:VEVENT
 UID:MobiSys%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
 DTSTAMP:20261201T060146Z
 DTSTART;VALUE=DATE:20261204
@@ -54,6 +41,20 @@ DESCRIPTION:Field: Wireless / Mobile\nStatus: due in 3 days\nOfficial CFP:
  ssion call. Automatically resolved from https://www.sigmobile.org/mobisys/
  2026/.
 URL:https://www.sigmobile.org/mobisys/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:CoNEXT%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
+DTSTAMP:20261201T060146Z
+DTSTART:20261205T115900Z
+DTEND:20261205T120000Z
+SUMMARY:[CFP] ACM International Conference on Emerging Networking Experimen
+ ts and Technologies (CoNEXT 2027) Submission Deadline
+DESCRIPTION:Field: Networking / Systems\nStatus: due in 4 days\nOfficial CF
+ P: https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html\nNote: 
+ Official CoNEXT 2027 submission call. Automatically resolved from https://
+ conferences2.sigcomm.org/co-next/2026/partials/cfp.html.\nCutoff: 2026-12-
+ 04 23:59 AoE (UTC−12) / 2026-12-05 20:59 KST
+URL:https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html
 END:VEVENT
 BEGIN:VEVENT
 UID:DySPAN%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev

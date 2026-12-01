@@ -4,7 +4,7 @@
 
 - `/cfp/` and `/posts/cfp-radar/` show the same latest dashboard.
 - `posts/cfp/cfp-radar.md` is replaced on every successful daily update. There are no dated CFP posts or weekly archive links. Git history retains previous revisions.
-- `/cfp/data/latest.json` holds collection time, venue edition, detected date, verification state, fetch status, original verification time, and the evidence URL.
+- `/cfp/data/latest.json` holds collection time, venue edition, detected date, verification state, fetch status, original verification time, and the evidence URL. When available, `deadlineCutoff` is the verified RFC 3339 instant with the official local offset; `configuredDeadline` stays the official calendar date.
 - `/cfp/radar.ics` and `/cfp/data/radar.ics` are identical feeds of confirmed open deadlines. Calendar identity uses venue, edition, and call type (plus journal topic), not a changeable source URL or deadline.
 
 ```bash
@@ -31,6 +31,8 @@ A successful collection replaces the daily artifacts and triggers the existing C
 
 The HTML parser reads submission dates in their own table row, paragraph, list item, definition entry, or conference date block before falling back to text evidence. Paragraphs inside a record do not discard the enclosing label/date pair; containers of multiple nested records are skipped instead. Adjacent abstract, proposal, camera-ready, acceptance, or event dates must not be substituted. Deleted/struck-out dates and scripts are ignored. Journal topic/link/date triples stay together; explicitly extended/final dates take precedence over an earlier date in the same cell. Ambiguous multiple-date cells are not guessed.
 
+Exact times are opt-in to a source-specific rule, not inferred from venue location or a default timezone. The [CoNEXT 2027 call](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) explicitly scopes **23:59 Anywhere on Earth (UTC−12)** to its schedule. The extractor accepts that clock only for the two verified paper submission rows and falls back to date-only for changed, missing, or ambiguous evidence. A newly detected date never borrows its predecessor's cutoff.
+
 The collector follows at most two official venue links (catalog → venue → CFP) before accepting an event-catalog date. Main papers and workshops remain separate. Candidate next editions must identify the edition and a plausible submission date. ICC uses its live symposium CFP; its ComSoc catalog template is only for discovering future editions.
 
 Cache matching uses venue, edition, and call type, with journal topic identity as well. The source URL can change without discarding a confirmed date. Expiring date verification does not erase the discovered edition or official URL: repeated fetch failures retain that identity and the original evidence without making the stale deadline current again. `evidenceUrl` and `lastVerifiedAt` identify where and when the cached fact was checked; another edition or workshop cannot reuse it. A successful page that no longer contains valid dated submission evidence does not automatically keep a previous verified date.
@@ -43,4 +45,4 @@ The latest page recalculates dates, visible rows, and open/fresh/cached counts o
 
 Mobile displays **Venue and Deadline together without horizontal scrolling**. Full names, topics, field, event date, location, and official/calendar links are accessible through native keyboard/touch disclosure controls. Desktop retains the extra columns. Source-policy and evidence sections remain available, but there is no CFP archive or historical call table.
 
-Dates remain date-only planning leads, not a guarantee of the exact cutoff timezone. Not every site/PDF can be parsed; check the linked official call before submitting. Future annual URL changes can still require source-config maintenance.
+Timed entries show the official clock and its KST equivalent. Their calendar markers start at the exact instant in UTC, and the dashboard closes the call at that instant. Date-only entries remain all-day planning leads and use the KST date for status. Not every site or PDF can be parsed; check the linked official call before submitting. Future annual URL changes can still require source-config maintenance.

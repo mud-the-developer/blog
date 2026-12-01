@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights strong development in agentic GitHub projects, significant research in streaming video and multimodal models, and a notable undercurrent of public sentiment regarding AI&#x27;s impact.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development landscape on October 3, 2026, saw continued strong velocity in agentic AI projects on GitHub, with NousResearch&#x27;s hermes-agent maintaining its lead. Concurrently, new research papers explored advanced multimodal capabilities, particularly in streaming video interaction. Community discussions reflected a more introspective view, with &quot;AI makes me sad&quot; gaining traction among social items.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/02b560987db9a1dbde99e9628e1f140e724b37b34c4c6a99d1cde89231578a1d.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-03T04:35:51.138044+09:00">Oct 3, 2026 · 4:35 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

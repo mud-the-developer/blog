@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights agent-centric development, with new infrastructure for LLM serving and a focus on practical coding models.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI sector continues to emphasize agentic systems, with significant activity observed in GitHub repositories and new research. NousResearch&#x27;s hermes-agent leads repository velocity, underscoring ongoing development in adaptable AI agents. Concurrently, new academic work explores agent-adaptive LLM serving at scale, addressing the increasing demand from agentic workloads. Community discussion also points to practical applications, particularly with a new execution model for coding and agent tasks.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/20ba17962d57c6a518a1a4fd213d8db999ad14027ae5e11bc835f7b289d1bb21.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-13T06:39:38.525565+09:00">Nov 13, 2026 · 6:39 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

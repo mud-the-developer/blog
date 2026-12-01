@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in agentic coding projects on GitHub, new research in 4D scene generation, and community interest in advanced display technology.</p>
       <p class="news-digest-section-description" data-pretext-target>On November 17, 2026, the AI development community observed notable momentum in agent-driven coding initiatives, particularly with NousResearch&#x27;s Hermes-agent leading GitHub velocity. Academic attention converged on new benchmarks for agentic coding in 4D scene generation, while social channels highlighted innovative hardware like a 31.5-inch color e-paper display. The day&#x27;s digest included 10 repository signals, 10 paper selections, and 10 community items.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/1cc1ccc7f26af1c15ce29c8b9e86750b6e4b7eed3d055e656579be1e32cc5c3d.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-17T08:34:59.536441+09:00">Nov 17, 2026 · 8:34 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

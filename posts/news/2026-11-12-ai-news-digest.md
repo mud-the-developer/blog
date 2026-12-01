@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in agent-based systems, novel approaches to language model repair, and community discussion on new cloud emulation tools.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI ecosystem on November 12, 2026, saw a notable surge in agent development, with NousResearch&#x27;s &#x27;hermes-agent&#x27; leading GitHub velocity. Concurrently, new research on repairing language models, specifically &#x27;Tree-Ising&#x27; for bit-level edits, captured academic attention. Community discussions also centered on AWS&#x27;s introduction of its own emulator, reflecting ongoing shifts in developer tooling and infrastructure.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/782534eab3ae8b6897639b13f69c6bcb177503be8572bdabf6f6fd129470cebc.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-12T06:35:30.580499+09:00">Nov 12, 2026 · 6:35 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

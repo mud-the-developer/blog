@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI beta brief highlights strong momentum in agentic AI development on GitHub, alongside foundational research in large language models and community discussions on practical agent applications.</p>
       <p class="news-digest-section-description" data-pretext-target>The realm of AI agents continues to drive significant activity, with NousResearch&#x27;s Hermes-agent leading GitHub velocity. Concurrently, academic attention is drawn to foundational concepts in large language models, while social discourse explores practical applications, such as AI agents assisting in game decompilation. This daily digest captures the top 10 repo signals, 10 paper picks, and 10 community items that shaped today&#x27;s landscape.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/e030bae7f6e4f76e910bd1f0043f9db7c8458490f7ea228c52c06c2afea0b70f.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-12T04:14:55.991032+09:00">Oct 12, 2026 · 4:14 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

@@ -32,7 +32,7 @@ npm run dev           # serves 0.0.0.0:4173
 
 ## Automation
 
-- **Daily AI News Digest** (`.github/workflows/update-news-digest.yml`): fetches signals, generates `posts/news/YYYY-MM-DD-ai-news-digest.md`, refreshes `posts/news/news-digest-archive.md` and `data/news/latest.json`, and retains the most recent 60 days (`--retention-days 60`).
+- **Daily AI News Digest** (`.github/workflows/update-news-digest.yml`): generates dated briefs, refreshes the archive and latest feeds, and keeps a 60-day rolling window. Each issue links to an immutable public source snapshot.
 - **Daily CFP Radar** (`.github/workflows/update-cfp-radar.yml`): validates and refreshes tracked wireless/networking conference deadlines (`config/cfp_sources.json`), updates `posts/cfp/cfp-radar.md`, JSON feeds, and `static/cfp/radar.ics`. See [CFP automation](docs/cfp-automation.md).
 - **Cloudflare Pages Deploy** (`.github/workflows/deploy-cloudflare-pages.yml`): runs build/test/lint, publishes `dist/`, and smoke-tests live v3 routes.
 
@@ -50,3 +50,5 @@ accent: '#b87945'
 
 Body...
 ```
+
+See the [content guide](docs/content-guide.md#project-discovery-and-result-artifacts) for project facets, primary action links and the measurement source. The [MWC’26 figure kit](static/media/mwc26-kit/README.md) explains how to reproduce the two prints and calculated gains from the published aggregates.

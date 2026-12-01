@@ -50,6 +50,22 @@ DEFAULT_MEMPALACE_PATH = Path.home() / ".mempalace" / "palace"
 DEFAULT_MEMPALACE_LIMIT = 6
 DEFAULT_RETENTION_DAYS = 60
 DAILY_DIGEST_FILENAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-ai-news-(?:beta-)?digest\.md$")
+SNAPSHOT_URL_PREFIX = "/news/data/snapshots/"
+SNAPSHOT_FILENAME_RE = re.compile(r"^[0-9a-f]{64}\.json$")
+SNAPSHOT_LINK_RE = re.compile(rf'href="{re.escape(SNAPSHOT_URL_PREFIX)}([0-9a-f]{{64}}\.json)"')
+
+
+@dataclass(frozen=True)
+class SourceSnapshot:
+    filename: str
+    captured_at: datetime
+
+    def action(self) -> str:
+        return (
+            f'<a class="post-cta-link" href="{SNAPSHOT_URL_PREFIX}{self.filename}" target="_blank" rel="noreferrer">'
+            f'Source snapshot · captured <time datetime="{self.captured_at.isoformat()}">'
+            f'{generated_timestamp_label(self.captured_at)}</time></a>'
+        )
 
 SECTION_SPECS = [
     ("hot24", "Hot in 24 Hours", "The fastest-moving items across repos, papers, and community chatter."),
@@ -216,8 +232,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--keywords", default="", help="Comma-separated keyword focus list for manual issue generation.")
     parser.add_argument("--mempalace-limit", type=int, default=DEFAULT_MEMPALACE_LIMIT, help="Maximum MemPalace drawers to pass into the Gemma planning payload.")
     parser.add_argument("--no-mempalace", action="store_true", help="Disable local MemPalace context enrichment for this run.")
-    parser.add_argument("--retention-days", type=int, default=DEFAULT_RETENTION_DAYS, help="Number of recent calendar days of daily digest posts to keep (0 disables pruning).")
-    parser.add_argument("--prune-only", action="store_true", help="Prune daily digest posts and caches older than --retention-days and refresh archive/hub metadata without fetching new feeds.")
+    parser.add_argument("--retention-days", type=int, default=DEFAULT_RETENTION_DAYS, help="Number of recent calendar days of daily digest posts and unused snapshots to keep (0 disables pruning).")
+    parser.add_argument("--prune-only", action="store_true", help="Prune old daily digest posts, unused snapshots, and caches, and refresh metadata without fetching feeds.")
     return parser.parse_args()
 
 
@@ -259,7 +275,9 @@ def digest_stem_for(issue_dt: datetime, keywords: list[str] | tuple[str, ...] | 
         return f"{issue_date}-ai-news-digest"
     focus_slug = "-".join(slugify_keyword(keyword) for keyword in normalized)
     focus_slug = re.sub(r"-+", "-", focus_slug).strip("-")[:80] or "focus"
-    return f"{issue_date}-{focus_slug}-news-digest"
+    focus_key = json.dumps([keyword.casefold() for keyword in normalized], ensure_ascii=False)
+    focus_id = hashlib.sha256(focus_key.encode("utf-8")).hexdigest()[:12]
+    return f"{issue_date}-{focus_slug}-{focus_id}-news-digest"
 
 
 def google_ai_api_key() -> str:
@@ -369,14 +387,46 @@ def read_json_object(path: Path) -> dict[str, Any]:
         raise ValueError(f"Cannot load JSON object from {path}") from error
 
 
-def load_source_feed() -> dict[str, Any]:
-    for path in (SOURCE_PATH, SNAPSHOT_PATH):
-        if path.exists():
-            return read_json_object(path)
-    raise FileNotFoundError(
-        f"missing news source data at {SOURCE_PATH} and fallback snapshot at {SNAPSHOT_PATH}"
-    )
+def snapshot_archive_dir() -> Path:
+    return SNAPSHOT_PATH.parent / "snapshots"
 
+
+def snapshot_capture_time(payload: dict[str, Any]) -> datetime:
+    raw = payload.get("generatedAt")
+    if not isinstance(raw, str):
+        raise ValueError("Source snapshot is missing generatedAt")
+    captured_at = datetime.fromisoformat(raw)
+    if captured_at.tzinfo is None:
+        raise ValueError("Source snapshot generatedAt must include a timezone")
+    return captured_at.astimezone(KST)
+
+
+def read_public_snapshot(path: Path) -> tuple[dict[str, Any], bytes]:
+    content = path.read_bytes()
+    payload = json.loads(content)
+    if not isinstance(payload, dict) or not isinstance(payload.get("all"), list) or payload.keys() != {
+        "generatedAt", "errors", "all", "sourceCounts", "paperCount"
+    }:
+        raise ValueError(f"Not a public news snapshot: {path}")
+    return payload, content
+
+
+def load_issue_source(issue_dt: datetime, historical: bool) -> tuple[dict[str, Any], bytes]:
+    if historical:
+        post = POSTS_DIR / f"{digest_stem_for(issue_dt)}.md"
+        match = SNAPSHOT_LINK_RE.search(post.read_text(encoding="utf-8")) if post.exists() else None
+        if match is None:
+            raise ValueError(f"No archived source snapshot for {issue_dt:%Y-%m-%d}")
+        path = snapshot_archive_dir() / match[1]
+        payload, content = read_public_snapshot(path)
+        if path.stem != hashlib.sha256(content).hexdigest():
+            raise ValueError(f"Source snapshot content does not match its URL: {path}")
+        return payload, content
+    if SOURCE_PATH.exists():
+        payload = read_json_object(SOURCE_PATH)
+        content = (json.dumps(snapshot_feed_payload(payload), ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        return payload, content
+    return read_public_snapshot(SNAPSHOT_PATH)
 
 def ensure_dirs() -> None:
     GENERATED_DIR.mkdir(parents=True, exist_ok=True)
@@ -399,11 +449,17 @@ def snapshot_feed_payload(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def write_source_snapshot(payload: dict[str, Any]) -> None:
-    SNAPSHOT_PATH.write_text(
-        json.dumps(snapshot_feed_payload(payload), ensure_ascii=False, separators=(",", ":"))
-        + "\n", encoding="utf-8"
-    )
+def write_issue_snapshot(content: bytes, captured_at: datetime) -> SourceSnapshot:
+    filename = f"{hashlib.sha256(content).hexdigest()}.json"
+    target = snapshot_archive_dir() / filename
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with target.open("xb") as output:
+            output.write(content)
+    except FileExistsError:
+        if target.read_bytes() != content:
+            raise ValueError(f"Source snapshot content does not match its URL: {target}") from None
+    return SourceSnapshot(filename, captured_at)
 
 
 def load_translation_cache() -> None:
@@ -2502,7 +2558,9 @@ def generate_gemma_beta_digest(issue_dt: datetime, context: DigestContext) -> Be
     return beta
 
 
-def render_beta_markdown(issue_dt: datetime, generated_dt: datetime, context: DigestContext, beta: BetaDigest) -> tuple[str, str]:
+def render_beta_markdown(
+    issue_dt: datetime, generated_dt: datetime, context: DigestContext, beta: BetaDigest, source: SourceSnapshot
+) -> tuple[str, str]:
     stem = f"{issue_dt.strftime('%Y-%m-%d')}-ai-news-beta-digest"
     structured_url = f"/posts/{issue_dt.strftime('%Y-%m-%d')}-ai-news-digest/"
     title = beta.title or f"AI News Brief — {issue_dt.strftime('%Y-%m-%d')}"
@@ -2540,7 +2598,7 @@ def render_beta_markdown(issue_dt: datetime, generated_dt: datetime, context: Di
         f'      <p class="news-digest-section-description" data-pretext-target>{safe_text(beta.lead)}</p>',
         '      <div class="news-digest-actions" role="group" aria-label="Beta digest actions">',
         f'        <a class="post-cta-link" href="{safe_text(structured_url)}">Open structured digest</a>',
-        '        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>',
+        f"        {source.action()}",
         "      </div>",
         "    </div>",
         '    <div class="news-digest-meta-grid">',
@@ -2660,16 +2718,16 @@ def render_beta_markdown(issue_dt: datetime, generated_dt: datetime, context: Di
     return frontmatter + "\n".join(body), stem
 
 
-def write_beta_post(issue_dt: datetime, generated_dt: datetime, context: DigestContext) -> str | None:
+def write_beta_post(issue_dt: datetime, generated_dt: datetime, context: DigestContext, source: SourceSnapshot) -> str | None:
     beta = generate_gemma_beta_digest(issue_dt, context)
     if beta is None:
         return None
-    markdown, stem = render_beta_markdown(issue_dt, generated_dt, context, beta)
+    markdown, stem = render_beta_markdown(issue_dt, generated_dt, context, beta, source)
     (POSTS_DIR / f"{stem}.md").write_text(markdown, encoding="utf-8")
     return stem
 
 
-def archive_entries(current_stem: str, current_summary: str) -> list[dict[str, str]]:
+def archive_entries(current_stem: str | None, current_summary: str) -> list[dict[str, str]]:
     entries: list[dict[str, str]] = []
     for path in sorted(POSTS_DIR.glob("*-ai-news-digest.md"), reverse=True):
         stem = path.stem
@@ -2683,7 +2741,7 @@ def archive_entries(current_stem: str, current_summary: str) -> list[dict[str, s
                 "description": description_from_post(path),
             }
         )
-    if not any(entry["url"].endswith(f"/{current_stem}/") for entry in entries):
+    if current_stem is not None and not any(entry["url"].endswith(f"/{current_stem}/") for entry in entries):
         date_label = current_stem.removesuffix("-ai-news-digest")
         entries.insert(
             0,
@@ -2713,6 +2771,25 @@ def prune_old_digests(
             continue
         file_date = datetime.strptime(match.group(1), "%Y-%m-%d").date()
         if file_date < cutoff_date:
+            path.unlink()
+            removed.append(path)
+    return removed
+
+
+def prune_old_snapshots(issue_dt: datetime, retention_days: int) -> list[Path]:
+    if retention_days <= 0:
+        return []
+    cutoff = issue_dt.date() - timedelta(days=retention_days - 1)
+    linked = {
+        filename
+        for post in POSTS_DIR.glob("*-digest.md")
+        for filename in SNAPSHOT_LINK_RE.findall(post.read_text(encoding="utf-8"))
+    }
+    removed = []
+    for path in sorted(snapshot_archive_dir().glob("*.json")):
+        if path.name in linked or not SNAPSHOT_FILENAME_RE.fullmatch(path.name):
+            continue
+        if snapshot_capture_time(read_json_object(path)).date() < cutoff:
             path.unlink()
             removed.append(path)
     return removed
@@ -2754,7 +2831,7 @@ def prune_caches_to_retained_digests(posts_dir: Path | None = None) -> tuple[int
     return len(stale_beta_keys), len(stale_translation_keys)
 
 
-def recent_archive_entries(current_stem: str, current_summary: str, limit: int = 8) -> list[dict[str, str]]:
+def recent_archive_entries(current_stem: str | None, current_summary: str, limit: int = 8) -> list[dict[str, str]]:
     return archive_entries(current_stem, current_summary)[:limit]
 
 
@@ -3159,6 +3236,7 @@ def render_markdown(
     context: DigestContext,
     brief: BetaDigest,
     archives: list[dict[str, str]],
+    source: SourceSnapshot,
 ) -> tuple[str, str]:
     issue_date = issue_dt.strftime("%Y-%m-%d")
     stem = digest_stem_for(issue_dt, context.keywords)
@@ -3193,7 +3271,7 @@ def render_markdown(
         f'      <h1 data-pretext-target>{safe_text(title)}</h1>',
         f'      <p class="news-digest-lead" data-pretext-target>{safe_text(brief.dek or brief.lead or context.summary)}</p>',
         '      <div class="news-digest-actions" role="group" aria-label="News actions">',
-        '        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>',
+        f"        {source.action()}",
         '        <a class="post-cta-link" href="#digest-archive">Digest archive</a>',
         f'        <a class="post-cta-link" href="{safe_text(ARCHIVE_URL)}">Monthly archive</a>',
         "      </div>",
@@ -3339,7 +3417,7 @@ def render_archive_markdown(
         '      <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>',
         '      <div class="news-digest-actions" role="group" aria-label="Archive actions">',
         f'        <a class="post-cta-link" href="{safe_text(latest_digest_url)}">Latest issue</a>',
-        '        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>',
+        '        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>',
         "      </div>",
         "    </div>",
         '    <div class="news-digest-meta-grid">',
@@ -3390,11 +3468,11 @@ def render_archive_markdown(
     return frontmatter + "\n".join(body)
 
 
-def write_post(issue_dt: datetime, generated_dt: datetime, context: DigestContext, beta_stem: str | None = None) -> str:
-    stem = f"{issue_dt.strftime('%Y-%m-%d')}-ai-news-digest"
-    archives = recent_archive_entries(stem, context.summary)
+def write_post(issue_dt: datetime, generated_dt: datetime, context: DigestContext, source: SourceSnapshot) -> str:
+    stem = digest_stem_for(issue_dt, context.keywords)
+    archives = recent_archive_entries(None if context.keywords else stem, context.summary)
     brief = generate_gemma_beta_digest(issue_dt, context) or fallback_beta_digest(issue_dt, context)
-    markdown, stem = render_markdown(issue_dt, generated_dt, context, brief, archives)
+    markdown, stem = render_markdown(issue_dt, generated_dt, context, brief, archives, source)
     target = POSTS_DIR / f"{stem}.md"
     target.write_text(markdown, encoding="utf-8")
     return stem
@@ -3446,7 +3524,7 @@ def write_hub_json(issue_dt: datetime, generated_dt: datetime, context: DigestCo
         },
         "beta_digest": None,
         "archive_url": ARCHIVE_URL,
-        "archives": recent_archive_entries(digest_stem, context.summary),
+        "archives": recent_archive_entries(None if context.keywords else digest_stem, context.summary),
     }
     target_name = "latest.json" if not context.keywords else f"{digest_stem}.json"
     (GENERATED_DIR / target_name).write_text(json.dumps(hub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -3461,12 +3539,14 @@ def main() -> None:
     generated_dt = datetime.now(tz=KST)
     if args.prune_only:
         removed_posts = prune_old_digests(issue_dt, args.retention_days)
+        removed_snapshots = prune_old_snapshots(issue_dt, args.retention_days)
         remaining_posts = sorted(POSTS_DIR.glob("*-ai-news-digest.md"), reverse=True)
         if remaining_posts:
             latest_post = remaining_posts[0]
             latest_stem = latest_post.stem
             latest_summary = description_from_post(latest_post)
-            write_archive_post(issue_dt, generated_dt, latest_summary, latest_stem)
+            latest_issue_dt = issue_date_from_args(latest_stem.removesuffix("-ai-news-digest"))
+            write_archive_post(latest_issue_dt, generated_dt, latest_summary, latest_stem)
             hub_path = GENERATED_DIR / "latest.json"
             if hub_path.exists():
                 hub = read_json_object(hub_path)
@@ -3476,38 +3556,42 @@ def main() -> None:
         save_translation_cache()
         save_beta_digest_cache()
         print(
-            f"Pruned {len(removed_posts)} news digest post(s), "
-            f"{removed_beta} beta cache entr(y/ies), "
-            f"and {removed_translations} translation cache entr(y/ies) "
+            f"Pruned {len(removed_posts)} news digest post(s), {len(removed_snapshots)} source snapshot(s), "
+            f"{removed_beta} beta cache entr(y/ies), and {removed_translations} translation cache entr(y/ies) "
             f"(retention={args.retention_days}d)."
         )
         return
     keywords = keywords_from_args(args)
-    payload = load_source_feed()
-    write_source_snapshot(payload)
+    if issue_dt.date() > generated_dt.date():
+        raise ValueError("Issue date cannot be in the future")
+    historical = issue_dt.date() < generated_dt.date()
+    payload, snapshot_bytes = load_issue_source(issue_dt, historical)
+    captured_at = snapshot_capture_time(payload)
+    if captured_at.date() > issue_dt.date():
+        raise ValueError("Source snapshot was captured after the issue date")
+    source = write_issue_snapshot(snapshot_bytes, captured_at)
     set_recent_digest_memory(issue_dt)
     mempalace_context = [] if args.no_mempalace else load_mempalace_context(keywords, limit=args.mempalace_limit)
     context = build_digest_context(payload, args.limit, keywords=keywords, mempalace_context=mempalace_context)
-    digest_stem = write_post(issue_dt, generated_dt, context)
-    removed_posts: list[Path] = []
-    if not keywords:
+    digest_stem = write_post(issue_dt, generated_dt, context, source)
+    print(f"Generated news digest post: posts/news/{digest_stem}.md")
+    print(f"Source snapshot: {SNAPSHOT_URL_PREFIX}{source.filename}")
+    if keywords:
+        write_hub_json(issue_dt, generated_dt, context, digest_stem)
+        print(f"Generated keyword-focused hub data: data/news/{digest_stem}.json")
+    elif not historical:
+        SNAPSHOT_PATH.write_bytes(snapshot_bytes)
         removed_posts = prune_old_digests(issue_dt, args.retention_days)
+        removed_snapshots = prune_old_snapshots(issue_dt, args.retention_days)
         write_archive_post(issue_dt, generated_dt, context.summary, digest_stem)
-    write_hub_json(issue_dt, generated_dt, context, digest_stem)
-    if not keywords and args.retention_days > 0:
-        prune_caches_to_retained_digests()
+        write_hub_json(issue_dt, generated_dt, context, digest_stem)
+        if args.retention_days > 0:
+            prune_caches_to_retained_digests()
+        print(f"Pruned {len(removed_posts)} news digest post(s) and {len(removed_snapshots)} source snapshot(s).")
+        print(f"Updated daily archive: posts/news/{ARCHIVE_STEM}.md")
+        print("Updated latest hub data and source snapshot: data/news/latest.json and static/news/data/latest.json")
     save_translation_cache()
     save_beta_digest_cache()
-    print(f"Generated news digest post: posts/news/{digest_stem}.md")
-    if removed_posts:
-        print(f"Pruned {len(removed_posts)} news digest post(s) older than {args.retention_days} days.")
-    if not keywords:
-        print(f"Generated archive post: posts/news/{ARCHIVE_STEM}.md")
-    else:
-        print(f"Generated keyword-focused digest for: {', '.join(keywords)}")
-    hub_target = "latest.json" if not keywords else f"{digest_stem}.json"
-    print(f"Generated hub data: data/news/{hub_target}")
-    print("Updated raw feed snapshot: static/news/data/latest.json")
 
 if __name__ == "__main__":
     main()

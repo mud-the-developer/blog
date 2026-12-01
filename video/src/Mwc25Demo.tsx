@@ -4,7 +4,7 @@ import { DemoStage, PALETTE, phase, useCompactDemo } from './theme';
 
 export const MWC25_DURATION = 315;
 
-const roadY = (x: number) => 305 - x * 0.075;
+const roadY = (x: number) => 265 - x * 0.075;
 
 function Beam({ x, target, color, opacity, stationY = 418, targetY = roadY(target), size = 1 }: {
   x: number; target: number; color: string; opacity: number; stationY?: number; targetY?: number; size?: number;
@@ -49,7 +49,7 @@ export const Mwc25DrlDemo: React.FC = () => {
   const bAim = idleAim + (x - idleAim) * handover;
   const cellA = compact ? 87 : 233;
   const cellB = compact ? 550 : 1041;
-  const stationY = compact ? 253 : 418;
+  const stationY = compact ? 253 : 345;
   const result = phase(frame, 186, 208);
 
   return (
@@ -61,11 +61,11 @@ export const Mwc25DrlDemo: React.FC = () => {
           strokeWidth={3} strokeDasharray="20 16" />
       </> : <>
       <defs>
-        <clipPath id="mwc25-city"><rect x={48} y={68} width={1184} height={397} rx={10} /></clipPath>
+        <clipPath id="mwc25-city"><rect x={48} y={68} width={1184} height={303} rx={10} /></clipPath>
       </defs>
       <g clipPath="url(#mwc25-city)">
         <g fill={PALETTE.grid} stroke={PALETTE.border} strokeWidth={2} opacity={0.58}
-          transform="rotate(-4.29 640 257)">
+          transform="translate(0 -40) rotate(-4.29 640 257)">
           <path d="M-40 62H224V215H-40Z M253 62H387V215H253Z M415 36H590V215H415Z M622 64H803V215H622Z M841 50H1032V215H841Z M1063 32H1320V215H1063Z" />
           <path d="M-38 301H161V502H-38Z M194 301H335V515H194Z M367 301H554V498H367Z M587 301H761V515H587Z M797 301H975V498H797Z M1010 301H1324V515H1010Z" />
         </g>
@@ -93,27 +93,30 @@ export const Mwc25DrlDemo: React.FC = () => {
         <path d="M-5 -20H5 M-4 20H4" stroke={PALETTE.ink} strokeWidth={3} strokeLinecap="round" />
       </g>
       {compact ? <>
-        <line x1={28} x2={612} y1={361} y2={361} stroke={PALETTE.border} strokeWidth={3} />
-        <text x={28} y={409} fontSize={38} fontWeight={600}>VIAVI measured average power</text>
-        <text x={28} y={457} fontSize={36} fill={PALETTE.muted}>AI off</text>
-        <text x={28} y={513} fontSize={56} fontWeight={650}>37.7 kW</text>
+        <line x1={28} x2={612} y1={356} y2={356} stroke={PALETTE.border} strokeWidth={3} />
+        <text x={28} y={407} fontSize={38} fontWeight={600}>VIAVI AVE average power</text>
+        <text x={612} y={407} textAnchor="end" fontSize={33} fill={PALETTE.muted}>04:09</text>
+        <text x={28} y={448} fontSize={36} fill={PALETTE.muted}>AI off</text>
+        <text x={28} y={500} fontSize={56} fontWeight={650}>37.7 kW</text>
         <g opacity={result}>
-          <path d="M273 495H325 M310 480L325 495L310 510" fill="none"
+          <path d="M273 482H325 M310 467L325 482L310 497" fill="none"
             stroke={PALETTE.muted} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
-          <text x={359} y={457} fontSize={36} fill={PALETTE.muted}>AI on</text>
-          <text x={359} y={513} fontSize={56} fontWeight={650} fill={PALETTE.blue}>21.3 kW</text>
+          <text x={359} y={448} fontSize={36} fill={PALETTE.muted}>AI on</text>
+          <text x={359} y={500} fontSize={56} fontWeight={650} fill={PALETTE.blue}>21.3 kW</text>
         </g>
       </> :
 
-      <g transform="translate(96 599)">
-        <text y={36} fontSize={35} fontWeight={600}>VIAVI · Avg. power</text>
-        <text x={501} fontSize={30} fill={PALETTE.muted}>AI off</text>
-        <text x={501} y={57} fontSize={49} fontWeight={650}>37.7 kW</text>
+      <g transform="translate(96 479)">
+        <path d="M0 -20H1088" stroke={PALETTE.border} strokeWidth="2" />
+        <text y={35} fontSize={35} fontWeight={600}>VIAVI AVE average power</text>
+        <text y={72} fontSize={27} fill={PALETTE.muted}>Original demo · 04:09</text>
+        <text x={501} y={15} fontSize={30} fill={PALETTE.muted}>AI off</text>
+        <text x={501} y={70} fontSize={49} fontWeight={650}>37.7 kW</text>
         <g opacity={result}>
-          <path d="M733 39H785 M772 26L785 39L772 52" fill="none"
-            stroke={PALETTE.muted} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
-          <text x={839} fontSize={30} fill={PALETTE.muted}>AI on</text>
-          <text x={839} y={57} fontSize={49} fontWeight={650} fill={PALETTE.blue}>21.3 kW</text>
+          <path d="M733 52H785 M772 39L785 52L772 65" fill="none"
+            stroke={PALETTE.muted} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <text x={839} y={15} fontSize={30} fill={PALETTE.muted}>AI on</text>
+          <text x={839} y={70} fontSize={49} fontWeight={650} fill={PALETTE.blue}>21.3 kW</text>
         </g>
       </g>}
     </DemoStage>

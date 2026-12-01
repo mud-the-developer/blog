@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights advancements in token compression for LLMs, new research in cinematic video generation using MLLMs, and community discussion surrounding an OpenAI account suspension.</p>
       <p class="news-digest-section-description" data-pretext-target>Developments in AI efficiency and multimodal capabilities marked today&#x27;s landscape. A new GitHub project, `headroomlabs-ai/headroom`, is gaining traction for its ability to significantly compress LLM inputs, promising reduced token usage for agents. Concurrently, research into cinematic video generation, exemplified by &#x27;Making MLLM Latents Matter,&#x27; explores leveraging multimodal language model representations. Separately, community channels are discussing an OpenAI account suspension related to reverse engineering.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/6f5b74bc2a9b9176f013b7fcfd486065ae619013c426a5df8ac52d91e44f6804.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-25T02:38:46.396690+09:00">Oct 25, 2026 · 2:38 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

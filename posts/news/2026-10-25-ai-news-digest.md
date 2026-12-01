@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief covers advancements in LLM efficiency, cinematic video generation, and an OpenAI account suspension incident.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development landscape on October 25, 2026, highlights a dual focus on practical efficiency and creative applications. GitHub activity is led by `headroomlabs-ai/headroom`, a project designed to optimize LLM interactions through token compression. Concurrently, new research explores advanced cinematic video generation, while community attention is drawn to an OpenAI account suspension related to reverse-engineering discussions.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/6f5b74bc2a9b9176f013b7fcfd486065ae619013c426a5df8ac52d91e44f6804.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-25T02:38:46.396690+09:00">Oct 25, 2026 · 2:38 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>
