@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>High-throughput LLM inference, advanced video event prediction research, and community discussion on OpenAI&#x27;s withdrawn math results define today&#x27;s AI development landscape.</p>
       <p class="news-digest-section-description" data-pretext-target>The artificial intelligence development sector on October 9, 2026, shows a concentrated focus on optimizing large language model infrastructure, with vllm-project/vllm continuing to lead repository momentum. Academic attention is drawn to novel research in video event prediction, notably the VepAgent paper exploring tool-augmented reinforcement learning. Meanwhile, community discourse is actively tracking OpenAI&#x27;s recent withdrawal of three math-related findings.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/ae1fe66474c3c4c0e6c118a4e3589d91af936947f68974b6698c6aecd444d1f8.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-09T05:11:16.739332+09:00">Oct 9, 2026 · 5:11 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

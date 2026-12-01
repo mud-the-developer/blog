@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in LLM gateway development, new research on benchmark compression, and community discussion on robotics manufacturing.</p>
       <p class="news-digest-section-description" data-pretext-target>As of November 8, 2026, GitHub&#x27;s AI development velocity is notably led by BerriAI/litellm, an LLM gateway tool designed for managing diverse API calls. Concurrently, academic attention is drawn to research exploring efficient benchmark compression methods, exemplified by the paper &#x27;Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand&#x27;. On the community front, discussions are surfacing around the future of Western manufacturing prospects in robotics, sparked by observations from a recent Unitree factory tour.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/44e1fa07fedd51d1f93f35e0b1846ac885575e3dc69983abef92a149d2ae6e99.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-08T04:05:01.703900+09:00">Nov 8, 2026 · 4:05 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is characterized by robust development in agentic systems on GitHub, new research in diffusion model acceleration, and community discussion on AI-driven security vulnerability discovery.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development sphere on October 22, 2026, shows a strong focus on agentic systems, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Academic attention is drawn to advancements in diffusion model acceleration, particularly with SpecKCast. Concurrently, community discussions highlight the application of AI in discovering critical PHP vulnerabilities, as seen with PHP2Shell.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/91cb79313d083f07153bc745d98da1fc21448b2eab0cb29222b9420b76788fca.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-22T03:58:14.508716+09:00">Oct 22, 2026 · 3:58 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

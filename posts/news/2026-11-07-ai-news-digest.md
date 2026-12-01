@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights continued optimization in LLM inference, new approaches to benchmark efficiency, and a notable update to Google&#x27;s Gemini Flash model.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development community today saw significant activity across key areas. GitHub velocity was notably driven by vllm-project/vllm, an engine focused on high-throughput and memory-efficient LLM inference. In research, a paper exploring stable and low-cost benchmark compression, &quot;Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand,&quot; captured academic interest. Meanwhile, social channels discussed an update to Google&#x27;s Gemini Omni 1.2 Flash, including new video generation capabilities and a price reduction.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/e08715f28f5e2793d1ab08a13e2f2be49708b846357837c509cec707dbd689ec.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-07T05:37:41.340570+09:00">Nov 7, 2026 · 5:37 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

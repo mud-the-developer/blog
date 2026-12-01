@@ -13,7 +13,7 @@ content-classes: [news-digest-note]
       <h1 data-pretext-target>AI Beta Brief: Agent Skills and Robot Data Lead Today&#x27;s Digest</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI digest highlights significant activity in AI agent skill development, advancements in scaling human demonstrations for robotics, and community attention for a new neural networks book.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/a77b1d837def2ff4f584131b9629f9eb5f67a7d426acb304fe77e98bb507d215.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-28T07:57:56.518401+09:00">Nov 28, 2026 · 7:57 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

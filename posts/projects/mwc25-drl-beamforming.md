@@ -5,6 +5,8 @@ date: 2025-03-03
 period: Nov. 2024 – Mar. 2025
 role: MWC'25 Barcelona Demo · Yonsei–VIAVI–SUTD
 category: demo
+demo_url: https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4
+demo_label: Watch the MWC’25 demo
 status: exhibited
 logo: /assets/cv/mwc25_logo.jpg
 featured: true
@@ -20,15 +22,15 @@ publish: true
 Joint **Yonsei University (RAMO Lab) – SUTD – VIAVI Solutions** AI-for-RAN demonstration sponsored by the **AI-RAN Alliance** and exhibited at **MWC'25 Barcelona**. Evaluates a two-step hierarchical **mobility-aware AI-RIC** on the **VIAVI TeraVM AI RAN Scenario Generator (FR1 3.6 GHz, 64×64 massive MIMO, 37 dBm Tx power)** to eliminate overlapping beams and prune unnecessary base-station transmissions under UE mobility.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="mwc25-drl-beamforming">
+  <noscript data-project-demo="mwc25-drl-beamforming" data-cut="4">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc25-drl-beamforming-compact-dark.mp4?cut=3">
-      <source media="(max-width: 600px)" src="/assets/media/mwc25-drl-beamforming-compact.mp4?cut=3">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc25-drl-beamforming-dark.mp4?cut=3">
-      <source src="/assets/media/mwc25-drl-beamforming.mp4?cut=3">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc25-drl-beamforming-compact-dark.mp4?cut=4">
+      <source media="(max-width: 600px)" src="/assets/media/mwc25-drl-beamforming-compact.mp4?cut=4">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc25-drl-beamforming-dark.mp4?cut=4">
+      <source src="/assets/media/mwc25-drl-beamforming.mp4?cut=4">
     </video>
   </noscript>
-  <figcaption>A moving device changes cells and the redundant beam switches off. The power readings are averages from the VIAVI testbed.</figcaption>
+  <figcaption>The handover is illustrated. The VIAVI AVE console reports 37.7 kW with AI off and 21.3 kW with AI on at <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">04:09 in the original demo</a>. Both readings are averages.</figcaption>
 </figure>
 
 ## Technical Scope

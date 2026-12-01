@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant velocity in agent development, particularly with NousResearch/hermes-agent, alongside emerging research in variational autoencoders and a notable community discussion on the future of open source.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development sphere registered substantial activity today, particularly within the realm of autonomous agents. GitHub velocity was notably driven by the NousResearch/hermes-agent project, indicating continued interest in adaptive AI systems. Concurrently, academic attention converged on the &#x27;Empirical Variational Autoencoder&#x27; paper, exploring new generative frameworks. Broader community discussions also surfaced, with a prominent debate questioning the current state and future of open source.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/4f0d48fca60f7970463a22f9a5efac33c6adafcca371723f620621f51d3e738e.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-07T04:53:54.598584+09:00">Oct 7, 2026 · 4:53 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

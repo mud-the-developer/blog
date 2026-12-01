@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong GitHub activity in agent development, new research in embodied AI robotics, and market discussions around Anthropic&#x27;s IPO amidst broader sell-offs.</p>
       <p class="news-digest-section-description" data-pretext-target>Today&#x27;s AI landscape is marked by continued momentum in agent development on GitHub, with NousResearch&#x27;s `hermes-agent` demonstrating significant velocity. In the realm of research, new papers are advancing diagnostic benchmarks for embodied AI in robotics and exploring methods for grounding spatial intelligence. Concurrently, social discussions are tracking the broader market implications of Anthropic&#x27;s recent IPO amidst a global downturn in AI stock performance. This brief summarizes the day&#x27;s top 10 repository signals, 10 paper picks, and 10 community items.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/41930cd9501169158f3f3286f48ddaf89832f3c80943ecefb3c280d026d9be83.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-21T07:02:18.849176+09:00">Nov 21, 2026 · 7:02 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

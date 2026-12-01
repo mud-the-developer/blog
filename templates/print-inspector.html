@@ -1,0 +1,21 @@
+<figure class="print-inspector" aria-labelledby="inspect-the-print" data-print-inspector>
+  <fieldset class="print-inspector-views" data-print-views hidden>
+    <legend>Print view</legend>
+    <label><input type="radio" name="print-view" value="whole" checked> Whole sheet</label>
+    <label><input type="radio" name="print-view" value="detail" aria-describedby="print-crop-note"> Ink detail</label>
+  </fieldset>
+  <p id="print-crop-note" class="print-inspector-note" hidden>Crop of irregular UE reports: conventional above (stripes), predictive below (dots). Use Whole sheet to compare bar lengths.</p>
+  <div class="print-inspector-key" aria-hidden="true"><span>Plain grayscale</span><span>Stripes &amp; dots</span></div>
+  <div class="print-inspector-sheet" data-print-sheet>
+    <img src="/assets/proofs/mudplot/plain.png?v={{ revision }}" width="1920" height="1260" loading="lazy" decoding="async" draggable="false" alt="Downlink throughput for irregular UE reports and regional interference. Both prints use the same Mbps axis; the patterned print uses stripes for conventional and dots for predictive beamforming. See the published results for measurements.">
+    <div class="print-inspector-ink" hidden><img src="/assets/proofs/mudplot/hatched.png?v={{ revision }}" width="1920" height="1260" loading="lazy" decoding="async" draggable="false" alt=""></div>
+    <span class="print-inspector-seam" aria-hidden="true"></span>
+  </div>
+  <div class="print-inspector-split" data-print-controls hidden>
+    <label for="print-split">Print split</label>
+    <span data-print-value aria-hidden="true">47.6% plain</span>
+    <input id="print-split" type="range" min="0" max="100" step="0.1" value="47.6" aria-describedby="print-split-help">
+    <p id="print-split-help">Tap or drag on the print, or use the slider. Move left for more patterned ink, right for more plain gray.</p>
+  </div>
+  <figcaption>Same measurements, different ink. <a href="/posts/mwc26-ai-ran-beamforming/#signal-gap-film">Watch the forecast steering film</a> or <a href="#rebuild-the-print-proofs">get the print PDFs</a>.</figcaption>
+</figure>

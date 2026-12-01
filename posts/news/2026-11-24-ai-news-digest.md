@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
       <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut. The lead read pulls the strongest repo, paper, and community items into one skimmable pass.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/b0d9032cd60fe2e273261bce35d7ae14b8dc55a89ee20c7cefcac5883739c86c.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-24T10:57:40.258039+09:00">Nov 24, 2026 · 10:57 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

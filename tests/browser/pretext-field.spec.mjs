@@ -175,7 +175,7 @@ test('local preview serves focused issue API and a dedicated news page', async (
   const newsIssues = await page.locator('[data-news-monthly-archive] .news-month-link').count();
   await expect(page.locator('[data-news-recent] .news-row')).toHaveCount(Math.min(7, Math.max(0, newsIssues - 1)));
   await expect(page.locator('[data-news-monthly-archive] .news-month-link')).toHaveCount(newsIssues);
-  await expect(page.locator('[data-news-utility]')).toContainText('latest.json');
+  await expect(page.locator('[data-news-utility]').getByRole('link', { name: 'Latest source snapshot' })).toHaveAttribute('href', '/news/data/latest.json');
   await expect(page.locator('[data-news-digest-json]')).toHaveCount(0);
   await expect(page.locator('[data-news-featured] .news-feature-card strong')).toContainText('Brief');
   await page.goto('/news/search/');

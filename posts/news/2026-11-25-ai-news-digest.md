@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by high-velocity GitHub activity in agentic projects, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</p>
       <p class="news-digest-section-description" data-pretext-target>The artificial intelligence sector continues its rapid evolution, with developer activity on GitHub notably focused on agentic systems. Research efforts are concentrating on specialized models for coding and reasoning, alongside advancements in physical agency. Concurrently, social channels are buzzing with discussions regarding model distillation practices and the market performance of key AI players.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/bfba2a5f0743db2ddda906476046cdcbf56f868d51e03dfac323d05c771ac157.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-25T08:41:56.302507+09:00">Nov 25, 2026 · 8:41 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

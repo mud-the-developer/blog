@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 import os
@@ -5,7 +6,9 @@ import sqlite3
 import sys
 import tempfile
 import unittest
-from datetime import datetime
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -117,12 +120,14 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
             section_bodies={},
             closing="Keep the ledger for audit.",
         )
+        source = MODULE.SourceSnapshot("a" * 64 + ".json", datetime(2026, 4, 13, 9, 30, tzinfo=MODULE.KST))
         html, _stem = MODULE.render_markdown(
             datetime(2026, 4, 14, tzinfo=MODULE.KST),
             datetime(2026, 4, 14, 9, 30, tzinfo=MODULE.KST),
             context,
             brief,
             [],
+            source,
         )
 
         self.assertIn('class="news-digest-signal-brief"', html)
@@ -141,6 +146,19 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
         self.assertNotIn('Generated from the ranked feed', html)
         self.assertLess(html.index("news-digest-visual-brief"), html.index("news-digest-lead-strip"))
         self.assertLess(html.index("news-digest-lead-strip"), html.index("news-digest-source-ledger"))
+        self.assertIn(source.action(), html)
+        self.assertNotIn("/news/data/latest.json", html)
+        beta_html, _ = MODULE.render_beta_markdown(
+            datetime(2026, 4, 14, tzinfo=MODULE.KST),
+            datetime(2026, 4, 14, 9, 30, tzinfo=MODULE.KST),
+            context,
+            brief,
+            source,
+        )
+        self.assertIn(source.action(), beta_html)
+        self.assertIn('datetime="2026-04-13T09:30:00+09:00"', beta_html)
+        self.assertNotIn("/news/data/latest.json", beta_html)
+
 
 class GenerateNewsDigestAutomationTests(unittest.TestCase):
     def test_public_hub_is_utf8_and_never_contains_private_memory(self) -> None:
@@ -189,10 +207,11 @@ class GenerateNewsDigestAutomationTests(unittest.TestCase):
 
     def test_keyword_digest_stem_uses_date_and_keywords(self) -> None:
         issue_dt = datetime(2026, 4, 14, tzinfo=MODULE.KST)
-        self.assertEqual(
-            MODULE.digest_stem_for(issue_dt, ["open RAN", "Gemma 4"]),
-            "2026-04-14-open-ran-gemma-4-news-digest",
-        )
+        stem = MODULE.digest_stem_for(issue_dt, ["open RAN", "Gemma 4"])
+        self.assertRegex(stem, r"^2026-04-14-open-ran-gemma-4-[0-9a-f]{12}-news-digest$")
+        self.assertEqual(stem, MODULE.digest_stem_for(issue_dt, ["Open RAN", "gemma 4"]))
+        self.assertNotEqual(stem, MODULE.digest_stem_for(issue_dt, ["open RAN Gemma 4"]))
+        self.assertNotEqual(MODULE.digest_stem_for(issue_dt), MODULE.digest_stem_for(issue_dt, ["ai"]))
 
     def test_google_api_key_supports_common_google_env_names(self) -> None:
         old_values = {key: os.environ.get(key) for key in ["GOOGLE_AI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY"]}
@@ -270,6 +289,122 @@ class GenerateNewsDigestAutomationTests(unittest.TestCase):
         self.assertEqual(payload["keyword_focus"], ["open ran"])
         self.assertIn("mempalace_context", payload)
         self.assertIn("O-RAN RIC", payload["mempalace_context"][0]["content"])
+
+
+class GenerateNewsDigestSnapshotTests(unittest.TestCase):
+    def setUp(self) -> None:
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.posts = root / "posts"
+        self.vendor = root / "vendor.json"
+        self.latest = root / "static" / "latest.json"
+        self.hub = root / "data" / "latest.json"
+        self.archive = self.posts / "news-digest-archive.md"
+        self.enterContext(patch.multiple(
+            MODULE, POSTS_DIR=self.posts, SOURCE_PATH=self.vendor, SNAPSHOT_PATH=self.latest,
+            GENERATED_DIR=self.hub.parent, NEWS_ASSET_DIR=root / "assets",
+            TRANSLATION_CACHE_PATH=self.hub.parent / "translations.json",
+            BETA_DIGEST_CACHE_PATH=self.hub.parent / "beta.json",
+        ))
+        self.enterContext(patch.dict(os.environ, {}, clear=True))
+        self.enterContext(patch.object(MODULE.urllib.request, "urlopen", side_effect=AssertionError("unexpected network request")))
+        self.today = datetime.now(tz=MODULE.KST).replace(hour=0, minute=0, second=0, microsecond=0)
+
+    def run_issue(self, issue: datetime, *options: str) -> None:
+        with patch.object(sys, "argv", ["generate_news_digest.py", "--date", issue.date().isoformat(), "--no-mempalace", *options]), redirect_stdout(StringIO()):
+            MODULE.main()
+
+    def choose_feed(self, issue: datetime, marker: str) -> None:
+        self.vendor.write_text(json.dumps({
+            "generatedAt": issue.isoformat(), "errors": [marker], "all": [], "sourceCounts": {},
+            "mempalace_context": ["PRIVATE_CONTEXT_TEST_MARKER"],
+        }), encoding="utf-8")
+
+    def create_public_snapshot(self, issue: datetime, marker: str) -> tuple[Path, bytes, object]:
+        content = (json.dumps({
+            "generatedAt": issue.isoformat(), "errors": [marker], "all": [],
+            "sourceCounts": {}, "paperCount": 0,
+        }, indent=1) + "\n").encode()
+        source = MODULE.write_issue_snapshot(content, issue)
+        return MODULE.snapshot_archive_dir() / source.filename, content, source
+
+    def test_same_day_keyword_and_daily_reruns_keep_distinct_immutable_sources(self) -> None:
+        self.choose_feed(self.today, "first")
+        self.run_issue(self.today)
+        daily = self.posts / f"{MODULE.digest_stem_for(self.today)}.md"
+        first_bytes = self.latest.read_bytes()
+        first_name = hashlib.sha256(first_bytes).hexdigest() + ".json"
+        self.assertIn(first_name, daily.read_text())
+        originals = tuple(path.read_bytes() for path in (daily, self.latest, self.hub, self.archive))
+        self.assertIn("Latest source snapshot", self.archive.read_text())
+        self.assertNotIn(b"PRIVATE_CONTEXT_TEST_MARKER", first_bytes)
+
+        self.choose_feed(self.today, "second")
+        self.run_issue(self.today, "--keywords", "ai")
+        focused_stem = MODULE.digest_stem_for(self.today, ["ai"])
+        focused = self.posts / f"{focused_stem}.md"
+        second_name = MODULE.SNAPSHOT_LINK_RE.search(focused.read_text())[1]
+        self.assertNotEqual(first_name, second_name)
+        self.assertEqual(tuple(path.read_bytes() for path in (daily, self.latest, self.hub, self.archive)), originals)
+        self.assertEqual(json.loads((self.hub.parent / f"{focused_stem}.json").read_bytes())["keywords"], ["ai"])
+        self.assertNotIn(focused_stem, self.archive.read_text())
+
+        self.choose_feed(self.today, "third")
+        self.run_issue(self.today)
+        new_name = MODULE.SNAPSHOT_LINK_RE.search(daily.read_text())[1]
+        self.assertNotIn(new_name, {first_name, second_name})
+        self.assertEqual((MODULE.snapshot_archive_dir() / first_name).read_bytes(), first_bytes)
+        self.assertIn(second_name, focused.read_text())
+        self.assertEqual(json.loads((MODULE.snapshot_archive_dir() / second_name).read_bytes())["errors"], ["second"])
+
+    def test_historical_run_reuses_exact_bytes_and_does_not_refresh_latest(self) -> None:
+        self.choose_feed(self.today, "rolling")
+        self.run_issue(self.today)
+        originals = tuple(path.read_bytes() for path in (self.latest, self.hub, self.archive))
+        historical = self.today - timedelta(days=2)
+        captured = historical - timedelta(days=1)
+        path, content, source = self.create_public_snapshot(captured, "historical")
+        daily = self.posts / f"{MODULE.digest_stem_for(historical)}.md"
+        daily.write_text(source.action(), encoding="utf-8")
+        self.run_issue(historical)
+        self.run_issue(historical, "--keyword", "open RAN")
+        focused = self.posts / f"{MODULE.digest_stem_for(historical, ['open RAN'])}.md"
+        for post in (daily, focused):
+            self.assertIn(source.action(), post.read_text())
+        self.assertEqual(path.read_bytes(), content)
+        self.assertEqual(tuple(path.read_bytes() for path in (self.latest, self.hub, self.archive)), originals)
+        with self.assertRaisesRegex(ValueError, "No archived source snapshot"):
+            self.run_issue(captured)
+        path.write_bytes(content + b"\n")
+        with self.assertRaisesRegex(ValueError, "does not match its URL"):
+            self.run_issue(historical)
+
+    def test_prune_only_preserves_old_snapshot_referenced_by_retained_issue(self) -> None:
+        self.choose_feed(self.today, "rolling")
+        self.run_issue(self.today)
+        old = self.today - timedelta(days=60)
+        boundary = old + timedelta(days=1)
+        shared, _, shared_source = self.create_public_snapshot(old, "shared")
+        dropped, _, dropped_source = self.create_public_snapshot(old, "orphaned")
+        new, _, _ = self.create_public_snapshot(boundary, "boundary")
+        old_post = self.posts / f"{MODULE.digest_stem_for(old)}.md"
+        old_beta = self.posts / f"{old.date()}-ai-news-beta-digest.md"
+        kept_post = self.posts / f"{MODULE.digest_stem_for(boundary)}.md"
+        old_post.write_text(shared_source.action(), encoding="utf-8")
+        old_beta.write_text(dropped_source.action(), encoding="utf-8")
+        kept_post.write_text(shared_source.action(), encoding="utf-8")
+        self.vendor.unlink()
+        self.run_issue(self.today, "--prune-only", "--retention-days", "0")
+        self.assertTrue(dropped.exists())
+        self.run_issue(self.today, "--prune-only")
+        self.assertFalse(old_post.exists())
+        self.assertFalse(old_beta.exists())
+        self.assertFalse(dropped.exists())
+        self.assertTrue(kept_post.exists())
+        self.assertTrue(shared.exists())
+        self.assertTrue(new.exists())
+
+
+class GenerateNewsDigestRetentionTests(unittest.TestCase):
 
 
     def test_prune_old_digests_keeps_recent_60_days_and_archive(self) -> None:

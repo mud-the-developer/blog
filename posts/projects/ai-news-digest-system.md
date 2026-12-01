@@ -9,7 +9,8 @@ status: active
 featured: true
 themes: [hybrid-llm, systems]
 stack: [Python, Rust, Cloudflare Functions, Askama]
-demo_url: /news/
+demo_url: /news/search/
+demo_label: Search news sources
 repo: https://github.com/mud-the-developer/blog
 tags: [project, system, llm, news, cloudflare]
 description: Automated daily AI/research signal brief paired with an interactive multi-source candidate search and draft exporter running on Cloudflare Pages Functions.
@@ -34,8 +35,8 @@ An automated research signal desk that aggregates arXiv papers, GitHub repositor
 
 ## Architecture
 
-- **Daily Digest Generator**: Scheduled GitHub Actions workflow runs `scripts/generate_news_digest.py` to rank sources, synthesize summaries, and publish daily markdown briefs under `/news/`.
-- **Interactive Search Desk**: Cloudflare Pages Functions (`/api/news-search`, `/api/focused-issue`) allow filtering across sources, inspecting cards, and exporting reviewable Markdown or print-isolated PDF drafts.
+- **Daily Digest Generator**: GitHub Actions runs `scripts/generate_news_digest.py` to publish daily briefs under `/news/`. Each issue links to the public source snapshot used for that issue and shows when it was captured.
+- **Interactive Search Desk**: Cloudflare Pages Functions (`/api/news-search`, `/api/focused-issue`) let readers select sources, export a Markdown draft, or save it as PDF through the browser print dialog. The selected source cards appear separately from the generated copy; the list does not verify the draft's claims.
 - **Static + Edge Hybrid**: Core archives are statically compiled with Rust/Askama for fast loads while interactive queries execute on the edge.
 
 ## Automated Endpoints

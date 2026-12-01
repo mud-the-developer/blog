@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in agentic systems, particularly on GitHub with NousResearch/hermes-agent, alongside emerging research in multimodal language models for cinematic video generation, and community discussion on OpenAI&#x27;s market strategy.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI sector continues to see robust development in agentic systems, with NousResearch/hermes-agent demonstrating notable velocity on GitHub. New research is spotlighting multimodal language models, particularly in cinematic video generation, as evidenced by the paper &#x27;Making MLLM Latents Matter.&#x27; Concurrently, community discussions are actively debating OpenAI&#x27;s strategic approach to market expansion, notably on platforms like GeekNews. Today&#x27;s digest compiled 10 key repository signals, 10 paper selections, and 10 community items.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/1811a560c11dfcb5cc3ec2d8e70bb009b62d24eed492499555fe5c3f598313da.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-24T03:45:42.101419+09:00">Oct 24, 2026 · 3:45 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

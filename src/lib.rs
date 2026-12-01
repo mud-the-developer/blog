@@ -28,12 +28,18 @@ pub mod cfp;
 pub mod cv;
 pub mod highlight;
 pub mod math;
+mod project_study;
 
 pub type BlogResult<T> = Result<T, Box<dyn std::error::Error>>;
 const PUBLIC_SITE_URL: &str = "https://mud-blog.pages.dev";
 const ASSET_HASH_INPUTS: &[&str] = &[
     "src/style.css",
     "src/post-reader.css",
+    "src/projects.css",
+    "src/projects.mjs",
+    "src/project-study.css",
+    "src/print-inspector.css",
+    "src/print-inspector.mjs",
     "src/site-chrome.mjs",
     "src/site-chrome-state.mjs",
     "src/site-chrome-effects.mjs",
@@ -108,11 +114,23 @@ pub struct Post {
     pub stack: Vec<String>,
     pub repo: String,
     pub demo_url: String,
+    pub demo_label: String,
     pub paper_url: String,
     pub logo: String,
     pub lang: String,
     pub reading_time_minutes: usize,
     pub toc: Vec<TocEntry>,
+}
+
+impl Post {
+    fn directory_category(&self) -> &str {
+        match self.category.as_str() {
+            "demo" => "Research",
+            "project" => "Tools",
+            "system" => "Automation",
+            other => other,
+        }
+    }
 }
 #[derive(Debug, Clone)]
 pub struct BuildResult {
@@ -218,7 +236,7 @@ struct IndexTemplate<'a> {
 struct ProjectsTemplate<'a> {
     projects: Vec<&'a Post>,
     command_index_json: String,
-    archive_json: &'a str,
+    feature: Option<&'static project_study::Measurement>,
     asset_v: String,
 }
 #[derive(Template)]
@@ -859,6 +877,7 @@ pub fn parse_markdown_post(source: &str, fallback_slug: &str) -> Post {
     let stack = frontmatter_list(&frontmatter, "stack");
     let repo = frontmatter_value(&frontmatter, "repo").unwrap_or_default();
     let demo_url = frontmatter_value(&frontmatter, "demo_url").unwrap_or_default();
+    let demo_label = frontmatter_value(&frontmatter, "demo_label").unwrap_or_default();
     let paper_url = frontmatter_value(&frontmatter, "paper_url").unwrap_or_default();
     let logo = frontmatter_value(&frontmatter, "logo").unwrap_or_default();
     let lang = detect_post_lang(frontmatter_value(&frontmatter, "lang"), &title, &body);
@@ -888,6 +907,7 @@ pub fn parse_markdown_post(source: &str, fallback_slug: &str) -> Post {
         stack,
         repo,
         demo_url,
+        demo_label,
         paper_url,
         logo,
         lang,
@@ -954,6 +974,11 @@ pub async fn load_posts(posts_dir: impl AsRef<Path>) -> BlogResult<Vec<Post>> {
         );
         post.html = rendered_html;
         post.toc = toc;
+        if post.folder == "projects"
+            && matches!(post.slug.as_str(), "mwc26-ai-ran-beamforming" | "mudplot")
+        {
+            project_study::expand_article(&mut post.html)?;
+        }
         if post.folder == "news" {
             post.html = demote_first_h1(&post.html);
         } else {
@@ -1343,17 +1368,16 @@ pub fn render_index_page(posts: &[Post]) -> BlogResult<String> {
 
 pub fn render_projects_page(posts: &[Post]) -> BlogResult<String> {
     let cv = cv::load_cv_data("cv");
-    let home_posts = home_index_posts(posts);
-    let archive_json = archive_json(&home_posts)?;
     let projects = posts
         .iter()
         .filter(|post| post.folder == "projects")
         .collect::<Vec<_>>();
     let command_index_json = build_command_index_json(&cv, posts)?;
+    let feature = project_study::featured_measurement(&projects)?;
     Ok(ProjectsTemplate {
         projects,
         command_index_json,
-        archive_json: &archive_json,
+        feature,
         asset_v: asset_version(),
     }
     .render()?)
@@ -1911,6 +1935,11 @@ pub async fn build_static_site(
         &assets_dir.join("pretext"),
     )?;
     copy_dir_sync(Path::new("static/media"), &assets_dir.join("media"))?;
+    let proofs_dir = assets_dir.join("proofs/mudplot");
+    fs::create_dir_all(&proofs_dir).await?;
+    for (name, source) in project_study::PRINT_PLATES {
+        fs::copy(source, proofs_dir.join(name)).await?;
+    }
     copy_dir_sync(Path::new("static/news/assets"), &assets_dir.join("news"))?;
     copy_dir_sync(Path::new("static/news/data"), &out_dir.join("news/data"))?;
     copy_dir_sync(Path::new("static/cfp"), &out_dir.join("cfp"))?;
@@ -1923,6 +1952,16 @@ pub async fn build_static_site(
         let reader_css = fs::read_to_string("src/post-reader.css").await?;
         fs::write(assets_dir.join("post-reader.css"), minify_css(&reader_css)).await?;
     }
+    for name in ["projects.css", "project-study.css", "print-inspector.css"] {
+        let css = fs::read_to_string(Path::new("src").join(name)).await?;
+        fs::write(assets_dir.join(name), minify_css(&css)).await?;
+    }
+    fs::copy("src/projects.mjs", assets_dir.join("projects.mjs")).await?;
+    fs::copy(
+        "src/print-inspector.mjs",
+        assets_dir.join("print-inspector.mjs"),
+    )
+    .await?;
     if Path::new("static/_headers").exists() {
         fs::copy("static/_headers", out_dir.join("_headers")).await?;
     }

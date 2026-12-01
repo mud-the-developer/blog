@@ -11,6 +11,7 @@ themes: [systems]
 stack: [Python, Matplotlib, Rust, Axum, Askama, LCH Color Engine]
 repo: https://github.com/mud-the-developer/mudplot
 demo_url: https://mud-the-developer.github.io/mudplot/
+demo_label: Explore the plotting gallery
 tags: [project, oss, visualization, python, rust]
 description: LCH-based perceptually uniform, colourblind-aware scientific plotting library on Matplotlib with a declarative FigureSpec core and Rust/Askama local editor.
 publish: true
@@ -21,16 +22,26 @@ publish: true
 **mudplot** is a Python plotting library built on Matplotlib for publication figures, paired with a local Rust (`Axum + Askama`) figure editor. Its core goal is to make multi-series research figures stay distinguishable under greyscale printing and colour-vision deficiency without sacrificing explicit, serializable figure state.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="mudplot" data-cut="4">
+  <noscript data-project-demo="mudplot" data-cut="5">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mudplot-compact-dark.mp4?cut=4">
-      <source media="(max-width: 600px)" src="/assets/media/mudplot-compact.mp4?cut=4">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/mudplot-dark.mp4?cut=4">
-      <source src="/assets/media/mudplot.mp4?cut=4">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mudplot-compact-dark.mp4?cut=5">
+      <source media="(max-width: 600px)" src="/assets/media/mudplot-compact.mp4?cut=5">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/mudplot-dark.mp4?cut=5">
+      <source src="/assets/media/mudplot.mp4?cut=5">
     </video>
   </noscript>
-  <figcaption>Same <a href="/posts/mwc26-ai-ran-beamforming/">VIAVI measurements</a>, two prints: <a href="/assets/media/mudplot-print-plain.pdf">plain PDF</a> on the left, <a href="/assets/media/mudplot-print-hatched.pdf">hatched PDF</a> on the right. Stripes mark conventional beamforming; dots mark predictive beamforming.</figcaption>
+  <figcaption>The loupe pulls back from two prints of the <a href="/posts/mwc26-ai-ran-beamforming/#experimental-highlights">same VIAVI measurements</a>. Follow a bar across the join: plain gray becomes stripes for conventional beamforming or dots for predictive beamforming, without changing its length.</figcaption>
 </figure>
+
+## Inspect the print
+
+<!-- mudplot-print-inspector -->
+
+## Rebuild the print proofs
+
+Both editions use the MWC’26 study’s downlink throughput aggregates and the same axis. Only the fill encoding changes. For context and the other measured quantities, [compare the six published results](/posts/mwc26-ai-ran-beamforming/#experimental-highlights).
+
+<!-- mwc26-downloads -->
 
 ## LCH Perceptual Colour Engine
 Instead of picking arbitrary RGB palettes, `mudplot` synthesizes palettes in cylindrical CIELAB ($L^* C^* h^\circ$) space and evaluates worst-case perceptual separation using CIEDE2000 ($\Delta E_{00}$):
@@ -45,21 +56,7 @@ $$
 
 ## Spec-Centric Architecture
 
-Every figure is stored as a declarative, JSON-serializable `FigureSpec` (`.mplot.json`). State transitions go through a side-effect-free reducer before Matplotlib renders PNG/PDF/SVG output:
-
-```python
-import mudplot as mp
-
-proof = mp.plot({
-    "scenario": ["Irregular UE reports", "Regional interference"] * 2,
-    "method": ["Conventional"] * 2 + ["Predictive"] * 2,
-    "mbps": [7.03, 8.04, 16.45, 10.12],
-}).barplot("scenario", "mbps", group="method", orient="h", errorbar=None,
-           color="#bcbcbc", edge_color="#242424").labels(x="Downlink throughput (Mbps)")
-
-proof.encoding(redundant_encoding=False).save("plain.pdf")
-proof.encoding(redundant_encoding=True, hatches=["//", "."]).save("hatched.pdf")
-```
+Every figure is stored as a declarative, JSON-serializable `FigureSpec` (`.mplot.json`). State transitions go through a side-effect-free reducer before Matplotlib renders PNG/PDF/SVG output.
 
 - **Functional core / imperative shell**: `reduce(state, action) -> state'` keeps undo/redo, JSON snapshots, and validation deterministic across CLI and editor workflows.
 - **Opt-in visual linting**: `lint(visual=True)` checks legend/data collisions and scale readability at target publication dimensions.

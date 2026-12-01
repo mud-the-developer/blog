@@ -1,6 +1,6 @@
 use std::{collections::BTreeMap, env, path::Path, time::Duration};
 
-use chrono::{Datelike, FixedOffset, Utc};
+use chrono::{DateTime, Datelike, FixedOffset, NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use tokio::fs;
@@ -160,6 +160,8 @@ pub struct CfpItem {
     pub note: String,
     pub tags: Vec<String>,
     pub configured_deadline: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deadline_cutoff: Option<DateTime<FixedOffset>>,
     pub days_until_deadline: Option<i64>,
     pub deadline_status: String,
     pub fetch_status: String,
@@ -172,6 +174,17 @@ pub struct CfpItem {
     pub last_verified_at: Option<String>,
     #[serde(default)]
     pub evidence_url: String,
+}
+
+impl CfpItem {
+    fn is_closed(&self) -> bool {
+        self.days_until_deadline.is_some_and(|days| days < 0)
+            || (self.deadline_cutoff.is_some() && self.deadline_status == "closed")
+    }
+
+    fn is_confirmed_open(&self) -> bool {
+        self.deadline_verified && self.days_until_deadline.is_some() && !self.is_closed()
+    }
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -190,13 +203,13 @@ pub struct CfpIssue {
     pub items: Vec<CfpItem>,
 }
 
-fn today_kst() -> String {
-    let kst = FixedOffset::east_opt(9 * 3600).expect("valid KST offset");
-    Utc::now().with_timezone(&kst).date_naive().to_string()
-}
+const KST: FixedOffset = FixedOffset::east_opt(9 * 3600).expect("valid KST offset");
+const AOE: FixedOffset = FixedOffset::west_opt(12 * 3600).expect("valid AoE offset");
+const CONEXT_2027_CFP: &str = "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html";
+const CONEXT_2027_TIME_POLICY: &str = "All deadline times are at 23:59 Anywhere on Earth (AoE).";
 
-fn generated_at_utc() -> String {
-    Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
+fn today_kst() -> String {
+    Utc::now().with_timezone(&KST).date_naive().to_string()
 }
 
 fn days_until(issue_date: &str, deadline: &str) -> Option<i64> {
@@ -214,6 +227,22 @@ fn deadline_status(days: Option<i64>) -> String {
         Some(days) => format!("watching: {days} days out"),
         None => "watching official CFP page".to_string(),
     }
+}
+
+fn cutoff_status(
+    issue_date: &str,
+    cutoff: DateTime<FixedOffset>,
+    as_of: DateTime<Utc>,
+) -> (Option<i64>, String) {
+    let days = NaiveDate::parse_from_str(issue_date, "%Y-%m-%d")
+        .ok()
+        .map(|issue| (cutoff.with_timezone(&KST).date_naive() - issue).num_days());
+    let status = if as_of >= cutoff {
+        "closed".to_string()
+    } else {
+        deadline_status(days)
+    };
+    (days, status)
 }
 
 fn html_without_comments(input: &str) -> String {
@@ -570,6 +599,57 @@ fn inferred_deadline_from_signals(signals: &[String], issue_date: &str) -> Optio
         .flat_map(|signal| candidate_deadline_dates_from_signal(signal))
         .collect();
     Some(select_deadline_date(&dates, issue)?.to_string())
+}
+
+fn deadline_cutoff_from_evidence(
+    url: &str,
+    signals: &[String],
+    date: NaiveDate,
+) -> Option<DateTime<FixedOffset>> {
+    // This statement is scoped to CoNEXT 2027's Important Dates section. Only
+    // use it for the two plain submission rows we verified there, not extensions.
+    let row = match (url, date.year(), date.month(), date.day()) {
+        (CONEXT_2027_CFP, 2026, 12, 4) => "Paper Submission: December 4, 2026",
+        (CONEXT_2027_CFP, 2027, 6, 4) => "Paper Submission: June 4, 2027",
+        _ => return None,
+    };
+    if !signals
+        .iter()
+        .any(|signal| signal == CONEXT_2027_TIME_POLICY)
+        || !signals.iter().any(|signal| signal == row)
+        || signals.iter().any(|signal| {
+            signal != row && candidate_deadline_dates_from_signal(signal).contains(&date)
+        })
+    {
+        return None;
+    }
+    date.and_hms_opt(23, 59, 0)?
+        .and_local_timezone(AOE)
+        .single()
+}
+
+fn inferred_conext_deadline(
+    signals: &[String],
+    issue_date: &str,
+    as_of: DateTime<Utc>,
+) -> Option<String> {
+    let issue = NaiveDate::parse_from_str(issue_date, "%Y-%m-%d").ok()?;
+    let mut next = None;
+    let mut latest = None;
+    for date in signals
+        .iter()
+        .flat_map(|signal| candidate_deadline_dates_from_signal(signal))
+    {
+        let open = deadline_cutoff_from_evidence(CONEXT_2027_CFP, signals, date)
+            .map_or(date >= issue, |cutoff| {
+                as_of < cutoff && cutoff.with_timezone(&KST).date_naive() >= issue
+            });
+        if open {
+            next = Some(next.map_or(date, |current: NaiveDate| current.min(date)));
+        }
+        latest = Some(latest.map_or(date, |current: NaiveDate| current.max(date)));
+    }
+    next.or(latest).map(|date| date.to_string())
 }
 
 fn google_api_key() -> Option<String> {
@@ -931,6 +1011,30 @@ fn element_text(element: scraper::ElementRef<'_>) -> String {
     compact_whitespace(&text)
 }
 
+fn is_conext_time_policy(element: scraper::ElementRef<'_>) -> bool {
+    let Some(heading) = element
+        .prev_siblings()
+        .filter_map(scraper::ElementRef::wrap)
+        .find(|sibling| sibling.value().name() == "h3")
+    else {
+        return false;
+    };
+    // Do not infer a universal cutoff if any other schedule record gives a clock.
+    element_text(heading) == "Important Dates"
+        && heading
+            .next_siblings()
+            .filter_map(scraper::ElementRef::wrap)
+            .take_while(|part| part.value().name() != "h3")
+            .filter(|part| part.id() != element.id())
+            .all(|part| {
+                !element_text(part).as_bytes().windows(4).any(|window| {
+                    window[0].is_ascii_digit()
+                        && window[1] == b':'
+                        && window[2..].iter().all(u8::is_ascii_digit)
+                })
+            })
+}
+
 fn deadline_signals_from_html(html: &str, issue_date: &str) -> Vec<String> {
     let document = scraper::Html::parse_document(html);
     let blocks = scraper::Selector::parse("tr, li, p, dd, .paragraph--type--cfp-date")
@@ -939,6 +1043,7 @@ fn deadline_signals_from_html(html: &str, issue_date: &str) -> Vec<String> {
         .expect("static selector");
     let mut signals = Vec::new();
     let mut parsed_records = std::collections::HashSet::new();
+    let mut has_conext_time_policy = false;
     for element in document.select(&blocks) {
         // A parsed record owns its dates; child paragraphs must not restore superseded ones.
         if element
@@ -961,6 +1066,12 @@ fn deadline_signals_from_html(html: &str, issue_date: &str) -> Vec<String> {
         {
             text = format!("{} {text}", element_text(label));
         }
+        if text == CONEXT_2027_TIME_POLICY
+            && element.value().name() == "p"
+            && is_conext_time_policy(element)
+        {
+            has_conext_time_policy = true;
+        }
         if !candidate_deadline_dates_from_signal(&text).is_empty() {
             parsed_records.insert(element.id());
             if !signals.contains(&text) {
@@ -975,6 +1086,9 @@ fn deadline_signals_from_html(html: &str, issue_date: &str) -> Vec<String> {
         signals.sort_by_key(|signal| signal_deadline_sort_key(signal, issue));
     }
     signals.truncate(8);
+    if has_conext_time_policy {
+        signals.push(CONEXT_2027_TIME_POLICY.to_string());
+    }
     signals
 }
 
@@ -1523,7 +1637,7 @@ fn same_cfp_call(source: &CfpSource, previous: &CfpItem) -> bool {
 fn item_from_source(
     source: CfpSource,
     fetch_status: String,
-    signals: Vec<String>,
+    mut signals: Vec<String>,
     issue_date: &str,
     previous: Option<&CfpItem>,
     verified_deadline: Option<String>,
@@ -1546,11 +1660,37 @@ fn item_from_source(
     let deadline = detected
         .or_else(|| cached.and_then(|item| item.configured_deadline.clone()))
         .or(source.deadline);
-    let days = deadline
-        .as_deref()
-        .and_then(|date| days_until(issue_date, date));
+    let now = Utc::now();
+    let deadline_cutoff = if verified {
+        if fetch_status == "fetched" && source.edition == Some(2027) {
+            deadline
+                .as_deref()
+                .and_then(parse_iso_date_token)
+                .and_then(|date| deadline_cutoff_from_evidence(&source.url, &signals, date))
+        } else {
+            None
+        }
+    } else {
+        cached.and_then(|item| item.deadline_cutoff)
+    };
+    if deadline_cutoff.is_none()
+        && signals
+            .last()
+            .is_some_and(|signal| signal == CONEXT_2027_TIME_POLICY)
+    {
+        signals.pop();
+    }
+    let (days, status) = match deadline_cutoff {
+        Some(cutoff) => cutoff_status(issue_date, cutoff, now),
+        None => {
+            let days = deadline
+                .as_deref()
+                .and_then(|date| days_until(issue_date, date));
+            (days, deadline_status(days))
+        }
+    };
     let last_verified_at = if verified {
-        Some(generated_at_utc())
+        Some(now.to_rfc3339_opts(chrono::SecondsFormat::Secs, true))
     } else {
         cached.and_then(|item| item.last_verified_at.clone())
     };
@@ -1567,8 +1707,8 @@ fn item_from_source(
             })
             .unwrap_or_default()
     };
-    let deadline_verified = (verified || cached.is_some())
-        && verification_is_recent(last_verified_at.as_deref(), Utc::now());
+    let deadline_verified =
+        (verified || cached.is_some()) && verification_is_recent(last_verified_at.as_deref(), now);
     CfpItem {
         title: source.title,
         acronym: source.acronym,
@@ -1585,8 +1725,9 @@ fn item_from_source(
         note: source.note,
         tags: source.tags,
         configured_deadline: deadline,
+        deadline_cutoff,
         days_until_deadline: days,
-        deadline_status: deadline_status(days),
+        deadline_status: status,
         fetch_status,
         deadline_signals: if signals.is_empty() || (!verified && cached.is_some()) {
             cached
@@ -1626,37 +1767,42 @@ fn configured_or_tbd(value: &str) -> String {
     }
 }
 
+fn cutoff_label(cutoff: DateTime<FixedOffset>) -> String {
+    format!(
+        "{} AoE (UTC−12) / {} KST",
+        cutoff.format("%Y-%m-%d %H:%M"),
+        cutoff.with_timezone(&KST).format("%Y-%m-%d %H:%M")
+    )
+}
+
+fn deadline_status_label(item: &CfpItem) -> (&str, &str) {
+    if !item.deadline_verified {
+        if item.last_verified_at.is_some() {
+            ("stale — recheck required", "")
+        } else {
+            ("unverified — check official page", "")
+        }
+    } else if item.fetch_status != "fetched" {
+        (&item.deadline_status, " · cached; verify official page")
+    } else {
+        (&item.deadline_status, "")
+    }
+}
+
 fn deadline_label(item: &CfpItem) -> String {
-    item.configured_deadline
-        .as_ref()
-        .map(|deadline| {
-            if !item.deadline_verified {
-                if item.last_verified_at.is_some() {
-                    format!("{deadline} (stale — recheck required)")
-                } else {
-                    format!("{deadline} (unverified — check official page)")
-                }
-            } else if item.fetch_status != "fetched" {
-                format!(
-                    "{deadline} ({}) · cached; verify official page",
-                    item.deadline_status
-                )
-            } else {
-                format!("{deadline} ({})", item.deadline_status)
-            }
-        })
-        .unwrap_or_else(|| {
-            if item.fetch_status == "fetched" {
-                "No dated CFP posted on official page".to_string()
-            } else if item.fetch_status.starts_with("http")
-                || item.fetch_status == "fetch failed"
-                || item.fetch_status.starts_with("primary CFP")
-            {
-                "Fetch blocked — verify official link".to_string()
-            } else {
-                "TBD / official page".to_string()
-            }
-        })
+    if let Some(deadline) = &item.configured_deadline {
+        let (status, suffix) = deadline_status_label(item);
+        format!("{deadline} ({status}){suffix}")
+    } else if item.fetch_status == "fetched" {
+        "No dated CFP posted on official page".to_string()
+    } else if item.fetch_status.starts_with("http")
+        || item.fetch_status == "fetch failed"
+        || item.fetch_status.starts_with("primary CFP")
+    {
+        "Fetch blocked — verify official link".to_string()
+    } else {
+        "TBD / official page".to_string()
+    }
 }
 
 fn impact_label(item: &CfpItem) -> String {
@@ -1767,13 +1913,26 @@ fn sorted_item_refs<'a>(items: impl Iterator<Item = &'a CfpItem>) -> Vec<&'a Cfp
 }
 
 fn deadline_cell(item: &CfpItem) -> String {
+    let (timing, label) = if let Some(cutoff) = item.deadline_cutoff {
+        let timestamp = cutoff.to_rfc3339();
+        let (status, suffix) = deadline_status_label(item);
+        let status = markdown_escape(status);
+        (
+            format!(" data-cfp-cutoff=\"{timestamp}\""),
+            format!(
+                "<time datetime=\"{timestamp}\">{}</time> <span data-cfp-cutoff-status>({status}){suffix}</span>",
+                cutoff_label(cutoff)
+            ),
+        )
+    } else {
+        (String::new(), markdown_escape(&deadline_label(item)))
+    };
     format!(
-        "<span data-cfp-deadline=\"{}\" data-cfp-verified=\"{}\" data-cfp-last-verified=\"{}\" data-cfp-cached=\"{}\">{}</span>",
+        "<span data-cfp-deadline=\"{}\" data-cfp-verified=\"{}\" data-cfp-last-verified=\"{}\" data-cfp-cached=\"{}\"{timing}>{label}</span>",
         item.configured_deadline.as_deref().unwrap_or_default(),
         item.deadline_verified,
         item.last_verified_at.as_deref().unwrap_or_default(),
-        item.fetch_status != "fetched",
-        markdown_escape(&deadline_label(item))
+        item.fetch_status != "fetched"
     )
 }
 
@@ -1805,10 +1964,13 @@ fn venue_cell(item: &CfpItem) -> String {
     let topic = topic
         .map(|topic| format!("<span class=\"cfp-venue-topic\">{}</span>", escape(topic)))
         .unwrap_or_default();
-    let calendar = google_calendar_url(item)
-        .filter(|_| item.deadline_verified)
-        .map(|url| format!(" · <a href=\"{}\">+ GCal</a>", escape(&url)))
-        .unwrap_or_default();
+    let calendar = if item.is_confirmed_open() {
+        google_calendar_url(item)
+            .map(|url| format!(" · <a href=\"{}\">+ GCal</a>", escape(&url)))
+            .unwrap_or_default()
+    } else {
+        String::new()
+    };
     format!(
         "<details class=\"cfp-venue\"><summary><span class=\"cfp-venue-name\">{}</span>{topic}</summary><span class=\"cfp-venue-full\">{}</span><span class=\"cfp-mobile-details\">{} · {}<br>{}<br>{}<br><a href=\"{}\">Official CFP</a>{calendar}</span></details>",
         escape(&short),
@@ -1900,20 +2062,49 @@ fn percent_encode(input: &str) -> String {
     out
 }
 
-fn google_calendar_url(item: &CfpItem) -> Option<String> {
+enum CalendarDates {
+    AllDay(NaiveDate, NaiveDate),
+    Timed(DateTime<Utc>, DateTime<Utc>),
+}
+
+fn calendar_dates(item: &CfpItem) -> Option<CalendarDates> {
+    if let Some(cutoff) = item.deadline_cutoff {
+        let start = cutoff.with_timezone(&Utc);
+        // Both calendar formats get a one-minute marker at the cutoff.
+        return Some(CalendarDates::Timed(
+            start,
+            start + chrono::Duration::minutes(1),
+        ));
+    }
     let deadline = item.configured_deadline.as_deref()?;
-    let naive_date = chrono::NaiveDate::parse_from_str(deadline, "%Y-%m-%d").ok()?;
-    let next_date = naive_date + chrono::Days::new(1);
-    let dates_param = format!(
-        "{}/{}",
-        naive_date.format("%Y%m%d"),
-        next_date.format("%Y%m%d")
-    );
+    let date = NaiveDate::parse_from_str(deadline, "%Y-%m-%d").ok()?;
+    Some(CalendarDates::AllDay(date, date.succ_opt()?))
+}
+
+fn append_calendar_cutoff(details: &mut String, item: &CfpItem) {
+    if let Some(cutoff) = item.deadline_cutoff {
+        details.push_str("\nCutoff: ");
+        details.push_str(&cutoff_label(cutoff));
+    }
+}
+
+fn google_calendar_url(item: &CfpItem) -> Option<String> {
+    let dates_param = match calendar_dates(item)? {
+        CalendarDates::AllDay(start, end) => {
+            format!("{}/{}", start.format("%Y%m%d"), end.format("%Y%m%d"))
+        }
+        CalendarDates::Timed(start, end) => format!(
+            "{}/{}",
+            start.format("%Y%m%dT%H%M%SZ"),
+            end.format("%Y%m%dT%H%M%SZ")
+        ),
+    };
     let title = format!("[CFP] {} ({}) Submission", item.acronym, item.venue_type);
-    let details = format!(
+    let mut details = format!(
         "Track: {}\nDeadline Status: {}\nOfficial CFP Page: {}\nNote: {}",
         item.track, item.deadline_status, item.url, item.note
     );
+    append_calendar_cutoff(&mut details, item);
 
     let mut url = String::from("https://calendar.google.com/calendar/render?action=TEMPLATE");
     url.push_str("&text=");
@@ -1976,14 +2167,10 @@ fn render_ics(issue: &CfpIssue) -> String {
         .to_string();
 
     for item in &issue.items {
-        if !item.deadline_verified || item.days_until_deadline.is_none_or(|days| days < 0) {
+        if !item.is_confirmed_open() {
             continue;
         }
-        if let Some(deadline) = &item.configured_deadline
-            && let Ok(dt) = chrono::NaiveDate::parse_from_str(deadline, "%Y-%m-%d")
-        {
-            let dt_start = dt.format("%Y%m%d").to_string();
-            let dt_end = (dt + chrono::Days::new(1)).format("%Y%m%d").to_string();
+        if let Some(dates) = calendar_dates(item) {
             let uid = format!(
                 "{}@mud-blog.pages.dev",
                 percent_encode(&format!(
@@ -2002,8 +2189,19 @@ fn render_ics(issue: &CfpIssue) -> String {
             out.push_str("BEGIN:VEVENT\r\n");
             push_ics_line(&mut out, &format!("UID:{uid}"));
             out.push_str(&format!("DTSTAMP:{now_stamp}\r\n"));
-            out.push_str(&format!("DTSTART;VALUE=DATE:{dt_start}\r\n"));
-            out.push_str(&format!("DTEND;VALUE=DATE:{dt_end}\r\n"));
+            match dates {
+                CalendarDates::AllDay(start, end) => {
+                    out.push_str(&format!(
+                        "DTSTART;VALUE=DATE:{}\r\n",
+                        start.format("%Y%m%d")
+                    ));
+                    out.push_str(&format!("DTEND;VALUE=DATE:{}\r\n", end.format("%Y%m%d")));
+                }
+                CalendarDates::Timed(start, end) => {
+                    out.push_str(&format!("DTSTART:{}\r\n", start.format("%Y%m%dT%H%M%SZ")));
+                    out.push_str(&format!("DTEND:{}\r\n", end.format("%Y%m%dT%H%M%SZ")));
+                }
+            }
             push_ics_line(
                 &mut out,
                 &format!(
@@ -2011,16 +2209,12 @@ fn render_ics(issue: &CfpIssue) -> String {
                     ics_escape(&format!("[CFP] {} Submission Deadline", venue_label(item)))
                 ),
             );
-            push_ics_line(
-                &mut out,
-                &format!(
-                    "DESCRIPTION:{}",
-                    ics_escape(&format!(
-                        "Field: {}\nStatus: {}\nOfficial CFP: {}\nNote: {}",
-                        item.track, item.deadline_status, item.url, item.note
-                    ))
-                ),
+            let mut details = format!(
+                "Field: {}\nStatus: {}\nOfficial CFP: {}\nNote: {}",
+                item.track, item.deadline_status, item.url, item.note
             );
+            append_calendar_cutoff(&mut details, item);
+            push_ics_line(&mut out, &format!("DESCRIPTION:{}", ics_escape(&details)));
             push_ics_line(&mut out, &format!("URL:{}", item.url));
             if !item.location.is_empty() && item.location != "TBD / official page" {
                 push_ics_line(
@@ -2039,9 +2233,7 @@ fn render_ics(issue: &CfpIssue) -> String {
 fn render_deadline_radar(output: &mut String, issue: &CfpIssue) {
     output.push_str("## Nearest submission deadlines\n\n");
     output.push_str("Configured or automatically detected open deadlines, sorted from the current issue date. Items without an official date signal stay in the grouped watchlists below.\n\n");
-    let upcoming = sorted_item_refs(issue.items.iter().filter(|item| {
-        item.deadline_verified && item.days_until_deadline.is_some_and(|days| days >= 0)
-    }));
+    let upcoming = sorted_item_refs(issue.items.iter().filter(|item| item.is_confirmed_open()));
     if upcoming.is_empty() {
         output.push_str("No open configured or detected submission deadlines are available yet; check the grouped watchlists below for official CFP pages being monitored.\n\n");
         return;
@@ -2077,10 +2269,7 @@ fn render_deadline_radar(output: &mut String, issue: &CfpIssue) {
 
 fn render_type_preview(output: &mut String, title: &str, items: Vec<&CfpItem>) {
     output.push_str(&format!("### {title}\n\n"));
-    let mut ranked: Vec<&CfpItem> = items
-        .into_iter()
-        .filter(|item| item.days_until_deadline.is_none_or(|days| days >= 0))
-        .collect();
+    let mut ranked: Vec<&CfpItem> = items.into_iter().filter(|item| !item.is_closed()).collect();
     ranked.sort_by(|a, b| {
         b.deadline_verified
             .cmp(&a.deadline_verified)
@@ -2107,11 +2296,7 @@ fn render_markdown(issue: &CfpIssue) -> String {
     let cached = issue
         .items
         .iter()
-        .filter(|item| {
-            item.deadline_verified
-                && item.fetch_status != "fetched"
-                && item.days_until_deadline.is_some_and(|days| days >= 0)
-        })
+        .filter(|item| item.is_confirmed_open() && item.fetch_status != "fetched")
         .count();
     output.push_str(&format!("<p><strong>Last refreshed:</strong> <time data-cfp-generated-at=\"{}\">{}</time> · <strong><span data-cfp-open-count>{}</span> confirmed open</strong> (<span data-cfp-fresh-count>{}</span> checked this run, <span data-cfp-cached-count>{cached}</span> cached) · {}/{} sources fetched. Expand a venue for full details and links.</p>\n\n", issue.generated_at, issue.generated_at, issue.active_count, issue.active_count - cached, issue.fetched_count, issue.source_count));
     output.push_str("<p data-cfp-stale-warning role=\"status\" hidden>This snapshot is more than 36 hours old. Dates may have changed; verify the official CFP.</p>\n\n");
@@ -2192,23 +2377,30 @@ fn render_markdown(issue: &CfpIssue) -> String {
 
     output.push_str("## Full grouped watchlists\n\n");
     output.push_str("### Conferences\n\n");
-    let conferences = sorted_item_refs(issue.items.iter().filter(|item| {
-        is_conference(item) && item.days_until_deadline.is_none_or(|days| days >= 0)
-    }));
+    let conferences = sorted_item_refs(
+        issue
+            .items
+            .iter()
+            .filter(|item| is_conference(item) && !item.is_closed()),
+    );
     render_watchlist_table(&mut output, &conferences);
 
     output.push_str("### Workshops\n\n");
-    let workshops =
-        sorted_item_refs(issue.items.iter().filter(|item| {
-            is_workshop(item) && item.days_until_deadline.is_none_or(|days| days >= 0)
-        }));
+    let workshops = sorted_item_refs(
+        issue
+            .items
+            .iter()
+            .filter(|item| is_workshop(item) && !item.is_closed()),
+    );
     render_watchlist_table(&mut output, &workshops);
 
     output.push_str("### Journal special issues\n\n");
-    let journals =
-        sorted_item_refs(issue.items.iter().filter(|item| {
-            is_journal(item) && item.days_until_deadline.is_none_or(|days| days >= 0)
-        }));
+    let journals = sorted_item_refs(
+        issue
+            .items
+            .iter()
+            .filter(|item| is_journal(item) && !item.is_closed()),
+    );
     render_watchlist_table(&mut output, &journals);
 
     output.push_str(
@@ -2251,6 +2443,9 @@ fn render_markdown(issue: &CfpIssue) -> String {
                 "- Configured deadline: `{deadline}` ({})\n",
                 item.deadline_status
             ));
+        }
+        if let Some(cutoff) = item.deadline_cutoff {
+            output.push_str(&format!("- Official cutoff: {}\n", cutoff_label(cutoff)));
         }
         output.push_str(&format!(
             "- Date verified: **{}**\n",
@@ -2389,7 +2584,11 @@ pub async fn update_cfp_artifacts(
             }
         }
         let mut signals = deadline_signals_from_html(&page.html, &issue_date);
-        let mut detected = inferred_deadline_from_signals(&signals, &issue_date);
+        let mut detected = if page.url == CONEXT_2027_CFP {
+            inferred_conext_deadline(&signals, &issue_date, Utc::now())
+        } else {
+            inferred_deadline_from_signals(&signals, &issue_date)
+        };
         if detected.is_none()
             && ai_requests_remaining > 0
             && should_use_ai_deadline_fallback(&source, &page.status, &ai_targets)
@@ -2424,17 +2623,19 @@ pub async fn update_cfp_artifacts(
     if fetched_count == 0 {
         return Err("No official CFP pages could be fetched; keeping the previous radar".into());
     }
+    let completed_at = Utc::now();
+    for item in &mut items {
+        if let Some(cutoff) = item.deadline_cutoff {
+            (item.days_until_deadline, item.deadline_status) =
+                cutoff_status(&issue_date, cutoff, completed_at);
+        }
+    }
     sort_items(&mut items);
     let issue = CfpIssue {
-        generated_at: generated_at_utc(),
+        generated_at: completed_at.to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
         issue_date,
         source_count,
-        active_count: items
-            .iter()
-            .filter(|item| {
-                item.deadline_verified && item.days_until_deadline.is_some_and(|days| days >= 0)
-            })
-            .count(),
+        active_count: items.iter().filter(|item| item.is_confirmed_open()).count(),
         conference_count: items.iter().filter(|item| is_conference(item)).count(),
         workshop_count: items.iter().filter(|item| is_workshop(item)).count(),
         journal_count: items.iter().filter(|item| is_journal(item)).count(),
@@ -2554,9 +2755,7 @@ fn validate_issue(issue: &CfpIssue) -> BlogResult<()> {
     let active = issue
         .items
         .iter()
-        .filter(|item| {
-            item.deadline_verified && item.days_until_deadline.is_some_and(|days| days >= 0)
-        })
+        .filter(|item| item.is_confirmed_open())
         .count();
     if issue.active_count != active
         || issue.conference_count
@@ -2589,17 +2788,36 @@ fn validate_issue(issue: &CfpIssue) -> BlogResult<()> {
         if !urls.insert((&item.url, &item.title)) {
             return Err(format!("Duplicate CFP entry: {}", item.url).into());
         }
-        let expected_days = item
-            .configured_deadline
-            .as_deref()
-            .map(|deadline| {
-                days_until(&issue.issue_date, deadline)
-                    .ok_or_else(|| format!("Invalid CFP deadline: {deadline}"))
-            })
-            .transpose()?;
-        if item.days_until_deadline != expected_days
-            || item.deadline_status != deadline_status(expected_days)
-        {
+        let (expected_days, expected_status) = if let Some(cutoff) = item.deadline_cutoff {
+            let expected = item
+                .configured_deadline
+                .as_deref()
+                .and_then(parse_iso_date_token)
+                .and_then(|date| {
+                    deadline_cutoff_from_evidence(&item.evidence_url, &item.deadline_signals, date)
+                });
+            if item.edition != Some(2027)
+                || expected.is_none_or(|expected| {
+                    expected != cutoff || expected.offset() != cutoff.offset()
+                })
+            {
+                return Err(
+                    format!("CFP cutoff lacks official clock evidence: {}", item.acronym).into(),
+                );
+            }
+            cutoff_status(&issue.issue_date, cutoff, generated.with_timezone(&Utc))
+        } else {
+            let days = item
+                .configured_deadline
+                .as_deref()
+                .map(|deadline| {
+                    days_until(&issue.issue_date, deadline)
+                        .ok_or_else(|| format!("Invalid CFP deadline: {deadline}"))
+                })
+                .transpose()?;
+            (days, deadline_status(days))
+        };
+        if item.days_until_deadline != expected_days || item.deadline_status != expected_status {
             return Err(format!(
                 "CFP deadline status does not match its date: {}",
                 item.acronym
@@ -2683,6 +2901,7 @@ mod tests {
             note: "Official source quality test item".to_string(),
             tags: vec!["wireless".to_string()],
             configured_deadline: None,
+            deadline_cutoff: None,
             days_until_deadline: None,
             deadline_status: "watching official CFP page".to_string(),
             fetch_status: "not fetched".to_string(),
@@ -2717,6 +2936,163 @@ mod tests {
             edition: None,
             edition_url_template: None,
         }
+    }
+
+    fn generated_at_utc() -> String {
+        Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
+    }
+
+    const CONEXT_SCHEDULE: &str = r#"
+        <h3>Important Dates</h3>
+        <p><b>December submission:</b></p>
+        <ul><li>Paper Registration: November 27, 2026</li>
+            <li>Paper Submission: December 4, 2026</li></ul>
+        <p><b>June submission:</b></p>
+        <ul><li>Paper Registration: May 28, 2027</li>
+            <li>Paper Submission: June 4, 2027</li></ul>
+        <p>All deadline times are at 23:59 Anywhere on Earth (AoE).</p>
+        <h3>Submission</h3>"#;
+
+    #[test]
+    fn conext_deadline_uses_the_verified_cutoff_across_kst_midnight() {
+        let before = "2026-12-05T11:58:59Z".parse::<DateTime<Utc>>().unwrap();
+        let close = before + chrono::Duration::seconds(1);
+        let issue_date = "2026-12-05";
+        let signals = deadline_signals_from_html(CONEXT_SCHEDULE, issue_date);
+        let detected = inferred_conext_deadline(&signals, issue_date, before);
+        assert_eq!(detected.as_deref(), Some("2026-12-04"));
+        assert_eq!(
+            inferred_conext_deadline(&signals, issue_date, close).as_deref(),
+            Some("2027-06-04")
+        );
+
+        let mut source = quality_test_source("CoNEXT", CONEXT_2027_CFP);
+        source.edition = Some(2027);
+        let mut item = item_from_source(
+            source,
+            "fetched".into(),
+            signals,
+            issue_date,
+            None,
+            detected,
+        );
+        let cutoff = item.deadline_cutoff.unwrap();
+        assert_eq!(cutoff.to_rfc3339(), "2026-12-04T23:59:00-12:00");
+        assert_eq!(cutoff.with_timezone(&Utc), close);
+        assert_eq!(cutoff_status("2026-12-04", cutoff, before).0, Some(1));
+        (item.days_until_deadline, item.deadline_status) =
+            cutoff_status(issue_date, cutoff, before);
+        assert_eq!(item.days_until_deadline, Some(0));
+        assert_eq!(item.deadline_status, "due today");
+        let label = "2026-12-04 23:59 AoE (UTC−12) / 2026-12-05 20:59 KST";
+        assert!(deadline_cell(&item).contains(label));
+        let google_url = google_calendar_url(&item).unwrap();
+        assert!(google_url.contains("&dates=20261205T115900Z/20261205T120000Z"));
+        assert!(google_url.contains(&percent_encode(label)));
+
+        let mut issue = test_issue(issue_date);
+        issue.items[0] = item;
+        let timed = render_ics(&issue);
+        assert!(timed.contains("\r\nDTSTART:20261205T115900Z\r\nDTEND:20261205T120000Z\r\n"));
+        assert!(timed.replace("\r\n ", "").contains(label));
+        assert!(timed.lines().all(|line| line.len() <= 75));
+        let mut date_only = issue.clone();
+        date_only.items[0].deadline_cutoff = None;
+        let all_day = render_ics(&date_only);
+        assert!(
+            all_day.contains("\r\nDTSTART;VALUE=DATE:20261204\r\nDTEND;VALUE=DATE:20261205\r\n")
+        );
+        assert_eq!(
+            timed.lines().find(|line| line.starts_with("UID:")),
+            all_day.lines().find(|line| line.starts_with("UID:"))
+        );
+        let dated = google_calendar_url(&date_only.items[0]).unwrap();
+        assert!(dated.contains("&dates=20261204/20261205"));
+
+        (
+            issue.items[0].days_until_deadline,
+            issue.items[0].deadline_status,
+        ) = cutoff_status(issue_date, cutoff, close);
+        assert_eq!(issue.items[0].days_until_deadline, Some(0));
+        assert_eq!(issue.items[0].deadline_status, "closed");
+        assert!(!render_ics(&issue).contains("BEGIN:VEVENT"));
+        let mut radar = String::new();
+        render_deadline_radar(&mut radar, &issue);
+        assert!(!radar.contains("CoNEXT"));
+    }
+
+    #[test]
+    fn conext_clock_evidence_does_not_transfer_to_an_extension_or_another_edition() {
+        let date = "2026-12-01";
+        let mut source = quality_test_source("CoNEXT", CONEXT_2027_CFP);
+        source.edition = Some(2027);
+        let signals = deadline_signals_from_html(CONEXT_SCHEDULE, date);
+        let original =
+            item_from_source(source.clone(), "fetched".into(), signals, date, None, None);
+        assert!(original.deadline_cutoff.is_some());
+        let cached = item_from_source(
+            source.clone(),
+            "fetch failed".into(),
+            vec![],
+            date,
+            Some(&original),
+            None,
+        );
+        assert_eq!(cached.deadline_cutoff, original.deadline_cutoff);
+        assert_eq!(cached.deadline_signals, original.deadline_signals);
+        assert_eq!(cached.last_verified_at, original.last_verified_at);
+
+        for (html, expected_date) in [
+            (
+                CONEXT_SCHEDULE.replace(
+                    "Paper Submission: December 4, 2026",
+                    "Paper Submission: December 4, 2026; Extended deadline: December 18, 2026",
+                ),
+                "2026-12-18",
+            ),
+            (
+                CONEXT_SCHEDULE.replace(CONEXT_2027_TIME_POLICY, ""),
+                "2026-12-04",
+            ),
+            (
+                CONEXT_SCHEDULE.replace(
+                    "<h3>Submission</h3>",
+                    "<p>The December deadline may close at 17:00 UTC.</p><h3>Submission</h3>",
+                ),
+                "2026-12-04",
+            ),
+        ] {
+            let updated = item_from_source(
+                source.clone(),
+                "fetched".into(),
+                deadline_signals_from_html(&html, date),
+                date,
+                Some(&original),
+                None,
+            );
+            assert_eq!(updated.configured_deadline.as_deref(), Some(expected_date));
+            assert!(updated.deadline_verified);
+            assert!(updated.deadline_cutoff.is_none());
+            assert!(
+                !updated
+                    .deadline_signals
+                    .iter()
+                    .any(|signal| signal == CONEXT_2027_TIME_POLICY)
+            );
+        }
+
+        source.edition = Some(2028);
+        source.url = source.url.replace("/2027/", "/2028/");
+        let next_edition = item_from_source(
+            source,
+            "fetch failed".into(),
+            vec![],
+            date,
+            Some(&original),
+            None,
+        );
+        assert!(next_edition.deadline_cutoff.is_none());
+        assert!(next_edition.deadline_signals.is_empty());
     }
 
     #[test]

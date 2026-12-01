@@ -26,6 +26,9 @@ class GithubWorkflowContractTests(unittest.TestCase):
         self.assertIn('args+=(--date "${INPUT_DATE}")', update)
         self.assertIn('args+=(--keywords "${INPUT_KEYWORDS}")', update)
         self.assertIn('args+=(--mempalace-limit "${INPUT_MEMPALACE_LIMIT}")', update)
+        self.assertIn('echo "historical=true" >> "$GITHUB_OUTPUT"', update)
+        self.assertIn("steps.issue.outputs.historical == 'false' && env.NEWS_REPO_TOKEN != ''", update)
+        self.assertIn("steps.issue.outputs.historical == 'false' && env.NEWS_REPO_TOKEN == ''", update)
 
     def test_news_workflow_preserves_source_freshness_and_coverage_gates(self) -> None:
         update, _deploy = self.read_workflows()
@@ -38,6 +41,7 @@ class GithubWorkflowContractTests(unittest.TestCase):
         self.assertIn('source_counts.get("github.com", 0) < 8', update)
         self.assertIn("paper_count < 8", update)
         self.assertIn("validated source payload", update)
+        self.assertIn("Validate news source freshness\n        if: ${{ steps.issue.outputs.historical == 'false' }}", update)
 
     def test_news_workflow_commits_rebuild_artifacts_without_legacy_paths(self) -> None:
         update, _deploy = self.read_workflows()

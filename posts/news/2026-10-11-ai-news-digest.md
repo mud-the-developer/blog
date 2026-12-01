@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong velocity in agent-focused GitHub projects, new research in spatial reasoning for vision-language models, and community discussion on theorem provers and AI reliability.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI landscape on October 11, 2026, shows significant activity across development, research, and community discourse, with 10 repo signals, 10 paper picks, and 10 community items making today&#x27;s cut. Leading GitHub velocity is NousResearch&#x27;s &quot;hermes-agent,&quot; an evolving agent project. Concurrently, academic attention is drawn to a paper addressing spatial reasoning in vision-language models, while social channels are discussing the intersection of mathematicians, Lean Theorem Provers, and AI reliability.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/37928d85e4b2a3b108cc75830d3d7b274c731134b941cf3ac1e138a742bf4e97.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-11T03:52:25.738617+09:00">Oct 11, 2026 · 3:52 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

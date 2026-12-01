@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by advancements in token compression for LLMs, a surge in research on agentic world action models, and significant community interest in the official OpenAI CLI.</p>
       <p class="news-digest-section-description" data-pretext-target>The latest daily AI beta brief highlights key developments across GitHub, research papers, and community discussion. A notable trend is the focus on optimizing LLM efficiency, exemplified by a new token compression tool. Concurrently, academic attention is gravitating towards advanced agentic models, while social channels are actively discussing OpenAI&#x27;s new command-line interface.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/32428476dcf9b27d5f09efe749535c61763e64c0d6528e939e1849a0d003b476.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-23T03:51:43.682242+09:00">Oct 23, 2026 · 3:51 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

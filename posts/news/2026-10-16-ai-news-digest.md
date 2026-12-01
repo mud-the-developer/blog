@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by significant advancements in agentic frameworks, a novel self-distillation technique for policy optimization, and community interest in open-source collaboration tools.</p>
       <p class="news-digest-section-description" data-pretext-target>The forefront of AI development today sees continued momentum in agentic AI, with NousResearch&#x27;s hermes-agent leading GitHub activity. Research attention is drawn to a new self-distillation method enhancing reasoning, while community discussions highlight open-source alternatives for collaborative screen sharing. This daily brief covers key movements across repositories, academic papers, and social platforms.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/a65cee865b2163e4c3483486c4479fe2b801bfac37e9811b69f68959cd0985dc.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-16T03:39:40.942449+09:00">Oct 16, 2026 · 3:39 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>
