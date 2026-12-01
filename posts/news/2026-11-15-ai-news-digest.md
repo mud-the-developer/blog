@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by significant activity in agent development, particularly with NousResearch&#x27;s Hermes-agent, alongside emerging research in physics-aware video generation and a notable community discussion on a real-time flight map.</p>
       <p class="news-digest-section-description" data-pretext-target>Agent development continues to drive GitHub velocity, with NousResearch&#x27;s `hermes-agent` leading the day&#x27;s activity among 10 repository signals. Concurrently, academic attention is focusing on novel approaches to video generation, highlighted by research exploring physics awareness in large language models for self-improving models. Community discussions also surfaced a real-time flight map, indicating broader public interest in data visualization and real-world applications among 10 community items.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/47bf2e1e4cb295037badfdc787e54eddf7ff66689c29a2258edeb304ae118237.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-15T04:31:19.871197+09:00">Nov 15, 2026 · 4:31 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

@@ -13,7 +13,7 @@ content-classes: [news-digest-note]
       <h1 data-pretext-target>Daily AI Beta Brief: November 30, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>GitHub velocity is currently led by multica-ai/multica, while a paper on time-series forecasting leaderboards garners academic attention, and social discussion centers on email monetization.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/b03ab249c0015d9e88cbb70531acbca3842876e5586d81e7821276ac55ef0529.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-30T06:58:02.747866+09:00">Nov 30, 2026 · 6:58 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

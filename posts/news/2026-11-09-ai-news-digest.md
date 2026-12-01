@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Key developments today include leading GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development community saw active engagement across several fronts today. GitHub velocity was notably led by headroomlabs-ai/headroom, a project focused on efficient token compression for LLM interactions. Concurrently, academic attention clustered around NitroFusion2, a paper exploring adversarial loss in multimodal diffusion transformers. In community news, OpenAI&#x27;s latest funding round garnered significant discussion, reflecting continued investor interest in the sector.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/bd084f32b2bc2ce7b4429e4392626a9c35d08cf01c52d096d9b1822c15a9532b.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-09T04:08:22.579989+09:00">Nov 9, 2026 · 4:08 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

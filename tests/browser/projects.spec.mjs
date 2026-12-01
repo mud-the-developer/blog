@@ -1,0 +1,137 @@
+import { expect, test } from '@playwright/test';
+
+const directory = '/projects/';
+const study = '/posts/mwc26-ai-ran-beamforming/';
+
+test('keyboard discovery restores a shared project view, history, and empty reset', async ({ page, context }) => {
+  const movies = [];
+  page.on('request', (r) => { if (new URL(r.url()).pathname.endsWith('.mp4')) movies.push(r.url()); });
+  await page.goto(directory);
+  const search = page.getByRole('searchbox', { name: 'Search projects' });
+  const count = page.locator('[data-result-count]');
+  await expect(count).toHaveText('9 projects');
+  await page.getByRole('radio', { name: 'All', exact: true }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(count).toHaveText('2 projects');
+  await page.keyboard.press('ArrowRight');
+  await expect(count).toHaveText('5 projects');
+  await search.focus();
+  await search.pressSequentially('Wayland GTK3');
+  await expect(count).toHaveText('1 project');
+  const niri = page.getByRole('link', { name: /Niri Wayland Companion Suite/ });
+  await expect(niri).toBeVisible();
+  const url = await page.getByRole('link', { name: 'Link to this view' }).getAttribute('href');
+  const shared = await context.newPage();
+  await shared.goto(url);
+  await expect(shared.getByRole('radio', { name: 'Tools' })).toBeChecked();
+  await expect(shared.getByRole('searchbox')).toHaveValue('Wayland GTK3');
+  await expect(shared.locator('[data-project-card]:visible')).toHaveCount(1);
+  await shared.close();
+  await page.goBack();
+  await expect(count).toHaveText('5 projects');
+  await expect(search).toHaveValue('');
+  await page.goForward();
+  await expect(count).toHaveText('1 project');
+  await niri.focus();
+  await niri.press('Enter');
+  await expect(page).toHaveURL(/\/posts\/niri-desktop-suite\/$/);
+  await expect(page.locator('.v3-post-project-meta').getByRole('link', { name: 'Explore the control center' })).toBeVisible();
+  await page.goBack();
+  await expect(search).toHaveValue('Wayland GTK3');
+  await search.fill('no matching project');
+  await expect(count).toHaveText('0 projects');
+  await page.getByRole('button', { name: 'Clear search and filters' }).press('Enter');
+  await expect(search).toBeFocused();
+  await expect(count).toHaveText('9 projects');
+  await expect(page).toHaveURL(/\/projects\/$/);
+  expect(movies.filter((url) => !url.includes('niri-desktop-suite'))).toEqual([]);
+});
+
+test('dark narrow directory shows a static print and usable category controls without movie requests', async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  const movies = [];
+  page.on('request', (r) => { if (new URL(r.url()).pathname.endsWith('.mp4')) movies.push(r.url()); });
+  await page.goto(`${directory}?category=automation#proof-title`);
+  await expect(page.locator('[data-project-card]:visible')).toHaveCount(2);
+  await expect(page.locator('.proof-print img')).toBeVisible();
+  await expect(page.locator('.proof-print img')).toHaveJSProperty('currentSrc', new URL('/assets/media/mudplot-compact-poster.png?cut=5', page.url()).href);
+  await expect(page.locator('.proof-print img')).toHaveJSProperty('naturalWidth', 960);
+  await expect(page.getByRole('link', { name: 'Search news sources' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Browse CFP deadlines' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reset filters' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+  expect(movies).toEqual([]);
+  await page.getByRole('searchbox').fill('news');
+  await expect(page).toHaveURL(/#proof-title$/);
+  const sharedURL = await page.getByRole('link', { name: 'Link to this view' }).getAttribute('href');
+  const shared = await context.newPage();
+  await shared.setViewportSize({ width: 320, height: 720 });
+  await shared.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await shared.goto(sharedURL);
+  await expect(shared).toHaveURL(/#project-directory$/);
+  await expect(shared.getByRole('heading', { name: 'Project directory' })).toBeInViewport();
+  await expect(shared.getByRole('searchbox')).toBeInViewport();
+  await expect(shared.locator('[data-project-card]:visible')).toHaveCount(1);
+  await shared.close();
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 720 } });
+
+  test('every project and its distinct primary resource remain available', async ({ page }) => {
+    await page.goto(`${directory}?category=tools&q=wayland`);
+    await expect(page.locator('[data-project-card]:visible')).toHaveCount(9);
+    await expect(page.getByRole('searchbox')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Browse 9 projects' }).press('Enter');
+    await expect(page).toHaveURL(/#project-directory$/);
+    await expect(page.getByRole('heading', { name: 'Project directory' })).toBeInViewport();
+    const cards = page.locator('[data-project-card]');
+    for (const card of await cards.all()) {
+      const hrefs = await card.locator('a').evaluateAll((links) => links.map((a) => a.href));
+      expect(new Set(hrefs).size).toBe(hrefs.length);
+      const action = card.locator('.project-action');
+      await expect(action).toBeVisible();
+      await expect(action).not.toHaveText(/Open Page|Project resource/);
+    }
+  });
+
+  test('metric and scenario links expose all six published and calculated comparisons without scripts', async ({ page }) => {
+    await page.goto(`${study}#experimental-highlights`);
+    const print = page.locator('.study-print img');
+    await print.scrollIntoViewIfNeeded();
+    await expect(print).toHaveJSProperty('currentSrc', new URL('/assets/media/mudplot-compact-poster.png?cut=5', page.url()).href);
+    await expect(print).toHaveJSProperty('naturalWidth', 960);
+    const data = await (await page.request.get('/assets/media/mwc26-kit/measurements.json')).json();
+    await expect(page.locator('table.comparison-table')).toHaveCount(6);
+    const jump = page.getByRole('navigation', { name: 'Jump to a measurement' });
+    await jump.getByRole('link', { name: 'Regional interference' }).press('Enter');
+    await expect(page).toHaveURL(/#regional-interference$/);
+    await expect(page.locator('#regional-interference')).toBeInViewport();
+    await page.getByRole('region', { name: 'Regional interference' }).getByRole('link', { name: 'Back to comparisons' }).press('Enter');
+    await expect(page).toHaveURL(/#comparison-index$/);
+    await expect(jump).toBeInViewport();
+    await jump.getByRole('link', { name: 'Robustness' }).first().press('Enter');
+    await expect(page).toHaveURL(/#irregular-ue-reports-robustness$/);
+    await expect(page.locator('#irregular-ue-reports-robustness')).toBeInViewport();
+    const names = { throughput: 'Downlink throughput', robustness: 'Robustness', energy_efficiency: 'Energy efficiency' };
+    for (const row of data.rows) {
+      const table = page.getByRole('table', { name: new RegExp(`${names[row.metric]}.*${row.scenario}`) });
+      const gain = (100 * (Number(row.predictive) - Number(row.conventional)) / Number(row.conventional)).toFixed(2);
+      await expect(table.locator('caption')).toContainText(row.unit);
+      await expect(table.locator('tbody td')).toHaveText([row.conventional, row.predictive, `+${row.reported_gain_pct}%`, `+${gain}%`]);
+      await expect(table.locator('th[scope="row"]')).toHaveCount(4);
+    }
+    await expect(page.getByRole('complementary', { name: 'Unresolved discrepancy' })).toContainText('+260%');
+    for (const path of [study, '/posts/mudplot/']) {
+      await page.goto(path);
+      const resources = page.locator('.study-downloads');
+      await expect(resources).toContainText('python reproduce.py --data measurements.json --output out');
+      for (const ext of ['.zip', '.py', '.json', 'plain.pdf', 'hatched.pdf']) {
+        const link = resources.locator(`a[href$="${ext}"]`);
+        expect((await page.request.head(await link.getAttribute('href'))).ok()).toBe(true);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+    }
+  });
+});

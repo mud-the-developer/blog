@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by sustained activity in agentic systems, new research in LLM quantization, and significant financial news from Anthropic.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI sector continues to show dynamic development, with a notable focus on agentic systems and their practical applications. GitHub velocity is currently led by NousResearch/hermes-agent, a project demonstrating ongoing engagement in the agent space. Concurrently, academic attention is clustering around advancements in large language model quantization, aiming to improve deployment efficiency. In financial news, Anthropic&#x27;s reported Nasdaq listing has garnered considerable community interest.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/435f56049c26954b0ec6fec64e4c26e35274c27e8b1b222ca47ce3328668ba6a.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-20T07:30:01.201809+09:00">Nov 20, 2026 · 7:30 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

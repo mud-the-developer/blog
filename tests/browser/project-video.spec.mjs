@@ -1,15 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-const projects = [
-  'ai-news-digest-system', 'cfp-radar-system', 'hwp-editor-public', 'licheerv-nano-fido2',
-  'mudplot', 'mwc25-drl-beamforming', 'mwc26-ai-ran-beamforming', 'niri-desktop-suite', 'rusty-note',
-];
+const cuts = {
+  'ai-news-digest-system': 3, 'cfp-radar-system': 4, 'hwp-editor-public': 4,
+  'licheerv-nano-fido2': 3, mudplot: 5, 'mwc25-drl-beamforming': 4,
+  'mwc26-ai-ran-beamforming': 4, 'niri-desktop-suite': 3, 'rusty-note': 4,
+};
 
 function trackDemoRequests(page, slug) {
   const files = new Set();
   page.on('request', (request) => {
-    const path = new URL(request.url()).pathname;
-    if (path.startsWith(`/assets/media/${slug}`)) files.add(path);
+    const { pathname, search } = new URL(request.url());
+    if (pathname.startsWith(`/assets/media/${slug}`)) files.add(pathname + search);
   });
   return files;
 }
@@ -17,9 +18,12 @@ function trackDemoRequests(page, slug) {
 async function expectVariant(page, slug, theme, { compact = false, startupRequests } = {}) {
   const video = page.locator('video');
   const base = `/assets/media/${slug}${compact ? '-compact' : ''}${theme === 'dark' ? '-dark' : ''}`;
-  const src = `${base}.mp4`;
-  const poster = `${base}-poster.png`;
-  await expect.poll(() => video.evaluate((v) => v.poster && new URL(v.poster).pathname)).toBe(poster);
+  const cut = `?cut=${cuts[slug]}`;
+  const src = `${base}.mp4${cut}`;
+  const poster = `${base}-poster.png${cut}`;
+  await expect.poll(() => video.evaluate((v) => (
+    v.poster && new URL(v.poster).pathname + new URL(v.poster).search
+  ))).toBe(poster);
   await expect.poll(() => video.evaluate((v) => v.videoWidth / v.videoHeight)).toBeCloseTo(compact ? 1 : 16 / 9, 3);
   // A never-played video can report HAVE_ENOUGH_DATA while showing only its poster.
   await video.evaluate((v) => { if (v.paused && v.currentTime === 0) v.currentTime = 0.25; });
@@ -38,7 +42,7 @@ async function expectVariant(page, slug, theme, { compact = false, startupReques
   return video;
 }
 
-for (const slug of projects) {
+for (const slug of Object.keys(cuts)) {
   test(`${slug} initially loads only system-dark media, then switches both assets to light`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     const requests = trackDemoRequests(page, slug);
@@ -117,6 +121,58 @@ test('native playback retains a paused seek and resumes at speed after rapid tog
   await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(resumed + 0.25);
 });
 
+test('mudplot at 320px requests the matching cut 5 movie and poster', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const media = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/assets/media/mudplot')) media.push(url.pathname + url.search);
+  });
+  await page.goto('/posts/mudplot/');
+  const video = await expectVariant(page, 'mudplot', 'dark', { compact: true });
+  await expect(video).toHaveJSProperty('controls', true);
+  expect([...new Set(media)].sort()).toEqual([
+    '/assets/media/mudplot-compact-dark-poster.png?cut=5',
+    '/assets/media/mudplot-compact-dark.mp4?cut=5',
+  ]);
+});
+
+test('MWC cut 4 switches at 320px, preserving paused seek and native playback', async ({ page }) => {
+  const slug = 'mwc26-ai-ran-beamforming';
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const dark = page.waitForResponse(`/assets/media/${slug}-compact-dark.mp4?cut=4`);
+  await page.goto(`/posts/${slug}/#signal-gap-film`);
+  expect((await dark).ok()).toBe(true);
+  const video = await expectVariant(page, slug, 'dark', { compact: true });
+  await expect(video).toHaveJSProperty('controls', true);
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect(video).toHaveAttribute('poster', /-compact-dark-poster\.png\?cut=4$/);
+  await video.evaluate((player) => { player.currentTime = 2.5; });
+  await expect.poll(() => video.evaluate((player) => player.seeking)).toBe(false);
+  const light = page.waitForResponse(`/assets/media/${slug}-compact.mp4?cut=4`);
+  await page.locator('[data-theme-toggle]').click();
+  expect((await light).ok()).toBe(true);
+  await expectVariant(page, slug, 'light', { compact: true });
+  await expect(video).toHaveAttribute('poster', /-compact-poster\.png\?cut=4$/);
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect.poll(() => video.evaluate((player) => player.currentTime)).toBeCloseTo(2.5, 1);
+  await video.press('Space');
+  await expect.poll(() => video.evaluate((player) => player.currentTime)).toBeGreaterThan(2.65);
+});
+
+test('MWC cut 4 uses the wide poster and decoded frame at 1280px', async ({ page }) => {
+  const slug = 'mwc26-ai-ran-beamforming';
+  await page.emulateMedia({ colorScheme: 'light' });
+  const movie = page.waitForResponse(`/assets/media/${slug}.mp4?cut=4`);
+  await page.goto(`/posts/${slug}/#signal-gap-film`);
+  expect((await movie).ok()).toBe(true);
+  const video = await expectVariant(page, slug, 'light');
+  await expect(video).toHaveAttribute('poster', /mwc26-ai-ran-beamforming-poster\.png\?cut=4$/);
+  await expect(video).toHaveJSProperty('controls', true);
+});
+
 test('the phone downloads only its square cut and keeps its paused frame on rotation', async ({ page }) => {
   const slug = 'cfp-radar-system';
   await page.setViewportSize({ width: 320, height: 700 });
@@ -141,6 +197,33 @@ test('the phone downloads only its square cut and keeps its paused frame on rota
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('MWC cut 4 selects the dark square native video and plays it without scripts', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/posts/mwc26-ai-ran-beamforming/#signal-gap-film');
+    const video = page.locator('video');
+    await expect.poll(() => video.evaluate((player) => player.currentSrc)).toMatch(/-compact-dark\.mp4\?cut=4$/);
+    await expect.poll(() => video.evaluate((player) => player.videoWidth / player.videoHeight)).toBe(1);
+    await expect(video).toHaveJSProperty('controls', true);
+    await video.press('Space');
+    await expect.poll(() => video.evaluate((player) => player.currentTime)).toBeGreaterThan(0.1);
+  });
+
+  for (const slug of ['cfp-radar-system', 'hwp-editor-public', 'mwc25-drl-beamforming', 'rusty-note']) {
+    test(`${slug} serves all four cut 4 native sources`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 });
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.goto(`/posts/${slug}/`);
+      const video = page.locator('video');
+      const sources = await video.locator('source').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src')));
+      expect(sources).toEqual(['-compact-dark', '-compact', '-dark', '']
+        .map((suffix) => `/assets/media/${slug}${suffix}.mp4?cut=4`));
+      await expect.poll(() => video.evaluate((v) => v.currentSrc)).toMatch(/-compact-dark\.mp4\?cut=4$/);
+      await video.press('Space');
+      await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0.1);
+    });
+  }
+
   for (const { name, width, theme, suffix } of [
     { name: 'wide light', width: 1080, theme: 'light', suffix: '' },
     { name: 'narrow dark', width: 320, theme: 'dark', suffix: '-compact-dark' },
@@ -150,6 +233,7 @@ test.describe('without JavaScript', () => {
       await page.emulateMedia({ colorScheme: theme });
       await page.goto('/posts/mudplot/');
       const video = page.locator('video');
+      await expect.poll(() => video.evaluate((v) => v.currentSrc && new URL(v.currentSrc).search)).toBe('?cut=5');
       await expect.poll(() => video.evaluate((v) => v.currentSrc && new URL(v.currentSrc).pathname)).toBe(`/assets/media/mudplot${suffix}.mp4`);
       await expect(video).toHaveJSProperty('controls', true);
       await video.focus();

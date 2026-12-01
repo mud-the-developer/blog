@@ -14,7 +14,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
       <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>
       <div class="news-digest-actions" role="group" aria-label="Archive actions">
         <a class="post-cta-link" href="/posts/2026-12-01-ai-news-digest/">Latest issue</a>
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>
       </div>
     </div>
     <div class="news-digest-meta-grid">

@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights strong momentum in agentic model development, new frontier models on domestic chips, and notable social discussion on AI agent performance in audit tasks.</p>
       <p class="news-digest-section-description" data-pretext-target>The AI development sphere today is marked by significant activity in agentic models, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Concurrently, new research introduces frontier agentic models like TeleChat to Xing4, developed on domestic chips and frameworks. Social discourse also points to the practical application of AI, as agents reportedly posed more effective questions than human auditors in recent experiments.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/cc7309eb79452c1f4ec4282abf9163935809ffaa0d14aafc81e4a535375746df.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-19T07:20:39.659125+09:00">Nov 19, 2026 · 7:20 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

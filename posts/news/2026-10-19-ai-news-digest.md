@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI developments highlight advancements in token compression for large language models, novel approaches to reinforcement learning policy transfer, and ongoing community discourse on the role of software engineers in the AI era.</p>
       <p class="news-digest-section-description" data-pretext-target>The artificial intelligence landscape on October 19, 2026, shows a concentrated focus on optimizing operational efficiency and refining learning paradigms. Significant activity is observed in token compression techniques, particularly for large language models, with projects like headroomlabs-ai/headroom demonstrating substantial gains in reducing token usage. Concurrently, academic research is pushing the boundaries of reinforcement learning, as evidenced by new methods for transferring policy shifts. The broader AI community is also engaging in discussions regarding the persistent and adapting role of software engineers in this rapidly evolving field.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/c73b4725d91b7d504505b838bc2f4c5de8bf4fe8d4e8327e828232ed8f0911cb.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-19T02:36:16.168258+09:00">Oct 19, 2026 · 2:36 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

@@ -7,7 +7,7 @@ export const CFP_DURATION = 210;
 // The official ICC snapshots in tests/fixtures/cfp move the same deadline
 // from Friday the 16th to Friday the 30th. October 1, 2026 was a Thursday.
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const gridX = 88, gridY = 193, cellW = 158, cellH = 78;
+const gridX = 88, gridY = 182, cellW = 158, cellH = 62;
 const dates = Array.from({ length: 31 }, (_, i) => ({
   day: i + 1, x: gridX + ((i + 3) % 7) * cellW, y: gridY + Math.floor((i + 3) / 7) * cellH,
 }));
@@ -45,7 +45,7 @@ export const CfpPipelineDemo: React.FC = () => {
 
   return (
     <DemoStage>
-      <rect x="56" y="37" width="1168" height="645" rx="22" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
+      <rect x="56" y="37" width="1168" height="566" rx="22" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
       <text x="88" y="116" fontSize="54" fontWeight="700">October <tspan fill={PALETTE.muted} fontWeight="450">2026</tspan></text>
       <text x="1190" y="107" textAnchor="end" fontFamily={FONT_MONO} fontSize="26" fill={PALETTE.teal}>radar.ics</text>
       {weekdays.map((d, i) => (
@@ -64,14 +64,14 @@ export const CfpPipelineDemo: React.FC = () => {
         <text x="74.5" y="28" textAnchor="middle" fontSize="26" fontWeight="700" fill={PALETTE.onAccent}>ICC 2027</text>
       </g>
 
-      <path d="M56 600h1168" stroke={PALETTE.border} strokeWidth="2" />
-      <text x="88" y="652" fontSize="27" fill={PALETTE.muted}>Official CFP · Paper submission</text>
-      <text x="769" y="652" fontFamily={FONT_MONO} fontSize="32" fill={notice === 0 ? PALETTE.ink : PALETTE.muted}>16 Oct</text>
-      <path d={`M765 641h${130 * notice}`} stroke={PALETTE.ink} strokeWidth="3" />
+      <path d="M56 521h1168" stroke={PALETTE.border} strokeWidth="2" />
+      <text x="88" y="573" fontSize="31" fill={PALETTE.muted}>Paper deadline</text>
+      <text x="631" y="573" fontFamily={FONT_MONO} fontSize="32" fill={notice === 0 ? PALETTE.ink : PALETTE.muted}>16 Oct</text>
+      <path d={`M627 562h${130 * notice}`} stroke={PALETTE.ink} strokeWidth="3" />
       <g opacity={notice} transform={`translate(${(1 - notice) * 14} 0)`}>
-        <path d="M921 641h32m-10-9 10 9-10 9" fill="none" stroke={PALETTE.muted} strokeWidth="3" />
-        <text x="982" y="652" fontSize="36" fontWeight="720" fill={PALETTE.teal}>30 Oct</text>
-        <text x="1109" y="651" fontSize="23" fill={PALETTE.muted}>Firm</text>
+        <path d="M783 562h32m-10-9 10 9-10 9" fill="none" stroke={PALETTE.muted} strokeWidth="3" />
+        <text x="844" y="573" fontSize="36" fontWeight="720" fill={PALETTE.teal}>30 Oct</text>
+        <text x="996" y="573" fontSize="31" fill={PALETTE.muted}>Firm deadline</text>
       </g>
     </DemoStage>
   );

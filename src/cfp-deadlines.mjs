@@ -27,6 +27,10 @@ export function deadlineDays(deadline, currentDate = currentDateInKst()) {
 
 export function deadlineUrgency(deadline, currentDate = currentDateInKst()) {
   const days = deadlineDays(deadline, currentDate);
+  return urgencyForDays(days);
+}
+
+function urgencyForDays(days) {
   if (days === null) return null;
   if (days < 0) return 'closed';
   if (days <= 7) return 'urgent';
@@ -36,6 +40,10 @@ export function deadlineUrgency(deadline, currentDate = currentDateInKst()) {
 
 export function deadlineStatus(deadline, currentDate = currentDateInKst()) {
   const days = deadlineDays(deadline, currentDate);
+  return statusForDays(days);
+}
+
+function statusForDays(days) {
   if (days === null) return null;
   if (days < 0) return 'closed';
   if (days === 0) return 'due today';
@@ -54,19 +62,27 @@ export function refreshCfpDeadlineCells(root = document, now = new Date()) {
   const currentDate = currentDateInKst(now);
   let refreshed = 0;
   for (const cell of root.querySelectorAll('[data-cfp-deadline]')) {
-    const days = deadlineDays(cell.dataset.cfpDeadline, currentDate);
-    const status = deadlineStatus(cell.dataset.cfpDeadline, currentDate);
+    const cutoff = Date.parse(cell.dataset.cfpCutoff);
+    const timed = Number.isFinite(cutoff);
+    const expired = timed && now.getTime() >= cutoff;
+    const date = timed ? currentDateInKst(new Date(cutoff)) : cell.dataset.cfpDeadline;
+    const days = deadlineDays(date, currentDate);
+    const status = expired ? 'closed' : statusForDays(days);
     if (!status) continue;
     const recent = verificationIsRecent(cell.dataset.cfpLastVerified, now);
     const verified = cell.dataset.cfpVerified === 'true' && recent;
     const warning = cell.dataset.cfpLastVerified ? 'stale — recheck required' : 'unverified — check official page';
     const urgency = verified
-      ? deadlineUrgency(cell.dataset.cfpDeadline, currentDate)
+      ? expired ? 'closed' : urgencyForDays(days)
       : cell.dataset.cfpLastVerified
         ? 'stale'
         : 'unverified';
-    cell.textContent = `${cell.dataset.cfpDeadline} (${verified ? status : warning})`;
-    if (verified && cell.dataset.cfpCached === 'true') cell.textContent += ' · cached; verify official page';
+    const suffix = `(${verified ? status : warning})${
+      verified && cell.dataset.cfpCached === 'true' ? ' · cached; verify official page' : ''
+    }`;
+    const statusLabel = timed ? cell.querySelector('[data-cfp-cutoff-status]') : null;
+    if (statusLabel) statusLabel.textContent = suffix;
+    else cell.textContent = `${cell.dataset.cfpDeadline} ${suffix}`;
     cell.dataset.cfpCurrentOpen = String(verified && status !== 'closed');
     cell.dataset.cfpExpired = String(status === 'closed');
     cell.dataset.cfpDays = String(days);

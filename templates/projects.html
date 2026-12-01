@@ -23,6 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
+  <link rel="stylesheet" href="/assets/projects.css?v={{ asset_v }}" />
 </head>
 <body data-layout="v3-projects" data-palette="pair-07">
   <header class="site-header v3-glass-bar">
@@ -51,29 +52,58 @@
     </div>
   </header>
 
-  <main class="v3-shell">
+  <main class="v3-shell project-directory">
     <section class="v3-page-head">
-      <p class="v3-kicker">Demonstrations · Blog Automation · Open Builds</p>
       <h1 class="v3-display-title" data-pretext-balance>Projects</h1>
-      <p class="v3-page-lead">Experimental AI-RAN testbeds, automated blog pipelines, and systems built alongside Ph.D. work. Managed as Markdown entries under <code>posts/projects/</code>.</p>
+      <p class="v3-page-lead">Wireless research, open-source tools and the automations behind this site.</p>
+      <a class="directory-jump" href="#project-directory">Browse {{ projects.len() }} projects <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="v3-projects-grid" aria-label="Project list">
+    {% match feature %}
+    {% when Some with (row) %}
+    <section class="proof-feature" aria-labelledby="proof-title">
+      <div class="proof-copy">
+        <p class="project-label">Featured artifact <span>/</span> MWC’26 × mudplot</p>
+        <h2 id="proof-title">Beamforming in print</h2>
+        <p>With irregular UE reports, conventional beamforming delivered <strong>{{ row.conventional }} {{ row.unit }}</strong>; predictive beamforming delivered <strong>{{ row.predictive }} {{ row.unit }}</strong>. The prints show those same measurements with different fills.</p>
+        <div class="proof-links">
+          <a class="proof-primary" href="/posts/mwc26-ai-ran-beamforming/#experimental-highlights">Compare the results <span aria-hidden="true">→</span></a>
+          <a href="/assets/media/mwc26-kit/kit.zip" download>Download figure kit <small>ZIP</small></a>
+        </div>
+      </div>
+      <figure class="proof-print">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/assets/media/mudplot-compact-poster.png?cut=5" width="960" height="960" />
+          <img src="/assets/media/mudplot-poster.png?cut=5" alt="Downlink throughput in plain grayscale on the left and with striped conventional and dotted predictive bars on the right." width="1920" height="1080" fetchpriority="high" />
+        </picture>
+        <figcaption><span>Print comparison</span><a href="/posts/mudplot/#inspect-the-print">Inspect the print <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </section>
+    {% when None %}
+    {% endmatch %}
+
+    <section id="project-directory" class="directory-index" aria-labelledby="directory-title">
+      <div class="directory-heading">
+        <h2 id="directory-title">Project directory</h2>
+        <p data-result-count role="status">{{ projects.len() }} projects</p>
+      </div>
+      <form class="directory-controls" role="search" aria-label="Project directory" data-directory-controls hidden>
+        <label class="directory-search">Search projects
+          <input type="search" name="q" placeholder="Name, technology or topic" autocomplete="off" />
+        </label>
+        <fieldset data-categories><legend>Category</legend></fieldset>
+        <div class="directory-view-actions" data-view-actions hidden>
+          <button type="button" data-directory-reset>Reset filters</button>
+          <a data-view-link href="/projects/">Link to this view</a>
+        </div>
+      </form>
+      <div class="v3-projects-grid" aria-label="Project list">
       {% for project in projects %}
-      <article class="v3-bento-card v3-work-card v3-project-card v3-kind-{{ project.category }}" data-work-item>
+      <article class="v3-bento-card v3-work-card v3-project-card" data-project-card data-category="{{ project.directory_category() }}" data-keywords="{{ project.tags_label }} {{ project.themes_csv }} {{ project.category }}">
         <div class="v3-bento-top">
           <div class="v3-bento-meta-row">
             <span class="v3-bento-kind">
-              {% if project.category == "system" %}
-              <span class="ui-icon v3-tag-icon" data-icon="workflow" aria-hidden="true"></span>
-              <span>automation</span>
-              {% else if project.category == "demo" %}
-              <span class="ui-icon v3-tag-icon" data-icon="radio-tower" aria-hidden="true"></span>
-              <span>demo</span>
-              {% else %}
-              <span class="ui-icon v3-tag-icon" data-icon="layers" aria-hidden="true"></span>
-              <span>{{ project.category }}</span>
-              {% endif %}
+              {{ project.directory_category() }}
             </span>
             {% if !project.status.is_empty() %}
             <span class="v3-status-chip">{{ project.status }}</span>
@@ -81,7 +111,7 @@
           </div>
           <span class="v3-venue-tag">{% if !project.period.is_empty() %}{{ project.period }}{% else %}{{ project.date }}{% endif %}</span>
         </div>
-        <h2 class="v3-work-title" data-pretext-balance><a href="{{ project.url }}">{{ project.title }}</a></h2>
+        <h3 class="v3-work-title"><a href="{{ project.url }}">{{ project.title }}</a></h3>
         {% if !project.role.is_empty() %}
         <p class="v3-work-role">{{ project.role }}</p>
         {% endif %}
@@ -94,19 +124,24 @@
         </div>
         {% endif %}
         <div class="v3-work-actions">
-          <a class="v3-mini-action" href="{{ project.url }}">Read Case Study →</a>
-          {% if !project.demo_url.is_empty() %}
-          <a class="v3-mini-action" href="{{ project.demo_url }}"><span class="ui-icon" data-icon="external-link" aria-hidden="true"></span><span>Open Page</span></a>
+          {% if !project.demo_url.is_empty() && project.demo_url != project.url %}
+          <a class="v3-mini-action project-action" href="{{ project.demo_url }}">{% if project.demo_label.is_empty() %}Project resource<span class="sr-only"> for {{ project.title }}</span>{% else %}{{ project.demo_label }}{% endif %} <span aria-hidden="true">↗</span></a>
           {% endif %}
-          {% if !project.paper_url.is_empty() %}
+          {% if !project.paper_url.is_empty() && project.paper_url != project.demo_url && project.paper_url != project.url %}
           <a class="v3-mini-action" href="{{ project.paper_url }}" target="_blank" rel="noopener noreferrer"><span class="ui-icon" data-icon="book-open" aria-hidden="true"></span><span>Paper</span></a>
           {% endif %}
-          {% if !project.repo.is_empty() %}
+          {% if !project.repo.is_empty() && project.repo != project.demo_url && project.repo != project.paper_url && project.repo != project.url %}
           <a class="v3-mini-action" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer"><span class="ui-icon" data-icon="github" aria-hidden="true"></span><span>GitHub</span></a>
           {% endif %}
         </div>
       </article>
       {% endfor %}
+      </div>
+      <div data-directory-empty class="directory-empty" hidden>
+        <h3>No matching projects</h3>
+        <p>Try another search term or browse the whole directory.</p>
+        <button type="button" data-directory-reset>Clear search and filters</button>
+      </div>
     </section>
   </main>
 
@@ -135,7 +170,7 @@
     </div>
   </div>
 
-  <script id="archive-data" type="application/json">{{ archive_json|safe }}</script>
+  <script type="module" src="/assets/projects.mjs?v={{ asset_v }}"></script>
   <script id="command-index-data" type="application/json">{{ command_index_json|safe }}</script>
   <script type="module" src="/assets/site-chrome.mjs?v={{ asset_v }}"></script>
   <script type="module" src="/assets/pretext-stage.mjs?v={{ asset_v }}"></script>

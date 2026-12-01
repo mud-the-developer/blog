@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</p>
       <p class="news-digest-section-description" data-pretext-target>GitHub activity today is notably driven by NousResearch/hermes-agent, an agent project demonstrating consistent development velocity. In research, significant attention is converging on PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models, indicating a growing focus on advanced video generation techniques. Concurrently, community discussions are gravitating towards visual explanations of reinforcement learning, reflecting a broader interest in making complex AI concepts accessible. This brief compiles 10 key repository signals, 10 paper picks, and 10 community items from today&#x27;s analysis.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/eecb6f2e6f2272fce469129dde73ca02d498e2c6766998de87e57b8c6918fb25.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-16T05:01:13.745655+09:00">Nov 16, 2026 · 5:01 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

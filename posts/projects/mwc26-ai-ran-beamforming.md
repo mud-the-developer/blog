@@ -5,6 +5,8 @@ date: 2026-03-02
 period: Nov. 2025 – Mar. 2026
 role: MWC'26 Barcelona Demo · Yonsei–VIAVI–SUTD
 category: demo
+demo_url: /posts/mwc26-ai-ran-beamforming/#experimental-highlights
+demo_label: Compare the measurements
 status: exhibited
 logo: /assets/cv/mwc26_logo.jpg
 featured: true
@@ -19,16 +21,16 @@ publish: true
 
 Developed as part of the joint **Yonsei University (RAMO Lab) – VIAVI Solutions – SUTD** AI-RAN demonstration exhibited at **MWC'26 Barcelona** inside the AI-RAN Alliance booth. Building on our MWC'25 DRL beamforming demo, this system uses an **LLM-based AI-RIC** with **in-context learning** and **one-step-ahead predictive beamforming** to sustain throughput and energy efficiency under real-world network anomalies without retraining.
 
-<figure class="v3-demo-figure">
-  <noscript data-project-demo="mwc26-ai-ran-beamforming">
+<figure class="v3-demo-figure" id="signal-gap-film">
+  <noscript data-project-demo="mwc26-ai-ran-beamforming" data-cut="4">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-compact-dark.mp4?cut=3">
-      <source media="(max-width: 600px)" src="/assets/media/mwc26-ai-ran-beamforming-compact.mp4?cut=3">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-dark.mp4?cut=3">
-      <source src="/assets/media/mwc26-ai-ran-beamforming.mp4?cut=3">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-compact-dark.mp4?cut=4">
+      <source media="(max-width: 600px)" src="/assets/media/mwc26-ai-ran-beamforming-compact.mp4?cut=4">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-dark.mp4?cut=4">
+      <source src="/assets/media/mwc26-ai-ran-beamforming.mp4?cut=4">
     </video>
   </noscript>
-  <figcaption>When position reports stop, the beam steers toward the predicted position. The path is schematic; the throughput figures are VIAVI measurements.</figcaption>
+  <figcaption>During a gap in position reports, both cell sites steer toward a one-step forecast, not an observed fix. The path and timing are schematic; the strip compares <a href="#experimental-highlights">measured VIAVI downlink throughput</a> for irregular UE reports. For another way to examine a result, <a href="/posts/mudplot/#inspect-the-print">inspect the mudplot print</a>.</figcaption>
 </figure>
 
 ## Technical Scope
@@ -39,10 +41,19 @@ Developed as part of the joint **Yonsei University (RAMO Lab) – VIAVI Solution
 
 ## Experimental Highlights
 
-| Anomaly Scenario | Downlink Throughput Gain | Robustness Gain (Norm. TP) | Energy Efficiency Gain (TP/J) |
-| --- | --- | --- | --- |
-| **Irregular UE Report Timing** | **+133.99%** (`7.03 → 16.45 Mbps`) | **+310.34%** (`0.25 → 0.90`) | **+95.7%** (`75.38 → 147.53`) |
-| **Regional Anomaly (External Interferers)** | **+25.87%** (`8.04 → 10.12 Mbps`) | **+23.40%** (`0.530 → 0.654`) | **+3.15%** (`85.39 → 88.08`) |
+<!-- mwc26-results -->
+
+### Rebuild the print proofs
+
+<figure class="study-print">
+  <picture>
+    <source media="(max-width: 600px)" srcset="/assets/media/mudplot-compact-poster.png?cut=5" width="960" height="960">
+    <img src="/assets/media/mudplot-poster.png?cut=5" width="1920" height="1080" loading="lazy" alt="Two treatments of the same downlink chart: plain grayscale on the left, stripes for conventional and dots for predictive on the right.">
+  </picture>
+  <figcaption><a href="/posts/mudplot/#inspect-the-print">Inspect the mudplot print</a> to compare the two ink treatments of the same downlink aggregates.</figcaption>
+</figure>
+
+<!-- mwc26-downloads -->
 
 ## Collaboration
 

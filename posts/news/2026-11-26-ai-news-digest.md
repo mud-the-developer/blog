@@ -13,7 +13,7 @@ content-classes: [news-digest-note]
       <h1 data-pretext-target>Daily AI Beta Brief: November 26, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape saw significant activity across LLM inference engines, multimodal reasoning research, and broader community discussions, with 30 key items identified.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/b7aaed1eee9ea83374ad6474709d48012592fd61d19cb639824cdeabbfae7259.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-26T08:20:35.772960+09:00">Nov 26, 2026 · 8:20 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>

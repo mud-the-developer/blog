@@ -14,7 +14,7 @@ content-classes: [news-digest-note]
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong developer interest in agentic systems, alongside new research into steerable preference optimization for language models and notable community discussions.</p>
       <p class="news-digest-section-description" data-pretext-target>Developer activity on GitHub continues to show significant momentum around AI agent frameworks, with NousResearch&#x27;s hermes-agent leading the daily velocity. In academic research, new papers are exploring advanced techniques for steerable multi-objective preference optimization in language models. Meanwhile, community discussions are noting shifts in hardware pricing, exemplified by the Raspberry Pi 5.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
-        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Source data</a>
+        <a class="post-cta-link" href="/news/data/snapshots/1e0f364373c1a2ac7b8d29a7f38eb37d389da28c85c79092f7395e2ac9d3c538.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-10T08:37:12.426914+09:00">Nov 10, 2026 · 8:37 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
         <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
       </div>
