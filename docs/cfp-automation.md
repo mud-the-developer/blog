@@ -5,13 +5,15 @@
 - `/cfp/` and `/posts/cfp-radar/` show the same latest dashboard.
 - `posts/cfp/cfp-radar.md` is replaced on every successful daily update. There are no dated CFP posts or weekly archive links. Git history retains previous revisions.
 - `/cfp/data/latest.json` holds collection time, venue edition, detected date, verification state, fetch status, original verification time, and the evidence URL. When available, `deadlineCutoff` is the verified RFC 3339 instant with the official local offset; `configuredDeadline` stays the official calendar date.
-- `/cfp/radar.ics` and `/cfp/data/radar.ics` are identical feeds of confirmed open deadlines. Calendar identity uses venue, edition, and call type (plus journal topic), not a changeable source URL or deadline.
+- `/cfp/radar.ics` and `/cfp/data/radar.ics` are identical public mirrors of `data/cfp/radar.ics`. They list confirmed open deadlines. Calendar identity uses venue, edition, and call type (plus journal topic), not a changeable source URL or deadline.
 
 ```bash
 npm run cfp:daily       # collect, validate, build
 npm run cfp:validate    # read-only checks
 cargo run -- cfp render # re-render the existing snapshot; no network/AI calls
 ```
+
+For a reviewed correction, update the canonical `data/cfp/latest.json` first, preserving the original collection timestamp and unchanged records' evidence and verification times. Then run `cfp render` to regenerate the Markdown, public JSON, and all three calendar copies offline. An offline correction does not refresh the snapshot.
 
 ## Daily automation and health
 
@@ -31,7 +33,17 @@ A successful collection replaces the daily artifacts and triggers the existing C
 
 The HTML parser reads submission dates in their own table row, paragraph, list item, definition entry, or conference date block before falling back to text evidence. Paragraphs inside a record do not discard the enclosing label/date pair; containers of multiple nested records are skipped instead. Organizer milestones such as “workshop proposal submission” and “call for papers due” are not author submission deadlines, including when their dates are extended. Adjacent abstract, camera-ready, acceptance, or event dates must not be substituted. Deleted/struck-out dates and scripts are ignored. Journal topic/link/date triples stay together; explicitly extended/final dates take precedence over an earlier date in the same cell. Ambiguous multiple-date cells are not guessed.
 
-Exact times are opt-in to a source-specific rule, not inferred from venue location or a default timezone. The [CoNEXT 2027 call](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) explicitly scopes **23:59 Anywhere on Earth (UTC−12)** to its schedule. The extractor accepts that clock only for the two verified paper submission rows and falls back to date-only for changed, missing, or ambiguous evidence. A newly detected date never borrows its predecessor's cutoff.
+The paper cutoff is timed only when its submission record identifies both a clock and Anywhere on Earth (AoE, UTC−12). Times belonging to nearby abstract, notification, camera-ready, or other records do not apply; date-only evidence stays all-day. [CoNEXT 2027](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) is the exception: its published schedule-wide clock applies to the two verified paper-submission rows, but not to changed or ambiguous dates.
+
+The reviewed snapshot records these official paper cutoffs:
+
+| Call | Official date and time | UTC | KST |
+| --- | --- | --- | --- |
+| [MobiSys 2027](https://www.sigmobile.org/mobisys/2027/) | 2026-12-04 23:59 AoE | 2026-12-05 11:59 | 2026-12-05 20:59 |
+| [ISIT 2027](https://2027.ieee-isit.org/call-papers) | 2027-01-10 23:59 AoE | 2027-01-11 11:59 | 2027-01-11 20:59 |
+| [ICML 2027](https://icml.cc/Conferences/2027/CallForPapers) | 2027-01-22 11:59 PM AoE | 2027-01-23 11:59 | 2027-01-23 20:59 |
+
+[SEC 2027](https://acm-ieee-sec.org/2027/call_for_papers.php) lists paper submission as TBD and December 7–10, 2027 as tentative conference dates. It stays on the watchlist, not in the deadline radar or calendars.
 
 The collector follows at most two official venue links (catalog → venue → CFP) before accepting an event-catalog date. Main papers and workshops remain separate. Candidate next editions must identify the edition and a plausible submission date. ICC uses its live symposium CFP; its ComSoc catalog template is only for discovering future editions.
 

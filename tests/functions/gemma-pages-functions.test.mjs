@@ -518,11 +518,8 @@ test('news search Gemma-expand falls back to unquoted exact query when Gemma key
   assert.ok(!requests.some((url) => url.includes('generativelanguage.googleapis.com')));
 });
 
-test('news search does not use digest fallback items that only match generic query words', async () => {
+test('snapshot search does not match on generic query words alone', async () => {
   globalThis.fetch = async (url) => {
-    if (String(url).includes('api.github.com/search/repositories')) {
-      return Response.json({ items: [] });
-    }
     throw new Error(`Unexpected request ${url}`);
   };
   const env = {
@@ -535,14 +532,14 @@ test('news search does not use digest fallback items that only match generic que
             all: [
               {
                 title: 'generic agent harness',
-                url: 'https://github.com/example/agent',
-                source: 'github.com',
+                url: 'https://news.hada.io/topic?id=101',
+                source: 'geeknews',
                 summary: 'Features agent workflows and model switching.',
               },
               {
                 title: 'chat tool release',
-                url: 'https://github.com/example/chat',
-                source: 'github.com',
+                url: 'https://news.hada.io/topic?id=102',
+                source: 'geeknews',
                 summary: 'More features for AI model routing.',
               },
             ],
@@ -558,7 +555,7 @@ test('news search does not use digest fallback items that only match generic que
     request: new Request('https://blog.example.test/api/news-search', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ query: 'about model-intrinsic feature', queryMode: 'exact', limit: 3, sources: ['github-repositories'] }),
+      body: JSON.stringify({ query: 'about model-intrinsic feature', queryMode: 'exact', limit: 3, sources: ['geeknews'] }),
     }),
     env,
   });
@@ -566,6 +563,171 @@ test('news search does not use digest fallback items that only match generic que
 
   assert.equal(response.status, 200);
   assert.deepEqual(body.candidates, []);
+  assert.deepEqual(body.sourceStatus, [
+    { id: 'geeknews', provenance: 'snapshot', status: 'no-matches', count: 0, indexedCount: 2, capturedAt: null },
+  ]);
+});
+
+function searchRequest(query, sources, options = {}) {
+  return new Request('https://blog.example.test/api/news-search', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'cf-connecting-ip': `test-search-${++requestId}` },
+    body: JSON.stringify({ query, sources, ...options }),
+  });
+}
+
+test('exact snapshot search reports inventory and capture time from the published asset without live or model IO', async () => {
+  const outbound = [];
+  let assetReads = 0;
+  globalThis.fetch = async (url) => {
+    outbound.push(String(url));
+    throw new Error('No external request expected');
+  };
+  const mock = mockEnv();
+  const env = {
+    ...mock,
+    ASSETS: {
+      fetch(request) {
+        assetReads += 1;
+        return mock.ASSETS.fetch(request);
+      },
+    },
+  };
+  const response = await newsSearchPost({
+    request: searchRequest('GeekNews open RAN', ['x', 'linkedin', 'geeknews', 'endigest']),
+    env,
+  });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(assetReads, 1);
+  assert.deepEqual(outbound, []);
+  assert.equal(body.queryPlan.usedGemma, false);
+  assert.deepEqual(
+    body.sourceStatus.map(({ id, provenance, status, indexedCount, capturedAt }) => [id, provenance, status, indexedCount, capturedAt]),
+    [
+      ['endigest', 'snapshot', 'not-indexed', 0, newsFeed.generatedAt],
+      ['geeknews', 'snapshot', 'ok', 1, newsFeed.generatedAt],
+      ['linkedin', 'snapshot', 'not-indexed', 0, newsFeed.generatedAt],
+      ['x', 'snapshot', 'not-indexed', 0, newsFeed.generatedAt],
+    ],
+  );
+  assert.deepEqual(body.candidates.map(({ source, origin }) => [source, origin]), [['geeknews', 'digest-snapshot']]);
+});
+
+test('a failed or malformed snapshot is not treated as empty coverage or cached', async () => {
+  for (const unavailable of [new Response('offline', { status: 503 }), Response.json({ generatedAt: newsFeed.generatedAt })]) {
+    const response = await newsSearchPost({
+      request: searchRequest('snapshot-availability-probe', ['x']),
+      env: { ASSETS: { fetch: () => unavailable } },
+    });
+    const body = await response.json();
+    assert.equal(body.cacheStatus, 'miss');
+    assert.deepEqual(body.candidates, []);
+    assert.deepEqual(body.sourceStatus, [
+      { id: 'x', provenance: 'snapshot', status: 'error', reason: 'Snapshot could not be loaded' },
+    ]);
+  }
+});
+
+test('empty or wholly unrecognized explicit source selections stop before AI expansion or provider reads', async () => {
+  const outbound = [];
+  globalThis.fetch = async (url) => {
+    outbound.push(String(url));
+    throw new Error('No external request expected');
+  };
+  const env = {
+    ...mockEnv(),
+    ASSETS: { fetch: () => outbound.push('Snapshot requested') },
+  };
+  for (const sources of [[], ['unknown-source']]) {
+    const response = await newsSearchPost({
+      request: searchRequest('empty selection', sources, { queryMode: 'gemma-expand' }),
+      env,
+    });
+    assert.equal(response.status, 400);
+    assert.match((await response.json()).error, /Select at least one news source/);
+  }
+  assert.deepEqual(outbound, []);
+});
+
+test('HF fallback and Scholar links report their actual provenance without creating fake candidates', async () => {
+  let hfFetches = 0;
+  globalThis.fetch = async (url) => {
+    const provider = new URL(url).hostname;
+    if (provider === 'huggingface.co') {
+      hfFetches += 1;
+      return new Response('offline', { status: 503 });
+    }
+    assert.equal(provider, 'scholar.google.com');
+    return new Response('<html><body>No parseable cards</body></html>');
+  };
+  const query = 'Gemma paper implementation';
+  const sources = ['google-scholar', 'huggingface-papers'];
+  const body = await (await newsSearchPost({ request: searchRequest(query, sources), env: mockEnv() })).json();
+  const [scholar, hf] = body.sourceStatus;
+  assert.deepEqual(scholar, {
+    id: 'google-scholar',
+    provenance: 'link-only',
+    status: 'link-only',
+    url: 'https://scholar.google.com/scholar?hl=en&q=Gemma%20paper%20implementation',
+    liveStatus: 'no-matches',
+  });
+  assert.deepEqual(hf, {
+    id: 'huggingface-papers',
+    provenance: 'snapshot',
+    status: 'ok',
+    count: 1,
+    indexedCount: 1,
+    capturedAt: newsFeed.generatedAt,
+    liveStatus: 'error',
+    liveReason: 'HF Papers 503',
+  });
+  assert.deepEqual(body.candidates.map(({ source, origin }) => [source, origin]), [['huggingface.co', 'digest-snapshot']]);
+
+  const second = await (await newsSearchPost({ request: searchRequest(query, sources), env: mockEnv() })).json();
+  assert.equal(hfFetches, 1);
+  assert.equal(second.sourceStatus.find(({ id }) => id === 'huggingface-papers').liveStatus, 'cooldown');
+});
+
+test('a live-only search does not silently substitute snapshot candidates', async () => {
+  const requested = [];
+  globalThis.fetch = async (url) => {
+    requested.push(new URL(url).hostname);
+    return Response.json({ items: [] });
+  };
+  const env = {
+    ...mockEnv(),
+    ASSETS: {
+      fetch() {
+        requested.push('snapshot');
+        return Response.json({ all: [{ source: 'github.com', title: 'Repository freshness probe', url: 'https://github.com/test/probe' }] });
+      },
+    },
+  };
+  const body = await (
+    await newsSearchPost({ request: searchRequest('repository freshness probe', ['github-repositories']), env })
+  ).json();
+  assert.deepEqual(requested, ['api.github.com']);
+  assert.deepEqual(body.candidates, []);
+  assert.deepEqual(body.sourceStatus, [{ id: 'github-repositories', provenance: 'live', status: 'no-matches', count: 0 }]);
+});
+
+test('a model response without a usable plan reports exact-search fallback, not model success', async () => {
+  let modelCalls = 0;
+  globalThis.fetch = async (url) => {
+    assert.equal(new URL(url).hostname, 'generativelanguage.googleapis.com');
+    modelCalls += 1;
+    return Response.json({ candidates: [{ content: { parts: [{ text: '{}' }] } }] });
+  };
+  const query = 'unusable-expansion-probe';
+  const body = await (
+    await newsSearchPost({ request: searchRequest(query, ['x'], { queryMode: 'gemma-expand' }), env: mockEnv() })
+  ).json();
+  assert.equal(modelCalls, 1);
+  assert.equal(body.searchQuery, query);
+  assert.equal(body.queryPlan.usedGemma, false);
+  assert.equal(body.queryPlan.modelName, undefined);
+  assert.match(body.queryPlan.warning, /using the exact query/);
 });
 
 test('news search caches identical exact-source responses to avoid repeated provider fanout', async () => {

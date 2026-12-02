@@ -44,12 +44,16 @@ Joint **Yonsei University (RAMO Lab) – SUTD – VIAVI Solutions** AI-for-RAN d
 
 ## Experimental Highlights (VIAVI AVE Console)
 
-| Metric | Baseline (AI Off) | AI-RIC (AI On) | Improvement |
+The [VIAVI AVE console at 04:09 in the original demo](https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249) shows both readings and a percentage for each metric. The last column is a separate calculation using only the values visible on screen.
+
+| Metric | AI off → AI on | Console report | From displayed values |
 | --- | --- | --- | --- |
-| **Average Power Usage** | `37.7 kW` | `21.3 kW` | **43.49% saved** |
-| **Downlink Throughput** | `0.00290 Gb/s` | `0.00356 Gb/s` | **+22.71%** |
-| **Average Energy Efficiency** | `0.161 Kbits/Joule` | `0.243 Kbits/Joule` | **+50.62%** |
-| **Average Cell QoS Score** | `102` | `121` | **+19.14%** |
+| Average power usage | 37.7 → 21.3 kW | 43.49% saved | 43.50% saved |
+| Downlink throughput | 0.00290 → 0.00356 Gb/s | +22.71% | +22.76% |
+| Average energy efficiency | 0.161 → 0.243 kbit/J | +50.62% | +50.93% |
+| Average cell QoS score | 102 → 121 | +19.14% | +18.63% |
+
+For QoS, `(121 − 102) / 102 × 100 = 18.63%` to two decimal places. The console displays **19.14%**; the recording does not show the underlying precision or calculation.
 
 ## Collaboration
 

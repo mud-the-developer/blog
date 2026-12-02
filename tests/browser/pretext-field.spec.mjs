@@ -194,6 +194,21 @@ test('local preview serves focused issue API and a dedicated news page', async (
   await expect(page.locator('[data-overview-figure]')).toHaveCount(0);
 });
 
+test('preview searches only the selected snapshot source and rejects an empty selection', async ({ request }) => {
+  const feed = await (await request.get('/news/data/latest.json')).json();
+  const expected = feed.all.filter(item => item.source.trim().toLowerCase() === 'x.com').length;
+  const query = { query: 'nonexistent-item-19ba97', queryMode: 'exact' };
+  const response = await request.post('/api/news-search', { data: { ...query, sources: ['x'] } });
+  expect(response.ok()).toBe(true);
+  const result = await response.json();
+  expect(result.candidates).toEqual([]);
+  expect(result.sourceStatus).toEqual([expect.objectContaining({
+    id: 'x', provenance: 'snapshot', indexedCount: expected, capturedAt: feed.generatedAt,
+    status: expected ? 'no-matches' : 'not-indexed',
+  })]);
+  expect((await request.post('/api/news-search', { data: { ...query, sources: [] } })).status()).toBe(400);
+});
+
 test('mobile news digest keeps every paper title visible without overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/news/');

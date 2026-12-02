@@ -2,11 +2,11 @@
   "generatedAt": "2026-12-01T06:01:46Z",
   "issueDate": "2026-12-01",
   "sourceCount": 67,
-  "activeCount": 44,
+  "activeCount": 43,
   "conferenceCount": 46,
   "workshopCount": 11,
   "journalCount": 83,
-  "withConfiguredDeadlineCount": 135,
+  "withConfiguredDeadlineCount": 134,
   "fetchedCount": 60,
   "tracks": {
     "AI / ML": 4,
@@ -3056,38 +3056,6 @@
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/ai-empowered-underwater-wireless-optical-communications-science-exploration-and-defense-applications"
     },
     {
-      "title": "ACM International Conference on Mobile Systems, Applications, and Services",
-      "acronym": "MobiSys",
-      "venueType": "Conference",
-      "track": "Wireless / Mobile",
-      "url": "https://www.sigmobile.org/mobisys/2027/",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "note": "Official MobiSys 2027 submission call. Automatically resolved from https://www.sigmobile.org/mobisys/2026/.",
-      "tags": [
-        "wireless",
-        "mobile",
-        "systems",
-        "edge"
-      ],
-      "configuredDeadline": "2026-12-04",
-      "daysUntilDeadline": 3,
-      "deadlineStatus": "due in 3 days",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission December 4, 2026 23:59 AoE"
-      ],
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-01T06:01:36Z",
-      "evidenceUrl": "https://www.sigmobile.org/mobisys/2027/"
-    },
-    {
       "title": "ACM International Conference on Emerging Networking Experiments and Technologies",
       "acronym": "CoNEXT",
       "venueType": "Conference",
@@ -3120,6 +3088,39 @@
       "deadlineVerified": true,
       "lastVerifiedAt": "2026-12-01T06:01:36Z",
       "evidenceUrl": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html"
+    },
+    {
+      "title": "ACM International Conference on Mobile Systems, Applications, and Services",
+      "acronym": "MobiSys",
+      "venueType": "Conference",
+      "track": "Wireless / Mobile",
+      "url": "https://www.sigmobile.org/mobisys/2027/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "N/A — conference; use CORE/field reputation instead",
+      "impactFactorYear": "N/A for conferences",
+      "note": "Official MobiSys 2027 submission call. Automatically resolved from https://www.sigmobile.org/mobisys/2026/.",
+      "tags": [
+        "wireless",
+        "mobile",
+        "systems",
+        "edge"
+      ],
+      "configuredDeadline": "2026-12-04",
+      "deadlineCutoff": "2026-12-04T23:59:00-12:00",
+      "daysUntilDeadline": 4,
+      "deadlineStatus": "due in 4 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper Submission December 4, 2026 23:59 AoE"
+      ],
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-01T06:01:36Z",
+      "evidenceUrl": "https://www.sigmobile.org/mobisys/2027/"
     },
     {
       "title": "IEEE International Symposium on Dynamic Spectrum Access Networks",
@@ -3508,8 +3509,9 @@
         "coding"
       ],
       "configuredDeadline": "2027-01-10",
-      "daysUntilDeadline": 40,
-      "deadlineStatus": "upcoming in 40 days",
+      "deadlineCutoff": "2027-01-10T23:59:00-12:00",
+      "daysUntilDeadline": 41,
+      "deadlineStatus": "upcoming in 41 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper submission deadline: January 10, 2027 (23:59 AoE) Acceptance notification : March 27, 2027 Final manuscript submission : April 17, 2027 (23:59 AoE) Early registration deadline : April 17, 2027"
@@ -3587,36 +3589,6 @@
       "evidenceUrl": "https://netsoft2027.ieee-netsoft.org/authors/call-papers"
     },
     {
-      "title": "International Conference on Machine Learning",
-      "acronym": "ICML",
-      "venueType": "Conference",
-      "track": "AI / ML",
-      "url": "https://icml.cc/Conferences/2027/CallForPapers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "note": "Official ICML 2027 submission call. Automatically resolved from https://icml.cc/Conferences/2026/CallForPapers.",
-      "tags": [
-        "ml",
-        "ai"
-      ],
-      "configuredDeadline": "2027-01-22",
-      "daysUntilDeadline": 52,
-      "deadlineStatus": "watching: 52 days out",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Full paper submission deadline: January 22, 2027 11:59 PM AOE or"
-      ],
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-01T06:01:37Z",
-      "evidenceUrl": "https://icml.cc/Conferences/2027/CallForPapers"
-    },
-    {
       "title": "IFIP Networking Conference",
       "acronym": "IFIP Networking",
       "venueType": "Conference",
@@ -3646,6 +3618,37 @@
       "deadlineVerified": true,
       "lastVerifiedAt": "2026-12-01T06:01:37Z",
       "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-papers"
+    },
+    {
+      "title": "International Conference on Machine Learning",
+      "acronym": "ICML",
+      "venueType": "Conference",
+      "track": "AI / ML",
+      "url": "https://icml.cc/Conferences/2027/CallForPapers",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "N/A — conference; use CORE/field reputation instead",
+      "impactFactorYear": "N/A for conferences",
+      "note": "Official ICML 2027 submission call. Automatically resolved from https://icml.cc/Conferences/2026/CallForPapers.",
+      "tags": [
+        "ml",
+        "ai"
+      ],
+      "configuredDeadline": "2027-01-22",
+      "deadlineCutoff": "2027-01-22T23:59:00-12:00",
+      "daysUntilDeadline": 53,
+      "deadlineStatus": "watching: 53 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Full paper submission deadline: January 22, 2027 11:59 PM AOE or"
+      ],
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-01T06:01:37Z",
+      "evidenceUrl": "https://icml.cc/Conferences/2027/CallForPapers"
     },
     {
       "title": "IEEE Internet of Things Journal — Embodied Active Sensing and Environment-Aware IoT Systems in 6G",
@@ -4486,42 +4489,6 @@
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/11/In_Orbit_IoT.pdf"
     },
     {
-      "title": "ACM/IEEE Symposium on Edge Computing",
-      "acronym": "SEC",
-      "venueType": "Conference",
-      "track": "Edge / Cloud / Systems",
-      "url": "https://acm-ieee-sec.org/2027/",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "TBD / official page",
-      "impactFactorYear": "",
-      "note": "Official SEC 2027 submission call. Automatically resolved from https://acm-ieee-sec.org/2026/.",
-      "tags": [
-        "edge",
-        "cloud",
-        "systems",
-        "ai"
-      ],
-      "configuredDeadline": "2027-12-07",
-      "daysUntilDeadline": 371,
-      "deadlineStatus": "watching: 371 days out",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "eople with many disciplinary backgrounds. Important dates Abstract registration TBD Paper submission TBD Rebuttal period TBD Acceptance notification TBD Camera-ready TBD Conference (tentative) Dec 7–10, 2027 Paper submission Submissions are handled through HotCRP. Submission link coming soon Previous conferences Programs and proceedings from earlier editions of SEC. Browse past SEC conferences Follow SEC on LinkedIn Scan the code or visit our LinkedIn page for news and announcements.",
-        "cceptance notification TBD Camera-ready TBD Conference (tentative) Dec 7–10, 2027 Paper submission Submissions are handled through HotCRP. Submission link coming soon Previous conferences Programs and proceedings from earlier editions of SEC. Browse past SEC conferences Follow SEC on LinkedIn Scan the code or visit our LinkedIn page for news and announcements.",
-        "otification TBD Camera-ready TBD Conference (tentative) Dec 7–10, 2027 Paper submission Submissions are handled through HotCRP. Submission link coming soon Previous conferences Programs and proceedings from earlier editions of SEC. Browse past SEC conferences Follow SEC on LinkedIn Scan the code or visit our LinkedIn page for news and announcements.",
-        "nce (tentative) Dec 7–10, 2027 Paper submission Submissions are handled through HotCRP. Submission link coming soon Previous conferences Programs and proceedings from earlier editions of SEC. Browse past SEC conferences Follow SEC on LinkedIn Scan the code or visit our LinkedIn page for news and announcements.",
-        "Important dates Abstract registration TBD Paper submission TBD Rebuttal period TBD Acceptance notification TBD Camera-ready TBD Conference (tentative) Dec 7–10, 2027 Paper submission Submissions are handled through HotCRP. Submission link coming soon Previous conferences Programs and proceedings from earlier editions of SEC. Browse past SEC conferences Follow SEC on LinkedIn Scan the code or visit our LinkedIn page for news and announcements."
-      ],
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-01T06:01:40Z",
-      "evidenceUrl": "https://acm-ieee-sec.org/2027/"
-    },
-    {
       "title": "ACM Symposium on Cloud Computing",
       "acronym": "SoCC",
       "venueType": "Conference",
@@ -4549,6 +4516,38 @@
       "deadlineVerified": false,
       "lastVerifiedAt": null,
       "evidenceUrl": ""
+    },
+    {
+      "title": "ACM/IEEE Symposium on Edge Computing",
+      "acronym": "SEC",
+      "venueType": "Conference",
+      "track": "Edge / Cloud / Systems",
+      "url": "https://acm-ieee-sec.org/2027/call_for_papers.php",
+      "conferenceDates": "2027-12-07 to 2027-12-10 (tentative)",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "note": "Official SEC 2027 call for papers. Consult the official schedule for submission dates.",
+      "tags": [
+        "edge",
+        "cloud",
+        "systems",
+        "ai"
+      ],
+      "configuredDeadline": null,
+      "daysUntilDeadline": null,
+      "deadlineStatus": "watching official CFP page",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submission TBD"
+      ],
+      "edition": 2027,
+      "deadlineVerified": false,
+      "lastVerifiedAt": null,
+      "evidenceUrl": "https://acm-ieee-sec.org/2027/call_for_papers.php"
     },
     {
       "title": "IEEE Transactions on Network and Service Management — Special Issues",

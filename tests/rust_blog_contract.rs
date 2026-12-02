@@ -1,22 +1,6 @@
-use std::{
-    fs,
-    path::{Path, PathBuf},
-};
+use std::{fs, path::PathBuf};
 
 use mud_blog::{build_static_site, parse_markdown_post};
-
-fn count_markdown_posts(dir: &Path) -> Result<usize, Box<dyn std::error::Error>> {
-    let mut count = 0;
-    for entry in fs::read_dir(dir)? {
-        let path = entry?.path();
-        if path.is_dir() {
-            count += count_markdown_posts(&path)?;
-        } else if path.extension().and_then(|ext| ext.to_str()) == Some("md") {
-            count += 1;
-        }
-    }
-    Ok(count)
-}
 
 fn contains_korean_mobile(text: &str) -> bool {
     if text.contains("(+82)") {
@@ -141,11 +125,50 @@ fn test_output_dir(name: &str) -> PathBuf {
 }
 
 #[tokio::test]
+async fn unpublishing_removes_the_page_and_its_aliases_from_public_outputs()
+-> mud_blog::BlogResult<()> {
+    let root = test_output_dir("unpublish");
+    let source = root.join("source/blog");
+    let out = root.join("dist");
+    fs::create_dir_all(&source)?;
+    let note = "---\ntitle: Shared finding\naliases: [Research alias]\ndate: 2026-11-30\n---\nSee [[Research alias|the finding]].";
+    fs::write(source.join("z-public.md"), note)?;
+    let draft = "---\r\ntitle: Unreleased results\r\nslug: hidden-draft\r\naliases: [Research alias]\r\ndate: 2026-12-01\r\npublish: true\r\n---\r\nUnpublished measurement.";
+    let draft_path = source.join("a-private.md");
+    fs::write(&draft_path, draft)?;
+    build_static_site(root.join("source"), &out).await?;
+    assert!(out.join("posts/hidden-draft/index.html").is_file());
+
+    fs::write(
+        &draft_path,
+        draft.replace("publish: true", "publish: False # in review"),
+    )?;
+    let result = build_static_site(root.join("source"), &out).await?;
+    assert_eq!(result.posts.len(), 1);
+    assert!(!out.join("posts/hidden-draft").exists());
+    let reader = fs::read_to_string(out.join("posts/z-public/index.html"))?;
+    assert!(reader.contains("href=\"/posts/z-public/\">the finding</a>"));
+    for page in [
+        "index.html",
+        "writing/index.html",
+        "rss.xml",
+        "sitemap.xml",
+        "archive.json",
+    ] {
+        let page = fs::read_to_string(out.join(page))?;
+        assert!(page.contains("/posts/z-public/"));
+        assert!(!page.contains("hidden-draft"));
+        assert!(!page.contains("Unreleased results"));
+    }
+    fs::remove_dir_all(root)?;
+    Ok(())
+}
+
+#[tokio::test]
 async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext()
 -> Result<(), Box<dyn std::error::Error>> {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let out_dir = test_output_dir("public-polish");
-    let expected_post_count = count_markdown_posts(&root.join("posts"))?;
 
     let result = build_static_site(root.join("posts"), &out_dir).await?;
     let expected_notes: Vec<_> = result
@@ -155,7 +178,10 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         .map(|post| post.url.as_str())
         .collect();
 
-    assert_eq!(result.posts.len(), expected_post_count);
+    assert_eq!(
+        fs::read_dir(out_dir.join("posts"))?.count(),
+        result.posts.len()
+    );
     assert!(out_dir.join("index.html").exists());
     assert!(out_dir.join("projects/index.html").exists());
     assert!(out_dir.join("cv/index.html").exists());
@@ -198,7 +224,7 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/news/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/news/search/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/cfp/</loc>"));
-    assert_eq!(sitemap.matches("<url>").count(), expected_post_count + 7);
+    assert_eq!(sitemap.matches("<url>").count(), result.posts.len() + 7);
 
     assert!(index.contains("href=\"/projects/\""));
     assert!(index.contains("href=\"/cv/\""));
@@ -511,15 +537,11 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(news_search.contains("aria-label=\"News sources\""));
     assert!(news_search.contains("GDELT live web"));
     assert!(news_search.contains("Google News"));
-    assert!(news_search.contains("unstable RSS"));
-    assert!(news_search.contains("Scholar link"));
-    assert!(news_search.contains("experimental"));
     assert!(news_search.contains("Search query mode"));
     assert!(news_search.contains("Exact keyword"));
     assert!(news_search.contains("AI-assisted expansion"));
     assert!(news_search.contains("GitHub repositories"));
     assert!(news_search.contains("arXiv papers"));
-    assert!(news_search.contains("Scholar link"));
     assert!(news_search.contains("HF Papers"));
     assert!(!news_search.contains("Hugging Face Papers"));
     assert!(news_search.contains("OpenAlex"));
@@ -606,7 +628,6 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
 async fn loads_folder_posts_after_removing_duplicate_and_internal_scaffold_posts()
 -> Result<(), Box<dyn std::error::Error>> {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    let expected_post_count = count_markdown_posts(&root.join("posts"))?;
 
     for folder in ["cfp", "news", "projects"] {
         assert!(
@@ -634,7 +655,6 @@ async fn loads_folder_posts_after_removing_duplicate_and_internal_scaffold_posts
         .map(|post| post.title.as_str())
         .collect::<Vec<_>>();
 
-    assert_eq!(result.posts.len(), expected_post_count);
     assert!(titles.contains(&"LLM-Based 5G Beamforming for AI-RAN"));
     assert!(titles.contains(&"When a slower beam controller can help"));
     assert!(titles.contains(&"Call for Papers — Automated Deadline Pipeline"));

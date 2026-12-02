@@ -152,7 +152,7 @@
       </div>
       <div class="v3-work-list">
         {% for pub in cv.publications %}
-        <article class="v3-work-card v3-kind-paper">
+        <article class="v3-work-card v3-kind-paper" id="{{ pub.anchor_id }}" tabindex="-1" aria-labelledby="{{ pub.anchor_id }}-title">
           <div class="v3-work-meta">
             <span class="v3-kind-badge v3-badge-paper"><span class="ui-icon v3-tag-icon" data-icon="book-open" aria-hidden="true"></span>Paper</span>
             <span class="v3-venue-tag">{{ pub.venue_short }} · {{ pub.year }}</span>
@@ -160,7 +160,7 @@
             <span class="v3-status-chip" data-paper-citations>{{ pub.citations }} cites</span>
             {% endif %}
           </div>
-          <h3 class="v3-work-title">{{ pub.title }}</h3>
+          <h3 class="v3-work-title" id="{{ pub.anchor_id }}-title">{{ pub.title }}</h3>
           <p class="v3-work-authors">{{ pub.authors_html|safe }}</p>
           {% if !pub.equal_contribution_note.is_empty() %}
           <p class="v3-work-authors">{{ pub.equal_contribution_note }}</p>

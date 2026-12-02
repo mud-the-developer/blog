@@ -329,21 +329,21 @@ fn month_number(token: &str) -> Option<u32> {
 }
 
 fn numeric_token(token: &str) -> Option<u32> {
-    let digits: String = token.chars().take_while(|ch| ch.is_ascii_digit()).collect();
-    if digits.is_empty() {
-        None
-    } else {
-        digits.parse().ok()
+    let token = token.trim_end_matches([',', '.']);
+    let end = token
+        .as_bytes()
+        .iter()
+        .take_while(|ch| ch.is_ascii_digit())
+        .count();
+    if !matches!(&token[end..], "" | "st" | "nd" | "rd" | "th") {
+        return None;
     }
+    token[..end].parse().ok()
 }
 
 fn year_token(token: &str) -> Option<i32> {
-    let digits: String = token.chars().filter(|ch| ch.is_ascii_digit()).collect();
-    if digits.len() == 4 {
-        digits.parse().ok()
-    } else {
-        None
-    }
+    let token = token.trim_matches([',', '.', ')', '(', ':', ';', '|']);
+    (token.len() == 4).then(|| token.parse().ok()).flatten()
 }
 
 fn parse_iso_date_token(token: &str) -> Option<chrono::NaiveDate> {
@@ -358,34 +358,37 @@ fn push_unique_date(dates: &mut Vec<chrono::NaiveDate>, date: Option<chrono::Nai
     }
 }
 
-fn candidate_dates_from_text(text: &str) -> Vec<chrono::NaiveDate> {
-    let tokens: Vec<&str> = text.split_whitespace().collect();
+fn date_mentions(text: &str) -> impl Iterator<Item = (NaiveDate, std::ops::Range<usize>)> + '_ {
+    let mut tokens = text.split_whitespace().scan(0, |end, token| {
+        let start = *end + text[*end..].find(token)?;
+        *end = start + token.len();
+        Some((start, token))
+    });
+    std::iter::from_fn(move || {
+        while let Some((start, first)) = tokens.next() {
+            if let Some(date) = parse_iso_date_token(first) {
+                return Some((date, start..start + first.len()));
+            }
+            let mut following = tokens.clone();
+            if let (Some((_, second)), Some((year_start, year))) =
+                (following.next(), following.next())
+                && let Some(year_number) = year_token(year)
+                && let Some((month, day)) = month_number(first)
+                    .zip(numeric_token(second))
+                    .or_else(|| month_number(second).zip(numeric_token(first)))
+                && let Some(date) = NaiveDate::from_ymd_opt(year_number, month, day)
+            {
+                return Some((date, start..year_start + year.len()));
+            }
+        }
+        None
+    })
+}
+
+fn candidate_dates_from_text(text: &str) -> Vec<NaiveDate> {
     let mut dates = Vec::new();
-    for index in 0..tokens.len() {
-        push_unique_date(&mut dates, parse_iso_date_token(tokens[index]));
-        if index + 2 >= tokens.len() {
-            continue;
-        }
-        if let (Some(day), Some(month), Some(year)) = (
-            numeric_token(tokens[index]),
-            month_number(tokens[index + 1]),
-            year_token(tokens[index + 2]),
-        ) {
-            push_unique_date(
-                &mut dates,
-                chrono::NaiveDate::from_ymd_opt(year, month, day),
-            );
-        }
-        if let (Some(month), Some(day), Some(year)) = (
-            month_number(tokens[index]),
-            numeric_token(tokens[index + 1]),
-            year_token(tokens[index + 2]),
-        ) {
-            push_unique_date(
-                &mut dates,
-                chrono::NaiveDate::from_ymd_opt(year, month, day),
-            );
-        }
+    for (date, _) in date_mentions(text) {
+        push_unique_date(&mut dates, Some(date));
     }
     dates
 }
@@ -398,27 +401,185 @@ const ORGANIZER_MILESTONES: &[&str] = &[
     "proposal due",
     "proposals due",
 ];
+const SUBMISSION_LABELS: &[&str] = &[
+    "submission deadline",
+    "paper submissions",
+    "paper submission",
+    "paper deadline",
+    "papers deadline",
+    "deadline for paper",
+    "manuscript deadline",
+    "manuscript submissions",
+    "manuscript submission",
+    "papers due",
+];
+const EXTENSION_LABELS: &[&str] = &[
+    "final deadline",
+    "extended deadline",
+    "extended",
+    "extension",
+];
+const LATER_MILESTONES: &[&str] = &[
+    "notification",
+    "acceptance",
+    "camera",
+    "registration",
+    "travel grant",
+    "workshop event",
+    "event date",
+    "conference begins",
+    "conference dates",
+    "conference date",
+    "conference (",
+    "conference:",
+    "tutorial",
+    "poster",
+    "rebuttal",
+    "final papers",
+    "final manuscript",
+    "abstract",
+];
+
+fn before_next_milestone(text: &str) -> &str {
+    let end = LATER_MILESTONES
+        .iter()
+        .chain(ORGANIZER_MILESTONES)
+        .filter_map(|label| text.find(label))
+        .min()
+        .unwrap_or(text.len());
+    &text[..end]
+}
+
+fn submission_is_pending(value: &str) -> bool {
+    let mut words = value
+        .split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '/'))
+        .filter(|word| !word.is_empty())
+        .skip_while(|word| matches!(*word, "date" | "deadline" | "is"));
+    match words.next() {
+        Some("tbd" | "tba" | "tbc" | "n/a" | "pending") => true,
+        Some("coming") => words.next() == Some("soon"),
+        Some("to") => {
+            words.next() == Some("be")
+                && matches!(words.next(), Some("announced" | "determined" | "confirmed"))
+        }
+        _ => false,
+    }
+}
+
+fn has_pending_submission(text: &str) -> bool {
+    let lowered = text.to_ascii_lowercase();
+    SUBMISSION_LABELS.iter().any(|label| {
+        lowered
+            .match_indices(label)
+            .any(|(start, _)| submission_is_pending(&lowered[start + label.len()..]))
+    })
+}
+
+fn event_date_prefix(text: &str) -> bool {
+    // These are schedule field labels immediately before a date, not venue names
+    // occurring elsewhere in the surrounding call.
+    let mut words = text
+        .rsplit(|ch: char| !ch.is_ascii_alphabetic())
+        .filter(|word| !word.is_empty())
+        .skip_while(|word| {
+            is_weekday(word)
+                || matches!(
+                    *word,
+                    "date"
+                        | "dates"
+                        | "tentative"
+                        | "begins"
+                        | "starts"
+                        | "held"
+                        | "on"
+                        | "will"
+                        | "be"
+                        | "take"
+                        | "takes"
+                        | "place"
+                        | "from"
+                        | "is"
+                )
+        });
+    matches!(
+        words.next(),
+        Some("conference" | "symposium" | "meeting" | "event" | "workshop")
+    )
+}
+
+fn range_date_prefix(text: &str) -> bool {
+    let mut words = text.split_whitespace().rev();
+    if !matches!(words.next(), Some("-" | "–" | "—" | "to" | "through")) {
+        return false;
+    }
+    words.next().is_some_and(|word| {
+        numeric_token(word).is_some()
+            || year_token(word).is_some()
+            || parse_iso_date_token(word).is_some()
+    })
+}
+
+fn range_date_suffix(text: &str) -> bool {
+    let text = text.trim_start();
+    text.strip_prefix(['-', '–', '—'])
+        .or_else(|| text.strip_prefix("to "))
+        .or_else(|| text.strip_prefix("through "))
+        .and_then(|rest| rest.split_whitespace().next())
+        .is_some_and(|word| {
+            month_number(word).is_some()
+                || numeric_token(word).is_some()
+                || parse_iso_date_token(word).is_some()
+        })
+}
+
+fn is_weekday(word: &str) -> bool {
+    matches!(
+        word,
+        "mon"
+            | "monday"
+            | "tue"
+            | "tuesday"
+            | "wed"
+            | "wednesday"
+            | "thu"
+            | "thursday"
+            | "fri"
+            | "friday"
+            | "sat"
+            | "saturday"
+            | "sun"
+            | "sunday"
+    )
+}
+
+fn date_label_value_prefix(value: &str) -> bool {
+    value
+        .split(|ch: char| !ch.is_ascii_alphabetic())
+        .filter(|word| !word.is_empty())
+        .all(|word| {
+            is_weekday(word)
+                || matches!(
+                    word,
+                    "date"
+                        | "deadline"
+                        | "due"
+                        | "is"
+                        | "on"
+                        | "at"
+                        | "extended"
+                        | "to"
+                        | "final"
+                        | "submission"
+                        | "submissions"
+                )
+        })
+}
 
 fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> {
     let lowered = signal.to_ascii_lowercase();
     let mut dates = Vec::new();
     let mut has_extension = false;
-    const SUBMISSION_LABELS: &[&str] = &[
-        "submission deadline",
-        "paper submission",
-        "paper deadline",
-        "papers deadline",
-        "deadline for paper",
-        "manuscript deadline",
-        "manuscript submission",
-        "papers due",
-    ];
-    const EXTENSION_LABELS: &[&str] = &[
-        "final deadline",
-        "extended deadline",
-        "extended",
-        "extension",
-    ];
+    // Labels inside the same record can overlap (e.g. "paper submission deadline").
     for &keyword in SUBMISSION_LABELS.iter().chain(EXTENSION_LABELS) {
         let mut search_from = 0;
         while let Some(relative) = lowered[search_from..].find(keyword) {
@@ -495,89 +656,92 @@ fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> 
                 before_start
             };
             let before = &signal[before_start..position];
-            let before_date = candidate_dates_from_text(before)
-                .last()
-                .copied()
-                .filter(|date| {
-                    before
-                        .rfind(&date.year().to_string())
-                        .is_some_and(|offset| {
-                            let suffix = &before[offset + 4..];
-                            !suffix.contains('.')
-                                && suffix.split_whitespace().all(|word| {
-                                    matches!(
-                                        word.trim_matches(|ch: char| !ch.is_ascii_alphabetic())
-                                            .to_ascii_lowercase()
-                                            .as_str(),
-                                        "" | "paper"
-                                            | "papers"
-                                            | "manuscript"
-                                            | "submission"
-                                            | "full"
-                                            | "technical"
-                                            | "regular"
-                                            | "workshop"
-                                            | "firm"
-                                            | "final"
-                                    )
-                                })
-                        })
-                });
+            let before_date = date_mentions(before).last().and_then(|(date, span)| {
+                let prefix = &lowered[before_start..before_start + span.start];
+                let suffix = before[span.end..].trim_start_matches([',', ')', ':']);
+                (!event_date_prefix(prefix)
+                    && !range_date_prefix(prefix)
+                    && !before[span.clone()].ends_with('.')
+                    && !suffix.contains(['.', ';', '|'])
+                    && suffix.split_whitespace().all(|word| {
+                        matches!(
+                            word.trim_matches(|ch: char| !ch.is_ascii_alphabetic())
+                                .to_ascii_lowercase()
+                                .as_str(),
+                            "" | "paper"
+                                | "papers"
+                                | "manuscript"
+                                | "submission"
+                                | "full"
+                                | "technical"
+                                | "regular"
+                                | "workshop"
+                                | "firm"
+                                | "final"
+                        )
+                    }))
+                .then_some(date)
+            });
             let after_start = keyword_end;
             let after_end = ceil_char_boundary(signal, (after_start + 200).min(signal.len()));
             let after = &signal[after_start..after_end];
-            let lowered_after = after.to_ascii_lowercase();
-            if matches!(
-                keyword,
-                "paper submission" | "manuscript submission" | "extended"
-            ) && lowered_after.trim_start().starts_with("deadline")
+            let lowered_after = &lowered[after_start..after_end];
+            if (keyword.ends_with("submission") && lowered_after.starts_with('s'))
+                || (matches!(
+                    keyword,
+                    "paper submission"
+                        | "paper submissions"
+                        | "manuscript submission"
+                        | "manuscript submissions"
+                        | "extended"
+                ) && lowered_after.trim_start().starts_with("deadline"))
             {
                 continue;
             }
-            let next_milestone = [
-                "notification",
-                "acceptance",
-                "camera",
-                "registration",
-                "travel grant",
-                "workshop event",
-                "event date",
-                "conference begins",
-                "tutorial",
-                "poster",
-                "rebuttal",
-                "final papers",
-            ]
-            .iter()
-            .chain(ORGANIZER_MILESTONES)
-            .filter_map(|label| lowered_after.find(label))
-            .min()
-            .unwrap_or(after.len());
-            let after = &after[..floor_char_boundary(after, next_milestone)];
-            let after_dates = candidate_dates_from_text(after);
+            if submission_is_pending(lowered_after) {
+                continue;
+            }
+            let after_lowered = before_next_milestone(lowered_after);
+            let after = &after[..after_lowered.len()];
+            let mut after_dates = date_mentions(after).take_while(|(_, span)| {
+                let prefix = &after_lowered[..span.start];
+                !event_date_prefix(prefix)
+                    && !range_date_prefix(prefix)
+                    && !range_date_suffix(&after_lowered[span.end..])
+            });
+            let first_after = after_dates
+                .next()
+                .filter(|(_, span)| {
+                    !matches!(keyword, "paper submission" | "paper submissions")
+                        || date_label_value_prefix(&after_lowered[..span.start])
+                })
+                .map(|(date, _)| date);
             let prefer_after = before_date.is_none()
-                || (!after_dates.is_empty()
-                    && (after.trim_start().starts_with(':')
+                || (first_after.is_some()
+                    && (is_extension
+                        || after.trim_start().starts_with(':')
                         || context.contains("regular paper submission")));
-            push_unique_date(
-                &mut dates,
-                if prefer_after {
-                    after_dates.first().copied()
-                } else {
-                    before_date
-                },
-            );
+            let selected = if prefer_after {
+                first_after
+            } else {
+                before_date
+            };
+            push_unique_date(&mut dates, selected);
             has_extension |= is_extension;
-            let after_lowered = &lowered_after[..next_milestone];
-            if (after_lowered.contains("extended")
-                || after_lowered.contains("final deadline")
-                || after_lowered.contains("extension"))
+            if selected.is_some()
+                && (after_lowered.contains("extended")
+                    || after_lowered.contains("final deadline")
+                    || after_lowered.contains("extension"))
                 && !non_submission_deadline_context(after_lowered)
             {
                 has_extension = true;
                 push_unique_date(
                     &mut dates,
-                    after_dates.get(usize::from(prefer_after)).copied(),
+                    if prefer_after {
+                        after_dates.next().map(|(date, _)| date)
+                    } else {
+                        first_after
+                    },
                 );
             }
         }
@@ -646,11 +810,84 @@ fn inferred_deadline_from_signals(signals: &[String], issue_date: &str) -> Optio
     Some(select_deadline_date(&dates, issue)?.to_string())
 }
 
+fn inline_aoe_cutoff(
+    signal: &str,
+    date: NaiveDate,
+    icml_row: bool,
+) -> Option<DateTime<FixedOffset>> {
+    if signal.starts_with("AI-assisted ")
+        || candidate_deadline_dates_from_signal(signal).as_slice() != [date]
+    {
+        return None;
+    }
+    let lowered = signal.to_ascii_lowercase();
+    let mut matches = date_mentions(&lowered)
+        .scan(0, |previous_end, (found, span)| {
+            let start = *previous_end;
+            *previous_end = span.end;
+            Some((start, found, span))
+        })
+        .filter_map(|(record_start, found, span)| {
+            if found != date {
+                return None;
+            }
+            let before = &lowered[record_start..span.start];
+            if before_next_milestone(before) != before {
+                return None;
+            }
+            let label_end = SUBMISSION_LABELS
+                .iter()
+                .filter_map(|label| before.rfind(label).map(|start| start + label.len()))
+                .max()?;
+            if !date_label_value_prefix(&before[label_end..]) {
+                return None;
+            }
+            let value = before_next_milestone(&lowered[span.end..]).trim_matches(|ch: char| {
+                ch.is_whitespace() || matches!(ch, ',' | '.' | ';' | ':' | ')' | '|')
+            });
+            // ICML's checked-in row has a dangling "or" after its complete clock.
+            // Do not accept arbitrary alternative clocks or unknown zones.
+            let value = if icml_row {
+                value.strip_suffix(" or")?
+            } else {
+                value
+            };
+            let clock = value
+                .strip_suffix("aoe")
+                .or_else(|| value.strip_suffix("anywhere on earth"))?
+                .trim_matches(|ch: char| ch.is_whitespace() || matches!(ch, '(' | ')' | ','));
+            let clock = clock.strip_prefix("at ").unwrap_or(clock);
+            let time = chrono::NaiveTime::parse_from_str(clock, "%H:%M")
+                .or_else(|_| chrono::NaiveTime::parse_from_str(clock, "%I:%M %P"))
+                .ok()?;
+            date.and_time(time).and_local_timezone(AOE).single()
+        });
+    let first = matches.next()?;
+    matches.all(|other| other == first).then_some(first)
+}
+
 fn deadline_cutoff_from_evidence(
     url: &str,
+    edition: Option<i32>,
     signals: &[String],
     date: NaiveDate,
 ) -> Option<DateTime<FixedOffset>> {
+    let edition = edition?;
+    if !trusted_cfp_url(url)
+        || edition_in_url(url).is_some_and(|year| year != edition)
+        || (date.year() != edition && date.year() + 1 != edition)
+    {
+        return None;
+    }
+    if url != CONEXT_2027_CFP {
+        let mut cutoffs = signals.iter().filter_map(|signal| {
+            let icml_row = url == "https://icml.cc/Conferences/2027/CallForPapers"
+                && signal == "Full paper submission deadline: January 22, 2027 11:59 PM AOE or";
+            inline_aoe_cutoff(signal, date, icml_row)
+        });
+        let first = cutoffs.next()?;
+        return cutoffs.all(|other| other == first).then_some(first);
+    }
     // This statement is scoped to CoNEXT 2027's Important Dates section. Only
     // use it for the two plain submission rows we verified there, not extensions.
     let row = match (url, date.year(), date.month(), date.day()) {
@@ -685,7 +922,7 @@ fn inferred_conext_deadline(
         .iter()
         .flat_map(|signal| candidate_deadline_dates_from_signal(signal))
     {
-        let open = deadline_cutoff_from_evidence(CONEXT_2027_CFP, signals, date)
+        let open = deadline_cutoff_from_evidence(CONEXT_2027_CFP, Some(2027), signals, date)
             .map_or(date >= issue, |cutoff| {
                 as_of < cutoff && cutoff.with_timezone(&KST).date_naive() >= issue
             });
@@ -1117,7 +1354,8 @@ fn deadline_signals_from_html(html: &str, issue_date: &str) -> Vec<String> {
         {
             has_conext_time_policy = true;
         }
-        if !candidate_deadline_dates_from_signal(&text).is_empty() {
+        if !candidate_deadline_dates_from_signal(&text).is_empty() || has_pending_submission(&text)
+        {
             parsed_records.insert(element.id());
             if !signals.contains(&text) {
                 signals.push(text);
@@ -1162,6 +1400,7 @@ fn deadline_signals_from_text(text: &str, issue_date: &str) -> Vec<String> {
                 90
             };
             let start = floor_char_boundary(text, position.saturating_sub(context_before));
+            let start = text[..start].rfind(' ').map_or(0, |index| index + 1);
             // A clipped “call for papers due” would turn the organizer's deadline
             // into “papers due”, or leave its extension without an owner.
             let lookback = floor_char_boundary(text, start.saturating_sub(DEADLINE_CONTEXT_BYTES));
@@ -1491,15 +1730,18 @@ async fn resolve_primary_cfp_page(
     if is_cfp_document_url(&page.url)
         && page.status == "fetched"
         && let Some(year) = source.edition
-        && !inferred_deadline_from_signals(
-            &deadline_signals_from_html(&page.html, issue_date),
-            issue_date,
-        )
-        .and_then(|date| chrono::NaiveDate::parse_from_str(&date, "%Y-%m-%d").ok())
-        .is_some_and(|date| (year - 1..=year).contains(&date.year()))
     {
-        page.status = "primary CFP has no verified submission date".to_string();
-        page.html.clear();
+        let signals = deadline_signals_from_html(&page.html, issue_date);
+        let dated = inferred_deadline_from_signals(&signals, issue_date)
+            .and_then(|date| parse_iso_date_token(&date));
+        let matches_edition = dated.map_or_else(
+            || signals.iter().any(|signal| has_pending_submission(signal)),
+            |date| (year - 1..=year).contains(&date.year()),
+        );
+        if !matches_edition {
+            page.status = "primary CFP has no verified submission date".to_string();
+            page.html.clear();
+        }
     }
     page
 }
@@ -1672,6 +1914,18 @@ fn has_dated_submission_evidence(item: &CfpItem) -> bool {
         .any(|date| date == deadline)
 }
 
+fn checked_stored_cutoff(item: &CfpItem) -> Option<DateTime<FixedOffset>> {
+    let cutoff = item.deadline_cutoff?;
+    let date = parse_iso_date_token(item.configured_deadline.as_deref()?)?;
+    let expected = deadline_cutoff_from_evidence(
+        &item.evidence_url,
+        item.edition,
+        &item.deadline_signals,
+        date,
+    )?;
+    (expected == cutoff && expected.offset() == cutoff.offset()).then_some(cutoff)
+}
+
 const MAX_VERIFICATION_AGE_DAYS: i64 = 7;
 
 fn verification_is_recent(timestamp: Option<&str>, now: chrono::DateTime<Utc>) -> bool {
@@ -1718,17 +1972,17 @@ fn item_from_source(
         .or_else(|| cached.and_then(|item| item.configured_deadline.clone()))
         .or(source.deadline);
     let now = Utc::now();
-    let deadline_cutoff = if verified {
-        if fetch_status == "fetched" && source.edition == Some(2027) {
-            deadline
-                .as_deref()
-                .and_then(parse_iso_date_token)
-                .and_then(|date| deadline_cutoff_from_evidence(&source.url, &signals, date))
-        } else {
-            None
-        }
+    let deadline_cutoff = if verified && fetch_status == "fetched" {
+        deadline
+            .as_deref()
+            .and_then(parse_iso_date_token)
+            .and_then(|date| {
+                deadline_cutoff_from_evidence(&source.url, source.edition, &signals, date)
+            })
+    } else if verified {
+        None
     } else {
-        cached.and_then(|item| item.deadline_cutoff)
+        cached.and_then(checked_stored_cutoff)
     };
     if deadline_cutoff.is_none()
         && signals
@@ -2647,6 +2901,7 @@ pub async fn update_cfp_artifacts(
             inferred_deadline_from_signals(&signals, &issue_date)
         };
         if detected.is_none()
+            && !signals.iter().any(|signal| has_pending_submission(signal))
             && ai_requests_remaining > 0
             && should_use_ai_deadline_fallback(&source, &page.status, &ai_targets)
         {
@@ -2846,18 +3101,7 @@ fn validate_issue(issue: &CfpIssue) -> BlogResult<()> {
             return Err(format!("Duplicate CFP entry: {}", item.url).into());
         }
         let (expected_days, expected_status) = if let Some(cutoff) = item.deadline_cutoff {
-            let expected = item
-                .configured_deadline
-                .as_deref()
-                .and_then(parse_iso_date_token)
-                .and_then(|date| {
-                    deadline_cutoff_from_evidence(&item.evidence_url, &item.deadline_signals, date)
-                });
-            if item.edition != Some(2027)
-                || expected.is_none_or(|expected| {
-                    expected != cutoff || expected.offset() != cutoff.offset()
-                })
-            {
+            if checked_stored_cutoff(item).is_none() {
                 return Err(
                     format!("CFP cutoff lacks official clock evidence: {}", item.acronym).into(),
                 );
@@ -2881,11 +3125,9 @@ fn validate_issue(issue: &CfpIssue) -> BlogResult<()> {
             )
             .into());
         }
-        if item.deadline_verified
-            && (item.last_verified_at.is_none()
-                || item.configured_deadline.is_none()
-                || !has_dated_submission_evidence(item)
-                || !verification_is_recent(
+        if (item.last_verified_at.is_some() && !has_dated_submission_evidence(item))
+            || (item.deadline_verified
+                && !verification_is_recent(
                     item.last_verified_at.as_deref(),
                     generated.with_timezone(&Utc),
                 ))
@@ -3150,6 +3392,252 @@ mod tests {
         );
         assert!(next_edition.deadline_cutoff.is_none());
         assert!(next_edition.deadline_signals.is_empty());
+    }
+
+    #[test]
+    fn reviewed_paper_cutoffs_keep_the_official_date_and_calendar_instant() {
+        let issue_date = "2026-12-01";
+        for (acronym, url, row, local_date, kst_date, utc_marker) in [
+            (
+                "MobiSys",
+                "https://www.sigmobile.org/mobisys/2027/",
+                "Paper Submission December 4, 2026 23:59 AoE",
+                "2026-12-04",
+                "2026-12-05",
+                "20261205T115900Z",
+            ),
+            (
+                "ISIT",
+                "https://2027.ieee-isit.org/call-papers",
+                "Paper submission deadline: January 10, 2027 (23:59 AoE) Acceptance notification : March 27, 2027 Final manuscript submission : April 17, 2027 (23:59 AoE) Early registration deadline : April 17, 2027",
+                "2027-01-10",
+                "2027-01-11",
+                "20270111T115900Z",
+            ),
+            (
+                "ICML",
+                "https://icml.cc/Conferences/2027/CallForPapers",
+                "Full paper submission deadline: January 22, 2027 11:59 PM AOE or",
+                "2027-01-22",
+                "2027-01-23",
+                "20270123T115900Z",
+            ),
+        ] {
+            let mut source = quality_test_source(acronym, url);
+            source.edition = Some(2027);
+            let mut item = item_from_source(
+                source,
+                "fetched".into(),
+                deadline_signals_from_html(&format!("<p>{row}</p>"), issue_date),
+                issue_date,
+                None,
+                None,
+            );
+            assert_eq!(item.configured_deadline.as_deref(), Some(local_date));
+            let cutoff = item.deadline_cutoff.unwrap();
+            assert_eq!(cutoff.to_rfc3339(), format!("{local_date}T23:59:00-12:00"));
+            assert_eq!(checked_stored_cutoff(&item), Some(cutoff));
+            let close = cutoff.with_timezone(&Utc);
+            let before = close - chrono::Duration::seconds(1);
+            assert_eq!(
+                cutoff_status(kst_date, cutoff, before),
+                (Some(0), "due today".into())
+            );
+            assert_eq!(
+                cutoff_status(kst_date, cutoff, close),
+                (Some(0), "closed".into())
+            );
+            assert!(deadline_cell(&item).contains(&format!("{kst_date} 20:59 KST")));
+            assert!(
+                google_calendar_url(&item)
+                    .unwrap()
+                    .contains(&format!("&dates={utc_marker}/"))
+            );
+
+            let mut issue = test_issue(kst_date);
+            (item.days_until_deadline, item.deadline_status) =
+                cutoff_status(kst_date, cutoff, before);
+            issue.items[0] = item;
+            let timed = render_ics(&issue);
+            assert!(timed.contains(&format!("\r\nDTSTART:{utc_marker}\r\n")));
+            issue.items[0].deadline_cutoff = None;
+            let all_day = render_ics(&issue);
+            assert!(all_day.contains(&format!(
+                "\r\nDTSTART;VALUE=DATE:{}\r\n",
+                local_date.replace('-', "")
+            )));
+            assert_eq!(
+                timed.lines().find(|line| line.starts_with("UID:")),
+                all_day.lines().find(|line| line.starts_with("UID:"))
+            );
+        }
+    }
+
+    #[test]
+    fn cutoff_needs_unambiguous_clock_evidence_from_the_selected_submission() {
+        let url = "https://2027.ieee-isit.org/call-papers";
+        let date = parse_iso_date_token("2027-01-10").unwrap();
+        for row in [
+            "Paper submission deadline: January 10, 2027",
+            "Paper submission deadline: January 10, 2027 (AoE)",
+            "Paper submission deadline: January 10, 2027 23:59 local time",
+            "Paper submission deadline: January 10, 2027 23:59 AoE or 17:59 ET",
+            "Paper submission deadline: January 10, 2027 11:59 PM AoE or",
+            "Paper submission deadline: January 10, 2027 Abstract deadline: January 9, 2027 23:59 AoE",
+            "Paper submission deadline: January 10, 2027 Acceptance notification: January 10, 2027 23:59 AoE",
+            "Paper submission deadline: January 10, 2027 Camera-ready: January 10, 2027 23:59 AoE",
+            "Paper submission deadline: January 10, 2027 Final manuscript submission: January 10, 2027 23:59 AoE",
+            "Paper submission deadline: January 10, 2027 23:59 AoE; extended deadline: January 12, 2027",
+        ] {
+            let signals = vec![row.to_string()];
+            assert_eq!(
+                deadline_cutoff_from_evidence(url, Some(2027), &signals, date),
+                None,
+                "{row}"
+            );
+        }
+
+        let original = "Paper submission deadline: January 10, 2027 23:59 AoE".to_string();
+        assert!(
+            deadline_cutoff_from_evidence(url, Some(2028), std::slice::from_ref(&original), date)
+                .is_none()
+        );
+        assert!(
+            deadline_cutoff_from_evidence(
+                url,
+                Some(2027),
+                &[original.clone(), original.replace("23:59", "22:59")],
+                date,
+            )
+            .is_none()
+        );
+
+        let mut source = quality_test_source("ISIT", url);
+        source.edition = Some(2027);
+        let item = item_from_source(
+            source.clone(),
+            "fetched".into(),
+            vec![original],
+            "2026-12-01",
+            None,
+            None,
+        );
+        let cached = item_from_source(
+            source.clone(),
+            "http 406 Not Acceptable".into(),
+            vec![],
+            "2026-12-01",
+            Some(&item),
+            None,
+        );
+        assert!(cached.deadline_cutoff.is_some());
+        assert_eq!(cached.deadline_cutoff, item.deadline_cutoff);
+        assert_eq!(cached.last_verified_at, item.last_verified_at);
+        let changed = item_from_source(
+            source,
+            "fetched".into(),
+            vec!["Paper submission deadline: January 12, 2027".into()],
+            "2026-12-01",
+            Some(&item),
+            None,
+        );
+        assert_eq!(changed.configured_deadline.as_deref(), Some("2027-01-12"));
+        assert!(changed.deadline_cutoff.is_none());
+    }
+
+    #[test]
+    fn sec_tbd_schedule_cannot_promote_or_restore_an_event_date() {
+        let html = include_str!("../tests/fixtures/cfp/sec2027-schedule.html");
+        let url = "https://acm-ieee-sec.org/2027/call_for_papers.php";
+        let issue_date = "2026-12-01";
+        let signals = deadline_signals_from_html(html, issue_date);
+        assert_eq!(signals, ["Paper submission TBD"]);
+        for text in [
+            strip_html(html).as_str(),
+            "nce (tentative) Dec 7–10, 2027 Paper submission Submissions are handled through HotCRP.",
+            "Conference (tentative) December 7, 2027 Paper submission Submission link coming soon.",
+            "Conference December 7, 2027 Paper Submission",
+            "Paper submission deadline TBD Conference takes place on Friday December 7, 2027 Paper submission",
+            "Paper submission: TBD Conference 2027-12-07 to 2027-12-10",
+            "Paper submission 7 to 10 Dec 2027 (event dates)",
+            "Paper submission 7 December 2027 – 10 December 2027",
+        ] {
+            assert!(
+                candidate_deadline_dates_from_signal(text).is_empty(),
+                "{text}"
+            );
+        }
+        for (text, expected) in [
+            ("Paper submission December 7, 2027", "2027-12-07"),
+            ("December 7, 2027 Paper submission", "2027-12-07"),
+            (
+                "Conference dates: Dec 7–10, 2027 Paper submission deadline: September 22, 2027",
+                "2027-09-22",
+            ),
+            (
+                "Paper submission: September 22, 2027 Extended to September 29, 2027",
+                "2027-09-29",
+            ),
+        ] {
+            assert_eq!(
+                candidate_deadline_dates_from_signal(text),
+                [parse_iso_date_token(expected).unwrap()],
+                "{text}"
+            );
+        }
+
+        let mut source = quality_test_source("SEC", url);
+        source.edition = Some(2027);
+        let mut issue = test_issue(issue_date);
+        let mut old = issue.items[0].clone();
+        old.acronym = source.acronym.clone();
+        old.url = "https://acm-ieee-sec.org/2027/".into();
+        old.edition = Some(2027);
+        old.configured_deadline = Some("2027-12-07".into());
+        old.days_until_deadline = days_until(issue_date, "2027-12-07");
+        old.deadline_status = deadline_status(old.days_until_deadline);
+        old.deadline_signals = vec![
+            strip_html(html),
+            "nce (tentative) Dec 7–10, 2027 Paper submission Submissions are handled through HotCRP."
+                .into(),
+        ];
+        issue.items[0] = old.clone();
+        issue.active_count = 1;
+        assert_eq!(
+            validate_issue(&issue).unwrap_err().to_string(),
+            "Verified CFP lacks dated evidence: SEC"
+        );
+
+        let blocked = item_from_source(
+            source.clone(),
+            "http 406 Not Acceptable".into(),
+            vec![],
+            issue_date,
+            Some(&old),
+            None,
+        );
+        assert_eq!(blocked.url, url);
+        assert_eq!(blocked.edition, Some(2027));
+        assert!(blocked.configured_deadline.is_none());
+        assert!(blocked.last_verified_at.is_none());
+        let reviewed = item_from_source(
+            source,
+            "fetched".into(),
+            signals,
+            issue_date,
+            Some(&old),
+            None,
+        );
+        assert!(!reviewed.is_confirmed_open());
+        assert!(google_calendar_url(&reviewed).is_none());
+        issue.items[0] = reviewed;
+        issue.active_count = 0;
+        issue.with_configured_deadline_count = 0;
+        validate_issue(&issue).unwrap();
+        assert!(!render_ics(&issue).contains("BEGIN:VEVENT"));
+        let page = render_markdown(&issue);
+        assert!(page.contains(url));
+        assert!(page.contains("No dated CFP posted on official page"));
     }
 
     #[test]
