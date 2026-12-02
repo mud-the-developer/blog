@@ -562,11 +562,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-04</strong>
         <span>Today&#x27;s AI brief highlights strong development velocity in AI agents, new research in high-resolution 3D generation, and community discussion on historical market origins.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-03-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-03</span>
-        <strong>AI News Brief — 2026-10-03</strong>
-        <span>Today&#x27;s AI landscape highlights strong development in agentic GitHub projects, significant research in streaming video and multimodal models, and a notable undercurrent of public sentiment regarding AI&#x27;s impact.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
