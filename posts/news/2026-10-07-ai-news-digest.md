@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: Agent Momentum and Emerging Research</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant velocity in agent development, particularly with NousResearch/hermes-agent, alongside emerging research in variational autoencoders and a notable community discussion on the future of open source.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI development sphere registered substantial activity today, particularly within the realm of autonomous agents. GitHub velocity was notably driven by the NousResearch/hermes-agent project, indicating continued interest in adaptive AI systems. Concurrently, academic attention converged on the &#x27;Empirical Variational Autoencoder&#x27; paper, exploring new generative frameworks. Broader community discussions also surfaced, with a prominent debate questioning the current state and future of open source.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI development sphere registered substantial activity today, particularly within the realm of autonomous agents. This issue highlights the NousResearch/hermes-agent project, indicating continued interest in adaptive AI systems. Concurrently, academic attention converged on the &#x27;Empirical Variational Autoencoder&#x27; paper, exploring new generative frameworks. Broader community discussions also surfaced, with a prominent debate questioning the current state and future of open source.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/4f0d48fca60f7970463a22f9a5efac33c6adafcca371723f620621f51d3e738e.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-07T04:53:54.598584+09:00">Oct 7, 2026 · 4:53 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Empirical Variational Autoencoder; social attention is tilting toward Open source as we knew it is dead. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Empirical Variational Autoencoder; community pick: Open source as we knew it is dead. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: Agent Momentum and Emerging Research</h3>
-        <p data-pretext-target>The AI development sphere registered substantial activity today, particularly within the realm of autonomous agents. GitHub velocity was notably driven by the NousResearch/hermes-agent project, indicating continued interest in adaptive AI systems. Concurrently, academic attention converged on the &#x27;Empirical Variational Autoencoder&#x27; paper, exploring new generative frameworks. Broader community discussions also surfaced, with a prominent debate questioning the current state and future of open source.</p>
+        <p data-pretext-target>The AI development sphere registered substantial activity today, particularly within the realm of autonomous agents. This issue highlights the NousResearch/hermes-agent project, indicating continued interest in adaptive AI systems. Concurrently, academic attention converged on the &#x27;Empirical Variational Autoencoder&#x27; paper, exploring new generative frameworks. Broader community discussions also surfaced, with a prominent debate questioning the current state and future of open source.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.06545" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -361,7 +361,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>Leading the day&#x27;s GitHub activity was NousResearch/hermes-agent, a project focused on adaptive AI agents. This repository, described as &#x27;the agent that grows with you,&#x27; continues to attract significant developer attention, reflecting ongoing efforts to build more autonomous and evolving AI systems. Other notable repositories included BerriAI/litellm, an AI gateway for over 100 LLM APIs, and sickn33/agentic-awesome-skills, which provides a control plane for over 2,400 agentic skills, underscoring a broad push in agent infrastructure.</p>
+    <p class="news-digest-section-description" data-pretext-target>The repository picks included NousResearch/hermes-agent, a project focused on adaptive AI agents. This repository, described as &#x27;the agent that grows with you,&#x27; continues to attract significant developer attention, reflecting ongoing efforts to build more autonomous and evolving AI systems. Other notable repositories included BerriAI/litellm, an AI gateway for over 100 LLM APIs, and sickn33/agentic-awesome-skills, which provides a control plane for over 2,400 agentic skills, underscoring a broad push in agent infrastructure.</p>
     <p class="news-digest-section-description" data-pretext-target>In academic circles, the &#x27;Empirical Variational Autoencoder&#x27; paper emerged as a focal point, proposing a new generative framework for continuous-valued sequences. This research signals continued innovation in core AI model architectures. Further research included &#x27;SearchJev,&#x27; which introduces a fast System-1 model for search agents, and &#x27;PerturBot,&#x27; addressing shortcut priors in vision-language-action models, indicating a diverse range of theoretical and applied advancements.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussions today were marked by a prominent debate originating from GeekNews, titled &#x27;Open source as we knew it is dead.&#x27; This conversation reflects broader industry sentiment and potential shifts in the open-source landscape. Other social signals included discussions around Meta&#x27;s Muse concerning personal information protection and security, and Photopea developers raising concerns about code piracy, highlighting ongoing ethical and intellectual property challenges within the tech community.</p>
   </section>
@@ -545,7 +545,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-07-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-07</span>
         <strong>AI News Brief — 2026-10-07</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Empirical Variational Autoencoder; social attention is tilting toward Open source as we knew it is dead. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Empirical Variational Autoencoder; community pick: Open source as we knew it is dead. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-06-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-06</span>

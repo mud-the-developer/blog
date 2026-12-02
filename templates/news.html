@@ -75,10 +75,10 @@
       {% if !visual.bars.is_empty() %}
       <article class="news-visual-card">
         <div class="news-visual-head">
-          <span>Signal radar</span>
-          <strong>{{ visual.total_signals }} signals · {{ visual.total_fresh }} fresh (24h)</strong>
+          <span>Topic radar</span>
+          <strong>{{ visual.total_signals }} topic memberships · {{ visual.total_fresh }} not seen in prior issues</strong>
         </div>
-        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic convergence and 24-hour freshness bar chart">
+        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic memberships and prior-issue comparison" aria-describedby="news-topic-chart-caption">
           <g font-family="var(--font-mono)" font-size="10" fill="var(--muted)">
             <text x="154" y="22" text-anchor="middle">0</text>
             <text x="262" y="22" text-anchor="middle">{{ visual.axis_mid }}</text>
@@ -101,12 +101,13 @@
           {% endfor %}
           <g font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">
             <rect x="154" y="197" width="12" height="8" rx="2" fill="var(--accent)" />
-            <text x="172" y="205">Fresh 24h</text>
-            <rect x="246" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
-            <text x="264" y="205">Total (7d window)</text>
-            <text x="532" y="205" text-anchor="end">Relative velocity</text>
+            <text x="172" y="205">Not in prior issues</text>
+            <rect x="298" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
+            <text x="316" y="205">All memberships</text>
+            <text x="532" y="205" text-anchor="end">Share ratio</text>
           </g>
         </svg>
+        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. Solid bars show memberships not seen in issues from the previous seven days. Share ratios compare the current candidate pool with a reference share.</small></p>
       </article>
       {% endif %}
 
@@ -146,12 +147,12 @@
           <g>
             <rect x="8" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
             <text x="60" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">{{ visual.source_feed_count }} FEEDS</text>
-            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">GitHub · Papers</text>
+            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Across sources</text>
             <line x1="115" y1="183" x2="131" y2="183" stroke="var(--muted)" stroke-width="1.2" />
             <polygon points="135,183 129,179.5 129,186.5" fill="var(--muted)" />
             <rect x="138" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
-            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">7D COOLDOWN</text>
-            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Velocity rank</text>
+            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">CURATION</text>
+            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Prior-issue checks</text>
             <line x1="245" y1="183" x2="261" y2="183" stroke="var(--muted)" stroke-width="1.2" />
             <polygon points="265,183 259,179.5 259,186.5" fill="var(--muted)" />
             <rect x="268" y="160" width="104" height="46" rx="9" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4" />
@@ -168,14 +169,14 @@
     <section class="news-trends" data-news-trends aria-labelledby="news-trends-title">
       <div class="news-section-heading">
         <p class="eyebrow">Cross-source radar</p>
-        <h2 id="news-trends-title">Today’s Trend Radar</h2>
+        <h2 id="news-trends-title">Latest Issue’s Trend Radar</h2>
       </div>
       <div class="news-trend-grid">
         {% for trend in trends %}
         <article class="news-trend-card">
           <div class="news-trend-head">
             <span class="news-trend-badge">{{ trend.burst_label }}</span>
-            <span class="news-trend-count">{{ trend.count }} signals</span>
+            <span class="news-trend-count">{{ trend.count }} memberships</span>
           </div>
           <h3>{{ trend.label }}</h3>
           <p class="news-trend-sources">{{ trend.sources_label() }}</p>

@@ -1,6 +1,6 @@
 ---
 title: "Daily AI Beta Brief: November 30, 2026"
-description: "GitHub velocity is currently led by multica-ai/multica, while a paper on time-series forecasting leaderboards garners academic attention, and social discussion centers on email monetization."
+description: "This issue highlights multica-ai/multica, a paper on time-series forecasting leaderboards, and a community discussion about email monetization."
 date: 2026-11-30
 tags: [news, news-brief, ai, radar]
 publish: true
@@ -11,7 +11,7 @@ content-classes: [news-digest-note]
     <div class="news-digest-hero-copy">
       <p class="section-kicker">Daily Signal Brief</p>
       <h1 data-pretext-target>Daily AI Beta Brief: November 30, 2026</h1>
-      <p class="news-digest-lead" data-pretext-target>GitHub velocity is currently led by multica-ai/multica, while a paper on time-series forecasting leaderboards garners academic attention, and social discussion centers on email monetization.</p>
+      <p class="news-digest-lead" data-pretext-target>This issue highlights multica-ai/multica, a paper on time-series forecasting leaderboards, and a community discussion about email monetization.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/b03ab249c0015d9e88cbb70531acbca3842876e5586d81e7821276ac55ef0529.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-30T06:58:02.747866+09:00">Nov 30, 2026 · 6:58 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -42,10 +42,10 @@ content-classes: [news-digest-note]
     <div class="news-digest-visual-brief" data-news-visual-summary aria-label="Issue signal charts and pipeline">
       <article class="news-visual-card">
         <div class="news-visual-head">
-          <span>Signal radar</span>
-          <strong>158 signals · 101 fresh (24h)</strong>
+          <span>Topic radar</span>
+          <strong>158 topic memberships · 101 not seen in prior issues</strong>
         </div>
-        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic convergence and freshness bar chart">
+        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic memberships and prior-issue comparison" aria-describedby="news-topic-chart-caption">
           <g font-family="var(--font-mono)" font-size="10" fill="var(--muted)">
             <text x="154" y="22" text-anchor="middle">0</text>
             <text x="262" y="22" text-anchor="middle">35</text>
@@ -90,12 +90,13 @@ content-classes: [news-digest-note]
           </g>
           <g font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">
             <rect x="154" y="197" width="12" height="8" rx="2" fill="var(--accent)" />
-            <text x="172" y="205">Fresh 24h</text>
-            <rect x="246" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
-            <text x="264" y="205">Total (7d window)</text>
-            <text x="532" y="205" text-anchor="end">Relative velocity</text>
+            <text x="172" y="205">Not in prior issues</text>
+            <rect x="298" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
+            <text x="316" y="205">All memberships</text>
+            <text x="532" y="205" text-anchor="end">Share ratio</text>
           </g>
         </svg>
+        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. Solid bars show memberships not seen in issues from the previous seven days. Share ratios compare the current candidate pool with a reference share.</small></p>
       </article>
       <article class="news-visual-card">
         <div class="news-visual-head">
@@ -146,12 +147,12 @@ content-classes: [news-digest-note]
           <g>
             <rect x="8" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
             <text x="60" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">6 FEEDS</text>
-            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">GitHub · Papers</text>
+            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Across sources</text>
             <line x1="115" y1="183" x2="131" y2="183" stroke="var(--muted)" stroke-width="1.2" />
             <polygon points="135,183 129,179.5 129,186.5" fill="var(--muted)" />
             <rect x="138" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
-            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">7D COOLDOWN</text>
-            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Velocity rank</text>
+            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">CURATION</text>
+            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Prior-issue checks</text>
             <line x1="245" y1="183" x2="261" y2="183" stroke="var(--muted)" stroke-width="1.2" />
             <polygon points="265,183 259,179.5 259,186.5" fill="var(--muted)" />
             <rect x="268" y="160" width="104" height="46" rx="9" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4" />
@@ -161,15 +162,15 @@ content-classes: [news-digest-note]
         </svg>
       </article>
     </div>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Trend radar</p>
         <h3 data-pretext-target>Cross-source clusters today</h3>
         <ul class="news-trend-inline-list">
-          <li class="news-trend-inline-item"><a href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noreferrer"><strong>Frontier Models</strong><span>8 feeds converging · GeekNews + GitHub + Google AI Blog + HF Papers + Hugging Face Blog + LinkedIn + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/multica-ai/multica" target="_blank" rel="noreferrer"><strong>AI Coding &amp; Dev</strong><span>6 feeds · ↑1.7x · GeekNews + GitHub + HF Papers + LinkedIn + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/multica-ai/multica" target="_blank" rel="noreferrer"><strong>Agentic Systems</strong><span>6 feeds · ↑1.6x · Cloudflare Blog AI + GitHub + HF Papers + Hugging Face Blog + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/VectifyAI/PageIndex" target="_blank" rel="noreferrer"><strong>Reasoning &amp; Evals</strong><span>4 feeds converging · GitHub + HF Papers + Hugging Face Blog + X</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noreferrer"><strong>Frontier Models</strong><span>8 feeds · GeekNews + GitHub + Google AI Blog + HF Papers + Hugging Face Blog + LinkedIn + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/multica-ai/multica" target="_blank" rel="noreferrer"><strong>AI Coding &amp; Dev</strong><span>6 feeds · 1.7× share ratio · GeekNews + GitHub + HF Papers + LinkedIn + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/multica-ai/multica" target="_blank" rel="noreferrer"><strong>Agentic Systems</strong><span>6 feeds · 1.6× share ratio · Cloudflare Blog AI + GitHub + HF Papers + Hugging Face Blog + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/VectifyAI/PageIndex" target="_blank" rel="noreferrer"><strong>Reasoning &amp; Evals</strong><span>4 feeds · GitHub + HF Papers + Hugging Face Blog + X</span></a></li>
         </ul>
       </article>
       <div class="news-digest-lead-cards">
@@ -192,9 +193,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/multica-ai/multica" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -314,8 +315,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.31619" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -493,7 +494,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub saw sustained interest in collaborative AI tools, with multica-ai/multica leading activity. This project, designed for human and AI coding agent teamwork, continues to attract developers. Another notable entry is VectifyAI/PageIndex, which offers a vectorless, reasoning-based approach to RAG document indexing. Established projects like crewAIInc/crewAI for orchestrating AI agents and Graphify-Labs/graphify for codebase knowledge graphs also maintained strong engagement.</p>
+    <p class="news-digest-section-description" data-pretext-target>GitHub saw sustained interest in collaborative AI tools, with multica-ai/multica among the repository picks. This project, designed for human and AI coding agent teamwork, continues to attract developers. Another notable entry is VectifyAI/PageIndex, which offers a vectorless, reasoning-based approach to RAG document indexing. Established projects like crewAIInc/crewAI for orchestrating AI agents and Graphify-Labs/graphify for codebase knowledge graphs also maintained strong engagement.</p>
     <details class="news-digest-prose-more"><summary>Read full editorial notes (+2)</summary>
       <p class="news-digest-section-description" data-pretext-target>Academic attention clustered around the evaluation of AI models, particularly &quot;What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models.&quot; This paper introduces a tool to measure the discriminative power of leaderboards. Other research explored benchmarks for deep research agents with &quot;DRBench Pro&quot; and the effectiveness of reasoning in small LLMs for entity disambiguation, especially under domain shift. Papers on agentic robot manipulators and game development feedback also featured.</p>
       <p class="news-digest-section-description" data-pretext-target>Community discussions frequently touched on the value of personal data and ethical considerations. A piece titled &quot;Why I can&#x27;t sell my email box for 1 euro a month&quot; gained traction on GeekNews, alongside claims regarding NVIDIA and pirated books. Broader discussions included the importance of frequent failover testing and general observations on agentic systems, with some community signal pointing to new developments around Gemini 4 Neon.</p>
@@ -679,7 +680,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-30-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-30</span>
         <strong>AI News Brief — 2026-11-30</strong>
-        <span>GitHub velocity is led by multica-ai/multica; paper attention is clustering around What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Mo…; social attention is tilting toward Why I can&#x27;t sell my email box for 1 euro a month. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: multica-ai/multica; paper pick: What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Mo…; community pick: Why I can&#x27;t sell my email box for 1 euro a month. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-29-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-29</span>
@@ -704,12 +705,12 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-25-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-25</span>
         <strong>AI News Brief — 2026-11-25</strong>
-        <span>Today&#x27;s AI landscape is marked by high-velocity GitHub activity in agentic projects, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agentic projects from GitHub, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-24-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-24</span>
         <strong>AI News Brief — 2026-11-24</strong>
-        <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-23-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-23</span>

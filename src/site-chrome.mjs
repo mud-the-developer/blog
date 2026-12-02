@@ -169,50 +169,6 @@ function setupThemeToggle() {
   dispatch({ type: 'chrome.mounted' });
 }
 
-function setupBackLinks() {
-  document.querySelectorAll('a.back-link').forEach((link) => {
-    link.addEventListener('click', (evt) => {
-      if (evt.defaultPrevented || evt.button !== 0 || evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.altKey) {
-        return;
-      }
-      if (!document.referrer || window.history.length <= 1) return;
-      try {
-        const ref = new URL(document.referrer);
-        if (ref.origin === window.location.origin && ref.pathname !== window.location.pathname) {
-          evt.preventDefault();
-          window.history.back();
-        }
-      } catch {
-        // Fall back to semantic href.
-      }
-    });
-  });
-}
-
-function setupKeyboardNavigation() {
-  document.addEventListener('keydown', (evt) => {
-    if (evt.metaKey || evt.ctrlKey || evt.altKey || evt.shiftKey) return;
-    const target = evt.target;
-    if (
-      target instanceof HTMLElement &&
-      (target.isContentEditable ||
-        target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
-        target.tagName === 'SELECT')
-    ) {
-      return;
-    }
-    const key = evt.key.toLowerCase();
-    const link = document.querySelector(`header nav a[data-nav-key="${key}"]`);
-    if (link instanceof HTMLAnchorElement && link.href && link.getAttribute('aria-current') !== 'page') {
-      evt.preventDefault();
-      window.location.assign(link.href);
-    }
-  });
-}
-
 hydrateIcons();
 setupThemeToggle();
-setupBackLinks();
-setupKeyboardNavigation();
 document.body.dataset.siteChromeReady = 'true';

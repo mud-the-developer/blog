@@ -39,9 +39,9 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; social attention is tilting toward Ask HN: 모델이 그렇게 뛰어나다면, OpenAI는 왜 직접 회사 100개를 세우지 않을까? 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; community pick: Ask HN: 모델이 그렇게 뛰어나다면, OpenAI는 왜 직접 회사 100개를 세우지 않을까? 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Beta: Agent Development and MLLM Research in Focus</h3>
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.30926" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -311,7 +311,7 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-interrupt-note">
       <p class="section-kicker">Editor note</p>
-      <strong data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; social attention is tilting toward Ask HN: 모델이 그렇게 뛰어나다면, OpenAI는 왜 직접 회사 100개를 세우지 않을까? 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</strong>
+      <strong data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; community pick: Ask HN: 모델이 그렇게 뛰어나다면, OpenAI는 왜 직접 회사 100개를 세우지 않을까? 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</strong>
       <span>30 curated items made this issue; the source mix below shows where today’s brief came from.</span>
     </div>
     <aside class="news-digest-source-ledger" aria-label="Source mix">
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-24-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-24</span>
         <strong>AI News Brief — 2026-10-24</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; social attention is tilting toward Ask HN: 모델이 그렇게 뛰어나다면, OpenAI는 왜 직접 회사 100개를 세우지 않을까? 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; community pick: Ask HN: 모델이 그렇게 뛰어나다면, OpenAI는 왜 직접 회사 100개를 세우지 않을까? 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-23-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-23</span>
@@ -582,7 +582,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-18</span>
         <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
+        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-17</span>

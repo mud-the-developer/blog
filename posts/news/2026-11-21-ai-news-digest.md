@@ -39,9 +39,9 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Comp…; social attention is tilting toward Anthropic의 기록적인 IPO도 AI주 매도세 막지 못해, 세계 증시 급락. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Comp…; community pick: Anthropic의 기록적인 IPO도 AI주 매도세 막지 못해, 세계 증시 급락. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Brief: Agent Momentum, Embodied AI, and Market Trends</h3>
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.26444" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub activity today underscores a strong focus on AI agent frameworks and supporting infrastructure. NousResearch&#x27;s `hermes-agent` leads current velocity, reflecting sustained developer interest in adaptable agent systems. Other key repositories gaining traction include BerriAI&#x27;s `litellm`, an AI Gateway facilitating diverse LLM API calls, and `headroomlabs-ai/headroom`, which addresses token compression for improved agent efficiency. The emergence of `nexu-io/open-design` also highlights a growing demand for collaborative AI design agent workspaces, indicating a maturing ecosystem for agent-driven development.</p>
+    <p class="news-digest-section-description" data-pretext-target>GitHub activity today underscores a strong focus on AI agent frameworks and supporting infrastructure. NousResearch&#x27;s `hermes-agent` is one of this issue’s picks for adaptable agent systems. Other key repositories gaining traction include BerriAI&#x27;s `litellm`, an AI Gateway facilitating diverse LLM API calls, and `headroomlabs-ai/headroom`, which addresses token compression for improved agent efficiency. The emergence of `nexu-io/open-design` also highlights a growing demand for collaborative AI design agent workspaces, indicating a maturing ecosystem for agent-driven development.</p>
     <p class="news-digest-section-description" data-pretext-target>Academic attention is currently centered on diagnostic benchmarks for embodied AI and advanced video processing. The paper &#x27;Mind2Act World&#x27; introduces a benchmark for evaluating embodied systems in robotic manipulation, assessing their ability to combine reasoning and precise execution. Complementing this, &#x27;TuringSpace&#x27; investigates grounding spatial intelligence through interactive CAPTCHAs, pushing the boundaries of multimodal language models. Further research explores self-evolving agents for AI-generated video detection with &#x27;WeVisForensics&#x27; and comprehensive egocentric video captioning via &#x27;EgoCaptioner&#x27;, alongside new approaches to video generation with &#x27;Coda-DaVinci&#x27; and evaluation of AI scientists in &#x27;TwinLab-Bench&#x27;.</p>
     <p class="news-digest-section-description" data-pretext-target>Market sentiment and significant AI-related announcements are driving community discussions. Reports from GeekNews highlight that Anthropic&#x27;s recent IPO has not insulated AI stocks from a broader global market downturn, reflecting ongoing investor caution. Separately, an Anthropic mathematician&#x27;s claim regarding Claude&#x27;s role in proving the Riemann Hypothesis has generated considerable buzz. Additionally, Google AI&#x27;s Gemini 4 Neon is now generally available in GitHub Copilot, positioning it for agentic coding and multi-step tool use, a development that could influence developer workflows.</p>
   </section>
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-21-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-21</span>
         <strong>AI News Brief — 2026-11-21</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Comp…; social attention is tilting toward Anthropic의 기록적인 IPO도 AI주 매도세 막지 못해, 세계 증시 급락. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Comp…; community pick: Anthropic의 기록적인 IPO도 AI주 매도세 막지 못해, 세계 증시 급락. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-20-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-20</span>
@@ -577,7 +577,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-16-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-16</span>
         <strong>AI News Brief — 2026-11-16</strong>
-        <span>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agent development on GitHub, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-15</span>

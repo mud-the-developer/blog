@@ -15,7 +15,7 @@ Static-first personal site, research showcase, CV, CFP radar, and daily AI news 
 - `/` — Personal overview, research clusters, selected work, and recent writing.
 - `/projects/` — Interactive systems & research projects index.
 - `/cv/` — Structured CV page and printable PDF (`/cv/jinhyuk-kim-cv.pdf`).
-- `/writing/` — Full-width writing library with interactive folder tree.
+- `/writing/` — Engineering and paper notes in publication order; project case studies and automated feeds have separate directories.
 - `/cfp/` — Automated wireless/networking Call-for-Papers radar + `.ics` calendar feed.
 - `/news/` & `/news/search/` — Daily AI News Brief (rolling 60-day archive) and focused-issue search lab.
 - `/posts/<slug>/` — Individual Markdown posts and digests.

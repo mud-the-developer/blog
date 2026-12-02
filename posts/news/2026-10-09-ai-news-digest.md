@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: October 9, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>High-throughput LLM inference, advanced video event prediction research, and community discussion on OpenAI&#x27;s withdrawn math results define today&#x27;s AI development landscape.</p>
-      <p class="news-digest-section-description" data-pretext-target>The artificial intelligence development sector on October 9, 2026, shows a concentrated focus on optimizing large language model infrastructure, with vllm-project/vllm continuing to lead repository momentum. Academic attention is drawn to novel research in video event prediction, notably the VepAgent paper exploring tool-augmented reinforcement learning. Meanwhile, community discourse is actively tracking OpenAI&#x27;s recent withdrawal of three math-related findings.</p>
+      <p class="news-digest-section-description" data-pretext-target>The artificial intelligence development sector on October 9, 2026, shows a concentrated focus on optimizing large language model infrastructure, with vllm-project/vllm among the repository picks. Academic attention is drawn to novel research in video event prediction, notably the VepAgent paper exploring tool-augmented reinforcement learning. Meanwhile, community discourse is actively tracking OpenAI&#x27;s recent withdrawal of three math-related findings.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/ae1fe66474c3c4c0e6c118a4e3589d91af936947f68974b6698c6aecd444d1f8.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-09T05:11:16.739332+09:00">Oct 9, 2026 · 5:11 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by vllm-project/vllm; paper attention is clustering around VepAgent: Bridging Causal-Transition via Tool-Augmented Reinforcement Learning for Video Event…; social attention is tilting toward OpenAI withdraws 3 math results. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: vllm-project/vllm; paper pick: VepAgent: Bridging Causal-Transition via Tool-Augmented Reinforcement Learning for Video Event…; community pick: OpenAI withdraws 3 math results. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: October 9, 2026</h3>
-        <p data-pretext-target>The artificial intelligence development sector on October 9, 2026, shows a concentrated focus on optimizing large language model infrastructure, with vllm-project/vllm continuing to lead repository momentum. Academic attention is drawn to novel research in video event prediction, notably the VepAgent paper exploring tool-augmented reinforcement learning. Meanwhile, community discourse is actively tracking OpenAI&#x27;s recent withdrawal of three math-related findings.</p>
+        <p data-pretext-target>The artificial intelligence development sector on October 9, 2026, shows a concentrated focus on optimizing large language model infrastructure, with vllm-project/vllm among the repository picks. Academic attention is drawn to novel research in video event prediction, notably the VepAgent paper exploring tool-augmented reinforcement learning. Meanwhile, community discourse is actively tracking OpenAI&#x27;s recent withdrawal of three math-related findings.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/vllm-project/vllm" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/vllm-project/vllm" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.06293" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub activity is prominently led by vllm-project/vllm, a high-throughput and memory-efficient engine for LLM inference. This project, with over 86,000 stars and significant recent growth, underscores the ongoing developer interest in efficient deployment and serving of large models. Other notable repository movements include tools for compressing LLM inputs and open-source AI engines for local model execution, indicating a trend towards practical application and resource optimization.</p>
+    <p class="news-digest-section-description" data-pretext-target>This issue highlights vllm-project/vllm, a high-throughput and memory-efficient engine for LLM inference. This project, with over 86,000 stars and significant recent growth, underscores the ongoing developer interest in efficient deployment and serving of large models. Other notable repository movements include tools for compressing LLM inputs and open-source AI engines for local model execution, indicating a trend towards practical application and resource optimization.</p>
     <p class="news-digest-section-description" data-pretext-target>In research, the VepAgent paper from Hugging Face Papers is drawing attention for its work on bridging causal-transition via tool-augmented reinforcement learning for video event prediction. This aligns with a broader trend seen in today&#x27;s paper picks, which feature several studies exploring &#x27;agentic&#x27; approaches, context distillation, and personalized scaling for LLMs, suggesting a push towards more sophisticated and autonomous AI systems.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussions are notably centered on OpenAI&#x27;s withdrawal of three math results, as reported on GeekNews. This item, alongside other social signals, reflects a broader conversation around AI model reliability and the transparency of research outcomes. Other community chatter touches on topics ranging from battery storage innovations to agentic data clouds, showcasing the diverse applications and implications of AI technology.</p>
   </section>
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-09-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-09</span>
         <strong>AI News Brief — 2026-10-09</strong>
-        <span>GitHub velocity is led by vllm-project/vllm; paper attention is clustering around VepAgent: Bridging Causal-Transition via Tool-Augmented Reinforcement Learning for Video Event…; social attention is tilting toward OpenAI withdraws 3 math results. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: vllm-project/vllm; paper pick: VepAgent: Bridging Causal-Transition via Tool-Augmented Reinforcement Learning for Video Event…; community pick: OpenAI withdraws 3 math results. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-08-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-08</span>

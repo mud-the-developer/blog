@@ -118,11 +118,14 @@
         <article class="v3-work-tile v3-work-tile-live v3-glass-panel v3-work-card" data-work-item>
           <div class="v3-tile-meta">
             <span class="v3-tile-tag"><span class="ui-icon v3-tag-icon" data-icon="workflow" aria-hidden="true"></span>Automation</span>
-            <span class="v3-tile-stat">{{ cfp_active_count }} active</span>
           </div>
           <h3 class="v3-tile-title"><a href="/cfp/">Call for Papers</a></h3>
-          <p class="v3-tile-live-line">{{ cfp_next_label }}</p>
-          <p class="v3-tile-desc">Daily Rust pipeline tracking official calls for papers across wireless, AI, and networking with .ics feeds.</p>
+          {% match cfp_snapshot %}
+          {% when Some with (snapshot) %}
+          <p class="v3-tile-live-line">{{ snapshot.active_count }} calls were open at collection on <time datetime="{{ snapshot.issue_date }}">{{ snapshot.issue_date }}</time> (KST).</p>
+          {% when None %}
+          {% endmatch %}
+          <p class="v3-tile-desc">Check current submission deadlines or subscribe to the calendar for wireless, AI and networking venues.</p>
           <div class="v3-tile-foot">
             <a class="v3-tile-link-primary" href="/cfp/">Open CFP →</a>
             <a class="v3-tile-link-muted" href="/posts/cfp-radar-system/">Case study</a>
@@ -183,11 +186,16 @@
               <a href="{{ pub.arxiv_url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
               {% else if !pub.scholar_url.is_empty() %}
               <a href="{{ pub.scholar_url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
+              {% else if !pub.publisher_url.is_empty() %}
+              <a href="{{ pub.publisher_url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
               {% else %}
               {{ pub.title }}
               {% endif %}
             </h3>
             <p class="v3-pub-authors">{{ pub.authors_html|safe }}</p>
+            {% if !pub.equal_contribution_note.is_empty() %}
+            <p class="v3-pub-venue">{{ pub.equal_contribution_note }}</p>
+            {% endif %}
             <p class="v3-pub-venue">{{ pub.venue }}</p>
           </div>
           <div class="v3-pub-aside">
@@ -208,14 +216,14 @@
     <section class="v3-section" aria-labelledby="section-writing">
       <div class="v3-section-head">
         <h2 id="section-writing">Writing</h2>
-        <a class="v3-section-more" href="/writing/">Archive ({{ writing_count }}) →</a>
+        <a class="v3-section-more" href="/writing/">All notes →</a>
       </div>
       <div class="v3-writing-list">
         {% for post in recent_writing %}
         <a class="v3-writing-row" href="{{ post.url }}">
-          <span class="v3-writing-date">{{ post.date.get(..10).unwrap_or(post.date.as_str()) }}</span>
+          <time class="v3-writing-date" datetime="{{ post.date }}">{{ post.date }}</time>
           <strong class="v3-writing-title">{{ post.title }}</strong>
-          <span class="v3-writing-folder">{{ post.folder }}/</span>
+          <span class="v3-writing-folder">{% if post.folder == "papers" %}Paper note{% else %}Engineering note{% endif %}</span>
         </a>
         {% endfor %}
       </div>

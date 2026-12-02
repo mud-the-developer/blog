@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>Daily AI Beta Brief: October 22, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is characterized by robust development in agentic systems on GitHub, new research in diffusion model acceleration, and community discussion on AI-driven security vulnerability discovery.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI development sphere on October 22, 2026, shows a strong focus on agentic systems, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Academic attention is drawn to advancements in diffusion model acceleration, particularly with SpecKCast. Concurrently, community discussions highlight the application of AI in discovering critical PHP vulnerabilities, as seen with PHP2Shell.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI development sphere on October 22, 2026, shows a strong focus on agentic systems, with NousResearch&#x27;s hermes-agent among the repository picks. Academic attention is drawn to advancements in diffusion model acceleration, particularly with SpecKCast. Concurrently, community discussions highlight the application of AI in discovering critical PHP vulnerabilities, as seen with PHP2Shell.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/91cb79313d083f07153bc745d98da1fc21448b2eab0cb29222b9420b76788fca.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-22T03:58:14.508716+09:00">Oct 22, 2026 · 3:58 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around SpecKCast: Spectral Kalman Forecasting for Diffusion Acceleration; social attention is tilting toward PHP2Shell: AI로 PHP의 치명적인 원격 코드 실행 취약점 발견. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: SpecKCast: Spectral Kalman Forecasting for Diffusion Acceleration; community pick: PHP2Shell: AI로 PHP의 치명적인 원격 코드 실행 취약점 발견. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Beta Brief: October 22, 2026</h3>
-        <p data-pretext-target>The AI development sphere on October 22, 2026, shows a strong focus on agentic systems, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Academic attention is drawn to advancements in diffusion model acceleration, particularly with SpecKCast. Concurrently, community discussions highlight the application of AI in discovering critical PHP vulnerabilities, as seen with PHP2Shell.</p>
+        <p data-pretext-target>The AI development sphere on October 22, 2026, shows a strong focus on agentic systems, with NousResearch&#x27;s hermes-agent among the repository picks. Academic attention is drawn to advancements in diffusion model acceleration, particularly with SpecKCast. Concurrently, community discussions highlight the application of AI in discovering critical PHP vulnerabilities, as seen with PHP2Shell.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.26837" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,8 +368,8 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>Today&#x27;s digest reflects a dynamic environment across AI development, research, and community engagement. Ten repository signals, ten paper picks, and ten community items made today&#x27;s cut, indicating broad activity. GitHub velocity is notably led by projects centered around AI agents, while paper attention clusters around methods for diffusion acceleration and agentic model capabilities. Social platforms are engaging with both practical AI applications and new model releases.</p>
-    <p class="news-digest-section-description" data-pretext-target>On GitHub, agentic projects continue to show significant momentum. NousResearch/hermes-agent remains a top performer, alongside headroomlabs-ai/headroom, which focuses on token compression for LLMs and coding agents. Other trending repositories include shanraisshan/claude-code-best-practice for agentic engineering and nexu-io/open-design, a collaborative AI design agent workspace. The unslothai/unsloth project also maintains attention for its local UI supporting various LLMs and diffusion models.</p>
+    <p class="news-digest-section-description" data-pretext-target>Today&#x27;s digest reflects a dynamic environment across AI development, research, and community engagement. Ten repository signals, ten paper picks, and ten community items made today&#x27;s cut, indicating broad activity. This issue highlights projects centered around AI agents, while paper attention clusters around methods for diffusion acceleration and agentic model capabilities. Social platforms are engaging with both practical AI applications and new model releases.</p>
+    <p class="news-digest-section-description" data-pretext-target>On GitHub, agentic projects continue to show significant momentum. NousResearch/hermes-agent is among the repository picks, alongside headroomlabs-ai/headroom, which focuses on token compression for LLMs and coding agents. Other trending repositories include shanraisshan/claude-code-best-practice for agentic engineering and nexu-io/open-design, a collaborative AI design agent workspace. The unslothai/unsloth project also maintains attention for its local UI supporting various LLMs and diffusion models.</p>
     <p class="news-digest-section-description" data-pretext-target>In research, new papers are exploring critical areas of AI advancement. SpecKCast: Spectral Kalman Forecasting for Diffusion Acceleration is a key highlight, proposing methods to accelerate inference with minimal memory overhead. S-Agent 2.0 introduces improvements in spatial reasoning for coding agents, while Muse Glimmer 30B presents an on-device agentic model. An arXiv paper also details a multimodal engineering GraphRAG framework for post-wind-event building assessment.</p>
     <p class="news-digest-section-description" data-pretext-target>Community chatter reflects these trends and introduces new points of discussion. The PHP2Shell project, highlighted on GeekNews, demonstrates AI&#x27;s role in discovering remote code execution vulnerabilities in PHP. On X, several posts discuss new agentic models like Muse Spark Open and Raon-1 mini, emphasizing their capabilities in coding and long-horizon tasks. Discussions also touch upon scaling laws for agentic reinforcement learning data, indicating a deeper engagement with foundational aspects of agent development.</p>
   </section>
@@ -553,7 +553,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-22-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-22</span>
         <strong>AI News Brief — 2026-10-22</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around SpecKCast: Spectral Kalman Forecasting for Diffusion Acceleration; social attention is tilting toward PHP2Shell: AI로 PHP의 치명적인 원격 코드 실행 취약점 발견. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: SpecKCast: Spectral Kalman Forecasting for Diffusion Acceleration; community pick: PHP2Shell: AI로 PHP의 치명적인 원격 코드 실행 취약점 발견. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-21-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-21</span>
@@ -573,7 +573,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-18</span>
         <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
+        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-17</span>
@@ -588,7 +588,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-15</span>
         <strong>AI News Brief — 2026-10-15</strong>
-        <span>Today&#x27;s AI brief highlights strong GitHub velocity in AI gateway solutions, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
+        <span>Today&#x27;s AI brief highlights GitHub projects for AI gateways, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
       </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
