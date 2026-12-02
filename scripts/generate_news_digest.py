@@ -68,11 +68,37 @@ class SourceSnapshot:
         )
 
 SECTION_SPECS = [
-    ("hot24", "Hot in 24 Hours", "The fastest-moving items across repos, papers, and community chatter."),
-    ("repos", "Repository Momentum", "Fresh GitHub projects worth scanning before the feed turns over."),
-    ("papers", "Fresh Papers", "New research worth bookmarking for a deeper read."),
+    ("hot24", "Issue Highlights", "Editorial picks across repos, papers, and community discussion."),
+    ("repos", "Repository Picks", "GitHub projects selected for this issue."),
+    ("papers", "Paper Picks", "Research worth bookmarking for a deeper read."),
     ("social", "Community Chatter", "Directional signals from discussion-heavy sources."),
 ]
+EDITORIAL_EVIDENCE_RULE = (
+    "Card order reflects editorial selection, not a measured ranking. Do not claim a pick leads GitHub, "
+    "is fastest-growing or biggest, or gained traction in a given period without an explicit comparable metric "
+    "for that period. Do not infer a publication time or engagement change from appearance in the feed."
+)
+UNSUPPORTED_RANKING_CLAIM = re.compile(
+    r"\b(?:"
+    r"github(?:['’]s)?(?: ai development| development)? velocity|"
+    r"lead(?:s|ing)? (?:on )?github|led github|"
+    r"fastest[- ](?:moving|growing)|"
+    r"(?:biggest|largest) (?:github |open[- ]source )?(?:mover|gainer|repo(?:sitory)?|project)|"
+    r"(?:ranked #?1|ranked first|no\.? ?1|number one) (?:on github|in (?:github |repo )?velocity)|"
+    r"(?:gained|added|attracted) (?:the )?most (?:stars|attention)|"
+    r"lead(?:s|ing)? (?:the |daily |repository )?velocity|"
+    r"top[- ]performing (?:github |open.source )?(?:repo(?:sitory)?|project)|"
+    r"highest (?:signal|velocity)|"
+    r"(?:gain(?:s|ed|ing)?|pick(?:s|ed|ing) up)"
+    r"[^.!?\n]{0,50}(?:traction|momentum|stars)[^.!?\n]{0,55}"
+    r"(?:24[ -]*(?:h\b|hours?\b)|(?:past|last) day\b)"
+    r")\b",
+    re.IGNORECASE,
+)
+TOPIC_CHART_CAPTION = (
+    "Items can count under two topics. Solid bars show memberships not seen in issues from the previous seven days. "
+    "Share ratios compare the current candidate pool with a reference share."
+)
 PAPER_SOURCES = {"arxiv.org", "openreview.net", "paperswithcode.com", "huggingface.co"}
 SECTION_MINIMUMS = {"repos": 10, "papers": 10, "social": 10}
 
@@ -1606,6 +1632,8 @@ def select_diverse_items(
 
 
 def sort_key(item: dict[str, Any]) -> tuple[float, int, int, str]:
+    # Editorial selection score includes repeat penalties; upstream rank only breaks ties.
+    # This order is not a ranking by growth, stars, or engagement.
     return (
         -selection_signal_score(item),
         int(item.get("rank") or 999),
@@ -1689,13 +1717,13 @@ def detect_trend_clusters(items: list[dict[str, Any]], *, limit: int = 4) -> lis
             + top_signal * 0.38
         )
         if len(sources) >= 2 and burst_ratio >= 1.35:
-            burst_label = f"{len(sources)} feeds · ↑{burst_ratio:.1f}x"
+            burst_label = f"{len(sources)} feeds · {burst_ratio:.1f}× share ratio"
         elif len(sources) >= 2:
-            burst_label = f"{len(sources)} feeds converging"
+            burst_label = f"{len(sources)} feeds"
         elif burst_ratio >= 1.45:
-            burst_label = f"↑{burst_ratio:.1f}x vs 7d share"
+            burst_label = f"{burst_ratio:.1f}× share ratio"
         else:
-            burst_label = f"{fresh_count} fresh signals"
+            burst_label = f"{fresh_count} not in prior issues"
         lead = fresh_cluster[0]
         lead_source = source_label(str(lead.get("source") or ""))
         showcase = [lead]
@@ -1751,15 +1779,15 @@ def issue_summary(section_items: dict[str, list[dict[str, Any]]]) -> str:
     social_item = social[0] if social else None
     fragments: list[str] = []
     if repo_item:
-        fragments.append(f"GitHub velocity is led by {headline_for(repo_item)}")
+        fragments.append(f"Repository pick: {headline_for(repo_item)}")
     if paper_item:
-        fragments.append(f"paper attention is clustering around {headline_for(paper_item)}")
+        fragments.append(f"paper pick: {headline_for(paper_item)}")
     if social_item:
-        fragments.append(f"social attention is tilting toward {headline_for(social_item)}")
-    lead = ensure_terminal_punctuation("; ".join(fragments)) if fragments else "Signals stayed active."
+        fragments.append(f"community pick: {headline_for(social_item)}")
+    lead = ensure_terminal_punctuation("; ".join(fragments)) if fragments else "No items were selected."
     return (
         f"{lead} "
-        f"{len(repos)} repo signals, {len(papers)} paper picks, and {len(social)} community items made today's cut."
+        f"{len(repos)} repo picks, {len(papers)} paper picks, and {len(social)} community items made this issue."
     )
 
 
@@ -2026,17 +2054,7 @@ def join_phrases(parts: list[str]) -> str:
 def fallback_takeaways(context: DigestContext) -> list[str]:
     lines: list[str] = []
     for card in context.top_cards[:4]:
-        meta_bits = [source_label(card.source)]
-        if card.rank_delta is not None and card.rank_delta != 0:
-            direction = "up" if card.rank_delta > 0 else "down"
-            meta_bits.append(f"{direction} {abs(card.rank_delta)}")
-        elif card.published_hours_ago >= 0:
-            meta_bits.append(relative_hours_label(card.published_hours_ago))
-        meta = join_phrases(meta_bits[:2])
-        line = f"{card.badge}: {card.headline}"
-        if meta:
-            line += f" ({meta})"
-        lines.append(line)
+        lines.append(f"{card.badge} pick: {card.headline} ({source_label(card.source)})")
     return lines or [context.summary]
 
 
@@ -2052,13 +2070,11 @@ def fallback_section_story(
     lead_labels = join_phrases(
         [f"{card.headline} from {source_label(card.source)}" for card in lead_cards]
     )
-    story = [ensure_terminal_punctuation(f"{description} {lead_labels} are setting the pace.")]
+    story = [ensure_terminal_punctuation(f"{description} This section features {lead_labels}")]
 
     followups: list[str] = []
     for card in lead_cards[:2]:
-        followups.append(
-            f"{card.headline} lands as a {card.badge.lower()} signal with {card.meta.lower()}."
-        )
+        followups.append(card.deck)
     if followups:
         story.append(ensure_terminal_punctuation(" ".join(followups)))
 
@@ -2080,16 +2096,14 @@ def fallback_beta_digest(issue_dt: datetime, context: DigestContext) -> BetaDige
     article_body = [
         ensure_terminal_punctuation(context.summary),
         ensure_terminal_punctuation(
-            f"The quickest scan starts with {top_story_labels or 'the top-ranked repo, paper, and community items'}, "
-            f"while {repo_count} GitHub-led signals anchor the repo side of the brief."
+            f"Start with {top_story_labels or 'the editorial picks'}; "
+            f"this issue includes {repo_count} items from GitHub."
         ),
         ensure_terminal_punctuation(
             "The sections below keep the longer tail available without crowding the lead read."
         ),
     ]
-    lead = ensure_terminal_punctuation(
-        f"{context.summary} The lead read pulls the strongest repo, paper, and community items into one skimmable pass."
-    )
+    lead = ensure_terminal_punctuation(context.summary)
     return BetaDigest(
         title=f"AI News Brief — {issue_dt.strftime('%b %d')}",
         dek=context.summary,
@@ -2114,6 +2128,18 @@ def is_retryable_gemma_error(error: Exception) -> bool:
     return isinstance(error, ValueError)
 
 
+def editorial_card_payload(card: NewsItem) -> dict[str, Any]:
+    return {
+        "title": card.title,
+        "url": card.url,
+        "source": source_label(card.source),
+        "kind": card.badge,
+        "summary": card.deck,
+        "stars": card.stars,
+        "source_metadata": public_meta_without_score(card),
+    }
+
+
 def gemma_overview_payload(issue_dt: datetime, context: DigestContext) -> dict[str, Any]:
     return {
         "task": "Write the front matter for a newsroom-style daily AI beta brief in JSON.",
@@ -2126,7 +2152,7 @@ def gemma_overview_payload(issue_dt: datetime, context: DigestContext) -> dict[s
             "Be concrete, compact, and readable at a glance.",
             "Do not invent facts, counts, or sources.",
             "Use keyword_focus and mempalace_context only as editorial preference/context, never as factual evidence unless a supplied card supports it.",
-            "Do not mention ranking formulas or hidden scoring internals.",
+            EDITORIAL_EVIDENCE_RULE,
             "The lead should read like the opening of a short article.",
             "Return strict JSON only.",
         ],
@@ -2141,14 +2167,14 @@ def gemma_overview_payload(issue_dt: datetime, context: DigestContext) -> dict[s
         "digest": {
             "summary": context.summary,
             "source_counts": context.source_counts,
-            "top_cards": [card.__dict__ for card in context.top_cards],
-            "repo_scoreboard": [card.__dict__ for card in context.repo_scoreboard[:5]],
+            "top_cards": [editorial_card_payload(card) for card in context.top_cards],
+            "repo_picks": [editorial_card_payload(card) for card in context.repo_scoreboard[:5]],
             "sections": [
                 {
                     "slug": slug,
                     "title": title,
                     "description": description,
-                    "items": [card.__dict__ for card in cards[:6]],
+                    "items": [editorial_card_payload(card) for card in cards[:6]],
                 }
                 for slug, title, description, cards in context.sections
             ],
@@ -2173,6 +2199,7 @@ def gemma_section_payload(
             "Use 2 or 3 paragraphs.",
             "Keep the angle specific to the supplied cards.",
             "Do not invent facts, counts, or relationships that are not present.",
+            EDITORIAL_EVIDENCE_RULE,
             "Return strict JSON only.",
         ],
         "schema": {
@@ -2188,7 +2215,7 @@ def gemma_section_payload(
         "section_context": {
             "heading": heading,
             "description": description,
-            "items": [card.__dict__ for card in cards[:4]],
+            "items": [editorial_card_payload(card) for card in cards[:4]],
         },
     }
 
@@ -2463,8 +2490,8 @@ def render_beta_signal_map(context: DigestContext) -> list[str]:
         '    <div class="news-digest-beta-visual-grid">',
         *render_beta_source_mix(context.source_counts),
         *render_beta_section_mix(context.sections),
-        '      <section class="news-digest-beta-visual-card" aria-label="Top repo signals">',
-        '        <p class="section-kicker">Top repo signals</p>',
+        '      <section class="news-digest-beta-visual-card" aria-label="Editorial repository scores, not growth measurements">',
+        '        <p class="section-kicker">Editorial repo scores</p>',
         '        <div class="news-digest-beta-bars">',
     ]
     for card in context.repo_scoreboard[:4]:
@@ -2519,6 +2546,17 @@ def render_beta_remaining_signals(context: DigestContext, used_urls: set[str], s
     return lines
 
 
+def has_unsupported_ranking_claim(brief: BetaDigest) -> bool:
+    # The model has source observations, not comparable growth data. Catch
+    # common unsupported ranking and short-window traction claims in its prose.
+    prose = (
+        brief.title, brief.dek, brief.lead, brief.closing,
+        *brief.article_body, *brief.takeaways, *brief.section_titles.values(),
+        *(paragraph for section in brief.section_bodies.values() for paragraph in section),
+    )
+    return any(UNSUPPORTED_RANKING_CLAIM.search(text) for text in prose)
+
+
 def generate_gemma_beta_digest(issue_dt: datetime, context: DigestContext) -> BetaDigest | None:
     if not gemma_beta_enabled():
         return None
@@ -2526,7 +2564,11 @@ def generate_gemma_beta_digest(issue_dt: datetime, context: DigestContext) -> Be
     cached = BETA_DIGEST_CACHE.get(cache_key)
     if isinstance(cached, dict):
         try:
-            return BetaDigest(**cached)
+            brief = BetaDigest(**cached)
+            if has_unsupported_ranking_claim(brief):
+                warn_digest("Cached overview made an unsupported ranking claim; using deterministic fallback.")
+                return fallback_beta_digest(issue_dt, context)
+            return brief
         except TypeError:
             pass
 
@@ -2542,6 +2584,9 @@ def generate_gemma_beta_digest(issue_dt: datetime, context: DigestContext) -> Be
         )
     except GemmaRequestError as error:
         warn_digest(f"Gemma overview failed; using deterministic beta fallback. {error}")
+        return fallback_beta_digest(issue_dt, context)
+    if has_unsupported_ranking_claim(overview):
+        warn_digest("Model overview made an unsupported ranking claim; using deterministic fallback.")
         return fallback_beta_digest(issue_dt, context)
 
     beta = BetaDigest(
@@ -2911,7 +2956,7 @@ def render_compact_signal_rows(cards: list[NewsItem], *, limit: int = 6) -> list
 def render_signal_lead_strip(context: DigestContext, brief: BetaDigest) -> list[str]:
     lead_cards = context.top_cards[:3]
     lines = [
-        '    <div class="news-digest-lead-strip" aria-label="Lead signals">',
+        '    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">',
         '      <article class="news-digest-lead-story">',
     ]
     if context.trends:
@@ -3006,9 +3051,8 @@ def render_digest_visual_summary(
         count = int(trend.get("count") or 0)
         if not label or count <= 0:
             continue
-        fresh = int(trend.get("fresh_count") or 0)
-        fresh = min(fresh, count) if fresh > 0 else count
-        feeds = max(1, len(trend.get("sources") or []))
+        fresh = max(0, min(int(trend.get("fresh_count") or 0), count))
+        feeds = len(trend.get("sources") or [])
         burst = float(trend.get("burst_ratio") or 0.0)
         meta = f"{feeds} feeds · {burst:.1f}×" if burst > 0 else f"{feeds} feeds"
         bar_rows.append((label, count, fresh, meta))
@@ -3016,9 +3060,9 @@ def render_digest_visual_summary(
     is_trend_bars = bool(bar_rows)
     if not bar_rows:
         fallback = [
-            ("Repositories", repo_count, repo_count, "GitHub"),
-            ("Papers", paper_count, paper_count, "arXiv · HF"),
-            ("Community Wire", social_count, social_count, "HN · X · GN"),
+            ("Repositories", repo_count, 0, "GitHub"),
+            ("Papers", paper_count, 0, "arXiv · HF"),
+            ("Community Wire", social_count, 0, "Community sources"),
         ]
         bar_rows = [row for row in fallback if row[1] > 0]
 
@@ -3038,11 +3082,16 @@ def render_digest_visual_summary(
         axis_mid = axis_max // 2
         total_signals = sum(row[1] for row in bar_rows)
         total_fresh = sum(row[2] for row in bar_rows)
-        head_kicker = "Signal radar" if is_trend_bars else "Section volume"
+        head_kicker = "Topic radar" if is_trend_bars else "Section volume"
         head_stat = (
-            f"{total_signals} signals · {total_fresh} fresh (24h)"
+            f"{total_signals} topic memberships · {total_fresh} not seen in prior issues"
             if is_trend_bars
-            else f"{total_signals} curated signals"
+            else f"{total_signals} curated items"
+        )
+        chart_label = (
+            'aria-label="Topic memberships and prior-issue comparison" aria-describedby="news-topic-chart-caption"'
+            if is_trend_bars
+            else 'aria-label="Curated items by section"'
         )
         lines.extend(
             [
@@ -3051,7 +3100,7 @@ def render_digest_visual_summary(
                 f'          <span>{head_kicker}</span>',
                 f'          <strong>{safe_text(head_stat)}</strong>',
                 '        </div>',
-                '        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic convergence and freshness bar chart">',
+                f'        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" {chart_label}>',
                 '          <g font-family="var(--font-mono)" font-size="10" fill="var(--muted)">',
                 '            <text x="154" y="22" text-anchor="middle">0</text>',
                 f'            <text x="262" y="22" text-anchor="middle">{axis_mid}</text>',
@@ -3068,7 +3117,7 @@ def render_digest_visual_summary(
             row_y = 50 + idx * 38
             bar_y = row_y - 10
             total_w = max(6.0, min(216.0, (count / axis_max) * 216.0))
-            fresh_w = max(4.0, min(total_w, (fresh / axis_max) * 216.0))
+            fresh_w = max(4.0, min(total_w, (fresh / axis_max) * 216.0)) if fresh else 0.0
             color = "var(--accent)" if idx % 2 == 0 else "var(--accent-2)"
             lines.extend(
                 [
@@ -3076,25 +3125,31 @@ def render_digest_visual_summary(
                     f'            <text x="144" y="{row_y + 3}" text-anchor="end" font-family="var(--font-display)" font-size="12.5" font-weight="600" fill="var(--ink)">{safe_text(label)}</text>',
                     f'            <rect x="154" y="{bar_y}" width="216" height="18" rx="4" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />',
                     f'            <rect x="154" y="{bar_y}" width="{total_w:.1f}" height="18" rx="4" fill="{color}" fill-opacity="0.2" stroke="{color}" stroke-width="1" stroke-dasharray="3 2" />',
-                    f'            <rect x="154" y="{bar_y}" width="{fresh_w:.1f}" height="18" rx="4" fill="{color}" />',
+                    *(
+                        [f'            <rect x="154" y="{bar_y}" width="{fresh_w:.1f}" height="18" rx="4" fill="{color}" />']
+                        if is_trend_bars else []
+                    ),
                     f'            <text x="380" y="{row_y + 3}" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="var(--ink)">{count}</text>',
                     f'            <text x="412" y="{row_y + 3}" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">{safe_text(meta)}</text>',
                     '          </g>',
                 ]
             )
-        lines.extend(
-            [
-                '          <g font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">',
-                '            <rect x="154" y="197" width="12" height="8" rx="2" fill="var(--accent)" />',
-                '            <text x="172" y="205">Fresh 24h</text>',
-                '            <rect x="246" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />',
-                '            <text x="264" y="205">Total (7d window)</text>',
-                '            <text x="532" y="205" text-anchor="end">Relative velocity</text>',
-                '          </g>',
-                '        </svg>',
-                '      </article>',
-            ]
-        )
+        if is_trend_bars:
+            lines.extend(
+                [
+                    '          <g font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">',
+                    '            <rect x="154" y="197" width="12" height="8" rx="2" fill="var(--accent)" />',
+                    '            <text x="172" y="205">Not in prior issues</text>',
+                    '            <rect x="298" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />',
+                    '            <text x="316" y="205">All memberships</text>',
+                    '            <text x="532" y="205" text-anchor="end">Share ratio</text>',
+                    '          </g>',
+                ]
+            )
+        lines.append('        </svg>')
+        if is_trend_bars:
+            lines.append(f'        <p class="news-visual-caption" id="news-topic-chart-caption"><small>{TOPIC_CHART_CAPTION}</small></p>')
+        lines.append('      </article>')
 
     if source_rows:
         curated_total = sum(val for _, val in source_rows)
@@ -3162,12 +3217,12 @@ def render_digest_visual_summary(
                 '          <g>',
                 '            <rect x="8" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />',
                 f'            <text x="60" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">{len(source_rows)} FEEDS</text>',
-                '            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">GitHub · Papers</text>',
+                '            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Across sources</text>',
                 '            <line x1="115" y1="183" x2="131" y2="183" stroke="var(--muted)" stroke-width="1.2" />',
                 '            <polygon points="135,183 129,179.5 129,186.5" fill="var(--muted)" />',
                 '            <rect x="138" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />',
-                '            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">7D COOLDOWN</text>',
-                '            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Velocity rank</text>',
+                '            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">CURATION</text>',
+                '            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Prior-issue checks</text>',
                 '            <line x1="245" y1="183" x2="261" y2="183" stroke="var(--muted)" stroke-width="1.2" />',
                 '            <polygon points="265,183 259,179.5 259,186.5" fill="var(--muted)" />',
                 '            <rect x="268" y="160" width="104" height="46" rx="9" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4" />',
@@ -3206,9 +3261,9 @@ def render_signal_brief_section(
         *render_signal_lead_strip(context, brief),
         '    <div class="news-digest-signal-board">',
         '      <section class="news-digest-signal-column">',
-        '        <p class="section-kicker">Repo momentum</p>',
-        f'        <h3 data-pretext-target>{safe_text(repo_title or "Repository velocity")}</h3>',
-        f'        <p data-pretext-target>{safe_text(repo_description or "Open-source projects with enough traction to skim first.")}</p>',
+        '        <p class="section-kicker">Repo picks</p>',
+        f'        <h3 data-pretext-target>{safe_text(repo_title or "Repository Picks")}</h3>',
+        f'        <p data-pretext-target>{safe_text(repo_description or "GitHub projects selected for this issue.")}</p>',
         *render_compact_signal_rows(repo_cards, limit=6),
         '      </section>',
         '      <section class="news-digest-signal-column">',

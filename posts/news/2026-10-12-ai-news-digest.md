@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Agent Development Dominates Daily Brief</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI beta brief highlights strong momentum in agentic AI development on GitHub, alongside foundational research in large language models and community discussions on practical agent applications.</p>
-      <p class="news-digest-section-description" data-pretext-target>The realm of AI agents continues to drive significant activity, with NousResearch&#x27;s Hermes-agent leading GitHub velocity. Concurrently, academic attention is drawn to foundational concepts in large language models, while social discourse explores practical applications, such as AI agents assisting in game decompilation. This daily digest captures the top 10 repo signals, 10 paper picks, and 10 community items that shaped today&#x27;s landscape.</p>
+      <p class="news-digest-section-description" data-pretext-target>The realm of AI agents continues to drive significant activity, with NousResearch&#x27;s Hermes-agent among the repository picks. Concurrently, academic attention is drawn to foundational concepts in large language models, while social discourse explores practical applications, such as AI agents assisting in game decompilation. This daily digest captures the top 10 repo signals, 10 paper picks, and 10 community items that shaped today&#x27;s landscape.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/e030bae7f6e4f76e910bd1f0043f9db7c8458490f7ea228c52c06c2afea0b70f.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-12T04:14:55.991032+09:00">Oct 12, 2026 · 4:14 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Foundations of Large Language Models; social attention is tilting toward 5,000억 토큰을 쓰고 나서: AI 에이전트에게 1인칭 슈팅 게임 디컴파일 맡기기. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Foundations of Large Language Models; community pick: 5,000억 토큰을 쓰고 나서: AI 에이전트에게 1인칭 슈팅 게임 디컴파일 맡기기. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Agent Development Dominates Daily Brief</h3>
-        <p data-pretext-target>The realm of AI agents continues to drive significant activity, with NousResearch&#x27;s Hermes-agent leading GitHub velocity. Concurrently, academic attention is drawn to foundational concepts in large language models, while social discourse explores practical applications, such as AI agents assisting in game decompilation. This daily digest captures the top 10 repo signals, 10 paper picks, and 10 community items that shaped today&#x27;s landscape.</p>
+        <p data-pretext-target>The realm of AI agents continues to drive significant activity, with NousResearch&#x27;s Hermes-agent among the repository picks. Concurrently, academic attention is drawn to foundational concepts in large language models, while social discourse explores practical applications, such as AI agents assisting in game decompilation. This daily digest captures the top 10 repo signals, 10 paper picks, and 10 community items that shaped today&#x27;s landscape.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2501.09223" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub velocity is notably led by projects centered on AI agents, with NousResearch/hermes-agent at the forefront. This trend is reinforced by other high-ranking repositories such as headroomlabs-ai/headroom, which focuses on token compression for coding agents, and anomalyco/opencode, an open-source coding agent. The consistent appearance of agent-focused tools and platforms indicates a sustained developer interest in building autonomous and efficient AI systems.</p>
+    <p class="news-digest-section-description" data-pretext-target>This issue highlights projects centered on AI agents, with NousResearch/hermes-agent at the forefront. This trend is reinforced by other high-ranking repositories such as headroomlabs-ai/headroom, which focuses on token compression for coding agents, and anomalyco/opencode, an open-source coding agent. The consistent appearance of agent-focused tools and platforms indicates a sustained developer interest in building autonomous and efficient AI systems.</p>
     <p class="news-digest-section-description" data-pretext-target>In academic research, the paper &#x27;Foundations of Large Language Models&#x27; has garnered significant attention, suggesting a continued focus on the underlying principles and theoretical advancements of LLMs. Other notable papers explore areas like spatial reasoning in vision-language models (&#x27;Distilling Routed 3D Privilege&#x27;) and scaling reinforcement learning towards self-improvement (&#x27;MiMo-V2.6&#x27;), indicating a diverse but foundational research agenda.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussions, particularly on platforms like GeekNews, are actively exploring the practical and sometimes novel applications of AI agents. A prominent item discusses using AI agents for 1st-person shooter game decompilation after consuming 500 billion tokens, highlighting experimental and resource-intensive uses. Other social signals touch on the broader implications of AI, including the &#x27;agentic era&#x27; in cloud infrastructure and the evaluation of epistemic humility in LLM agents.</p>
   </section>
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-12-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-12</span>
         <strong>AI News Brief — 2026-10-12</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Foundations of Large Language Models; social attention is tilting toward 5,000억 토큰을 쓰고 나서: AI 에이전트에게 1인칭 슈팅 게임 디컴파일 맡기기. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Foundations of Large Language Models; community pick: 5,000억 토큰을 쓰고 나서: AI 에이전트에게 1인칭 슈팅 게임 디컴파일 맡기기. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-11-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-11</span>

@@ -39,9 +39,9 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; social attention is tilting toward 삼성 TV를 역공학 분석해서 공유하던 해커, OpenAI 계정 정지 경험 공개. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: headroomlabs-ai/headroom; paper pick: Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; community pick: 삼성 TV를 역공학 분석해서 공유하던 해커, OpenAI 계정 정지 경험 공개. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: Token Efficiency, MLLM Video, and Community Discourse</h3>
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.30926" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>The GitHub repository `headroomlabs-ai/headroom` leads current velocity, focusing on optimizing LLM interactions. This project aims to compress tool outputs, logs, files, and RAG chunks before they reach the LLM, reporting a 20% reduction in tokens for coding agents and a substantial 60-95% reduction for JSON inputs, all while maintaining answer quality. The initiative provides a library, proxy, and MCP server, indicating a comprehensive approach to token efficiency that could impact operational costs and performance for AI agents.</p>
+    <p class="news-digest-section-description" data-pretext-target>The repository picks include `headroomlabs-ai/headroom`, which focuses on optimizing LLM interactions. This project aims to compress tool outputs, logs, files, and RAG chunks before they reach the LLM, reporting a 20% reduction in tokens for coding agents and a substantial 60-95% reduction for JSON inputs, all while maintaining answer quality. The initiative provides a library, proxy, and MCP server, indicating a comprehensive approach to token efficiency that could impact operational costs and performance for AI agents.</p>
     <p class="news-digest-section-description" data-pretext-target>In research, &#x27;Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation&#x27; is drawing significant attention on Hugging Face Papers. This paper introduces Factor-Aware Predictive Learning, enabling video diffusion transformers to utilize multimodal language model representations for sparse temporal inference and precise cinematic control. Other notable papers include &#x27;MolLean: A Process-Verifiable Language for Chemical Reasoning,&#x27; which proposes a framework to reduce hallucinations in chemical reasoning, and &#x27;Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought,&#x27; questioning the necessity of complex agentic memory systems.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discourse today is notably focused on a report from GeekNews regarding an OpenAI account suspension. A hacker who reverse-engineered Samsung TVs and shared their findings publicly detailed their experience with the suspension. This incident underscores ongoing discussions around platform policies, user conduct, and the boundaries of AI tool usage. Broader social signals also indicate continued interest in the practical deployment of AI agents, with discussions on building large agentic workforces and evaluating open-weight models for agentic tasks across various industries.</p>
     <p class="news-digest-section-description" data-pretext-target>Overall, the day&#x27;s signals point to a dual focus within the AI domain: enhancing the foundational efficiency and capabilities of models, particularly for agentic applications, and navigating the real-world implications of AI deployment. From token compression to advanced video generation and community-level policy enforcement, the ecosystem continues to evolve rapidly.</p>
@@ -553,7 +553,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-26-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-26</span>
         <strong>AI News Brief — 2026-10-26</strong>
-        <span>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; social attention is tilting toward 삼성 TV를 역공학 분석해서 공유하던 해커, OpenAI 계정 정지 경험 공개. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: headroomlabs-ai/headroom; paper pick: Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; community pick: 삼성 TV를 역공학 분석해서 공유하던 해커, OpenAI 계정 정지 경험 공개. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-25-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-25</span>

@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>Daily AI Beta Brief: October 8, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Agentic AI development, cross-tokenizer distillation research, and cybersecurity concerns shaped today&#x27;s AI landscape, with 30 key items identified across repositories, papers, and community discussions.</p>
-      <p class="news-digest-section-description" data-pretext-target>October 8, 2026 — Today&#x27;s AI beta brief highlights significant activity in agentic AI development, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Research attention is drawn to advancements in cross-tokenizer on-policy distillation, focusing on alignment and reliability. Concurrently, community discussions are noting cybersecurity issues, specifically concerning fake TLS certificates, alongside broader debates on AI&#x27;s societal integration.</p>
+      <p class="news-digest-section-description" data-pretext-target>October 8, 2026 — Today&#x27;s AI beta brief highlights significant activity in agentic AI development, with NousResearch&#x27;s hermes-agent among the repository picks. Research attention is drawn to advancements in cross-tokenizer on-policy distillation, focusing on alignment and reliability. Concurrently, community discussions are noting cybersecurity issues, specifically concerning fake TLS certificates, alongside broader debates on AI&#x27;s societal integration.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/8a8fa3ee803f05a3eeef3ed8f37f9e226b4aedcd0bba404bfd9f75edc3066d00.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-08T05:14:22.376987+09:00">Oct 8, 2026 · 5:14 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Rethinking Cross-Tokenizer On-Policy Distillation: From Alignment Coverage to Supervision Relia…; social attention is tilting toward Hackers obtain fake TLS certificates from Google and other large services. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Rethinking Cross-Tokenizer On-Policy Distillation: From Alignment Coverage to Supervision Relia…; community pick: Hackers obtain fake TLS certificates from Google and other large services. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Beta Brief: October 8, 2026</h3>
-        <p data-pretext-target>October 8, 2026 — Today&#x27;s AI beta brief highlights significant activity in agentic AI development, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Research attention is drawn to advancements in cross-tokenizer on-policy distillation, focusing on alignment and reliability. Concurrently, community discussions are noting cybersecurity issues, specifically concerning fake TLS certificates, alongside broader debates on AI&#x27;s societal integration.</p>
+        <p data-pretext-target>October 8, 2026 — Today&#x27;s AI beta brief highlights significant activity in agentic AI development, with NousResearch&#x27;s hermes-agent among the repository picks. Research attention is drawn to advancements in cross-tokenizer on-policy distillation, focusing on alignment and reliability. Concurrently, community discussions are noting cybersecurity issues, specifically concerning fake TLS certificates, alongside broader debates on AI&#x27;s societal integration.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.08448" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -553,7 +553,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-08-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-08</span>
         <strong>AI News Brief — 2026-10-08</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Rethinking Cross-Tokenizer On-Policy Distillation: From Alignment Coverage to Supervision Relia…; social attention is tilting toward Hackers obtain fake TLS certificates from Google and other large services. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Rethinking Cross-Tokenizer On-Policy Distillation: From Alignment Coverage to Supervision Relia…; community pick: Hackers obtain fake TLS certificates from Google and other large services. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-07-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-07</span>

@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>Daily AI Beta Briefing: October 21, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Agentic systems continue to drive GitHub development, while new research explores multimodal memory and visual agentic tool-use. Community discussions include cloud infrastructure stability and open-source inference engines.</p>
-      <p class="news-digest-section-description" data-pretext-target>Today&#x27;s AI landscape is marked by sustained activity in agentic systems, with NousResearch&#x27;s &#x27;hermes-agent&#x27; maintaining its position as a leading project in GitHub development velocity. Concurrently, new research is highlighting advancements in multimodal memory and visual agentic tool-use, notably with the &#x27;OpenVLHarness&#x27; paper. Broader community discussions also reflect concerns over infrastructure stability, following reports of banking service interruptions linked to a Google Cloud failure.</p>
+      <p class="news-digest-section-description" data-pretext-target>Today&#x27;s AI landscape is marked by sustained activity in agentic systems, with NousResearch&#x27;s &#x27;hermes-agent&#x27; among the repository picks. Concurrently, new research is highlighting advancements in multimodal memory and visual agentic tool-use, notably with the &#x27;OpenVLHarness&#x27; paper. Broader community discussions also reflect concerns over infrastructure stability, following reports of banking service interruptions linked to a Google Cloud failure.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/a07de6692ccbb3c555c27ab8a9dc579a55938908bce7140c8b6d67896a4de408.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-21T03:44:30.156627+09:00">Oct 21, 2026 · 3:44 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory; social attention is tilting toward Bank services interrupted due to Google Cloud failure. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory; community pick: Bank services interrupted due to Google Cloud failure. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Beta Briefing: October 21, 2026</h3>
-        <p data-pretext-target>Today&#x27;s AI landscape is marked by sustained activity in agentic systems, with NousResearch&#x27;s &#x27;hermes-agent&#x27; maintaining its position as a leading project in GitHub development velocity. Concurrently, new research is highlighting advancements in multimodal memory and visual agentic tool-use, notably with the &#x27;OpenVLHarness&#x27; paper. Broader community discussions also reflect concerns over infrastructure stability, following reports of banking service interruptions linked to a Google Cloud failure.</p>
+        <p data-pretext-target>Today&#x27;s AI landscape is marked by sustained activity in agentic systems, with NousResearch&#x27;s &#x27;hermes-agent&#x27; among the repository picks. Concurrently, new research is highlighting advancements in multimodal memory and visual agentic tool-use, notably with the &#x27;OpenVLHarness&#x27; paper. Broader community discussions also reflect concerns over infrastructure stability, following reports of banking service interruptions linked to a Google Cloud failure.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.26860" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -546,7 +546,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-21-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-21</span>
         <strong>AI News Brief — 2026-10-21</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory; social attention is tilting toward Bank services interrupted due to Google Cloud failure. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory; community pick: Bank services interrupted due to Google Cloud failure. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-20-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-20</span>
@@ -561,7 +561,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-18</span>
         <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
+        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-17</span>
@@ -576,7 +576,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-15</span>
         <strong>AI News Brief — 2026-10-15</strong>
-        <span>Today&#x27;s AI brief highlights strong GitHub velocity in AI gateway solutions, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
+        <span>Today&#x27;s AI brief highlights GitHub projects for AI gateways, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-14-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-14</span>

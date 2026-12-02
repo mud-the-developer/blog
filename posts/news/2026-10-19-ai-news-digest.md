@@ -39,9 +39,9 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; social attention is tilting toward We are software engineers - worrying about AI is ultimately something we have always done. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: headroomlabs-ai/headroom; paper pick: Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; community pick: We are software engineers - worrying about AI is ultimately something we have always done. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Beta Brief: Efficiency, Policy Shifts, and Engineering&#x27;s Evolving Role</h3>
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.21601" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -361,7 +361,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>On the development front, efficiency remains a key driver. The headroomlabs-ai/headroom repository leads GitHub velocity, offering a solution to compress tool outputs, logs, files, and RAG chunks before they reach LLMs. This project reports up to 20% fewer tokens for coding agents and 60-95% fewer for JSON, promising significant operational savings. Other notable repositories include OpenHands/OpenHands for AI-driven development and nexu-io/open-design, an AI design agent workspace, indicating a strong trend towards agentic and collaborative AI tools.</p>
+    <p class="news-digest-section-description" data-pretext-target>On the development front, efficiency remains a key driver. The repository picks include headroomlabs-ai/headroom, which offers a solution to compress tool outputs, logs, files, and RAG chunks before they reach LLMs. This project reports up to 20% fewer tokens for coding agents and 60-95% fewer for JSON, promising significant operational savings. Other notable repositories include OpenHands/OpenHands for AI-driven development and nexu-io/open-design, an AI design agent workspace, indicating a strong trend towards agentic and collaborative AI tools.</p>
     <p class="news-digest-section-description" data-pretext-target>In academic research, attention is clustering around advanced reinforcement learning methodologies. The paper &#x27;Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation&#x27; stands out, proposing a method to improve policy-shift distillation by gating endpoint shifts. Another significant contribution, &#x27;Each Reward to Its Relevant Tokens,&#x27; introduces reward-specific token-level credit assignment for multi-reward RL, aiming to accelerate convergence and boost performance. These papers underscore a continued effort to make AI learning more precise and effective.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussions reflect a thoughtful engagement with AI&#x27;s impact on professional roles. A prominent social signal, &#x27;We are software engineers - worrying about AI is ultimately something we have always done,&#x27; captures a prevailing sentiment. This suggests an ongoing adaptation rather than displacement, with engineers integrating AI tools into their workflows. Further social chatter highlights minor updates to models like DeepSeek-V4.1-Flash, noting improvements in reasoning, coding, and agentic tasks, and discussions around new multimodal models achieving frontier-level performance with lower token prices, indicating a focus on both capability and cost-efficiency.</p>
     <p class="news-digest-section-description" data-pretext-target>Collectively, today&#x27;s signals point to a dual focus within the AI ecosystem: practical advancements in deployment efficiency through token optimization and agentic tools, alongside fundamental research into more sophisticated learning and reasoning capabilities. The integration of AI into existing engineering practices, rather than a complete overhaul, appears to be a consistent theme across both open-source development and community dialogue.</p>
@@ -546,12 +546,12 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-19-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-19</span>
         <strong>AI News Brief — 2026-10-19</strong>
-        <span>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; social attention is tilting toward We are software engineers - worrying about AI is ultimately something we have always done. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: headroomlabs-ai/headroom; paper pick: Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; community pick: We are software engineers - worrying about AI is ultimately something we have always done. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-18</span>
         <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
+        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-17</span>
@@ -566,7 +566,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-15</span>
         <strong>AI News Brief — 2026-10-15</strong>
-        <span>Today&#x27;s AI brief highlights strong GitHub velocity in AI gateway solutions, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
+        <span>Today&#x27;s AI brief highlights GitHub projects for AI gateways, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-14-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-14</span>

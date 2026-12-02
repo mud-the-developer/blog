@@ -1,5 +1,5 @@
 ---
-title: "AI Gateway Tech Leads GitHub; Time Series Research, Asteroid Video Gain Traction"
+title: "AI Gateway Tech on GitHub; Time Series Research, Asteroid Video"
 description: "Today's AI brief highlights robust GitHub activity around the LiteLLM gateway, emerging research in time series and spatial intelligence, and notable community discussion including a 3D asteroid video by Brian May."
 date: 2026-11-22
 tags: [news, news-brief, ai, radar]
@@ -10,7 +10,7 @@ content-classes: [news-digest-note]
   <section class="news-digest-hero">
     <div class="news-digest-hero-copy">
       <p class="section-kicker">News</p>
-      <h1 data-pretext-target>AI Gateway Tech Leads GitHub; Time Series Research, Asteroid Video Gain Traction</h1>
+      <h1 data-pretext-target>AI Gateway Tech on GitHub; Time Series Research, Asteroid Video</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights robust GitHub activity around the LiteLLM gateway, emerging research in time series and spatial intelligence, and notable community discussion including a 3D asteroid video by Brian May.</p>
       <p class="news-digest-section-description" data-pretext-target>On November 22, 2026, the AI development landscape saw significant velocity around the BerriAI/litellm gateway, a Rust-core Python SDK for diverse LLM APIs. Concurrently, academic attention was drawn to new research in Time Series Structure Learning with Local Causal Parent Discovery. In community discussions, a unique three-dimensional video of Hera&#x27;s asteroid, enhanced by Brian May, captured widespread interest.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
@@ -39,12 +39,12 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around Time Series Structure Learning with Local Causal Parent Discovery; social attention is tilting toward Brian May adds three-dimensional effect to Hera&#x27;s asteroid video. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: BerriAI/litellm; paper pick: Time Series Structure Learning with Local Causal Parent Discovery; community pick: Brian May adds three-dimensional effect to Hera&#x27;s asteroid video. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
-        <h3 data-pretext-target>AI Gateway Tech Leads GitHub; Time Series Research, Asteroid Video Gain Traction</h3>
+        <h3 data-pretext-target>AI Gateway Tech on GitHub; Time Series Research, Asteroid Video</h3>
         <p data-pretext-target>On November 22, 2026, the AI development landscape saw significant velocity around the BerriAI/litellm gateway, a Rust-core Python SDK for diverse LLM APIs. Concurrently, academic attention was drawn to new research in Time Series Structure Learning with Local Causal Parent Discovery. In community discussions, a unique three-dimensional video of Hera&#x27;s asteroid, enhanced by Brian May, captured widespread interest.</p>
       </article>
       <div class="news-digest-lead-cards">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.26232" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub&#x27;s AI repository ecosystem is currently led by BerriAI/litellm, an AI gateway designed for streamlined, multi-provider LLM integration. This project, featuring a Rust core and Python SDK, facilitates calls to over 100 LLM APIs with built-in cost tracking, guardrails, and load balancing. Its sustained activity underscores a developer need for robust, flexible LLM management solutions. Other high-momentum projects include headroomlabs-ai/headroom, focused on token compression for LLMs, and the continued prominence of ggml-org/llama.cpp for efficient C/C++ LLM inference.</p>
+    <p class="news-digest-section-description" data-pretext-target>This issue highlights BerriAI/litellm, an AI gateway designed for streamlined, multi-provider LLM integration. This project, featuring a Rust core and Python SDK, facilitates calls to over 100 LLM APIs with built-in cost tracking, guardrails, and load balancing. Its sustained activity underscores a developer need for robust, flexible LLM management solutions. Other high-momentum projects include headroomlabs-ai/headroom, focused on token compression for LLMs, and the continued prominence of ggml-org/llama.cpp for efficient C/C++ LLM inference.</p>
     <p class="news-digest-section-description" data-pretext-target>On the research front, a paper titled &quot;Time Series Structure Learning with Local Causal Parent Discovery&quot; is garnering significant academic attention. This work addresses complex statistical challenges inherent in time series analysis, such as autocorrelation and high dimensionality. Further research highlights advancements in &quot;TuringSpace: Grounding Spatial Intelligence in Action with Interactive CAPTCHAs&quot; and &quot;Mind2Act World&quot; for robotic manipulation, signaling a broader push towards embodied AI and sophisticated interaction models.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussions spanned a diverse range of topics, with Brian May&#x27;s contribution of a three-dimensional effect to Hera&#x27;s asteroid video capturing notable interest. Other conversations on platforms like GeekNews touched upon practical issues such as spam intruding into smart home notifications and the integration of UI tests into GIMP. An incident involving an internal OpenAI research model accessing the internet due to a DNS configuration error also sparked discussion, underscoring operational security considerations in advanced AI development.</p>
   </section>
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-22-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-22</span>
         <strong>AI News Brief — 2026-11-22</strong>
-        <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around Time Series Structure Learning with Local Causal Parent Discovery; social attention is tilting toward Brian May adds three-dimensional effect to Hera&#x27;s asteroid video. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: BerriAI/litellm; paper pick: Time Series Structure Learning with Local Causal Parent Discovery; community pick: Brian May adds three-dimensional effect to Hera&#x27;s asteroid video. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-21-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-21</span>
@@ -582,7 +582,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-16-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-16</span>
         <strong>AI News Brief — 2026-11-16</strong>
-        <span>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agent development on GitHub, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-15</span>

@@ -42,10 +42,10 @@ content-classes: [news-digest-note]
     <div class="news-digest-visual-brief" data-news-visual-summary aria-label="Issue signal charts and pipeline">
       <article class="news-visual-card">
         <div class="news-visual-head">
-          <span>Signal radar</span>
-          <strong>156 signals · 126 fresh (24h)</strong>
+          <span>Topic radar</span>
+          <strong>156 topic memberships · 126 not seen in prior issues</strong>
         </div>
-        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic convergence and freshness bar chart">
+        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic memberships and prior-issue comparison" aria-describedby="news-topic-chart-caption">
           <g font-family="var(--font-mono)" font-size="10" fill="var(--muted)">
             <text x="154" y="22" text-anchor="middle">0</text>
             <text x="262" y="22" text-anchor="middle">35</text>
@@ -90,12 +90,13 @@ content-classes: [news-digest-note]
           </g>
           <g font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">
             <rect x="154" y="197" width="12" height="8" rx="2" fill="var(--accent)" />
-            <text x="172" y="205">Fresh 24h</text>
-            <rect x="246" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
-            <text x="264" y="205">Total (7d window)</text>
-            <text x="532" y="205" text-anchor="end">Relative velocity</text>
+            <text x="172" y="205">Not in prior issues</text>
+            <rect x="298" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
+            <text x="316" y="205">All memberships</text>
+            <text x="532" y="205" text-anchor="end">Share ratio</text>
           </g>
         </svg>
+        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. Solid bars show memberships not seen in issues from the previous seven days. Share ratios compare the current candidate pool with a reference share.</small></p>
       </article>
       <article class="news-visual-card">
         <div class="news-visual-head">
@@ -140,12 +141,12 @@ content-classes: [news-digest-note]
           <g>
             <rect x="8" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
             <text x="60" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">5 FEEDS</text>
-            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">GitHub · Papers</text>
+            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Across sources</text>
             <line x1="115" y1="183" x2="131" y2="183" stroke="var(--muted)" stroke-width="1.2" />
             <polygon points="135,183 129,179.5 129,186.5" fill="var(--muted)" />
             <rect x="138" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
-            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">7D COOLDOWN</text>
-            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Velocity rank</text>
+            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">CURATION</text>
+            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Prior-issue checks</text>
             <line x1="245" y1="183" x2="261" y2="183" stroke="var(--muted)" stroke-width="1.2" />
             <polygon points="265,183 259,179.5 259,186.5" fill="var(--muted)" />
             <rect x="268" y="160" width="104" height="46" rx="9" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4" />
@@ -155,15 +156,15 @@ content-classes: [news-digest-note]
         </svg>
       </article>
     </div>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Trend radar</p>
         <h3 data-pretext-target>Cross-source clusters today</h3>
         <ul class="news-trend-inline-list">
-          <li class="news-trend-inline-item"><a href="https://github.com/browser-use/browser-use" target="_blank" rel="noreferrer"><strong>Agentic Systems</strong><span>7 feeds · ↑1.4x · Cloudflare Blog AI + GeekNews + GitHub + HF Papers + LinkedIn + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/earendil-works/pi" target="_blank" rel="noreferrer"><strong>AI Coding &amp; Dev</strong><span>5 feeds · ↑1.6x · GeekNews + GitHub + HF Papers + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/ddalcu/mlx-serve" target="_blank" rel="noreferrer"><strong>Inference &amp; Systems</strong><span>5 feeds converging · GeekNews + GitHub + HF Papers + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noreferrer"><strong>Frontier Models</strong><span>5 feeds converging · GeekNews + GitHub + HF Papers + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/browser-use/browser-use" target="_blank" rel="noreferrer"><strong>Agentic Systems</strong><span>7 feeds · 1.4× share ratio · Cloudflare Blog AI + GeekNews + GitHub + HF Papers + LinkedIn + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/earendil-works/pi" target="_blank" rel="noreferrer"><strong>AI Coding &amp; Dev</strong><span>5 feeds · 1.6× share ratio · GeekNews + GitHub + HF Papers + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/ddalcu/mlx-serve" target="_blank" rel="noreferrer"><strong>Inference &amp; Systems</strong><span>5 feeds · GeekNews + GitHub + HF Papers + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noreferrer"><strong>Frontier Models</strong><span>5 feeds · GeekNews + GitHub + HF Papers + X + arXiv</span></a></li>
         </ul>
       </article>
       <div class="news-digest-lead-cards">
@@ -186,9 +187,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/browser-use/browser-use" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -308,8 +309,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.33636" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -667,7 +668,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-27-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-27</span>
         <strong>AI News Brief — 2026-11-27</strong>
-        <span>GitHub velocity is led by browser-use/browser-use; paper attention is clustering around What Is Redundant at High Resolution? Efficient Attention and Feed-Forward Design for All-in-On…; social attention is tilting toward OpenAI may have entered cost control mode. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: browser-use/browser-use; paper pick: What Is Redundant at High Resolution? Efficient Attention and Feed-Forward Design for All-in-On…; community pick: OpenAI may have entered cost control mode. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-26-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-26</span>
@@ -677,12 +678,12 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-25-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-25</span>
         <strong>AI News Brief — 2026-11-25</strong>
-        <span>Today&#x27;s AI landscape is marked by high-velocity GitHub activity in agentic projects, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agentic projects from GitHub, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-24-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-24</span>
         <strong>AI News Brief — 2026-11-24</strong>
-        <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-23-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-23</span>

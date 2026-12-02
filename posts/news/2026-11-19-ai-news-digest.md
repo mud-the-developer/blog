@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>Daily AI Brief: Agentic Models and Audit Insights</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights strong momentum in agentic model development, new frontier models on domestic chips, and notable social discussion on AI agent performance in audit tasks.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI development sphere today is marked by significant activity in agentic models, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Concurrently, new research introduces frontier agentic models like TeleChat to Xing4, developed on domestic chips and frameworks. Social discourse also points to the practical application of AI, as agents reportedly posed more effective questions than human auditors in recent experiments.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI development sphere today is marked by significant activity in agentic models, with NousResearch&#x27;s hermes-agent among the repository picks. Concurrently, new research introduces frontier agentic models like TeleChat to Xing4, developed on domestic chips and frameworks. Social discourse also points to the practical application of AI, as agents reportedly posed more effective questions than human auditors in recent experiments.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/cc7309eb79452c1f4ec4282abf9163935809ffaa0d14aafc81e4a535375746df.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-19T07:20:39.659125+09:00">Nov 19, 2026 · 7:20 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks; social attention is tilting toward AI 에이전트, 감사 실험에서 KPMG 회계사보다 더 나은 질문 던져. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks; community pick: AI 에이전트, 감사 실험에서 KPMG 회계사보다 더 나은 질문 던져. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Brief: Agentic Models and Audit Insights</h3>
-        <p data-pretext-target>The AI development sphere today is marked by significant activity in agentic models, with NousResearch&#x27;s hermes-agent leading GitHub velocity. Concurrently, new research introduces frontier agentic models like TeleChat to Xing4, developed on domestic chips and frameworks. Social discourse also points to the practical application of AI, as agents reportedly posed more effective questions than human auditors in recent experiments.</p>
+        <p data-pretext-target>The AI development sphere today is marked by significant activity in agentic models, with NousResearch&#x27;s hermes-agent among the repository picks. Concurrently, new research introduces frontier agentic models like TeleChat to Xing4, developed on domestic chips and frameworks. Social discourse also points to the practical application of AI, as agents reportedly posed more effective questions than human auditors in recent experiments.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.22115" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-19-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-19</span>
         <strong>AI News Brief — 2026-11-19</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks; social attention is tilting toward AI 에이전트, 감사 실험에서 KPMG 회계사보다 더 나은 질문 던져. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks; community pick: AI 에이전트, 감사 실험에서 KPMG 회계사보다 더 나은 질문 던져. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-18</span>
@@ -567,7 +567,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-16-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-16</span>
         <strong>AI News Brief — 2026-11-16</strong>
-        <span>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agent development on GitHub, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-15</span>

@@ -39,6 +39,8 @@ Developed as part of the joint **Yonsei University (RAMO Lab) – VIAVI Solution
 - **In-context learning without retraining**: Combined offline pre-labeled guidance with online UE/cell reports (`RSRP`, `UE Location`, `DL Throughput`, `Avg. Tx Power`) inside a structured JSON controller prompt to adapt immediately to missing reports and interference zones.
 - **One-step-ahead predictive beamforming**: Leveraged the LLM's time-series prediction capability to forecast UE trajectories and emit proactive `BS_A`/`BS_B` beam actions ahead of time, compensating for LLM inference latency (`1475 ms` vs. `34 ms` conventional).
 
+For the design trade-off behind these timings, read [When a slower beam controller can help](/posts/slower-beam-controller/).
+
 ## Experimental Highlights
 
 <!-- mwc26-results -->

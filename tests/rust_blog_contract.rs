@@ -148,11 +148,12 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     let expected_post_count = count_markdown_posts(&root.join("posts"))?;
 
     let result = build_static_site(root.join("posts"), &out_dir).await?;
-    let expected_writing_post_count = result
+    let expected_notes: Vec<_> = result
         .posts
         .iter()
-        .filter(|post| post.folder != "news")
-        .count();
+        .filter(|post| matches!(post.folder.as_str(), "blog" | "papers") && post.slug != "home")
+        .map(|post| post.url.as_str())
+        .collect();
 
     assert_eq!(result.posts.len(), expected_post_count);
     assert!(out_dir.join("index.html").exists());
@@ -219,7 +220,7 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(!index.contains("data-copy-bibtex"));
     assert!(!index.contains("data-research-cluster"));
     assert!(!index.contains("data-theme-filter-bar"));
-    assert!(!index.contains("section-writing"));
+    assert!(index.contains("href=\"/posts/slower-beam-controller/\""));
     assert!(index.contains("Jinhyuk Kim"));
     assert!(index.contains("RAMO Laboratory"));
     assert!(index.contains("Uncertainty-Aware Hybrid Inference"));
@@ -296,17 +297,13 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     let writing_html = fs::read_to_string(out_dir.join("writing/index.html"))?;
     assert!(writing_html.contains("data-askama-template=\"writing\""));
     assert!(writing_html.contains("data-layout=\"v3-writing\""));
-    assert!(writing_html.contains("class=\"filetree\""));
-    assert!(!writing_html.contains("<details class=\"filetree-folder\" data-folder=\"news\""));
-    assert!(!writing_html.contains("<span>news/</span>"));
-    assert_eq!(
-        writing_html.matches("class=\"filetree-file\"").count(),
-        expected_writing_post_count
-    );
-    assert_eq!(
-        writing_html.matches("class=\"post-card\"").count(),
-        expected_writing_post_count
-    );
+    let writing = scraper::Html::parse_document(&writing_html);
+    let entries = scraper::Selector::parse("#posts a[href]").unwrap();
+    let note_links: Vec<_> = writing
+        .select(&entries)
+        .filter_map(|a| a.value().attr("href"))
+        .collect();
+    assert_eq!(note_links, expected_notes);
 
     let style = fs::read_to_string(out_dir.join("assets/style.css"))?;
     assert!(style.contains(".v3-home-shell"));
@@ -321,7 +318,6 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(style.contains(".v3-cmd-dialog"));
     assert!(!style.contains(".pretext-editorial-canvas"));
     assert!(!style.contains(".pretext-polish"));
-    assert!(style.contains(".filetree"));
     assert!(style.contains(".post-body :is"));
     assert!(!style.contains(".profile-publication-widget"));
     assert!(!style.contains(".public-shell"));
@@ -618,12 +614,6 @@ async fn loads_folder_posts_after_removing_duplicate_and_internal_scaffold_posts
             "posts should include a public {folder}/ folder"
         );
     }
-    for removed_folder in ["about", "blog", "papers"] {
-        assert!(
-            !root.join("posts").join(removed_folder).exists(),
-            "legacy {removed_folder}/ folder should be removed"
-        );
-    }
     assert!(!root.join("posts/about/jinhyuk-kim.md").exists());
     assert!(!root.join("posts/about/about-jinhyuk.md").exists());
     assert!(!root.join("posts/meta/pretext-kinetic-blog.md").exists());
@@ -646,6 +636,7 @@ async fn loads_folder_posts_after_removing_duplicate_and_internal_scaffold_posts
 
     assert_eq!(result.posts.len(), expected_post_count);
     assert!(titles.contains(&"LLM-Based 5G Beamforming for AI-RAN"));
+    assert!(titles.contains(&"When a slower beam controller can help"));
     assert!(titles.contains(&"Call for Papers — Automated Deadline Pipeline"));
     assert!(
         titles
