@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNDI0MjQiLz48cGF0aCBkPSJNMTYgNDZWMThoOWw3IDEzIDctMTNoOXYyOGgtOFYzMWwtOCAxMi04LTEydjE1eiIgZmlsbD0iI0E0QkJGRiIvPjwvc3ZnPg==" />
-  <meta name="description" content="Paper notes, architecture essays, and engineering logs by Jinhyuk Kim." />
+  <meta name="description" content="Engineering decisions and research notes by Jinhyuk Kim." />
   <link rel="canonical" href="https://mud-blog.pages.dev/writing/" />
   <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Research &amp; Systems RSS" href="/rss.xml" />
   <meta property="og:site_name" content="mud blog" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Writing — Jinhyuk Kim" />
-  <meta property="og:description" content="Paper notes, architecture essays, and engineering logs by Jinhyuk Kim." />
+  <meta property="og:description" content="Engineering decisions and research notes by Jinhyuk Kim." />
   <meta property="og:url" content="https://mud-blog.pages.dev/writing/" />
   <meta property="og:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Writing — Jinhyuk Kim" />
-  <meta name="twitter:description" content="Paper notes, architecture essays, and engineering logs by Jinhyuk Kim." />
+  <meta name="twitter:description" content="Engineering decisions and research notes by Jinhyuk Kim." />
   <meta name="twitter:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
   <title>Writing — Jinhyuk Kim</title>
   <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
@@ -53,47 +53,30 @@
 
   <main class="v3-shell">
     <section class="v3-page-head">
-      <p class="v3-kicker">Library · {{ posts.len() }} notes · {{ folder_count }} sections</p>
+      <p class="v3-kicker">{{ posts.len() }} published {% if posts.len() == 1 %}note{% else %}notes{% endif %}</p>
       <h1 class="v3-display-title">Writing &amp; Notes</h1>
-      <p class="v3-page-lead">Paper walkthroughs, engineering notes, and architecture logs sourced from <code>posts/</code>. Daily AI news briefs live under <a href="/news/">/news/</a>.</p>
+      <p class="v3-page-lead">Engineering decisions and the measurements behind them. Browse the <a href="/projects/">projects</a>, <a href="/cfp/">submission calendar</a> or <a href="/news/">daily AI brief</a> separately.</p>
     </section>
 
-    <section class="archive-panel v3-writing-workspace" id="posts" aria-label="Writing archive">
-      <nav class="filetree" aria-label="Post file tree">
-        <div class="filetree-root">
-          <span class="filetree-root-label"><span class="ui-icon" data-icon="folder-root" aria-hidden="true"></span><span>posts/</span></span>
-          <span class="filetree-count">{{ posts.len() }}</span>
-        </div>
-        {% for group in groups %}
-        <details class="filetree-folder" data-folder="{{ group.slug }}" aria-label="{{ group.label }} posts"{% if group.slug != "news" %} open{% endif %}>
-          <summary class="filetree-folder-label">
-            <span class="filetree-title"><span class="ui-icon" data-icon="folder" aria-hidden="true"></span><span>{{ group.slug }}/</span></span>
-            <span class="filetree-count">{{ group.posts.len() }}</span>
-          </summary>
-          <div class="filetree-files">
-            {% for post in group.posts %}
-            <a class="filetree-file" href="{{ post.url }}">
-              <span class="filetree-title"><span>{{ post.title }}</span></span>
-              <span class="filetree-date"><span>{{ post.date }}</span></span>
-            </a>
-            {% endfor %}
-          </div>
-        </details>
-        {% endfor %}
-      </nav>
-
-      <div id="posts-surface" class="post-list" aria-live="polite">
+    <section id="posts" aria-label="Published notes">
+      {% if posts.is_empty() %}
+      <p>No notes have been published yet.</p>
+      {% else %}
+      <ol class="post-list">
         {% for post in posts %}
-        <a class="post-card" href="{{ post.url }}" data-folder="{{ post.folder }}">
-          <span class="post-card-meta">
-            <span class="post-card-folder">{{ post.folder }}</span>
-            <span class="post-card-date">{{ post.date }}</span>
-          </span>
-          <strong>{{ post.title }}</strong>
-          <span>{{ post.excerpt }}</span>
-        </a>
+        <li>
+          <a class="post-card" href="{{ post.url }}">
+            <span class="post-card-meta">
+              <span class="post-card-folder">{% if post.folder == "papers" %}Paper note{% else %}Engineering note{% endif %}</span>
+              <time class="post-card-date" datetime="{{ post.date }}">{{ post.date }}</time>
+            </span>
+            <strong>{{ post.title }}</strong>
+            <span>{{ post.excerpt }}</span>
+          </a>
+        </li>
         {% endfor %}
-      </div>
+      </ol>
+      {% endif %}
     </section>
   </main>
 
@@ -124,7 +107,6 @@
     </div>
   </div>
 
-  <script id="archive-data" type="application/json">{{ archive_json|safe }}</script>
   <script id="command-index-data" type="application/json">{{ command_index_json|safe }}</script>
   <script type="module" src="/assets/site-chrome.mjs?v={{ asset_v }}"></script>
   <script type="module" src="/assets/pretext-stage.mjs?v={{ asset_v }}"></script>

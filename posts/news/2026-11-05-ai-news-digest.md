@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: Agent Models, Axion 1.0, and Gemini Data Use in Focus</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights continued momentum in agentic development, significant new research in open agent foundation models, and emerging community discussion around user data practices in commercial AI services.</p>
-      <p class="news-digest-section-description" data-pretext-target>Agentic AI development continues to drive significant activity on GitHub, with NousResearch&#x27;s hermes-agent leading velocity metrics. Concurrently, new research is drawing attention to open agent foundation models, exemplified by the &#x27;Axion 1.0&#x27; paper. Meanwhile, community discussions are surfacing concerns regarding data privacy, specifically centered on reports about Gemini&#x27;s use of paid subscriber chat history for training.</p>
+      <p class="news-digest-section-description" data-pretext-target>Agentic AI development continues to drive significant activity on GitHub, with NousResearch&#x27;s hermes-agent among the repository picks. Concurrently, new research is drawing attention to open agent foundation models, exemplified by the &#x27;Axion 1.0&#x27; paper. Meanwhile, community discussions are surfacing concerns regarding data privacy, specifically centered on reports about Gemini&#x27;s use of paid subscriber chat history for training.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/caf93e4f38e11000aa6b2e79abe2fddf4efeca98850ecbb9f3b1a02228f53f44.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-05T05:58:20.987953+09:00">Nov 5, 2026 · 5:58 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Axion 1.0: Open Agent Foundation Models, Simplified; social attention is tilting toward Tell HN: Gemini also uses chat history of paid subscribers for training (personal account). 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Axion 1.0: Open Agent Foundation Models, Simplified; community pick: Tell HN: Gemini also uses chat history of paid subscribers for training (personal account). 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: Agent Models, Axion 1.0, and Gemini Data Use in Focus</h3>
-        <p data-pretext-target>Agentic AI development continues to drive significant activity on GitHub, with NousResearch&#x27;s hermes-agent leading velocity metrics. Concurrently, new research is drawing attention to open agent foundation models, exemplified by the &#x27;Axion 1.0&#x27; paper. Meanwhile, community discussions are surfacing concerns regarding data privacy, specifically centered on reports about Gemini&#x27;s use of paid subscriber chat history for training.</p>
+        <p data-pretext-target>Agentic AI development continues to drive significant activity on GitHub, with NousResearch&#x27;s hermes-agent among the repository picks. Concurrently, new research is drawing attention to open agent foundation models, exemplified by the &#x27;Axion 1.0&#x27; paper. Meanwhile, community discussions are surfacing concerns regarding data privacy, specifically centered on reports about Gemini&#x27;s use of paid subscriber chat history for training.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.03233" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -361,7 +361,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>On the development front, GitHub activity remains heavily concentrated on agentic AI projects. NousResearch&#x27;s `hermes-agent`, described as an agent that grows with its users, continues to demonstrate leading velocity. This trend suggests a sustained interest in autonomous and adaptive AI systems capable of complex interactions and learning over time. Other notable repositories like `BerriAI/litellm` and `openai/codex` also underscore the ongoing focus on robust AI infrastructure and coding assistance tools.</p>
+    <p class="news-digest-section-description" data-pretext-target>On the development front, GitHub activity remains heavily concentrated on agentic AI projects. NousResearch&#x27;s `hermes-agent`, described as an agent that grows with its users, is among this issue’s repository picks. This trend suggests a sustained interest in autonomous and adaptive AI systems capable of complex interactions and learning over time. Other notable repositories like `BerriAI/litellm` and `openai/codex` also underscore the ongoing focus on robust AI infrastructure and coding assistance tools.</p>
     <p class="news-digest-section-description" data-pretext-target>In research, a significant new paper, &#x27;Axion 1.0: Open Agent Foundation Models, Simplified,&#x27; is garnering considerable attention. This work introduces an open agent foundation model trained through a three-stage pipeline, aiming for competitive agentic performance. Further contributing to the agentic research domain, &#x27;YANAMI: A Large-Scale Multimodal Dataset and Benchmark for Multiturn Stateful Interaction&#x27; highlights efforts to improve models&#x27; ability to track and manage evolving dialogue states across complex, multimodal interactions.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussion has notably shifted towards data privacy practices within commercial AI services. A prominent thread, &#x27;Tell HN: Gemini also uses chat history of paid subscribers for training (personal account),&#x27; has sparked debate regarding user data utilization. This conversation underscores a growing public and developer scrutiny over how personal and proprietary data contributes to the training of large language models, even for paid subscribers.</p>
   </section>
@@ -545,7 +545,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-05-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-05</span>
         <strong>AI News Brief — 2026-11-05</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Axion 1.0: Open Agent Foundation Models, Simplified; social attention is tilting toward Tell HN: Gemini also uses chat history of paid subscribers for training (personal account). 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Axion 1.0: Open Agent Foundation Models, Simplified; community pick: Tell HN: Gemini also uses chat history of paid subscribers for training (personal account). 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-04-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-04</span>

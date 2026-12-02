@@ -326,23 +326,6 @@ URL:https://networking.ifip.org/2027/index.php/author-info/call-for-papers
 LOCATION:Dublin\, Ireland
 END:VEVENT
 BEGIN:VEVENT
-UID:IFIP%20Networking%20Workshops%3ASome%282027%29%3AWorkshop%3A@mud-blog.p
- ages.dev
-DTSTAMP:20261201T060146Z
-DTSTART;VALUE=DATE:20270127
-DTEND;VALUE=DATE:20270128
-SUMMARY:[CFP] IFIP Networking Conference Workshops (IFIP Networking Worksho
- ps 2027) Submission Deadline
-DESCRIPTION:Field: Networking / Workshops\nStatus: watching: 57 days out\nO
- fficial CFP: https://networking.ifip.org/2027/index.php/author-info/call-f
- or-workshops\nNote: Official IFIP Networking 2027 Call for Workshops (Dubl
- in): proposal due Dec 20\, 2026\; workshop paper submission deadline Mar 2
- 2\, 2027.
-URL:https://networking.ifip.org/2027/index.php/author-info/call-for-worksho
- ps
-LOCATION:Dublin\, Ireland
-END:VEVENT
-BEGIN:VEVENT
 UID:IEEE%20IoT-J%20SI%3ANone%3AJournal%20special%20issue%3AIEEE%20Internet%
  20of%20Things%20Journal%20%E2%80%94%20Embodied%20Active%20Sensing%20and%20
  Environment-Aware%20IoT%20Systems%20in%206G@mud-blog.pages.dev
@@ -620,6 +603,25 @@ URL:https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustcla
  w-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integra
  ted-networks
 LOCATION:Magazine / online submission
+END:VEVENT
+BEGIN:VEVENT
+UID:IFIP%20Networking%20Workshops%3ASome%282027%29%3AWorkshop%3A@mud-blog.p
+ ages.dev
+DTSTAMP:20261201T060146Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:[CFP] IFIP Networking Conference Workshops (IFIP Networking Worksho
+ ps 2027) Submission Deadline
+DESCRIPTION:Field: Networking / Workshops\nStatus: watching: 111 days out\n
+ Official CFP: https://networking.ifip.org/2027/index.php/author-info/call-
+ for-workshops\nNote: The official workshop call lists Mar 22\, 2027 as the
+  tentative workshop paper deadline\, separate from the organizer proposal 
+ and call deadlines. It names Lugano\, Switzerland\; the official IFIP Netw
+ orking 2027 Venue page lists University College Dublin\, Dublin\, Ireland.
+  Confirm the workshop venue before making travel plans.
+URL:https://networking.ifip.org/2027/index.php/author-info/call-for-worksho
+ ps
+LOCATION:Lugano\, Switzerland (unconfirmed\; workshop call)
 END:VEVENT
 BEGIN:VEVENT
 UID:IEEE%20JSAC%20CFP%3ANone%3AJournal%20special%20issue%3AIEEE%20Journal%2

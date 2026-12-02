@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>Daily AI Beta Brief: November 20, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by sustained activity in agentic systems, new research in LLM quantization, and significant financial news from Anthropic.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI sector continues to show dynamic development, with a notable focus on agentic systems and their practical applications. GitHub velocity is currently led by NousResearch/hermes-agent, a project demonstrating ongoing engagement in the agent space. Concurrently, academic attention is clustering around advancements in large language model quantization, aiming to improve deployment efficiency. In financial news, Anthropic&#x27;s reported Nasdaq listing has garnered considerable community interest.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI sector continues to show dynamic development, with a notable focus on agentic systems and their practical applications. This issue highlights NousResearch/hermes-agent, a project demonstrating ongoing engagement in the agent space. Concurrently, academic attention is clustering around advancements in large language model quantization, aiming to improve deployment efficiency. In financial news, Anthropic&#x27;s reported Nasdaq listing has garnered considerable community interest.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/435f56049c26954b0ec6fec64e4c26e35274c27e8b1b222ca47ce3328668ba6a.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-20T07:30:01.201809+09:00">Nov 20, 2026 · 7:30 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around QDA: Closed-Loop LLM Quantization Design with Agents; social attention is tilting toward Anthropic, Nasdaq 상장 첫날 시가총액 약 2,600조원 도달. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: QDA: Closed-Loop LLM Quantization Design with Agents; community pick: Anthropic, Nasdaq 상장 첫날 시가총액 약 2,600조원 도달. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Beta Brief: November 20, 2026</h3>
-        <p data-pretext-target>The AI sector continues to show dynamic development, with a notable focus on agentic systems and their practical applications. GitHub velocity is currently led by NousResearch/hermes-agent, a project demonstrating ongoing engagement in the agent space. Concurrently, academic attention is clustering around advancements in large language model quantization, aiming to improve deployment efficiency. In financial news, Anthropic&#x27;s reported Nasdaq listing has garnered considerable community interest.</p>
+        <p data-pretext-target>The AI sector continues to show dynamic development, with a notable focus on agentic systems and their practical applications. This issue highlights NousResearch/hermes-agent, a project demonstrating ongoing engagement in the agent space. Concurrently, academic attention is clustering around advancements in large language model quantization, aiming to improve deployment efficiency. In financial news, Anthropic&#x27;s reported Nasdaq listing has garnered considerable community interest.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.23388" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -361,7 +361,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>Development in agentic systems remains a primary driver of activity in the open-source community. The NousResearch/hermes-agent repository, described as &#x27;the agent that grows with you,&#x27; continues to lead GitHub velocity, indicating sustained interest and contributions. Other prominent repositories like openai/codex and anomalyco/opencode also highlight the ongoing work in creating and refining coding agents, with several projects focusing on optimizing their performance and resource usage.</p>
+    <p class="news-digest-section-description" data-pretext-target>Development in agentic systems remains a primary driver of activity in the open-source community. The NousResearch/hermes-agent repository, described as &#x27;the agent that grows with you,&#x27; was among the repository picks. Other prominent repositories like openai/codex and anomalyco/opencode also highlight the ongoing work in creating and refining coding agents, with several projects focusing on optimizing their performance and resource usage.</p>
     <p class="news-digest-section-description" data-pretext-target>On the research front, significant attention is being paid to the practical deployment of large language models. A key paper, &#x27;QDA: Closed-Loop LLM Quantization Design with Agents,&#x27; explores methods for post-training quantization to reduce operational costs. This aligns with broader efforts to make powerful AI models more accessible and efficient. Further research, such as &#x27;Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement,&#x27; also points to advancements in model capabilities through agentic data engineering.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussion today largely centered on Anthropic, following reports of its Nasdaq listing and a substantial market capitalization on its debut. This event underscores the continued investor confidence and rapid growth within the AI industry. Other social signals included discussions on memory management for MoE inference and novel approaches to video generation, reflecting a diverse range of interests across the AI community.</p>
     <p class="news-digest-section-description" data-pretext-target>Overall, today&#x27;s digest includes 10 repository signals, 6 paper picks from sources like Hugging Face and arXiv, and 10 community items from platforms like GeekNews and X, providing a comprehensive snapshot of current trends and developments in artificial intelligence.</p>
@@ -546,7 +546,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-20-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-20</span>
         <strong>AI News Brief — 2026-11-20</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around QDA: Closed-Loop LLM Quantization Design with Agents; social attention is tilting toward Anthropic, Nasdaq 상장 첫날 시가총액 약 2,600조원 도달. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: QDA: Closed-Loop LLM Quantization Design with Agents; community pick: Anthropic, Nasdaq 상장 첫날 시가총액 약 2,600조원 도달. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-19-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-19</span>
@@ -566,7 +566,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-16-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-16</span>
         <strong>AI News Brief — 2026-11-16</strong>
-        <span>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agent development on GitHub, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-15</span>

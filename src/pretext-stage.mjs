@@ -167,125 +167,176 @@ function createBioPretextEngine() {
 
   return { reflow };
 }
-function setupInteractiveV3() {
-  const commandItems = parseJsonScript('command-index-data', []);
+function setupCommandPalette() {
+  const commandItems = [];
+  for (const item of parseJsonScript('command-index-data', [])) {
+    const url = safeUrl(item.url);
+    if (url) commandItems.push({ ...item, url });
+  }
   let state = createV3State({ commandItems });
-  const bioEngine = createBioPretextEngine();
-  balanceHeadlines();
   const cmdBackdrop = document.querySelector('[data-cmd-backdrop]');
   const cmdInput = document.querySelector('[data-cmd-input]');
   const cmdResults = document.querySelector('[data-cmd-results]');
   const cmdOpenBtns = document.querySelectorAll('[data-cmd-open]');
   const cmdCloseBtn = document.querySelector('[data-cmd-close]');
+  if (!cmdBackdrop || !cmdInput || !cmdResults || !cmdCloseBtn) return;
 
-  const renderCommand = (focusInput) => {
-    if (!cmdBackdrop || !cmdInput || !cmdResults) return;
-    cmdBackdrop.hidden = !state.commandOpen;
-    if (!state.commandOpen) {
-      if (document.activeElement === cmdInput) cmdInput.blur();
-      return;
+  // Results are links, not listbox options. Announce the input's arrow selection
+  // separately so links still work with normal Tab, Enter, and modified clicks.
+  cmdResults.setAttribute('role', 'region');
+  cmdCloseBtn.setAttribute('aria-label', 'Close command palette');
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  cmdResults.append(status);
+  let resultLinks = [];
+  let activeLink = null;
+  let opener = null;
+  let background = [];
+
+  const updateSelection = (scroll = false) => {
+    activeLink?.removeAttribute('data-cmd-active');
+    const index = state.commandActiveIndex;
+    activeLink = resultLinks[index] ?? null;
+    if (activeLink) {
+      activeLink.setAttribute('data-cmd-active', '');
+      if (scroll) activeLink.scrollIntoView({ block: 'nearest' });
     }
-    if (cmdInput.value !== state.commandQuery) {
-      cmdInput.value = state.commandQuery;
-    }
-    const matches = filterCommandItems(state.commandItems, state.commandQuery);
+    status.className = activeLink ? 'sr-only' : 'v3-cmd-empty';
+    const message = activeLink
+      ? `${activeLink.firstElementChild.textContent}. Result ${index + 1} of ${resultLinks.length}.`
+      : 'No matching pages, papers, or projects.';
+    if (status.textContent !== message) status.textContent = message;
+  };
+
+  const renderResults = () => {
+    if (cmdInput.value !== state.commandQuery) cmdInput.value = state.commandQuery;
+    if (cmdResults.contains(document.activeElement)) cmdInput.focus();
+    for (const link of resultLinks) link.remove();
     const fragment = document.createDocumentFragment();
-    if (matches.length === 0) {
-      const empty = document.createElement('p');
-      empty.className = 'v3-cmd-empty';
-      empty.textContent = 'No matching pages, papers, or projects.';
-      fragment.append(empty);
-    } else {
-      matches.forEach((item, index) => {
-        const href = safeUrl(item.url) || '/';
-        const row = document.createElement('a');
-        row.className = 'v3-cmd-item';
-        row.href = href;
-        row.setAttribute('role', 'option');
-        row.setAttribute('aria-selected', index === state.commandActiveIndex ? 'true' : 'false');
+    resultLinks = filterCommandItems(state.commandItems, state.commandQuery).map((item) => {
+      const row = document.createElement('a');
+      row.className = 'v3-cmd-item';
+      row.href = item.url;
 
-        const left = document.createElement('span');
-        left.className = 'v3-cmd-label';
-        left.textContent = item.label;
+      const left = document.createElement('span');
+      left.className = 'v3-cmd-label';
+      left.textContent = item.label;
 
-        const right = document.createElement('span');
-        right.className = 'v3-cmd-meta';
-        right.textContent = item.shortcut ? `${item.section} · [${item.shortcut}]` : item.section;
+      const right = document.createElement('span');
+      right.className = 'v3-cmd-meta';
+      right.textContent = item.shortcut ? `${item.section} · [${item.shortcut}]` : item.section;
 
-        row.append(left, right);
-        fragment.append(row);
-      });
-    }
-    cmdResults.replaceChildren(fragment);
-    if (focusInput) {
-      requestAnimationFrame(() => cmdInput.focus());
-    }
+      row.append(left, right);
+      fragment.append(row);
+      return row;
+    });
+    cmdResults.append(fragment);
+    cmdResults.scrollTop = 0;
+    updateSelection();
   };
 
   const dispatch = (event) => {
     const step = v3Reducer(state, event);
     state = step.state;
     for (const effect of step.effects) {
-      if (effect.type === 'render-command') renderCommand(effect.focusInput);
+      if (effect.type !== 'render-command') continue;
+      if (!state.commandOpen) {
+        cmdBackdrop.hidden = true;
+        for (const element of background) element.inert = false;
+        background = [];
+        const restore = opener?.isConnected ? opener : cmdOpenBtns[0];
+        restore?.focus({ preventScroll: true });
+        opener = null;
+      } else if (event.type === 'cmd.move') {
+        updateSelection(true);
+      } else {
+        renderResults();
+        if (effect.focusInput) cmdInput.focus();
+      }
     }
   };
 
+  const openCommand = (trigger) => {
+    if (state.commandOpen) return;
+    opener = trigger === document.body ? cmdOpenBtns[0] : trigger;
+    cmdBackdrop.hidden = false;
+    background = [...cmdBackdrop.parentElement.children].filter(
+      (element) => element instanceof HTMLElement && element !== cmdBackdrop && !element.inert,
+    );
+    for (const element of background) element.inert = true;
+    dispatch({ type: 'cmd.open' });
+  };
+  const closeCommand = () => dispatch({ type: 'cmd.close' });
+
   cmdOpenBtns.forEach((btn) => {
-    btn.addEventListener('click', () => dispatch({ type: 'cmd.open' }));
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.addEventListener('click', () => openCommand(btn));
   });
-  cmdCloseBtn?.addEventListener('click', () => dispatch({ type: 'cmd.close' }));
-  cmdBackdrop?.addEventListener('click', (evt) => {
-    if (evt.target === cmdBackdrop) dispatch({ type: 'cmd.close' });
+  cmdCloseBtn.addEventListener('click', closeCommand);
+  cmdBackdrop.addEventListener('click', (evt) => {
+    if (evt.target === cmdBackdrop) closeCommand();
   });
-  cmdInput?.addEventListener('input', (evt) => {
-    dispatch({ type: 'cmd.query', query: evt.currentTarget.value });
+  cmdInput.addEventListener('input', () => {
+    dispatch({ type: 'cmd.query', query: cmdInput.value });
   });
-  cmdInput?.addEventListener('keydown', (evt) => {
-    if (evt.key === 'ArrowDown') {
+  cmdInput.addEventListener('keydown', (evt) => {
+    if (evt.defaultPrevented || evt.isComposing || evt.ctrlKey || evt.metaKey || evt.altKey || evt.shiftKey) return;
+    if (evt.key === 'ArrowDown' || evt.key === 'ArrowUp') {
       evt.preventDefault();
-      dispatch({ type: 'cmd.move', delta: 1 });
-    } else if (evt.key === 'ArrowUp') {
+      dispatch({ type: 'cmd.move', delta: evt.key === 'ArrowDown' ? 1 : -1 });
+    } else if (evt.key === 'Enter' && activeLink) {
       evt.preventDefault();
-      dispatch({ type: 'cmd.move', delta: -1 });
-    } else if (evt.key === 'Enter') {
-      const matches = filterCommandItems(state.commandItems, state.commandQuery);
-      const picked = matches[state.commandActiveIndex];
-      const href = picked ? safeUrl(picked.url) : null;
-      if (href) {
-        evt.preventDefault();
-        window.location.assign(href);
-      }
+      activeLink.click();
     }
   });
 
+  const handleModalKey = (evt) => {
+    if (evt.key === 'Escape') {
+      evt.preventDefault();
+      closeCommand();
+    } else if (evt.key === 'Tab' && !evt.ctrlKey && !evt.metaKey && !evt.altKey) {
+      const last = resultLinks.at(-1) ?? cmdCloseBtn;
+      const focused = document.activeElement;
+      if (!cmdBackdrop.contains(focused) || focused === (evt.shiftKey ? cmdInput : last)) {
+        evt.preventDefault();
+        (evt.shiftKey ? last : cmdInput).focus();
+      }
+    }
+  };
+
   document.addEventListener('keydown', (evt) => {
-    if ((evt.metaKey || evt.ctrlKey) && evt.key.toLowerCase() === 'k') {
-      if (!cmdBackdrop) return;
+    if (evt.defaultPrevented || evt.isComposing) return;
+    if ((evt.metaKey || evt.ctrlKey) && !evt.altKey && !evt.shiftKey && evt.key.toLowerCase() === 'k') {
       evt.preventDefault();
-      dispatch({ type: state.commandOpen ? 'cmd.close' : 'cmd.open' });
+      if (!evt.repeat) {
+        if (state.commandOpen) closeCommand();
+        else openCommand(document.activeElement);
+      }
       return;
     }
-    if (evt.key === 'Escape' && state.commandOpen) {
-      evt.preventDefault();
-      dispatch({ type: 'cmd.close' });
+    if (state.commandOpen) {
+      handleModalKey(evt);
       return;
     }
-    if (
-      !state.commandOpen
-      && !evt.metaKey
-      && !evt.ctrlKey
-      && !evt.altKey
-      && !evt.repeat
-      && !isEditableTarget(evt.target)
-    ) {
+    if (!evt.metaKey && !evt.ctrlKey && !evt.altKey && !evt.repeat && !isEditableTarget(evt.target)) {
       const hit = findShortcutItem(state.commandItems, evt.key);
-      const href = hit ? safeUrl(hit.url) : null;
+      const href = hit?.url;
       if (href && href !== window.location.pathname) {
         evt.preventDefault();
         window.location.assign(href);
       }
     }
   });
+  window.addEventListener('pageshow', (evt) => {
+    if (evt.persisted) closeCommand();
+  });
+}
+
+function setupInteractiveV3() {
+  const bioEngine = createBioPretextEngine();
+  balanceHeadlines();
+  setupCommandPalette();
+
   document.querySelectorAll('[data-copy-bibtex]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const bib = btn.getAttribute('data-copy-bibtex') || '';
@@ -296,7 +347,7 @@ function setupInteractiveV3() {
         await navigator.clipboard.writeText(bib);
         labelEl.textContent = 'Copied BibTeX';
       } catch {
-        labelEl.textContent = 'BibTeX ready';
+        labelEl.textContent = 'Copy failed; use .bib link';
       }
       setTimeout(() => {
         labelEl.textContent = original;
@@ -326,7 +377,6 @@ function setupInteractiveV3() {
     window.print();
   });
   window.addEventListener('pageshow', (evt) => {
-    if (state.commandOpen) dispatch({ type: 'cmd.close' });
     if (evt.persisted) {
       bioEngine.reflow({ pulse: false });
     }

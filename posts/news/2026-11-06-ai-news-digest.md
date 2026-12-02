@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: November 6, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape saw significant activity in open-source LLM gateways, emotional video generation research, and community discussions around practical tools and foundational protocols.</p>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity was notably led by BerriAI/litellm, an AI gateway gaining traction for its broad LLM API support and robust feature set. In research, EmoReward emerged as a key paper exploring self-evolving reward calibration for emotional video generation via reinforcement learning. Community discussions, meanwhile, showed interest in utility tools like YouTube video downloaders and deeper dives into AI application protocols.</p>
+      <p class="news-digest-section-description" data-pretext-target>This issue highlights BerriAI/litellm, an AI gateway gaining traction for its broad LLM API support and robust feature set. In research, EmoReward emerged as a key paper exploring self-evolving reward calibration for emotional video generation via reinforcement learning. Community discussions, meanwhile, showed interest in utility tools like YouTube video downloaders and deeper dives into AI application protocols.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/106f0f585cb875794e6886e9b7e11f3bb78586f705c07836fd466fadcf8e8f11.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-06T06:17:24.457710+09:00">Nov 6, 2026 · 6:17 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around EmoReward: Self-Evolving Reward Calibration for Emotional Video Generation RL; social attention is tilting toward Download your favorite YouTube videos. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: BerriAI/litellm; paper pick: EmoReward: Self-Evolving Reward Calibration for Emotional Video Generation RL; community pick: Download your favorite YouTube videos. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: November 6, 2026</h3>
-        <p data-pretext-target>GitHub velocity was notably led by BerriAI/litellm, an AI gateway gaining traction for its broad LLM API support and robust feature set. In research, EmoReward emerged as a key paper exploring self-evolving reward calibration for emotional video generation via reinforcement learning. Community discussions, meanwhile, showed interest in utility tools like YouTube video downloaders and deeper dives into AI application protocols.</p>
+        <p data-pretext-target>This issue highlights BerriAI/litellm, an AI gateway gaining traction for its broad LLM API support and robust feature set. In research, EmoReward emerged as a key paper exploring self-evolving reward calibration for emotional video generation via reinforcement learning. Community discussions, meanwhile, showed interest in utility tools like YouTube video downloaders and deeper dives into AI application protocols.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.06518" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -311,7 +311,7 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-interrupt-note">
       <p class="section-kicker">Editor note</p>
-      <strong data-pretext-target>BerriAI/litellm continues to lead GitHub velocity, underscoring the demand for versatile and robust LLM API gateways.</strong>
+      <strong data-pretext-target>BerriAI/litellm, an LLM API gateway, is among the repository picks.</strong>
       <span>30 curated items made this issue; the source mix below shows where today’s brief came from.</span>
     </div>
     <aside class="news-digest-source-ledger" aria-label="Source mix">
@@ -546,7 +546,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-06-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-06</span>
         <strong>AI News Brief — 2026-11-06</strong>
-        <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around EmoReward: Self-Evolving Reward Calibration for Emotional Video Generation RL; social attention is tilting toward Download your favorite YouTube videos. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: BerriAI/litellm; paper pick: EmoReward: Self-Evolving Reward Calibration for Emotional Video Generation RL; community pick: Download your favorite YouTube videos. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-05-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-05</span>

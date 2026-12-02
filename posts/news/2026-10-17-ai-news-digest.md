@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: Code Compression and Policy Shifts Emerge</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI beta landscape highlights advancements in LLM token compression, new research in policy shift distillation, and community interest in novel programming paradigms.</p>
-      <p class="news-digest-section-description" data-pretext-target>The latest daily AI beta brief reveals significant activity across development repositories, academic papers, and community discussions. A new tool for LLM token compression, `headroomlabs-ai/headroom`, is driving GitHub velocity by promising substantial reductions in token usage for coding agents and JSON. Concurrently, research attention is converging on &#x27;Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation&#x27; for its approach to improving policy-shift distillation. On social platforms, a novel programming language named &#x27;Folders,&#x27; which structures code based on containing relationships, is generating considerable interest.</p>
+      <p class="news-digest-section-description" data-pretext-target>The latest daily AI beta brief reveals significant activity across development repositories, academic papers, and community discussions. A new tool for LLM token compression, `headroomlabs-ai/headroom`, was selected for this issue for its advertised substantial reductions in token usage for coding agents and JSON. Concurrently, research attention is converging on &#x27;Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation&#x27; for its approach to improving policy-shift distillation. On social platforms, a novel programming language named &#x27;Folders,&#x27; which structures code based on containing relationships, is generating considerable interest.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/bca63a25c82a009963405c24d2d1892abb24166f8b21c5381ce6ec960d07d1a5.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-17T03:22:21.266223+09:00">Oct 17, 2026 · 3:22 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; social attention is tilting toward Folders - a programming language that expresses code in terms of the containing relationships a… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: headroomlabs-ai/headroom; paper pick: Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; community pick: Folders - a programming language that expresses code in terms of the containing relationships a… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: Code Compression and Policy Shifts Emerge</h3>
-        <p data-pretext-target>The latest daily AI beta brief reveals significant activity across development repositories, academic papers, and community discussions. A new tool for LLM token compression, `headroomlabs-ai/headroom`, is driving GitHub velocity by promising substantial reductions in token usage for coding agents and JSON. Concurrently, research attention is converging on &#x27;Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation&#x27; for its approach to improving policy-shift distillation. On social platforms, a novel programming language named &#x27;Folders,&#x27; which structures code based on containing relationships, is generating considerable interest.</p>
+        <p data-pretext-target>The latest daily AI beta brief reveals significant activity across development repositories, academic papers, and community discussions. A new tool for LLM token compression, `headroomlabs-ai/headroom`, was selected for this issue for its advertised substantial reductions in token usage for coding agents and JSON. Concurrently, research attention is converging on &#x27;Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation&#x27; for its approach to improving policy-shift distillation. On social platforms, a novel programming language named &#x27;Folders,&#x27; which structures code based on containing relationships, is generating considerable interest.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.21601" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -361,7 +361,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub activity for the day is notably led by `headroomlabs-ai/headroom`, a project designed to compress tool outputs, logs, files, and RAG chunks before they reach large language models. This tool reports significant token reductions, ranging from 20% for coding agents to 60-95% for JSON, while maintaining answer fidelity. This development points to a growing emphasis on efficiency in LLM interactions. Other established projects like `ggml-org/llama.cpp` continue to show strong engagement, underscoring ongoing interest in local-first LLM inference solutions.</p>
+    <p class="news-digest-section-description" data-pretext-target>This issue highlights `headroomlabs-ai/headroom`, a project designed to compress tool outputs, logs, files, and RAG chunks before they reach large language models. This tool reports significant token reductions, ranging from 20% for coding agents to 60-95% for JSON, while maintaining answer fidelity. This development points to a growing emphasis on efficiency in LLM interactions. Other established projects like `ggml-org/llama.cpp` continue to show strong engagement, underscoring ongoing interest in local-first LLM inference solutions.</p>
     <p class="news-digest-section-description" data-pretext-target>In academic research, the paper &#x27;Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation&#x27; is attracting considerable attention. This work proposes a method to improve policy-shift distillation by gating endpoint shifts, aiming to boost reasoning performance in reinforcement learning. Additional papers emerging today explore areas such as &#x27;MJev-Spatial: System One Spatial Intelligence via Native Attention Matching&#x27; and &#x27;WorldCast: Exploring Intelligent Visual Generation in World State Prediction,&#x27; indicating continued exploration into multimodal models and advanced reasoning capabilities.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussions are coalescing around innovative programming concepts, with &#x27;Folders&#x27; gaining traction. This new language expresses code through the containing relationships and order of folders, offering a distinct approach to code organization. Broader social chatter also includes discussions on essential features for AI browsers and the application of AI in reverse engineering hardware, reflecting diverse interests within the developer and research communities.</p>
   </section>
@@ -545,7 +545,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-17</span>
         <strong>AI News Brief — 2026-10-17</strong>
-        <span>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; social attention is tilting toward Folders - a programming language that expresses code in terms of the containing relationships a… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: headroomlabs-ai/headroom; paper pick: Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; community pick: Folders - a programming language that expresses code in terms of the containing relationships a… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-16-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-16</span>
@@ -555,7 +555,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-15</span>
         <strong>AI News Brief — 2026-10-15</strong>
-        <span>Today&#x27;s AI brief highlights strong GitHub velocity in AI gateway solutions, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
+        <span>Today&#x27;s AI brief highlights GitHub projects for AI gateways, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-14-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-14</span>

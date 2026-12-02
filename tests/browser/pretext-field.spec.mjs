@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-const folders = ['projects', 'cfp'];
 const rejectedCopy = [
   '읽기 좋은 노트',
   'Readable archive',
@@ -48,13 +47,17 @@ test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio,
   const initialLines = await page.locator('.v3-bio-line').count();
   expect(initialLines).toBeGreaterThanOrEqual(2);
 
-  // No hero, research cluster, theme filter bar, or empty writing section
+  // Home links to the latest independent writing, separately from projects.
   await expect(page.locator('[data-research-cluster]')).toHaveCount(0);
   await expect(page.locator('[data-theme-filter-bar]')).toHaveCount(0);
-  await expect(page.locator('#section-writing')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Writing', exact: true }).getByRole('link', { name: /slower beam controller/i })).toHaveAttribute('href', '/posts/slower-beam-controller/');
 
   // Calm personal-site sections: 2x2 Selected Work, minimal Publications (no Copy BibTeX on home), Affiliations strip
   await expect(page.locator('.v3-work-tile')).toHaveCount(4);
+  const snapshot = await (await page.request.get('/cfp/data/latest.json')).json();
+  const calendarCard = page.locator('.v3-work-tile').filter({ has: page.getByRole('heading', { name: 'Call for Papers', exact: true }) });
+  await expect(calendarCard.locator('time')).toHaveAttribute('datetime', snapshot.issueDate);
+  await expect(calendarCard).toContainText(`${snapshot.activeCount} calls were open at collection`);
   await expect(page.locator('.v3-pub-row')).toHaveCount(3);
   await expect(page.locator('.v3-affil-item')).toHaveCount(3);
   await expect(page.locator('[data-copy-bibtex]')).toHaveCount(0);
@@ -129,24 +132,28 @@ test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio,
   await expect(page.locator('#experience')).toContainText('Singapore University of Technology and Design');
   await expect(page.locator('#publications .v3-work-card')).toHaveCount(3);
   await expect(page.locator('[data-scholar-summary]')).toContainText('citations');
-  const firstBibBtn = page.locator('[data-copy-bibtex]').first();
-  await firstBibBtn.click();
-  await expect(firstBibBtn).toContainText(/Copied BibTeX|BibTeX ready/);
+  const paper = page.locator('#publications article').first();
+  const bib = await page.request.get(await paper.getByRole('link', { name: 'Download BibTeX' }).getAttribute('href'));
+  expect(bib.ok()).toBe(true);
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });
+  await paper.getByRole('button', { name: 'Copy BibTeX' }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(await bib.text());
   await expect(page.locator('a[href="/cv/jinhyuk-kim-cv.pdf"]')).toBeVisible();
   await expect(page.locator('footer a[href="/rss.xml"]')).toBeVisible();
   const cvText = await page.evaluate(() => document.body.textContent || '');
   expect(cvText).not.toMatch(/(?:\(\+82\)\s*)?0?10-\d{4}-\d{4}/);
   expect(cvText).not.toContain('Submitted to');
+  await page.setViewportSize({ width: 320, height: 750 });
   await page.goto('/writing/');
   await expect(page.locator('html')).toHaveAttribute('data-askama-template', 'writing');
   await expect(page.locator('footer a[href="/rss.xml"]')).toBeVisible();
-  const writingCount = await page.locator('.post-card').count();
-  expect(writingCount).toBeGreaterThan(0);
-  await expect(page.locator('.filetree-folder')).toHaveCount(folders.length);
-  await expect(page.locator('.filetree-file')).toHaveCount(writingCount);
-  await expect(page.locator('details.filetree-folder[data-folder="news"]')).toHaveCount(0);
-  await page.locator('details.filetree-folder[data-folder="projects"] > summary').click();
-  await expect(page.locator('details.filetree-folder[data-folder="projects"]')).not.toHaveAttribute('open', '');
+  const notes = page.getByRole('region', { name: 'Published notes' });
+  const essay = notes.getByRole('link', { name: /slower beam controller/i });
+  await expect(essay).toHaveCount(1);
+  await expect(essay).toBeInViewport();
+  await essay.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('When a slower beam controller can help');
+  await expect(page.locator('a.back-link')).toHaveAttribute('href', '/writing/');
 });
 
 test('local preview serves focused issue API and a dedicated news page', async ({ page, request }) => {
@@ -277,17 +284,19 @@ test('theme follows the system default and persists toggled override across navi
   await darkPage.waitForURL('**/posts/cfp-radar-system/');
   await expect(darkPage.locator('html')).toHaveAttribute('data-theme', 'light');
 
-  // Smart in-page back link returns to referring home page while keeping theme
+  // Named section links follow their href; browser Back still retraces the visit.
   await darkPage.locator('a.back-link').click();
-  await darkPage.waitForURL(/\/$/);
+  await expect(darkPage).toHaveURL(/\/projects\/$/);
+  await darkPage.goBack();
+  await expect(darkPage).toHaveURL(/\/posts\/cfp-radar-system\/$/);
+  await darkPage.goBack();
+  await expect(darkPage.locator('html')).toHaveAttribute('data-askama-template', 'index');
   await expect(darkPage.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(darkPage.locator('[data-pretext-bio-wrap]')).toHaveAttribute('data-pretext-mode', 'active');
 
   // Browser goBack / goForward preserves persisted theme
-  await darkPage.goto('/projects/');
-  await expect(darkPage.locator('html')).toHaveAttribute('data-theme', 'light');
-  await darkPage.goBack();
-  await darkPage.waitForURL(/\/$/);
+  await darkPage.goForward();
+  await expect(darkPage).toHaveURL(/\/posts\/cfp-radar-system\/$/);
   await expect(darkPage.locator('html')).toHaveAttribute('data-theme', 'light');
   await darkContext.close();
 });
@@ -351,7 +360,7 @@ test('global blog chrome is glass over space black with an inverted light mode a
   expect(homeDark.scrollWidth).toBeLessThanOrEqual(homeDark.clientWidth + 1);
 
   await page.goto('/writing/');
-  const writingDark = await auditTheme(['.filetree', '.post-card']);
+  const writingDark = await auditTheme(['.post-card']);
   expect(writingDark.glass.every((item) => item.present && item.backdrop.includes('blur'))).toBe(true);
   expect(writingDark.scrollWidth).toBeLessThanOrEqual(writingDark.clientWidth + 1);
   await page.goto('/news/search/');

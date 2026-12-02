@@ -1,5 +1,5 @@
 ---
-title: "AI Beta Brief: LLM Gateways Lead, Time Series Research Gains Traction"
+title: "AI Beta Brief: LLM Gateways and Time Series Research"
 description: "Today's AI landscape highlights significant activity in LLM gateway development, advancements in time series structure learning, and emerging open-source alternatives to AI coding agents."
 date: 2026-11-23
 tags: [news, news-brief, ai, radar]
@@ -10,9 +10,9 @@ content-classes: [news-digest-note]
   <section class="news-digest-hero">
     <div class="news-digest-hero-copy">
       <p class="section-kicker">News</p>
-      <h1 data-pretext-target>AI Beta Brief: LLM Gateways Lead, Time Series Research Gains Traction</h1>
+      <h1 data-pretext-target>AI Beta Brief: LLM Gateways and Time Series Research</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in LLM gateway development, advancements in time series structure learning, and emerging open-source alternatives to AI coding agents.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI development sphere on November 23, 2026, is marked by a surge in LLM gateway innovation, with BerriAI/litellm leading GitHub velocity. Concurrently, academic attention is drawn to new research in time series structure learning, while community discussions focus on open-source alternatives to established AI coding tools. This daily brief covers 10 key repository signals, 9 paper selections, and 5 community discussions from the past 24-72 hours.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI development sphere on November 23, 2026, is marked by a surge in LLM gateway innovation, with BerriAI/litellm among the repository picks. Concurrently, academic attention is drawn to new research in time series structure learning, while community discussions focus on open-source alternatives to established AI coding tools. This daily brief covers 10 key repository signals, 9 paper selections, and 5 community discussions from the past 24-72 hours.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/99b284477d8dd66b9f6f17fe5551cd63ea37437b0f1d8abec2ece9b331548620.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-23T05:53:59.602735+09:00">Nov 23, 2026 · 5:53 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around Time Series Structure Learning with Local Causal Parent Discovery; social attention is tilting toward Show HN: OpenComputer - Devin&#x27;s open source alternative. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: BerriAI/litellm; paper pick: Time Series Structure Learning with Local Causal Parent Discovery; community pick: Show HN: OpenComputer - Devin&#x27;s open source alternative. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
-        <h3 data-pretext-target>AI Beta Brief: LLM Gateways Lead, Time Series Research Gains Traction</h3>
-        <p data-pretext-target>The AI development sphere on November 23, 2026, is marked by a surge in LLM gateway innovation, with BerriAI/litellm leading GitHub velocity. Concurrently, academic attention is drawn to new research in time series structure learning, while community discussions focus on open-source alternatives to established AI coding tools. This daily brief covers 10 key repository signals, 9 paper selections, and 5 community discussions from the past 24-72 hours.</p>
+        <h3 data-pretext-target>AI Beta Brief: LLM Gateways and Time Series Research</h3>
+        <p data-pretext-target>The AI development sphere on November 23, 2026, is marked by a surge in LLM gateway innovation, with BerriAI/litellm among the repository picks. Concurrently, academic attention is drawn to new research in time series structure learning, while community discussions focus on open-source alternatives to established AI coding tools. This daily brief covers 10 key repository signals, 9 paper selections, and 5 community discussions from the past 24-72 hours.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.26232" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub velocity is notably led by BerriAI/litellm, an AI Gateway designed for calling over 100 LLM APIs in a unified format. This project, featuring a Rust core and Python SDK, emphasizes cost tracking, guardrails, load balancing, and logging, indicating a strong industry focus on efficient and manageable LLM integration. Its significant star count and recent activity underscore its prominence in the developer community.</p>
+    <p class="news-digest-section-description" data-pretext-target>This issue highlights BerriAI/litellm, an AI Gateway designed for calling over 100 LLM APIs in a unified format. This project, featuring a Rust core and Python SDK, emphasizes cost tracking, guardrails, load balancing, and logging, indicating a strong industry focus on efficient and manageable LLM integration. Its significant star count and recent activity underscore its prominence in the developer community.</p>
     <p class="news-digest-section-description" data-pretext-target>In the realm of academic research, &#x27;Time Series Structure Learning with Local Causal Parent Discovery&#x27; is garnering attention. Published on Hugging Face Papers, this work addresses critical statistical challenges in time series analysis, including autocorrelated observations, distribution shift, and high dimensionality. Its focus on local causal parent discovery suggests advancements in understanding complex temporal data relationships.</p>
     <p class="news-digest-section-description" data-pretext-target>Community interest is tilting toward open-source initiatives, exemplified by the discussion around &#x27;Show HN: OpenComputer - Devin&#x27;s open source alternative&#x27; on GeekNews. This signals a growing demand for transparent and community-driven alternatives to proprietary AI development tools, particularly in the agentic coding space. The conversation reflects a broader trend of decentralization and accessibility in AI tooling.</p>
     <p class="news-digest-section-description" data-pretext-target>Beyond these top items, the ecosystem shows continued innovation in areas such as token compression for LLMs, as seen with headroomlabs-ai/headroom, which aims to reduce token usage for coding agents and JSON outputs. The volume of new repositories, papers, and community discussions across GitHub, Hugging Face, and various social platforms indicates a dynamic and rapidly evolving AI landscape.</p>
@@ -553,7 +553,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-23-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-23</span>
         <strong>AI News Brief — 2026-11-23</strong>
-        <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around Time Series Structure Learning with Local Causal Parent Discovery; social attention is tilting toward Show HN: OpenComputer - Devin&#x27;s open source alternative. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: BerriAI/litellm; paper pick: Time Series Structure Learning with Local Causal Parent Discovery; community pick: Show HN: OpenComputer - Devin&#x27;s open source alternative. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-22-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-22</span>
@@ -588,7 +588,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-16-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-16</span>
         <strong>AI News Brief — 2026-11-16</strong>
-        <span>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agent development on GitHub, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
       </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>

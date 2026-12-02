@@ -1,5 +1,5 @@
 ---
-title: "Daily AI Brief: Agentic Development Leads, Context Engineering Explored, Security Concerns Emerge"
+title: "Daily AI Brief: Agentic Development, Context Engineering Explored, Security Concerns Emerge"
 description: "Today's AI landscape highlights strong momentum in agentic development, new research into LLM context engineering, and growing concerns among mathematicians regarding AI's impact on online security."
 date: 2026-11-29
 tags: [news, news-brief, ai, radar]
@@ -10,7 +10,7 @@ content-classes: [news-digest-note]
   <section class="news-digest-hero">
     <div class="news-digest-hero-copy">
       <p class="section-kicker">Daily Signal Brief</p>
-      <h1 data-pretext-target>Daily AI Brief: Agentic Development Leads, Context Engineering Explored, Security Concerns Emerge</h1>
+      <h1 data-pretext-target>Daily AI Brief: Agentic Development, Context Engineering Explored, Security Concerns Emerge</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights strong momentum in agentic development, new research into LLM context engineering, and growing concerns among mathematicians regarding AI&#x27;s impact on online security.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/0be3a5aff4fb58657d5006f6356b25225f31ff9dfe4dab579f45c41310f06771.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-29T06:56:52.807981+09:00">Nov 29, 2026 · 6:56 AM KST</time></a>
@@ -42,10 +42,10 @@ content-classes: [news-digest-note]
     <div class="news-digest-visual-brief" data-news-visual-summary aria-label="Issue signal charts and pipeline">
       <article class="news-visual-card">
         <div class="news-visual-head">
-          <span>Signal radar</span>
-          <strong>162 signals · 116 fresh (24h)</strong>
+          <span>Topic radar</span>
+          <strong>162 topic memberships · 116 not seen in prior issues</strong>
         </div>
-        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic convergence and freshness bar chart">
+        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic memberships and prior-issue comparison" aria-describedby="news-topic-chart-caption">
           <g font-family="var(--font-mono)" font-size="10" fill="var(--muted)">
             <text x="154" y="22" text-anchor="middle">0</text>
             <text x="262" y="22" text-anchor="middle">35</text>
@@ -90,12 +90,13 @@ content-classes: [news-digest-note]
           </g>
           <g font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">
             <rect x="154" y="197" width="12" height="8" rx="2" fill="var(--accent)" />
-            <text x="172" y="205">Fresh 24h</text>
-            <rect x="246" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
-            <text x="264" y="205">Total (7d window)</text>
-            <text x="532" y="205" text-anchor="end">Relative velocity</text>
+            <text x="172" y="205">Not in prior issues</text>
+            <rect x="298" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
+            <text x="316" y="205">All memberships</text>
+            <text x="532" y="205" text-anchor="end">Share ratio</text>
           </g>
         </svg>
+        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. Solid bars show memberships not seen in issues from the previous seven days. Share ratios compare the current candidate pool with a reference share.</small></p>
       </article>
       <article class="news-visual-card">
         <div class="news-visual-head">
@@ -146,12 +147,12 @@ content-classes: [news-digest-note]
           <g>
             <rect x="8" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
             <text x="60" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">6 FEEDS</text>
-            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">GitHub · Papers</text>
+            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Across sources</text>
             <line x1="115" y1="183" x2="131" y2="183" stroke="var(--muted)" stroke-width="1.2" />
             <polygon points="135,183 129,179.5 129,186.5" fill="var(--muted)" />
             <rect x="138" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
-            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">7D COOLDOWN</text>
-            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Velocity rank</text>
+            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">CURATION</text>
+            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Prior-issue checks</text>
             <line x1="245" y1="183" x2="261" y2="183" stroke="var(--muted)" stroke-width="1.2" />
             <polygon points="265,183 259,179.5 259,186.5" fill="var(--muted)" />
             <rect x="268" y="160" width="104" height="46" rx="9" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4" />
@@ -161,15 +162,15 @@ content-classes: [news-digest-note]
         </svg>
       </article>
     </div>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Trend radar</p>
         <h3 data-pretext-target>Cross-source clusters today</h3>
         <ul class="news-trend-inline-list">
-          <li class="news-trend-inline-item"><a href="https://github.com/warpdotdev/warp" target="_blank" rel="noreferrer"><strong>Agentic Systems</strong><span>7 feeds · ↑1.8x · Cloudflare Blog AI + GitHub + HF Papers + Hugging Face Blog + LinkedIn + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/sandbox-quantum/switch" target="_blank" rel="noreferrer"><strong>Frontier Models</strong><span>7 feeds converging · GeekNews + GitHub + HF Papers + Hugging Face Blog + LinkedIn + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/ashhart/TensorFold" target="_blank" rel="noreferrer"><strong>Inference &amp; Systems</strong><span>6 feeds converging · GeekNews + GitHub + HF Papers + Hugging Face Blog + X + arXiv</span></a></li>
-          <li class="news-trend-inline-item"><a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noreferrer"><strong>AI Coding &amp; Dev</strong><span>5 feeds · ↑1.7x · GitHub + HF Papers + LinkedIn + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/warpdotdev/warp" target="_blank" rel="noreferrer"><strong>Agentic Systems</strong><span>7 feeds · 1.8× share ratio · Cloudflare Blog AI + GitHub + HF Papers + Hugging Face Blog + LinkedIn + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/sandbox-quantum/switch" target="_blank" rel="noreferrer"><strong>Frontier Models</strong><span>7 feeds · GeekNews + GitHub + HF Papers + Hugging Face Blog + LinkedIn + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/ashhart/TensorFold" target="_blank" rel="noreferrer"><strong>Inference &amp; Systems</strong><span>6 feeds · GeekNews + GitHub + HF Papers + Hugging Face Blog + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noreferrer"><strong>AI Coding &amp; Dev</strong><span>5 feeds · 1.7× share ratio · GitHub + HF Papers + LinkedIn + X + arXiv</span></a></li>
         </ul>
       </article>
       <div class="news-digest-lead-cards">
@@ -192,9 +193,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/OpenHands/OpenHands" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -314,8 +315,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.30494" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -436,7 +437,7 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-interrupt-note">
       <p class="section-kicker">Editor note</p>
-      <strong data-pretext-target>Agentic development frameworks, exemplified by OpenHands, are a primary driver of GitHub velocity.</strong>
+      <strong data-pretext-target>Agentic development frameworks such as OpenHands are among this issue’s GitHub picks.</strong>
       <span>30 curated items made this issue; the source mix below shows where today’s brief came from.</span>
     </div>
     <aside class="news-digest-source-ledger" aria-label="Source mix">
@@ -493,7 +494,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub activity remains robust, with OpenHands/OpenHands leading the pack in velocity, showcasing continued interest in AI-driven development environments. This project, focused on AI-driven development, reflects a broader trend towards agentic systems in coding and automation. Other repositories like warpdotdev/warp and ruvnet/ruflo also demonstrate sustained engagement in agentic development and intelligent workflow coordination, signaling a maturing ecosystem for AI-powered tools.</p>
+    <p class="news-digest-section-description" data-pretext-target>GitHub activity remains robust, with OpenHands/OpenHands among the repository picks, showcasing continued interest in AI-driven development environments. This project, focused on AI-driven development, reflects a broader trend towards agentic systems in coding and automation. Other repositories like warpdotdev/warp and ruvnet/ruflo also demonstrate sustained engagement in agentic development and intelligent workflow coordination, signaling a maturing ecosystem for AI-powered tools.</p>
     <details class="news-digest-prose-more"><summary>Read full editorial notes (+2)</summary>
       <p class="news-digest-section-description" data-pretext-target>Academic attention is clustering around the concept of &quot;Revisiting LLMs as Context Engineers,&quot; a paper exploring how large language models can be more efficiently steered through prompt and metadata construction. This suggests a deepening focus on optimizing LLM interaction beyond raw model capabilities. Further research highlights advancements in multimodal safety, vision-language models for image generation, and innovative approaches to continuous-time spatiotemporal learning, indicating diverse research fronts.</p>
       <p class="news-digest-section-description" data-pretext-target>Community discussions, particularly on platforms like GeekNews, are reflecting a growing apprehension regarding AI&#x27;s implications for online security. A prominent concern among mathematicians suggests AI is on the verge of rendering online security obsolete, sparking debate on the defensive measures required. Other social signals include the emergence of agentic video editing platforms, pointing to AI&#x27;s expanding influence into creative and operational domains.</p>
@@ -679,7 +680,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-29-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-29</span>
         <strong>AI News Brief — 2026-11-29</strong>
-        <span>GitHub velocity is led by OpenHands/OpenHands; paper attention is clustering around Revisiting LLMs as Context Engineers; social attention is tilting toward AI가 온라인 보안을 무용지물로 만들기 직전이라는 수학자들의 우려. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: OpenHands/OpenHands; paper pick: Revisiting LLMs as Context Engineers; community pick: AI가 온라인 보안을 무용지물로 만들기 직전이라는 수학자들의 우려. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-28-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-28</span>
@@ -699,12 +700,12 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-25-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-25</span>
         <strong>AI News Brief — 2026-11-25</strong>
-        <span>Today&#x27;s AI landscape is marked by high-velocity GitHub activity in agentic projects, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agentic projects from GitHub, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-24-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-24</span>
         <strong>AI News Brief — 2026-11-24</strong>
-        <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-23-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-23</span>

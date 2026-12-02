@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: Agent Development and Video Generation Trends (November 15, 2026)</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by significant activity in agent development, particularly with NousResearch&#x27;s Hermes-agent, alongside emerging research in physics-aware video generation and a notable community discussion on a real-time flight map.</p>
-      <p class="news-digest-section-description" data-pretext-target>Agent development continues to drive GitHub velocity, with NousResearch&#x27;s `hermes-agent` leading the day&#x27;s activity among 10 repository signals. Concurrently, academic attention is focusing on novel approaches to video generation, highlighted by research exploring physics awareness in large language models for self-improving models. Community discussions also surfaced a real-time flight map, indicating broader public interest in data visualization and real-world applications among 10 community items.</p>
+      <p class="news-digest-section-description" data-pretext-target>NousResearch&#x27;s `hermes-agent` was among this issue’s 10 repository picks. Concurrently, academic attention is focusing on novel approaches to video generation, highlighted by research exploring physics awareness in large language models for self-improving models. Community discussions also surfaced a real-time flight map, indicating broader public interest in data visualization and real-world applications among 10 community items.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/47bf2e1e4cb295037badfdc787e54eddf7ff66689c29a2258edeb304ae118237.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-15T04:31:19.871197+09:00">Nov 15, 2026 · 4:31 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models; social attention is tilting toward Show HN: 오늘 밤 FAA 전국 이륙 중단 상황을 보여주는 미국 항공편 실시간 지도. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models; community pick: Show HN: 오늘 밤 FAA 전국 이륙 중단 상황을 보여주는 미국 항공편 실시간 지도. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: Agent Development and Video Generation Trends (November 15, 2026)</h3>
-        <p data-pretext-target>Agent development continues to drive GitHub velocity, with NousResearch&#x27;s `hermes-agent` leading the day&#x27;s activity among 10 repository signals. Concurrently, academic attention is focusing on novel approaches to video generation, highlighted by research exploring physics awareness in large language models for self-improving models. Community discussions also surfaced a real-time flight map, indicating broader public interest in data visualization and real-world applications among 10 community items.</p>
+        <p data-pretext-target>NousResearch&#x27;s `hermes-agent` was among this issue’s 10 repository picks. Concurrently, academic attention is focusing on novel approaches to video generation, highlighted by research exploring physics awareness in large language models for self-improving models. Community discussions also surfaced a real-time flight map, indicating broader public interest in data visualization and real-world applications among 10 community items.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.16748" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -361,7 +361,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>The open-source agent ecosystem showed strong momentum, with NousResearch&#x27;s `hermes-agent` maintaining its position as a top-performing repository. This project, described as &#x27;the agent that grows with you,&#x27; continues to attract developer attention. Other prominent repositories include `BerriAI/litellm`, an AI Gateway for managing LLM APIs, and `headroomlabs-ai/headroom`, which focuses on compressing tool outputs and RAG chunks to reduce token usage. These projects underscore an ongoing industry focus on enhancing the efficiency and scalability of AI applications.</p>
+    <p class="news-digest-section-description" data-pretext-target>The open-source agent ecosystem showed strong momentum, with NousResearch&#x27;s `hermes-agent` among this issue’s repository picks. This project, described as &#x27;the agent that grows with you,&#x27; continues to attract developer attention. Other prominent repositories include `BerriAI/litellm`, an AI Gateway for managing LLM APIs, and `headroomlabs-ai/headroom`, which focuses on compressing tool outputs and RAG chunks to reduce token usage. These projects underscore an ongoing industry focus on enhancing the efficiency and scalability of AI applications.</p>
     <p class="news-digest-section-description" data-pretext-target>In research, nine new papers garnered attention, with &#x27;PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models&#x27; emerging as a key topic. This paper explores how LLMs can guide video generation, selection, and correction to achieve physically consistent self-improvement. Another related work, &#x27;WorldDraft: If Code Builds the World, Can Video Models Just Render It?&#x27;, proposes decoupling 4D world construction from visual generation, repositioning video models as generative renderers. These studies point to a growing interest in more sophisticated and controllable video synthesis methods.</p>
     <p class="news-digest-section-description" data-pretext-target>Community chatter, drawing from sources like GeekNews and X, highlighted a real-time map displaying FAA national takeoff suspensions. This item, originating from a &#x27;Show HN&#x27; post, indicates a public appetite for practical, real-time data visualizations, especially concerning critical infrastructure. Other discussions included modules for accessible machine learning and updates on quantized models, reflecting a diverse range of community interests from foundational AI concepts to practical applications and market dynamics.</p>
   </section>
@@ -545,7 +545,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-15</span>
         <strong>AI News Brief — 2026-11-15</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models; social attention is tilting toward Show HN: 오늘 밤 FAA 전국 이륙 중단 상황을 보여주는 미국 항공편 실시간 지도. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models; community pick: Show HN: 오늘 밤 FAA 전국 이륙 중단 상황을 보여주는 미국 항공편 실시간 지도. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-14-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-14</span>
@@ -575,7 +575,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-09-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-09</span>
         <strong>AI News Brief — 2026-11-09</strong>
-        <span>Key developments today include leading GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
+        <span>Key developments today include GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-08-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-08</span>

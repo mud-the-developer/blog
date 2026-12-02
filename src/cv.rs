@@ -30,18 +30,19 @@ pub struct CvEntry {
 
 #[derive(Debug, Clone, Serialize)]
 pub struct CvPublication {
-    pub id: String,
     pub venue: String,
     pub venue_short: String,
     pub title: String,
     pub authors_html: String,
-    pub authors_plain: String,
+    pub equal_contribution_note: String,
     pub year: String,
-    pub bibtex: String,
+    pub bibtex: &'static str,
+    pub bibtex_filename: &'static str,
     pub themes: Vec<String>,
     pub themes_csv: String,
     pub note_url: String,
     pub arxiv_url: String,
+    pub publisher_url: String,
     pub citations: u32,
     pub scholar_url: String,
 }
@@ -301,6 +302,20 @@ fn normalize_latex_text(raw: &str, allow_html: bool) -> String {
             i += "\\textbf".len() + consumed;
             continue;
         }
+        if let Some(after) = rest.strip_prefix("\\textsuperscript")
+            && let Some((inner, consumed)) = parse_braced_arg(after, 0)
+        {
+            let rendered = normalize_latex_text(&inner, allow_html);
+            if allow_html {
+                out.push_str("<sup>");
+                out.push_str(&rendered);
+                out.push_str("</sup>");
+            } else {
+                out.push_str(&rendered);
+            }
+            i += "\\textsuperscript".len() + consumed;
+            continue;
+        }
         if let Some(after) = rest
             .strip_prefix("\\textit")
             .or_else(|| rest.strip_prefix("\\emph"))
@@ -472,33 +487,22 @@ fn infer_publication_themes(title: &str, venue: &str) -> Vec<String> {
     themes
 }
 
-fn make_bibtex(venue: &str, title: &str, authors_plain: &str, year: &str) -> (String, String) {
-    let is_conf = venue.to_ascii_lowercase().contains("conference");
-    let first_author = authors_plain
-        .split(',')
-        .next()
-        .unwrap_or("kim")
-        .trim_start_matches('*')
-        .split_whitespace()
-        .last()
-        .unwrap_or("kim")
-        .to_ascii_lowercase();
-    let first_word = title
-        .split(|c: char| !c.is_ascii_alphanumeric())
-        .find(|w| w.len() > 3)
-        .unwrap_or("paper")
-        .to_ascii_lowercase();
-    let key = format!("{first_author}{year}{first_word}");
-    let bib_authors = authors_plain
-        .replace('*', "")
-        .replace(", and ", " and ")
-        .replace(", ", " and ");
-    let entry_type = if is_conf { "inproceedings" } else { "article" };
-    let venue_field = if is_conf { "booktitle" } else { "journal" };
-    let bibtex = format!(
-        "@{entry_type}{{{key},\n  author = {{{bib_authors}}},\n  title = {{{title}}},\n  {venue_field} = {{{venue}}},\n  year = {{{year}}}\n}}"
-    );
-    (key, bibtex)
+fn publication_bibtex(publisher_url: &str) -> (&'static str, &'static str) {
+    match publisher_url {
+        "https://doi.org/10.1109/TCOMM.2026.3700463" => (
+            "oh2026communication.bib",
+            include_str!("../static/media/oh2026communication.bib"),
+        ),
+        "https://doi.org/10.1109/ICMLCN64995.2025.11140540" => (
+            "oh2025uncertainty.bib",
+            include_str!("../static/media/oh2025uncertainty.bib"),
+        ),
+        "https://doi.org/10.1007/s11227-025-07614-y" => (
+            "oh2025quantum.bib",
+            include_str!("../static/media/oh2025quantum.bib"),
+        ),
+        _ => ("", ""),
+    }
 }
 
 fn parse_publications(raw: &str) -> Vec<CvPublication> {
@@ -524,38 +528,38 @@ fn parse_publications(raw: &str) -> Vec<CvPublication> {
             continue;
         }
         let venue = normalize_latex_text(&args[0], false);
-        let title = normalize_latex_text(&args[1], false);
+        let (publisher_url, title) = if let Some(link) = extract_macro_args(&args[1], "href", 2) {
+            (link[0].clone(), normalize_latex_text(&link[1], false))
+        } else {
+            (String::new(), normalize_latex_text(&args[1], false))
+        };
         let authors_html = normalize_latex_text(&args[2], true);
-        let authors_plain = normalize_latex_text(&args[2], false);
+        let equal_contribution_note = extract_macro_args(&args[4], "cvEqualContribution", 1)
+            .map(|note| normalize_latex_text(&note[0], false))
+            .unwrap_or_default();
         let year = normalize_latex_text(&args[3], false);
         let venue_short = short_venue(&venue);
         let themes = infer_publication_themes(&title, &venue);
         let themes_csv = themes.join(",");
-        let (id, bibtex) = make_bibtex(&venue, &title, &authors_plain, &year);
-
-        let title_lower = title.to_ascii_lowercase();
-        let (note_url, arxiv_url) = if title_lower.contains("uncertainty-aware hybrid inference") {
-            (
-                String::new(),
-                "https://arxiv.org/pdf/2412.12687.pdf".to_string(),
-            )
-        } else {
-            (String::new(), String::new())
-        };
+        let (bibtex_filename, bibtex) = publication_bibtex(&publisher_url);
+        let arxiv_url = extract_macro_args(&args[4], "href", 2)
+            .map(|link| link[0].clone())
+            .unwrap_or_default();
 
         pubs.push(CvPublication {
-            id,
             venue,
             venue_short,
             title,
             authors_html,
-            authors_plain,
+            equal_contribution_note,
             year,
             bibtex,
+            bibtex_filename,
             themes,
             themes_csv,
-            note_url,
+            note_url: String::new(),
             arxiv_url,
+            publisher_url,
             citations: 0,
             scholar_url: String::new(),
         });
@@ -732,11 +736,84 @@ mod tests {
             cv.publications[1].arxiv_url,
             "https://arxiv.org/pdf/2412.12687.pdf"
         );
-        assert!(cv.publications[0].bibtex.contains("@article{"));
-        assert!(cv.publications[1].bibtex.contains("@inproceedings{"));
         assert_eq!(cv.programs[0].logo_url, "/assets/cv/mwc26_logo.jpg");
         assert!(cv.scholar_metrics.total_citations >= 50);
         assert!(cv.scholar_metrics.h_index >= 3);
         assert!(cv.publications.iter().any(|p| p.citations >= 30));
+    }
+
+    #[test]
+    fn publication_citations_and_equal_credit_are_independent_of_scholar() {
+        let mut pubs = parse_publications(include_str!("../cv/resume/publications.tex"));
+        let entries = [CachedScholarEntry {
+            title: pubs[1].title.to_lowercase(),
+            citation_count: 42,
+            scholar_url: "https://scholar.google.com/citations".to_string(),
+            citation_updated_at: String::new(),
+        }];
+        assert!(pubs[1].scholar_url.is_empty());
+        attach_scholar_citations(&mut pubs, &entries);
+        assert_eq!(pubs[1].citations, 42);
+        assert_eq!(pubs[1].scholar_url, entries[0].scholar_url);
+
+        assert_eq!(
+            pubs[1].authors_html,
+            "Seungeun Oh<sup>*</sup>, <strong>Jinhyuk Kim</strong><sup>*</sup>, Jihong Park, Seung-Woo Ko, Tony Q. S. Quek, and Seong-Lyun Kim"
+        );
+        assert_eq!(
+            pubs[1].equal_contribution_note,
+            "* Seungeun Oh and Jinhyuk Kim contributed equally."
+        );
+        for pub_item in [&pubs[0], &pubs[2]] {
+            assert!(pub_item.equal_contribution_note.is_empty());
+            assert!(!pub_item.authors_html.contains("<sup>"));
+        }
+
+        let media = Path::new(env!("CARGO_MANIFEST_DIR")).join("static/media");
+        let [tcom, icmlcn, supercomputing] = pubs.as_slice() else {
+            panic!("expected three publications");
+        };
+        for (paper, filename) in [
+            (tcom, "oh2026communication.bib"),
+            (icmlcn, "oh2025uncertainty.bib"),
+            (supercomputing, "oh2025quantum.bib"),
+        ] {
+            assert_eq!(paper.bibtex_filename, filename);
+            assert_eq!(
+                paper.bibtex,
+                fs::read_to_string(media.join(filename)).unwrap()
+            );
+            let doi = paper
+                .publisher_url
+                .strip_prefix("https://doi.org/")
+                .unwrap();
+            assert!(paper.bibtex.contains(&format!("doi = {{{doi}}}")));
+        }
+        assert!(tcom.bibtex.starts_with("@article{oh2026communication,"));
+        assert!(
+            tcom.bibtex
+                .contains("journal = {IEEE Transactions on Communications}")
+        );
+        assert!(tcom.bibtex.contains("volume = {74}"));
+        assert!(tcom.bibtex.contains("pages = {10658--10675}"));
+        assert!(!tcom.bibtex.contains("number ="));
+        assert!(
+            icmlcn
+                .bibtex
+                .starts_with("@inproceedings{oh2025uncertainty,")
+        );
+        assert!(icmlcn.bibtex.contains("booktitle = {2025 IEEE International Conference on Machine Learning for Communication and Networking (ICMLCN)}"));
+        assert!(icmlcn.bibtex.contains("pages = {1--7}"));
+        assert!(icmlcn.bibtex.contains("author = {Oh, Seungeun and Kim, Jinhyuk and Park, Jihong and Ko, Seung-Woo and Quek, Tony Q. S. and Kim, Seong-Lyun}"));
+        assert!(supercomputing.bibtex.starts_with("@article{oh2025quantum,"));
+        assert!(
+            supercomputing
+                .bibtex
+                .contains("journal = {The Journal of Supercomputing}")
+        );
+        assert!(supercomputing.bibtex.contains("volume = {81}"));
+        assert!(supercomputing.bibtex.contains("number = {10}"));
+        assert!(supercomputing.bibtex.contains("eid = {1151}"));
+        assert!(!supercomputing.bibtex.contains("pages ="));
     }
 }

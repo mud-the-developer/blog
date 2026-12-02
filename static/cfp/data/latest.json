@@ -3648,40 +3648,6 @@
       "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-papers"
     },
     {
-      "title": "IFIP Networking Conference Workshops",
-      "acronym": "IFIP Networking Workshops",
-      "venueType": "Workshop",
-      "track": "Networking / Workshops",
-      "url": "https://networking.ifip.org/2027/index.php/author-info/call-for-workshops",
-      "conferenceDates": "2027-06-13 to 2027-06-16",
-      "location": "Dublin, Ireland",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent conference context instead",
-      "impactFactorYear": "N/A for workshops",
-      "note": "Official IFIP Networking 2027 Call for Workshops (Dublin): proposal due Dec 20, 2026; workshop paper submission deadline Mar 22, 2027.",
-      "tags": [
-        "networking",
-        "workshops",
-        "internet",
-        "qos",
-        "ai-networking"
-      ],
-      "configuredDeadline": "2027-01-27",
-      "daysUntilDeadline": 57,
-      "deadlineStatus": "watching: 57 days out",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Workshop call for papers due: January 27, 2027",
-        "Workshop papers submission deadline: March 22, 2027"
-      ],
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-01T06:01:40Z",
-      "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-workshops"
-    },
-    {
       "title": "IEEE Internet of Things Journal — Embodied Active Sensing and Environment-Aware IoT Systems in 6G",
       "acronym": "IEEE IoT-J SI",
       "venueType": "Journal special issue",
@@ -4179,6 +4145,39 @@
       "deadlineVerified": true,
       "lastVerifiedAt": "2026-12-01T06:01:38Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks"
+    },
+    {
+      "title": "IFIP Networking Conference Workshops",
+      "acronym": "IFIP Networking Workshops",
+      "venueType": "Workshop",
+      "track": "Networking / Workshops",
+      "url": "https://networking.ifip.org/2027/index.php/author-info/call-for-workshops",
+      "conferenceDates": "2027-06-13 to 2027-06-16",
+      "location": "Lugano, Switzerland (unconfirmed; workshop call)",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "N/A — workshop; use parent conference context instead",
+      "impactFactorYear": "N/A for workshops",
+      "note": "The official workshop call lists Mar 22, 2027 as the tentative workshop paper deadline, separate from the organizer proposal and call deadlines. It names Lugano, Switzerland; the official IFIP Networking 2027 Venue page lists University College Dublin, Dublin, Ireland. Confirm the workshop venue before making travel plans.",
+      "tags": [
+        "networking",
+        "workshops",
+        "internet",
+        "qos",
+        "ai-networking"
+      ],
+      "configuredDeadline": "2027-03-22",
+      "daysUntilDeadline": 111,
+      "deadlineStatus": "watching: 111 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Workshop papers submission deadline: March 22, 2027"
+      ],
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-01T06:01:40Z",
+      "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-workshops"
     },
     {
       "title": "IEEE Journal on Selected Areas in Communications — Next-Generation Underwater Acoustic Communication Systems",

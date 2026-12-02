@@ -1,5 +1,5 @@
 ---
-title: "AI Beta Brief: Agent Development Leads, 3D Generation Explored"
+title: "AI Beta Brief: Agent Development and 3D Generation"
 description: "Today's AI brief highlights strong development velocity in AI agents, new research in high-resolution 3D generation, and community discussion on historical market origins."
 date: 2026-10-04
 tags: [news, news-brief, ai, radar]
@@ -10,9 +10,9 @@ content-classes: [news-digest-note]
   <section class="news-digest-hero">
     <div class="news-digest-hero-copy">
       <p class="section-kicker">News</p>
-      <h1 data-pretext-target>AI Beta Brief: Agent Development Leads, 3D Generation Explored</h1>
+      <h1 data-pretext-target>AI Beta Brief: Agent Development and 3D Generation</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong development velocity in AI agents, new research in high-resolution 3D generation, and community discussion on historical market origins.</p>
-      <p class="news-digest-section-description" data-pretext-target>AI agent development continues to show significant velocity, led by projects like NousResearch/hermes-agent on GitHub. Concurrently, new research is emerging in high-resolution 3D generation, exemplified by the SILSA paper. Community discussions today also touched on diverse topics, including the historical origins of bond markets.</p>
+      <p class="news-digest-section-description" data-pretext-target>AI agent development is featured in this issue, with GitHub projects such as NousResearch/hermes-agent. Concurrently, new research is emerging in high-resolution 3D generation, exemplified by the SILSA paper. Community discussions today also touched on diverse topics, including the historical origins of bond markets.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/2b7cd9428780bb48ed1872cc05533f9ab0de6ed98b73bb5b2c44e891c24cb8e8.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-04T03:11:51.928577+09:00">Oct 4, 2026 · 3:11 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation; social attention is tilting toward Venice&#x27;s failed expedition to Constantinople led to the first bond market. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation; community pick: Venice&#x27;s failed expedition to Constantinople led to the first bond market. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
-        <h3 data-pretext-target>AI Beta Brief: Agent Development Leads, 3D Generation Explored</h3>
-        <p data-pretext-target>AI agent development continues to show significant velocity, led by projects like NousResearch/hermes-agent on GitHub. Concurrently, new research is emerging in high-resolution 3D generation, exemplified by the SILSA paper. Community discussions today also touched on diverse topics, including the historical origins of bond markets.</p>
+        <h3 data-pretext-target>AI Beta Brief: Agent Development and 3D Generation</h3>
+        <p data-pretext-target>AI agent development is featured in this issue, with GitHub projects such as NousResearch/hermes-agent. Concurrently, new research is emerging in high-resolution 3D generation, exemplified by the SILSA paper. Community discussions today also touched on diverse topics, including the historical origins of bond markets.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.02201" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>The AI agent ecosystem is experiencing notable development velocity, with NousResearch/hermes-agent leading GitHub activity. This project, focused on adaptive agents, continues to attract significant attention and contributions. Other prominent repositories, such as BerriAI/litellm and headroomlabs-ai/headroom, also indicate a strong emphasis on tooling for LLM integration, cost optimization, and agentic workflows.</p>
+    <p class="news-digest-section-description" data-pretext-target>The AI agent ecosystem is experiencing notable development velocity, with NousResearch/hermes-agent among the repository picks. This project, focused on adaptive agents, continues to attract significant attention and contributions. Other prominent repositories, such as BerriAI/litellm and headroomlabs-ai/headroom, also indicate a strong emphasis on tooling for LLM integration, cost optimization, and agentic workflows.</p>
     <p class="news-digest-section-description" data-pretext-target>In research, the paper &#x27;SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation&#x27; is drawing attention for its approach to advanced 3D content creation. This work addresses challenges in generating complex 3D structures while preserving topological integrity. Further academic interest is observed in areas like adaptive agentic inference and video generation models, suggesting a broad scope of ongoing fundamental research.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussions today presented a varied landscape, with a notable historical anecdote about Venice&#x27;s failed expedition to Constantinople leading to the first bond market capturing social attention. Additionally, the launch of Germany&#x27;s new sovereign AI model, Kolibri, sparked conversations regarding national AI initiatives and open-weight models. Broader chatter also included perspectives on the future of SaaS businesses integrating AI models and the evolving role of coding agents.</p>
   </section>
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-04-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-04</span>
         <strong>AI News Brief — 2026-10-04</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation; social attention is tilting toward Venice&#x27;s failed expedition to Constantinople led to the first bond market. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation; community pick: Venice&#x27;s failed expedition to Constantinople led to the first bond market. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-03-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-03</span>
@@ -582,7 +582,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-09-28-ai-news-digest/">
         <span class="news-digest-archive-date">2026-09-28</span>
         <strong>AI News Brief — 2026-09-28</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around MemoryAthena: Adaptive Routing over Latent and Generated Memories; social attention is tilting toward OpenAI researcher, “It would be a problem if Hacker News found out about the use of pirated boo… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: MemoryAthena: Adaptive Routing over Latent and Generated Memories; community pick: OpenAI researcher, “It would be a problem if Hacker News found out about the use of pirated boo… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-09-27-ai-news-digest/">
         <span class="news-digest-archive-date">2026-09-27</span>
