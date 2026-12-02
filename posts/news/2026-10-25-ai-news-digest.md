@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>Daily AI Beta Brief: October 25, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief covers advancements in LLM efficiency, cinematic video generation, and an OpenAI account suspension incident.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI development landscape on October 25, 2026, highlights a dual focus on practical efficiency and creative applications. GitHub activity is led by `headroomlabs-ai/headroom`, a project designed to optimize LLM interactions through token compression. Concurrently, new research explores advanced cinematic video generation, while community attention is drawn to an OpenAI account suspension related to reverse-engineering discussions.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI development landscape on October 25, 2026, highlights a dual focus on practical efficiency and creative applications. This issue highlights `headroomlabs-ai/headroom`, a project designed to optimize LLM interactions through token compression. Concurrently, new research explores advanced cinematic video generation, while community attention is drawn to an OpenAI account suspension related to reverse-engineering discussions.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/6f5b74bc2a9b9176f013b7fcfd486065ae619013c426a5df8ac52d91e44f6804.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-25T02:38:46.396690+09:00">Oct 25, 2026 · 2:38 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; social attention is tilting toward 삼성 TV를 역공학 분석해서 공유하던 해커, OpenAI 계정 정지 경험 공개. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: headroomlabs-ai/headroom; paper pick: Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; community pick: 삼성 TV를 역공학 분석해서 공유하던 해커, OpenAI 계정 정지 경험 공개. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Beta Brief: October 25, 2026</h3>
-        <p data-pretext-target>The AI development landscape on October 25, 2026, highlights a dual focus on practical efficiency and creative applications. GitHub activity is led by `headroomlabs-ai/headroom`, a project designed to optimize LLM interactions through token compression. Concurrently, new research explores advanced cinematic video generation, while community attention is drawn to an OpenAI account suspension related to reverse-engineering discussions.</p>
+        <p data-pretext-target>The AI development landscape on October 25, 2026, highlights a dual focus on practical efficiency and creative applications. This issue highlights `headroomlabs-ai/headroom`, a project designed to optimize LLM interactions through token compression. Concurrently, new research explores advanced cinematic video generation, while community attention is drawn to an OpenAI account suspension related to reverse-engineering discussions.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.30926" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-25-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-25</span>
         <strong>AI News Brief — 2026-10-25</strong>
-        <span>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; social attention is tilting toward 삼성 TV를 역공학 분석해서 공유하던 해커, OpenAI 계정 정지 경험 공개. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: headroomlabs-ai/headroom; paper pick: Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; community pick: 삼성 TV를 역공학 분석해서 공유하던 해커, OpenAI 계정 정지 경험 공개. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-24-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-24</span>
@@ -587,7 +587,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-18</span>
         <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
+        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
       </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>

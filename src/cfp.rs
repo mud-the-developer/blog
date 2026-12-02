@@ -390,10 +390,20 @@ fn candidate_dates_from_text(text: &str) -> Vec<chrono::NaiveDate> {
     dates
 }
 
+const DEADLINE_CONTEXT_BYTES: usize = 100;
+const ORGANIZER_MILESTONES: &[&str] = &[
+    "call for papers due",
+    "proposal submission",
+    "proposal deadline",
+    "proposal due",
+    "proposals due",
+];
+
 fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> {
     let lowered = signal.to_ascii_lowercase();
     let mut dates = Vec::new();
-    for keyword in [
+    let mut has_extension = false;
+    const SUBMISSION_LABELS: &[&str] = &[
         "submission deadline",
         "paper submission",
         "paper deadline",
@@ -402,22 +412,46 @@ fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> 
         "manuscript deadline",
         "manuscript submission",
         "papers due",
+    ];
+    const EXTENSION_LABELS: &[&str] = &[
         "final deadline",
         "extended deadline",
         "extended",
         "extension",
-    ] {
+    ];
+    for &keyword in SUBMISSION_LABELS.iter().chain(EXTENSION_LABELS) {
         let mut search_from = 0;
         while let Some(relative) = lowered[search_from..].find(keyword) {
             let position = search_from + relative;
-            let position = floor_char_boundary(signal, position);
-            let context_start = floor_char_boundary(signal, position.saturating_sub(45));
-            let context_end = ceil_char_boundary(signal, position + keyword.len());
-            let context = signal[context_start..context_end].to_ascii_lowercase();
-            let wide_context_start = floor_char_boundary(signal, position.saturating_sub(100));
-            let wide_context_end =
-                ceil_char_boundary(signal, (position + keyword.len() + 100).min(signal.len()));
-            let wide_context = signal[wide_context_start..wide_context_end].to_ascii_lowercase();
+            let keyword_end = position + keyword.len();
+            search_from = keyword_end;
+            let wide_context_start =
+                floor_char_boundary(signal, position.saturating_sub(DEADLINE_CONTEXT_BYTES));
+            let wide_context_end = ceil_char_boundary(signal, keyword_end + DEADLINE_CONTEXT_BYTES);
+            let leading = &lowered[wide_context_start..keyword_end];
+            let organizer_end = ORGANIZER_MILESTONES
+                .iter()
+                .filter_map(|label| {
+                    leading
+                        .rfind(label)
+                        .map(|start| wide_context_start + start + label.len())
+                })
+                .max();
+            let is_extension = EXTENSION_LABELS.contains(&keyword);
+            // A call can itself be due from organizers. Only a subsequent submission label
+            // can make an extension after that milestone relevant to authors.
+            if organizer_end.is_some_and(|end| {
+                end > position
+                    || (is_extension
+                        && contains_any(&lowered[end..position], SUBMISSION_LABELS).is_none())
+            }) {
+                continue;
+            }
+            let wide_context_start = organizer_end.unwrap_or(wide_context_start);
+            let context_start =
+                floor_char_boundary(signal, position.saturating_sub(45)).max(wide_context_start);
+            let context = &lowered[context_start..keyword_end];
+            let wide_context = &lowered[wide_context_start..wide_context_end];
             if context.contains("camera")
                 || context.contains("notification")
                 || context.contains("acceptance")
@@ -436,16 +470,30 @@ fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> 
                 ]
                 .iter()
                 .any(|word| context.contains(word))
-                || non_submission_deadline_context(&wide_context)
+                || non_submission_deadline_context(wide_context)
             {
-                search_from = (position + keyword.len()).min(lowered.len());
                 continue;
             }
             if context.contains("abstract") && !context.contains("full paper") {
-                search_from = (position + keyword.len()).min(lowered.len());
                 continue;
             }
-            let before_start = floor_char_boundary(signal, position.saturating_sub(90));
+            let before_start =
+                floor_char_boundary(signal, position.saturating_sub(90)).max(wide_context_start);
+            // An earlier organizer date cannot be the author date. Keep date-first
+            // author records only when an explicit boundary separates the fields.
+            let before_start = if organizer_end.is_some() && !is_extension {
+                lowered[before_start..position]
+                    .rfind(['.', ';', '|'])
+                    .and_then(|offset| {
+                        let start = before_start + offset + 1;
+                        contains_any(&lowered[start..position], EXTENSION_LABELS)
+                            .is_none()
+                            .then_some(start)
+                    })
+                    .unwrap_or(position)
+            } else {
+                before_start
+            };
             let before = &signal[before_start..position];
             let before_date = candidate_dates_from_text(before)
                 .last()
@@ -475,7 +523,7 @@ fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> 
                                 })
                         })
                 });
-            let after_start = ceil_char_boundary(signal, position + keyword.len());
+            let after_start = keyword_end;
             let after_end = ceil_char_boundary(signal, (after_start + 200).min(signal.len()));
             let after = &signal[after_start..after_end];
             let lowered_after = after.to_ascii_lowercase();
@@ -484,7 +532,6 @@ fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> 
                 "paper submission" | "manuscript submission" | "extended"
             ) && lowered_after.trim_start().starts_with("deadline")
             {
-                search_from = (position + keyword.len()).min(lowered.len());
                 continue;
             }
             let next_milestone = [
@@ -502,6 +549,7 @@ fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> 
                 "final papers",
             ]
             .iter()
+            .chain(ORGANIZER_MILESTONES)
             .filter_map(|label| lowered_after.find(label))
             .min()
             .unwrap_or(after.len());
@@ -519,25 +567,22 @@ fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<chrono::NaiveDate> 
                     before_date
                 },
             );
-            let after_lowered = after.to_ascii_lowercase();
+            has_extension |= is_extension;
+            let after_lowered = &lowered_after[..next_milestone];
             if (after_lowered.contains("extended")
                 || after_lowered.contains("final deadline")
                 || after_lowered.contains("extension"))
-                && !non_submission_deadline_context(&after_lowered)
+                && !non_submission_deadline_context(after_lowered)
             {
+                has_extension = true;
                 push_unique_date(
                     &mut dates,
                     after_dates.get(usize::from(prefer_after)).copied(),
                 );
             }
-            search_from = (position + keyword.len()).min(lowered.len());
         }
     }
-    if (lowered.contains("extended")
-        || lowered.contains("final deadline")
-        || lowered.contains("extension"))
-        && let Some(latest) = dates.iter().copied().max()
-    {
+    if has_extension && let Some(latest) = dates.iter().copied().max() {
         return vec![latest];
     }
     dates
@@ -845,7 +890,7 @@ fn accepted_ai_deadline_signal(
 
 fn cfp_ai_prompt(source: &CfpSource, issue_date: &str, fetch_status: &str) -> String {
     format!(
-        "Find the official CFP submission deadline for this research venue source. Use only official society, publisher, or venue pages. If the current URL is inaccessible, use Google Search grounding to find the official current page. Do not use WikiCFP, WASET, OMICS, SCIRP, conference-index, allconferencealert, or generic SEO deadline aggregators. Return JSON only with fields: status ('found' or 'not_found'), deadline (YYYY-MM-DD or null), evidence (one short quote containing the deadline wording), source_url (official URL used). Prefer paper/manuscript/submission deadlines over notification, camera-ready, registration, or event dates. Issue date: {issue_date}. Fetch status from crawler: {fetch_status}. Venue title: {}. Acronym: {}. Venue type: {}. Track: {}. Configured URL: {}. Notes: {}.",
+        "Find the official CFP paper or manuscript submission deadline for this research venue source. Use only official society, publisher, or venue pages. If the current URL is inaccessible, use Google Search grounding to find the official current page. Do not use WikiCFP, WASET, OMICS, SCIRP, conference-index, allconferencealert, or generic SEO deadline aggregators. Return JSON only with fields: status ('found' or 'not_found'), deadline (YYYY-MM-DD or null), evidence (one short quote containing the deadline wording), source_url (official URL used). Exclude deadlines for organizers to submit workshop proposals or publish calls for papers, as well as notification, camera-ready, registration, and event dates. Issue date: {issue_date}. Fetch status from crawler: {fetch_status}. Venue title: {}. Acronym: {}. Venue type: {}. Track: {}. Configured URL: {}. Notes: {}.",
         source.title, source.acronym, source.venue_type, source.track, source.url, source.note
     )
 }
@@ -1099,6 +1144,7 @@ fn deadline_signals_from_text(text: &str, issue_date: &str) -> Vec<String> {
     let keywords = [
         "deadline",
         "submission",
+        "papers due",
         "manuscript",
         "important dates",
         "call for papers",
@@ -1116,13 +1162,24 @@ fn deadline_signals_from_text(text: &str, issue_date: &str) -> Vec<String> {
                 90
             };
             let start = floor_char_boundary(text, position.saturating_sub(context_before));
+            // A clipped “call for papers due” would turn the organizer's deadline
+            // into “papers due”, or leave its extension without an owner.
+            let lookback = floor_char_boundary(text, start.saturating_sub(DEADLINE_CONTEXT_BYTES));
+            let start = ORGANIZER_MILESTONES
+                .iter()
+                .filter_map(|label| {
+                    let end = floor_char_boundary(text, start + label.len());
+                    lowered[lookback..end].rfind(label)
+                })
+                .max()
+                .map_or(start, |offset| lookback + offset);
             let end = ceil_char_boundary(text, position + 650);
-            let snippet = compact_whitespace(&text[start..end]);
+            let snippet = text[start..end].trim();
             if snippet.len() > 24
-                && useful_deadline_signal(&snippet)
-                && !signals.iter().any(|seen| seen == &snippet)
+                && useful_deadline_signal(snippet)
+                && !signals.iter().any(|seen| seen == snippet)
             {
-                signals.push(snippet);
+                signals.push(snippet.to_owned());
             }
             if signals.len() >= 40 {
                 break;
@@ -3123,6 +3180,150 @@ mod tests {
 
         assert_eq!(inferred_deadline_from_signals(&signals, "2026-07-03"), None);
         assert!(deadline_signals_from_text(&signals[0], "2026-07-03").is_empty());
+    }
+
+    #[test]
+    fn workshop_organizer_milestones_are_not_author_submission_evidence() {
+        let issue_date = "2026-12-01";
+        let html = include_str!("../tests/fixtures/cfp/ifip-networking2027-workshop-dates.html");
+        let paper = "Workshop papers submission deadline: March 22, 2027";
+        let organizer = "Workshop call for papers due: January 27, 2027";
+        assert_eq!(deadline_signals_from_html(html, issue_date), [paper]);
+        for text in [
+            organizer,
+            "Workshop call for papers due (extended deadline: February 3, 2027)",
+            "Workshop proposal submission: December 20, 2026",
+            "Workshop proposal submission deadline: December 20, 2026; extended to January 2, 2027",
+            "Workshop papers submission deadline TBD. Workshop call for papers due: January 27, 2027",
+            "Workshop call for papers due: January 27, 2027; extended to February 3, 2027. Workshop papers submission deadline TBD",
+        ] {
+            assert!(
+                candidate_deadline_dates_from_signal(text).is_empty(),
+                "{text}"
+            );
+            assert!(
+                deadline_signals_from_text(text, issue_date).is_empty(),
+                "{text}"
+            );
+        }
+        for (text, expected) in [
+            (
+                "Workshop call for papers due: January 27, 2027 Workshop papers submission deadline March 22, 2027",
+                "2027-03-22",
+            ),
+            (
+                "Workshop call for papers due: January 27, 2027; extended to February 3, 2027 Workshop papers submission deadline March 22, 2027",
+                "2027-03-22",
+            ),
+            (
+                "Workshop call for papers due: January 27, 2027. March 22, 2027 Papers due",
+                "2027-03-22",
+            ),
+            (
+                "Workshop proposal submission: 2026-12-20 Papers due: March 22, 2027",
+                "2027-03-22",
+            ),
+            (
+                "Read our Call for Papers: Papers due: March 22, 2027",
+                "2027-03-22",
+            ),
+            (
+                "Call for Workshop Papers Deadline: Extended to 31 January 2026 (FIRM)",
+                "2026-01-31",
+            ),
+            (
+                "Workshop call for papers due: January 27, 2027; Workshop papers submission deadline: March 22, 2027 (extended to March 29, 2027)",
+                "2027-03-29",
+            ),
+        ] {
+            let signals = deadline_signals_from_text(text, issue_date);
+            assert_eq!(
+                inferred_deadline_from_signals(&signals, issue_date).as_deref(),
+                Some(expected),
+                "{text}"
+            );
+        }
+    }
+
+    #[test]
+    fn workshop_deadline_correction_invalidates_bad_cache_and_preserves_calendar_uid() {
+        let issue_date = "2026-12-01";
+        let html = include_str!("../tests/fixtures/cfp/ifip-networking2027-workshop-dates.html");
+        let mut source = quality_test_source(
+            "IFIP Networking Workshops",
+            "https://networking.ifip.org/2027/index.php/author-info/call-for-workshops",
+        );
+        source.venue_type = "Workshop".into();
+        source.edition = Some(2027);
+        let corrected = item_from_source(
+            source.clone(),
+            "fetched".into(),
+            deadline_signals_from_html(html, issue_date),
+            issue_date,
+            None,
+            None,
+        );
+        assert_eq!(corrected.configured_deadline.as_deref(), Some("2027-03-22"));
+        assert!(corrected.deadline_verified);
+
+        let mut issue = test_issue(issue_date);
+        issue.conference_count -= 1;
+        issue.workshop_count += 1;
+        issue.active_count = 1;
+        let mut old = corrected.clone();
+        old.configured_deadline = Some("2027-01-27".into());
+        old.days_until_deadline = days_until(issue_date, "2027-01-27");
+        old.deadline_status = deadline_status(old.days_until_deadline);
+        old.deadline_signals
+            .insert(0, "Workshop call for papers due: January 27, 2027".into());
+        issue.items[0] = old.clone();
+        assert_eq!(
+            validate_issue(&issue).unwrap_err().to_string(),
+            "Verified CFP lacks dated evidence: IFIP Networking Workshops"
+        );
+        old.deadline_signals.truncate(1);
+        let stale = item_from_source(
+            source.clone(),
+            "fetch failed".into(),
+            vec![],
+            issue_date,
+            Some(&old),
+            None,
+        );
+        assert!(!stale.deadline_verified);
+        assert!(stale.configured_deadline.is_none());
+        assert!(stale.last_verified_at.is_none());
+
+        let cached = item_from_source(
+            source,
+            "fetch failed".into(),
+            vec![],
+            issue_date,
+            Some(&corrected),
+            None,
+        );
+        assert!(cached.deadline_verified);
+        assert_eq!(cached.configured_deadline, corrected.configured_deadline);
+        assert_eq!(cached.last_verified_at, corrected.last_verified_at);
+
+        let previous_ics = render_ics(&issue).replace("\r\n ", "");
+        issue.items[0] = corrected;
+        validate_issue(&issue).unwrap();
+        let corrected_ics = render_ics(&issue).replace("\r\n ", "");
+        assert!(previous_ics.contains("DTSTART;VALUE=DATE:20270127"));
+        assert!(corrected_ics.contains("DTSTART;VALUE=DATE:20270322\r\nDTEND;VALUE=DATE:20270323"));
+        assert!(!corrected_ics.contains("DTSTART;VALUE=DATE:20270127"));
+        assert_eq!(
+            previous_ics.lines().find(|line| line.starts_with("UID:")),
+            corrected_ics.lines().find(|line| line.starts_with("UID:"))
+        );
+        let markdown = render_markdown(&issue);
+        assert!(markdown.lines().any(|line| {
+            line.contains("IFIP Networking Workshops 2027")
+                && line.contains("data-cfp-deadline=\"2027-03-22\"")
+                && line.contains("dates=20270322/20270323")
+        }));
+        assert!(!markdown.contains("dates=20270127/20270128"));
     }
 
     #[test]

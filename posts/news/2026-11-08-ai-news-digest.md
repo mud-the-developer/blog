@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: Gateway Tools and Benchmark Efficiency Lead Daily Trends</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in LLM gateway development, new research on benchmark compression, and community discussion on robotics manufacturing.</p>
-      <p class="news-digest-section-description" data-pretext-target>As of November 8, 2026, GitHub&#x27;s AI development velocity is notably led by BerriAI/litellm, an LLM gateway tool designed for managing diverse API calls. Concurrently, academic attention is drawn to research exploring efficient benchmark compression methods, exemplified by the paper &#x27;Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand&#x27;. On the community front, discussions are surfacing around the future of Western manufacturing prospects in robotics, sparked by observations from a recent Unitree factory tour.</p>
+      <p class="news-digest-section-description" data-pretext-target>As of November 8, 2026, this issue highlights BerriAI/litellm, an LLM gateway tool designed for managing diverse API calls. Concurrently, academic attention is drawn to research exploring efficient benchmark compression methods, exemplified by the paper &#x27;Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand&#x27;. On the community front, discussions are surfacing around the future of Western manufacturing prospects in robotics, sparked by observations from a recent Unitree factory tour.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/44e1fa07fedd51d1f93f35e0b1846ac885575e3dc69983abef92a149d2ae6e99.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-08T04:05:01.703900+09:00">Nov 8, 2026 · 4:05 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand; social attention is tilting toward After touring the Unitree factory, I became more optimistic about the West&#x27;s prospects. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: BerriAI/litellm; paper pick: Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand; community pick: After touring the Unitree factory, I became more optimistic about the West&#x27;s prospects. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: Gateway Tools and Benchmark Efficiency Lead Daily Trends</h3>
-        <p data-pretext-target>As of November 8, 2026, GitHub&#x27;s AI development velocity is notably led by BerriAI/litellm, an LLM gateway tool designed for managing diverse API calls. Concurrently, academic attention is drawn to research exploring efficient benchmark compression methods, exemplified by the paper &#x27;Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand&#x27;. On the community front, discussions are surfacing around the future of Western manufacturing prospects in robotics, sparked by observations from a recent Unitree factory tour.</p>
+        <p data-pretext-target>As of November 8, 2026, this issue highlights BerriAI/litellm, an LLM gateway tool designed for managing diverse API calls. Concurrently, academic attention is drawn to research exploring efficient benchmark compression methods, exemplified by the paper &#x27;Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand&#x27;. On the community front, discussions are surfacing around the future of Western manufacturing prospects in robotics, sparked by observations from a recent Unitree factory tour.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.00883" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -361,7 +361,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>In repository activity, BerriAI/litellm stands out as the fastest-moving project, offering a &#x27;litest AI Gateway&#x27; with a Rust core and Python SDK. This tool enables calling over 100 LLM APIs in a unified format, integrating features like cost tracking, guardrails, load balancing, and logging across platforms such as Bedrock, Azure, OpenAI, and VertexAI. Its continued velocity underscores the industry&#x27;s focus on streamlined, multi-provider LLM integration. Another significant project, OpenHands/OpenHands, also maintained its position as a key player in AI-driven development.</p>
+    <p class="news-digest-section-description" data-pretext-target>In repository activity, BerriAI/litellm was one of the picks, offering a &#x27;litest AI Gateway&#x27; with a Rust core and Python SDK. This tool enables calling over 100 LLM APIs in a unified format, integrating features like cost tracking, guardrails, load balancing, and logging across platforms such as Bedrock, Azure, OpenAI, and VertexAI. Its continued velocity underscores the industry&#x27;s focus on streamlined, multi-provider LLM integration. Another significant project, OpenHands/OpenHands, also maintained its position as a key player in AI-driven development.</p>
     <p class="news-digest-section-description" data-pretext-target>Academic research this period shows a strong interest in optimizing model evaluation. The paper &#x27;Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand&#x27; is attracting considerable attention for its approach to reducing the time and cost associated with model evaluation through efficient benchmark subsetting. This work aims to maintain result fidelity while significantly cutting computational overhead. Another notable paper, &#x27;WeLM-Image: A Unified Image Generation Model towards Visual Intelligence,&#x27; explores integrating multimodal understanding into image generation and editing.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discourse, as captured on platforms like GeekNews, reflects a tilt toward discussions on the global competitive landscape in robotics. A post titled &#x27;After touring the Unitree factory, I became more optimistic about the West&#x27;s prospects&#x27; garnered significant attention, indicating an ongoing debate and analysis of manufacturing capabilities and innovation across different regions. This suggests a broader interest in the practical and geopolitical implications of AI and robotics advancement.</p>
     <p class="news-digest-section-description" data-pretext-target>Overall, today&#x27;s digest comprised 10 repository signals, 10 paper picks, and 10 community items. GitHub projects and Hugging Face papers were the most frequently cited sources, alongside contributions from GeekNews and X, painting a picture of diverse and active engagement across the AI ecosystem.</p>
@@ -546,7 +546,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-08-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-08</span>
         <strong>AI News Brief — 2026-11-08</strong>
-        <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand; social attention is tilting toward After touring the Unitree factory, I became more optimistic about the West&#x27;s prospects. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: BerriAI/litellm; paper pick: Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand; community pick: After touring the Unitree factory, I became more optimistic about the West&#x27;s prospects. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-07-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-07</span>

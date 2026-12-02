@@ -150,13 +150,6 @@ struct ArchivePost<'a> {
 }
 
 #[derive(Debug, Clone)]
-struct FolderGroup<'a> {
-    slug: &'static str,
-    label: &'static str,
-    posts: Vec<&'a Post>,
-}
-
-#[derive(Debug, Clone)]
 struct NewsMonthGroup<'a> {
     month: String,
     label: String,
@@ -214,6 +207,13 @@ struct LocalIssue {
     bullets: Vec<String>,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct CfpSnapshotSummary {
+    issue_date: chrono::NaiveDate,
+    active_count: usize,
+}
+
 #[derive(Template)]
 #[template(path = "index.html")]
 struct IndexTemplate<'a> {
@@ -221,11 +221,9 @@ struct IndexTemplate<'a> {
     featured_projects: Vec<&'a Post>,
     recent_writing: Vec<&'a Post>,
     command_index_json: String,
-    cfp_active_count: usize,
-    cfp_next_label: String,
+    cfp_snapshot: Option<CfpSnapshotSummary>,
     news_latest_title: String,
     news_latest_date: String,
-    writing_count: usize,
     project_count: usize,
     archive_json: &'a str,
     person_json_ld: String,
@@ -251,11 +249,8 @@ struct CvTemplate<'a> {
 #[derive(Template)]
 #[template(path = "writing.html")]
 struct WritingTemplate<'a> {
-    posts: &'a [Post],
-    groups: Vec<FolderGroup<'a>>,
-    folder_count: usize,
+    posts: Vec<&'a Post>,
     command_index_json: String,
-    archive_json: &'a str,
     asset_v: String,
 }
 #[derive(Template)]
@@ -1113,32 +1108,10 @@ fn copy_js_dir_sync(source: &Path, destination: &Path) -> BlogResult<()> {
     Ok(())
 }
 
-fn folder_groups(posts: &[Post]) -> Vec<FolderGroup<'_>> {
-    [
-        ("papers", "Papers"),
-        ("projects", "Projects"),
-        ("blog", "Blog"),
-        ("cfp", "CFP"),
-        ("about", "About"),
-        ("news", "News"),
-    ]
-    .into_iter()
-    .filter_map(|(slug, label)| {
-        let grouped = posts
-            .iter()
-            .filter(|post| post.folder == slug)
-            .collect::<Vec<_>>();
-        if grouped.is_empty() {
-            None
-        } else {
-            Some(FolderGroup {
-                slug,
-                label,
-                posts: grouped,
-            })
-        }
-    })
-    .collect()
+fn writing_notes(posts: &[Post]) -> impl Iterator<Item = &Post> {
+    posts
+        .iter()
+        .filter(|post| matches!(post.folder.as_str(), "blog" | "papers") && post.slug != "home")
 }
 
 fn home_index_posts(posts: &[Post]) -> Vec<Post> {
@@ -1149,36 +1122,11 @@ fn home_index_posts(posts: &[Post]) -> Vec<Post> {
         .collect()
 }
 
-fn load_live_cfp_summary() -> (usize, String) {
-    let raw = std_fs::read_to_string("static/cfp/data/latest.json")
-        .or_else(|_| std_fs::read_to_string("data/cfp/latest.json"))
-        .unwrap_or_default();
-    let Ok(parsed) = serde_json::from_str::<serde_json::Value>(&raw) else {
-        return (0, "Official calls & .ics feed".to_string());
-    };
-    let active_count = parsed["activeCount"].as_u64().unwrap_or(0) as usize;
-    let mut next_label = "Tracked wireless, AI-RAN & networking venues".to_string();
-    if let Some(items) = parsed["items"].as_array() {
-        let mut upcoming = items
-            .iter()
-            .filter_map(|item| {
-                let days = item["daysUntilDeadline"].as_i64()?;
-                if days < 0 {
-                    return None;
-                }
-                let acronym = item["acronym"]
-                    .as_str()
-                    .filter(|s| !s.is_empty())
-                    .or_else(|| item["title"].as_str())?;
-                Some((days, acronym.to_string()))
-            })
-            .collect::<Vec<_>>();
-        upcoming.sort_by_key(|(days, _)| *days);
-        if let Some((days, acronym)) = upcoming.first() {
-            next_label = format!("Next: {acronym} (D-{days})");
-        }
-    }
-    (active_count, next_label)
+fn load_cfp_snapshot_summary() -> Option<CfpSnapshotSummary> {
+    let data = std_fs::read("static/cfp/data/latest.json")
+        .or_else(|_| std_fs::read("data/cfp/latest.json"))
+        .ok()?;
+    serde_json::from_slice(&data).ok()
 }
 
 fn build_command_index_json(cv: &cv::CvData, posts: &[Post]) -> BlogResult<String> {
@@ -1331,16 +1279,10 @@ pub fn render_index_page(posts: &[Post]) -> BlogResult<String> {
     if featured_projects.is_empty() {
         featured_projects = all_projects.iter().copied().take(4).collect();
     }
-    let recent_writing = posts
-        .iter()
-        .filter(|post| (post.folder == "papers" || post.folder == "blog") && post.slug != "home")
-        .take(5)
-        .collect::<Vec<_>>();
-    let writing_count = posts.iter().filter(|post| post.folder != "news").count();
+    let recent_writing = writing_notes(posts).take(5).collect();
     let latest_news = posts
         .iter()
         .find(|post| post.folder == "news" && post.title != "Daily AI News Archive");
-    let (cfp_active_count, cfp_next_label) = load_live_cfp_summary();
     let command_index_json = build_command_index_json(&cv, posts)?;
     let person_json_ld = build_person_json_ld(&cv);
 
@@ -1350,15 +1292,13 @@ pub fn render_index_page(posts: &[Post]) -> BlogResult<String> {
         featured_projects,
         recent_writing,
         command_index_json,
-        cfp_active_count,
-        cfp_next_label,
+        cfp_snapshot: load_cfp_snapshot_summary(),
         news_latest_title: latest_news
             .map(|post| post.title.clone())
             .unwrap_or_else(|| "Daily AI signal brief".to_string()),
         news_latest_date: latest_news
             .map(|post| post.date.clone())
             .unwrap_or_else(|| "daily".to_string()),
-        writing_count,
         archive_json: &archive_json,
         person_json_ld,
         asset_v: asset_version(),
@@ -1401,16 +1341,10 @@ pub fn render_cv_page(posts: &[Post]) -> BlogResult<String> {
 
 pub fn render_writing_page(posts: &[Post]) -> BlogResult<String> {
     let cv = cv::load_cv_data("cv");
-    let home_posts = home_index_posts(posts);
-    let archive_json = archive_json(&home_posts)?;
-    let groups = folder_groups(&home_posts);
     let command_index_json = build_command_index_json(&cv, posts)?;
     Ok(WritingTemplate {
-        posts: &home_posts,
-        folder_count: groups.len(),
-        groups,
+        posts: writing_notes(posts).collect(),
         command_index_json,
-        archive_json: &archive_json,
         asset_v: asset_version(),
     }
     .render()?)
@@ -1553,22 +1487,18 @@ fn load_news_radar() -> (Vec<NewsTrendCluster>, NewsVisualSummary) {
         max_count.div_ceil(10) * 10
     };
     let axis_mid = axis_max / 2;
-    let track_w = 216.0_f64;
+    let width_per_match = 216.0 / axis_max as f64;
     let mut total_signals = 0_usize;
     let mut total_fresh = 0_usize;
     let mut bars = Vec::with_capacity(trends.len());
     for (idx, cluster) in trends.iter().enumerate() {
-        let fresh = if cluster.fresh_count > 0 {
-            cluster.fresh_count.min(cluster.count)
-        } else {
-            cluster.count
-        };
+        let fresh = cluster.fresh_count.min(cluster.count);
         total_signals += cluster.count;
         total_fresh += fresh;
-        let total_w = ((cluster.count as f64 / axis_max as f64) * track_w).clamp(6.0, track_w);
-        let fresh_w = ((fresh as f64 / axis_max as f64) * track_w).clamp(4.0, total_w);
+        let total_w = cluster.count as f64 * width_per_match;
+        let fresh_w = fresh as f64 * width_per_match;
         let row_y = 50 + idx * 38;
-        let feeds = cluster.sources.len().max(1);
+        let feeds = cluster.sources.len();
         let meta = if cluster.burst_ratio > 0.0 {
             format!("{feeds} feeds · {:.1}×", cluster.burst_ratio)
         } else {

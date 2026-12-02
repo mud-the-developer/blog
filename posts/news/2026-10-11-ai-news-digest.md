@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Agent Momentum, Spatial Reasoning Research Emerge</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong velocity in agent-focused GitHub projects, new research in spatial reasoning for vision-language models, and community discussion on theorem provers and AI reliability.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI landscape on October 11, 2026, shows significant activity across development, research, and community discourse, with 10 repo signals, 10 paper picks, and 10 community items making today&#x27;s cut. Leading GitHub velocity is NousResearch&#x27;s &quot;hermes-agent,&quot; an evolving agent project. Concurrently, academic attention is drawn to a paper addressing spatial reasoning in vision-language models, while social channels are discussing the intersection of mathematicians, Lean Theorem Provers, and AI reliability.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI landscape on October 11, 2026, shows significant activity across development, research, and community discourse, with 10 repo signals, 10 paper picks, and 10 community items making today&#x27;s cut. A repository pick in this issue is NousResearch&#x27;s &quot;hermes-agent,&quot; an evolving agent project. Concurrently, academic attention is drawn to a paper addressing spatial reasoning in vision-language models, while social channels are discussing the intersection of mathematicians, Lean Theorem Provers, and AI reliability.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/37928d85e4b2a3b108cc75830d3d7b274c731134b941cf3ac1e138a742bf4e97.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-11T03:52:25.738617+09:00">Oct 11, 2026 · 3:52 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Distilling Routed 3D Privilege for Spatial Reasoning in Vision-Language Models; social attention is tilting toward What Mathematicians Need to Know About Lean Theorem Provers: Reliability and AI. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Distilling Routed 3D Privilege for Spatial Reasoning in Vision-Language Models; community pick: What Mathematicians Need to Know About Lean Theorem Provers: Reliability and AI. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Agent Momentum, Spatial Reasoning Research Emerge</h3>
-        <p data-pretext-target>The AI landscape on October 11, 2026, shows significant activity across development, research, and community discourse, with 10 repo signals, 10 paper picks, and 10 community items making today&#x27;s cut. Leading GitHub velocity is NousResearch&#x27;s &quot;hermes-agent,&quot; an evolving agent project. Concurrently, academic attention is drawn to a paper addressing spatial reasoning in vision-language models, while social channels are discussing the intersection of mathematicians, Lean Theorem Provers, and AI reliability.</p>
+        <p data-pretext-target>The AI landscape on October 11, 2026, shows significant activity across development, research, and community discourse, with 10 repo signals, 10 paper picks, and 10 community items making today&#x27;s cut. A repository pick in this issue is NousResearch&#x27;s &quot;hermes-agent,&quot; an evolving agent project. Concurrently, academic attention is drawn to a paper addressing spatial reasoning in vision-language models, while social channels are discussing the intersection of mathematicians, Lean Theorem Provers, and AI reliability.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.12355" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -539,7 +539,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-11-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-11</span>
         <strong>AI News Brief — 2026-10-11</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Distilling Routed 3D Privilege for Spatial Reasoning in Vision-Language Models; social attention is tilting toward What Mathematicians Need to Know About Lean Theorem Provers: Reliability and AI. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Distilling Routed 3D Privilege for Spatial Reasoning in Vision-Language Models; community pick: What Mathematicians Need to Know About Lean Theorem Provers: Reliability and AI. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-10-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-10</span>

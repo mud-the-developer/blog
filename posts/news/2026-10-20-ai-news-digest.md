@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: October 20, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong momentum in agent-based GitHub projects, new research in interactive video generation, and community discussion around GitHub service disruptions.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI development landscape on October 20, 2026, saw significant activity across several key areas. GitHub repositories continued to be dominated by agent-centric projects, with NousResearch&#x27;s hermes-agent leading in velocity. Concurrently, academic attention gravitated towards novel approaches in interactive video generation, particularly speculative sampling techniques. Community discourse also centered on reports of service availability issues affecting GitHub Actions, Pages, and Webhooks.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI development landscape on October 20, 2026, saw significant activity across several key areas. GitHub repositories continued to be dominated by agent-centric projects, with NousResearch&#x27;s hermes-agent among the repository picks. Concurrently, academic attention gravitated towards novel approaches in interactive video generation, particularly speculative sampling techniques. Community discourse also centered on reports of service availability issues affecting GitHub Actions, Pages, and Webhooks.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/201dfafee15b85d4bf80dfa302d98f7a7fb563d183b1cda80636b66c2fcf3f53.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-10-20T05:15:02.684019+09:00">Oct 20, 2026 · 5:15 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Speculative Sampling in Interactive Video Generation; social attention is tilting toward Poor availability of GitHub Actions, GitHub Pages, and Webhooks. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Speculative Sampling in Interactive Video Generation; community pick: Poor availability of GitHub Actions, GitHub Pages, and Webhooks. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: October 20, 2026</h3>
-        <p data-pretext-target>The AI development landscape on October 20, 2026, saw significant activity across several key areas. GitHub repositories continued to be dominated by agent-centric projects, with NousResearch&#x27;s hermes-agent leading in velocity. Concurrently, academic attention gravitated towards novel approaches in interactive video generation, particularly speculative sampling techniques. Community discourse also centered on reports of service availability issues affecting GitHub Actions, Pages, and Webhooks.</p>
+        <p data-pretext-target>The AI development landscape on October 20, 2026, saw significant activity across several key areas. GitHub repositories continued to be dominated by agent-centric projects, with NousResearch&#x27;s hermes-agent among the repository picks. Concurrently, academic attention gravitated towards novel approaches in interactive video generation, particularly speculative sampling techniques. Community discourse also centered on reports of service availability issues affecting GitHub Actions, Pages, and Webhooks.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.20556" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -361,7 +361,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>Leading the GitHub velocity charts is NousResearch/hermes-agent, an evolving agent project that continues to attract significant developer attention, boasting over 218,000 stars. This trend underscores a sustained focus on AI agents designed to enhance coding efficiency and automate development workflows. Other notable agent-related projects, including openai/codex and anomalyco/opencode, also maintained high engagement.</p>
+    <p class="news-digest-section-description" data-pretext-target>A repository pick in this issue is NousResearch/hermes-agent, an evolving agent project that continues to attract significant developer attention, boasting over 218,000 stars. This trend underscores a sustained focus on AI agents designed to enhance coding efficiency and automate development workflows. Other notable agent-related projects, including openai/codex and anomalyco/opencode, also maintained high engagement.</p>
     <p class="news-digest-section-description" data-pretext-target>In AI research, the paper &#x27;Speculative Sampling in Interactive Video Generation&#x27; emerged as a focal point, indicating a growing interest in methods to reduce latency and improve the quality of real-time video synthesis. This work explores caching predictions to deliver incremental results, an advancement critical for interactive applications. Additionally, &#x27;Enhancing RAG-based Medical VQA with Gated Multimodal Representations&#x27; highlighted ongoing efforts to refine retrieval-augmented generation in specialized domains.</p>
     <p class="news-digest-section-description" data-pretext-target>Community channels, particularly GeekNews, registered significant discussion regarding the availability of core GitHub services. Reports cited poor availability impacting GitHub Actions, GitHub Pages, and Webhooks, prompting user concern. This incident reflects the critical reliance on these platforms for continuous integration and deployment workflows within the broader AI development ecosystem.</p>
     <p class="news-digest-section-description" data-pretext-target>Overall, today&#x27;s digest compiled 10 significant repository signals, 10 paper picks, and 10 community items, reflecting a dynamic and occasionally challenging day in AI development.</p>
@@ -546,7 +546,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-20-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-20</span>
         <strong>AI News Brief — 2026-10-20</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Speculative Sampling in Interactive Video Generation; social attention is tilting toward Poor availability of GitHub Actions, GitHub Pages, and Webhooks. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Speculative Sampling in Interactive Video Generation; community pick: Poor availability of GitHub Actions, GitHub Pages, and Webhooks. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-19-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-19</span>
@@ -556,7 +556,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-18</span>
         <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
+        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-17</span>
@@ -571,7 +571,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-15</span>
         <strong>AI News Brief — 2026-10-15</strong>
-        <span>Today&#x27;s AI brief highlights strong GitHub velocity in AI gateway solutions, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
+        <span>Today&#x27;s AI brief highlights GitHub projects for AI gateways, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-14-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-14</span>

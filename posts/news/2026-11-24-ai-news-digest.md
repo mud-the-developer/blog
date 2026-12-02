@@ -1,6 +1,6 @@
 ---
 title: "AI News Brief — Nov 24"
-description: "GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today's cut."
+description: "Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today's cut."
 date: 2026-11-24
 tags: [news, news-brief, ai, radar]
 publish: true
@@ -11,8 +11,8 @@ content-classes: [news-digest-note]
     <div class="news-digest-hero-copy">
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI News Brief — Nov 24</h1>
-      <p class="news-digest-lead" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut. The lead read pulls the strongest repo, paper, and community items into one skimmable pass.</p>
+      <p class="news-digest-lead" data-pretext-target>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut. The lead read pulls the strongest repo, paper, and community items into one skimmable pass.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/b0d9032cd60fe2e273261bce35d7ae14b8dc55a89ee20c7cefcac5883739c86c.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-24T10:57:40.258039+09:00">Nov 24, 2026 · 10:57 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI News Brief — Nov 24</h3>
-        <p data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut. The lead read pulls the strongest repo, paper, and community items into one skimmable pass.</p>
+        <p data-pretext-target>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut. The lead read pulls the strongest repo, paper, and community items into one skimmable pass.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.24249" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+    <p class="news-digest-section-description" data-pretext-target>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     <p class="news-digest-section-description" data-pretext-target>The quickest scan starts with BerriAI/litellm, From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events, and OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems, while 10 GitHub-led signals anchor the repo side of the brief.</p>
     <p class="news-digest-section-description" data-pretext-target>The sections below keep the longer tail available without crowding the lead read.</p>
   </section>
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-24-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-24</span>
         <strong>AI News Brief — 2026-11-24</strong>
-        <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-23-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-23</span>

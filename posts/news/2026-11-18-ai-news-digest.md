@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Agents, Open Models, and Coding Tools Drive Daily Brief</h1>
       <p class="news-digest-lead" data-pretext-target>GitHub activity highlights adaptable AI agents, while new open-source LLMs and specialized coding models draw attention in research and social discourse.</p>
-      <p class="news-digest-section-description" data-pretext-target>On November 18, 2026, the AI landscape saw significant activity across several key areas. GitHub velocity was notably driven by the `NousResearch/hermes-agent`, indicating continued interest in adaptable AI agent frameworks. Concurrently, new research surfaced with `K2-Horizon: A Frontier Fleet of Open Source Language Models` capturing attention, alongside social discussions gravitating towards specialized coding models like `MAI Code 2` and `Code 2 Flash`.</p>
+      <p class="news-digest-section-description" data-pretext-target>On November 18, 2026, the AI landscape saw significant activity across several key areas. This issue highlights the `NousResearch/hermes-agent`, indicating continued interest in adaptable AI agent frameworks. Concurrently, new research surfaced with `K2-Horizon: A Frontier Fleet of Open Source Language Models` capturing attention, alongside social discussions gravitating towards specialized coding models like `MAI Code 2` and `Code 2 Flash`.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/cb5aa6346bdf9175030a6213046e9a8e8b6fc0a1b37cd78e2b2e2421bdb70b66.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-18T07:39:37.603558+09:00">Nov 18, 2026 · 7:39 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around K2-Horizon: A Frontier Fleet of Open Source Language Models; social attention is tilting toward MAI Code 2와 Code 2 Flash - 일상적인 기업 코딩의 가격 대비 성능에 초점을 맞춘 모델. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: K2-Horizon: A Frontier Fleet of Open Source Language Models; community pick: MAI Code 2와 Code 2 Flash - 일상적인 기업 코딩의 가격 대비 성능에 초점을 맞춘 모델. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Agents, Open Models, and Coding Tools Drive Daily Brief</h3>
-        <p data-pretext-target>On November 18, 2026, the AI landscape saw significant activity across several key areas. GitHub velocity was notably driven by the `NousResearch/hermes-agent`, indicating continued interest in adaptable AI agent frameworks. Concurrently, new research surfaced with `K2-Horizon: A Frontier Fleet of Open Source Language Models` capturing attention, alongside social discussions gravitating towards specialized coding models like `MAI Code 2` and `Code 2 Flash`.</p>
+        <p data-pretext-target>On November 18, 2026, the AI landscape saw significant activity across several key areas. This issue highlights the `NousResearch/hermes-agent`, indicating continued interest in adaptable AI agent frameworks. Concurrently, new research surfaced with `K2-Horizon: A Frontier Fleet of Open Source Language Models` capturing attention, alongside social discussions gravitating towards specialized coding models like `MAI Code 2` and `Code 2 Flash`.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.21003" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -311,7 +311,7 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-interrupt-note">
       <p class="section-kicker">Editor note</p>
-      <strong data-pretext-target>AI agent development continues strong, with frameworks like `NousResearch/hermes-agent` leading GitHub velocity.</strong>
+      <strong data-pretext-target>AI agent development continues strong, with frameworks like `NousResearch/hermes-agent` among the repository picks.</strong>
       <span>30 curated items made this issue; the source mix below shows where today’s brief came from.</span>
     </div>
     <aside class="news-digest-source-ledger" aria-label="Source mix">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>Leading GitHub activity, `NousResearch/hermes-agent` continued to demonstrate strong velocity, underscoring ongoing developer interest in adaptable AI agent frameworks. This trend was echoed by other high-ranking repositories such as `headroomlabs-ai/headroom`, which focuses on token compression for coding agents, and `nexu-io/open-design`, introducing a collaborative AI design agent workspace. The consistent emergence of agent-centric tools suggests a maturing ecosystem around autonomous and semi-autonomous AI applications in development workflows.</p>
+    <p class="news-digest-section-description" data-pretext-target>`NousResearch/hermes-agent`, a framework for adaptable AI agents, was among this issue’s repository picks. This trend was echoed by other high-ranking repositories such as `headroomlabs-ai/headroom`, which focuses on token compression for coding agents, and `nexu-io/open-design`, introducing a collaborative AI design agent workspace. The consistent emergence of agent-centric tools suggests a maturing ecosystem around autonomous and semi-autonomous AI applications in development workflows.</p>
     <p class="news-digest-section-description" data-pretext-target>In academic and research circles, `K2-Horizon: A Frontier Fleet of Open Source Language Models` garnered significant attention. This paper introduces a diverse set of open-source models designed for general-purpose reasoning and agentic tasks across scientific and mathematical domains. Another notable publication, `InclusionMed: Benchmarking AI for Inclusive Healthcare`, highlighted the critical need for robust evaluation in specialized AI applications, emphasizing fairness and performance in medical contexts. These papers collectively point to advancements in both foundational model development and responsible AI deployment.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discourse, particularly on platforms like GeekNews, showed a clear tilt towards practical, cost-effective AI solutions for enterprise coding. `MAI Code 2와 Code 2 Flash` emerged as a focal point, positioned as models optimized for price-performance in daily corporate coding tasks. This social signal indicates a growing demand for specialized, efficient AI tools that address specific industry needs, moving beyond general-purpose applications to targeted, value-driven solutions.</p>
   </section>
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-18</span>
         <strong>AI News Brief — 2026-11-18</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around K2-Horizon: A Frontier Fleet of Open Source Language Models; social attention is tilting toward MAI Code 2와 Code 2 Flash - 일상적인 기업 코딩의 가격 대비 성능에 초점을 맞춘 모델. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: K2-Horizon: A Frontier Fleet of Open Source Language Models; community pick: MAI Code 2와 Code 2 Flash - 일상적인 기업 코딩의 가격 대비 성능에 초점을 맞춘 모델. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-17</span>
@@ -562,7 +562,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-16-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-16</span>
         <strong>AI News Brief — 2026-11-16</strong>
-        <span>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agent development on GitHub, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-15</span>

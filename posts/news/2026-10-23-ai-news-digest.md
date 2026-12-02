@@ -39,9 +39,9 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Agentic World Action Models; social attention is tilting toward OpenAI CLI - OpenAI REST API를 위한 공식 명령줄 도구. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: headroomlabs-ai/headroom; paper pick: Agentic World Action Models; community pick: OpenAI CLI - OpenAI REST API를 위한 공식 명령줄 도구. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Brief: Token Compression, Agentic Models, and OpenAI CLI Drive Discussion</h3>
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.30136" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -368,7 +368,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>On GitHub, `headroomlabs-ai/headroom` is leading in velocity, offering a solution to compress tool outputs, logs, files, and RAG chunks before LLM processing. This tool promises significant token reduction, up to 95% for JSON, while maintaining answer quality, positioning it as a critical resource for coding agents and efficiency-focused applications. Other repositories like `shanraisshan/claude-code-best-practice` and `ggml-org/llama.cpp` also maintained strong momentum, indicating sustained interest in agentic engineering practices and efficient LLM inference.</p>
+    <p class="news-digest-section-description" data-pretext-target>On GitHub, `headroomlabs-ai/headroom` is among the repository picks, offering a solution to compress tool outputs, logs, files, and RAG chunks before LLM processing. This tool promises significant token reduction, up to 95% for JSON, while maintaining answer quality, positioning it as a critical resource for coding agents and efficiency-focused applications. Other repositories like `shanraisshan/claude-code-best-practice` and `ggml-org/llama.cpp` also maintained strong momentum, indicating sustained interest in agentic engineering practices and efficient LLM inference.</p>
     <p class="news-digest-section-description" data-pretext-target>In research, &#x27;Agentic World Action Models&#x27; is a prominent paper, exploring mechanisms for compositional skill reuse in robot manipulation and combining code-based agents. This aligns with broader interest in agentic robotics, as seen in &#x27;AgenticRoboRL,&#x27; which focuses on post-training for robot planners. Additionally, &#x27;CulturalRiddles&#x27; introduces a multicultural benchmark for LLMs, addressing the need for diverse cultural understanding in expanding language models.</p>
     <p class="news-digest-section-description" data-pretext-target>Community attention, particularly on GeekNews, is heavily focused on the &#x27;OpenAI CLI,&#x27; the official command-line tool for the OpenAI REST API. This indicates a growing practical interest in direct, programmatic interaction with OpenAI&#x27;s services. Discussions also touched upon Anthropic&#x27;s financial performance and upcoming agentic features like Claude Duet, signaling continued evolution in the commercial AI agent space. Other social signals included a discussion on the reliability of LLM-based trust scores.</p>
   </section>
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-23-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-23</span>
         <strong>AI News Brief — 2026-10-23</strong>
-        <span>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around Agentic World Action Models; social attention is tilting toward OpenAI CLI - OpenAI REST API를 위한 공식 명령줄 도구. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: headroomlabs-ai/headroom; paper pick: Agentic World Action Models; community pick: OpenAI CLI - OpenAI REST API를 위한 공식 명령줄 도구. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-22-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-22</span>
@@ -577,7 +577,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-18</span>
         <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
+        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-10-17</span>

@@ -1,5 +1,5 @@
 ---
-title: "AI Agents Lead Developer Activity, Research Focuses on LLM Control"
+title: "AI Agent Projects and LLM Control Research"
 description: "Today's AI brief highlights strong developer interest in agentic systems, alongside new research into steerable preference optimization for language models and notable community discussions."
 date: 2026-11-10
 tags: [news, news-brief, ai, radar]
@@ -10,9 +10,9 @@ content-classes: [news-digest-note]
   <section class="news-digest-hero">
     <div class="news-digest-hero-copy">
       <p class="section-kicker">News</p>
-      <h1 data-pretext-target>AI Agents Lead Developer Activity, Research Focuses on LLM Control</h1>
+      <h1 data-pretext-target>AI Agent Projects and LLM Control Research</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI brief highlights strong developer interest in agentic systems, alongside new research into steerable preference optimization for language models and notable community discussions.</p>
-      <p class="news-digest-section-description" data-pretext-target>Developer activity on GitHub continues to show significant momentum around AI agent frameworks, with NousResearch&#x27;s hermes-agent leading the daily velocity. In academic research, new papers are exploring advanced techniques for steerable multi-objective preference optimization in language models. Meanwhile, community discussions are noting shifts in hardware pricing, exemplified by the Raspberry Pi 5.</p>
+      <p class="news-digest-section-description" data-pretext-target>Developer activity on GitHub continues to show significant momentum around AI agent frameworks, with NousResearch&#x27;s hermes-agent among the repository picks. In academic research, new papers are exploring advanced techniques for steerable multi-objective preference optimization in language models. Meanwhile, community discussions are noting shifts in hardware pricing, exemplified by the Raspberry Pi 5.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/1e0f364373c1a2ac7b8d29a7f38eb37d389da28c85c79092f7395e2ac9d3c538.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-10T08:37:12.426914+09:00">Nov 10, 2026 · 8:37 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Steerable Multi-Objective Group-Relative Preference Optimization with Jointly Trained Low-Rank…; social attention is tilting toward 언제쯤 멈출까? Raspberry Pi 5 16GB 싱글보드 컴퓨터, 이제 385달러에 판매. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Steerable Multi-Objective Group-Relative Preference Optimization with Jointly Trained Low-Rank…; community pick: 언제쯤 멈출까? Raspberry Pi 5 16GB 싱글보드 컴퓨터, 이제 385달러에 판매. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
-        <h3 data-pretext-target>AI Agents Lead Developer Activity, Research Focuses on LLM Control</h3>
-        <p data-pretext-target>Developer activity on GitHub continues to show significant momentum around AI agent frameworks, with NousResearch&#x27;s hermes-agent leading the daily velocity. In academic research, new papers are exploring advanced techniques for steerable multi-objective preference optimization in language models. Meanwhile, community discussions are noting shifts in hardware pricing, exemplified by the Raspberry Pi 5.</p>
+        <h3 data-pretext-target>AI Agent Projects and LLM Control Research</h3>
+        <p data-pretext-target>Developer activity on GitHub continues to show significant momentum around AI agent frameworks, with NousResearch&#x27;s hermes-agent among the repository picks. In academic research, new papers are exploring advanced techniques for steerable multi-objective preference optimization in language models. Meanwhile, community discussions are noting shifts in hardware pricing, exemplified by the Raspberry Pi 5.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.09634" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -552,12 +552,12 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-10-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-10</span>
         <strong>AI News Brief — 2026-11-10</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Steerable Multi-Objective Group-Relative Preference Optimization with Jointly Trained Low-Rank…; social attention is tilting toward 언제쯤 멈출까? Raspberry Pi 5 16GB 싱글보드 컴퓨터, 이제 385달러에 판매. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Steerable Multi-Objective Group-Relative Preference Optimization with Jointly Trained Low-Rank…; community pick: 언제쯤 멈출까? Raspberry Pi 5 16GB 싱글보드 컴퓨터, 이제 385달러에 판매. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-09-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-09</span>
         <strong>AI News Brief — 2026-11-09</strong>
-        <span>Key developments today include leading GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
+        <span>Key developments today include GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-08-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-08</span>

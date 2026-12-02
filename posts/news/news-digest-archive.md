@@ -36,7 +36,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Monthly View</p>
       <h2>Digest archive</h2>
-      <p class="news-digest-section-description">GitHub velocity is led by shanraisshan/claude-code-best-practice; paper attention is clustering around BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering; social attention is tilting toward Anthropic의 격자 암호 연구 결과에 대한 CIRG의 초기 평가. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description">Repository pick: shanraisshan/claude-code-best-practice; paper pick: BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering; community pick: Anthropic의 격자 암호 연구 결과에 대한 CIRG의 초기 평가. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
     <div class="news-digest-month-groups">
       <details class="news-digest-month-group" open>
@@ -55,7 +55,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
           <a class="news-digest-archive-item" href="/posts/2026-11-30-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-30</span>
             <strong>AI News Brief — 2026-11-30</strong>
-            <span>GitHub velocity is currently led by multica-ai/multica, while a paper on time-series forecasting leaderboards garners academic attention, and social discussion centers on email monetization.</span>
+            <span>This issue highlights multica-ai/multica, a paper on time-series forecasting leaderboards, and a community discussion about email monetization.</span>
           </a>
           <a class="news-digest-archive-item" href="/posts/2026-11-29-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-29</span>
@@ -80,12 +80,12 @@ content-classes: [news-digest-note, news-digest-archive-note]
           <a class="news-digest-archive-item" href="/posts/2026-11-25-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-25</span>
             <strong>AI News Brief — 2026-11-25</strong>
-            <span>Today&#x27;s AI landscape is marked by high-velocity GitHub activity in agentic projects, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</span>
+            <span>Today&#x27;s AI landscape is marked by a focus on agentic projects from GitHub, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance.</span>
           </a>
           <a class="news-digest-archive-item" href="/posts/2026-11-24-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-24</span>
             <strong>AI News Brief — 2026-11-24</strong>
-            <span>GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+            <span>Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
           </a>
           <a class="news-digest-archive-item" href="/posts/2026-11-23-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-23</span>
@@ -125,7 +125,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
           <a class="news-digest-archive-item" href="/posts/2026-11-16-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-16</span>
             <strong>AI News Brief — 2026-11-16</strong>
-            <span>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
+            <span>Today&#x27;s AI landscape is marked by a focus on agent development on GitHub, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
           </a>
           <a class="news-digest-archive-item" href="/posts/2026-11-15-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-15</span>
@@ -160,7 +160,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
           <a class="news-digest-archive-item" href="/posts/2026-11-09-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-09</span>
             <strong>AI News Brief — 2026-11-09</strong>
-            <span>Key developments today include leading GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
+            <span>Key developments today include GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
           </a>
           <a class="news-digest-archive-item" href="/posts/2026-11-08-ai-news-digest/">
             <span class="news-digest-archive-date">2026-11-08</span>
@@ -245,7 +245,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
           <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-18</span>
             <strong>AI News Brief — 2026-10-18</strong>
-            <span>Today&#x27;s AI brief notes strong GitHub velocity in agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
+            <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
           </a>
           <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-17</span>
@@ -260,7 +260,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
           <a class="news-digest-archive-item" href="/posts/2026-10-15-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-15</span>
             <strong>AI News Brief — 2026-10-15</strong>
-            <span>Today&#x27;s AI brief highlights strong GitHub velocity in AI gateway solutions, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
+            <span>Today&#x27;s AI brief highlights GitHub projects for AI gateways, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
           </a>
           <a class="news-digest-archive-item" href="/posts/2026-10-14-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-14</span>

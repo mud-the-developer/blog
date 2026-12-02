@@ -3,7 +3,7 @@
   "generated_label": "Dec 1, 2026 · 2:50 PM KST",
   "issue_date": "2026-12-01",
   "issue_label": "Dec 1, 2026",
-  "summary": "GitHub velocity is led by shanraisshan/claude-code-best-practice; paper attention is clustering around BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering; social attention is tilting toward Anthropic의 격자 암호 연구 결과에 대한 CIRG의 초기 평가. 10 repo signals, 10 paper picks, and 10 community items made today's cut.",
+  "summary": "Repository pick: shanraisshan/claude-code-best-practice; paper pick: BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering; community pick: Anthropic의 격자 암호 연구 결과에 대한 CIRG의 초기 평가. 10 repo signals, 10 paper picks, and 10 community items made today's cut.",
   "keywords": [],
   "trends": [
     {
@@ -19,7 +19,7 @@
         "arXiv"
       ],
       "burst_ratio": 1.72,
-      "burst_label": "5 feeds · ↑1.7x",
+      "burst_label": "5 feeds · 1.7× share ratio",
       "score": 27.75,
       "lead_title": "shanraisshan/claude-code-best-practice",
       "lead_url": "https://github.com/shanraisshan/claude-code-best-practice",
@@ -50,7 +50,7 @@
         "arXiv"
       ],
       "burst_ratio": 1.42,
-      "burst_label": "5 feeds · ↑1.4x",
+      "burst_label": "5 feeds · 1.4× share ratio",
       "score": 27.25,
       "lead_title": "shanraisshan/claude-code-best-practice",
       "lead_url": "https://github.com/shanraisshan/claude-code-best-practice",
@@ -81,7 +81,7 @@
         "arXiv"
       ],
       "burst_ratio": 0.76,
-      "burst_label": "5 feeds converging",
+      "burst_label": "5 feeds",
       "score": 26.16,
       "lead_title": "colbymchenry/codegraph",
       "lead_url": "https://github.com/colbymchenry/codegraph",
@@ -111,7 +111,7 @@
         "arXiv"
       ],
       "burst_ratio": 0.7,
-      "burst_label": "4 feeds converging",
+      "burst_label": "4 feeds",
       "score": 20.72,
       "lead_title": "NVIDIA/TensorRT-LLM",
       "lead_url": "https://github.com/NVIDIA/TensorRT-LLM",
@@ -353,8 +353,8 @@
   "sections": [
     {
       "slug": "hot24",
-      "title": "Hot in 24 Hours",
-      "description": "The fastest-moving items across repos, papers, and community chatter.",
+      "title": "Issue Highlights",
+      "description": "Editorial picks across repos, papers, and community discussion.",
       "items": [
         {
           "headline": "shanraisshan/claude-code-best-practice",
@@ -434,8 +434,8 @@
     },
     {
       "slug": "repos",
-      "title": "Repository Momentum",
-      "description": "Fresh GitHub projects worth scanning before the feed turns over.",
+      "title": "Repository Picks",
+      "description": "GitHub projects selected for this issue.",
       "items": [
         {
           "headline": "shanraisshan/claude-code-best-practice",
@@ -621,8 +621,8 @@
     },
     {
       "slug": "papers",
-      "title": "Fresh Papers",
-      "description": "New research worth bookmarking for a deeper read.",
+      "title": "Paper Picks",
+      "description": "Research worth bookmarking for a deeper read.",
       "items": [
         {
           "headline": "BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering",
@@ -1043,12 +1043,12 @@
   "digest": {
     "title": "AI News Brief — 2026-12-01",
     "url": "/posts/2026-12-01-ai-news-digest/",
-    "description": "GitHub velocity is led by shanraisshan/claude-code-best-practice; paper attention is clustering around BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering; social attention is tilting toward Anthropic의 격자 암호 연구 결과에 대한 CIRG의 초기 평가. 10 repo signals, 10 paper picks, and 10 community items made today's cut."
+    "description": "Repository pick: shanraisshan/claude-code-best-practice; paper pick: BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering; community pick: Anthropic의 격자 암호 연구 결과에 대한 CIRG의 초기 평가. 10 repo signals, 10 paper picks, and 10 community items made today's cut."
   },
   "structured_digest": {
     "title": "AI News Brief — 2026-12-01",
     "url": "/posts/2026-12-01-ai-news-digest/",
-    "description": "GitHub velocity is led by shanraisshan/claude-code-best-practice; paper attention is clustering around BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering; social attention is tilting toward Anthropic의 격자 암호 연구 결과에 대한 CIRG의 초기 평가. 10 repo signals, 10 paper picks, and 10 community items made today's cut."
+    "description": "Repository pick: shanraisshan/claude-code-best-practice; paper pick: BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering; community pick: Anthropic의 격자 암호 연구 결과에 대한 CIRG의 초기 평가. 10 repo signals, 10 paper picks, and 10 community items made today's cut."
   },
   "beta_digest": null,
   "archive_url": "/posts/news-digest-archive/",
@@ -1063,7 +1063,7 @@
       "title": "AI News Brief — 2026-11-30",
       "url": "/posts/2026-11-30-ai-news-digest/",
       "date_label": "2026-11-30",
-      "description": "GitHub velocity is currently led by multica-ai/multica, while a paper on time-series forecasting leaderboards garners academic attention, and social discussion centers on email monetization."
+      "description": "This issue highlights multica-ai/multica, a paper on time-series forecasting leaderboards, and a community discussion about email monetization."
     },
     {
       "title": "AI News Brief — 2026-11-29",
@@ -1093,13 +1093,13 @@
       "title": "AI News Brief — 2026-11-25",
       "url": "/posts/2026-11-25-ai-news-digest/",
       "date_label": "2026-11-25",
-      "description": "Today's AI landscape is marked by high-velocity GitHub activity in agentic projects, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance."
+      "description": "Today's AI landscape is marked by a focus on agentic projects from GitHub, new research on specialized models for coding and physical agency, and social discourse around model distillation and market performance."
     },
     {
       "title": "AI News Brief — 2026-11-24",
       "url": "/posts/2026-11-24-ai-news-digest/",
       "date_label": "2026-11-24",
-      "description": "GitHub velocity is led by BerriAI/litellm; paper attention is clustering around From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; social attention is tilting toward OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today's cut."
+      "description": "Repository pick: BerriAI/litellm; paper pick: From Points to Trajectories: Rethinking Multimodal Alignment for Physical Events; community pick: OpenAI and Cisco unveil Shirudo, an open source runtime that protects running Linux systems. 10 repo signals, 10 paper picks, and 10 community items made today's cut."
     }
   ]
 }

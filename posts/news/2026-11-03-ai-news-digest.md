@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Daily Brief: Agent Development, Multimodal Models, and Anthropic&#x27;s Operational Trends</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape is marked by robust agentic system development, advancements in multimodal reasoning, and significant community discussion regarding Anthropic&#x27;s internal AI operational costs.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI sector continues to see strong momentum in agentic system development, exemplified by NousResearch&#x27;s hermes-agent leading GitHub velocity. Parallel to this, new research is pushing the boundaries of multimodal models through continuous latent reasoning. Concurrently, community attention has gravitated towards Anthropic, specifically discussions around its internal AI usage and broader financial disclosures.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI sector continues to see strong momentum in agentic system development, exemplified by NousResearch&#x27;s hermes-agent among the repository picks. Parallel to this, new research is pushing the boundaries of multimodal models through continuous latent reasoning. Concurrently, community attention has gravitated towards Anthropic, specifically discussions around its internal AI usage and broader financial disclosures.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/ec70a25911e985b81de59a7ab17b8f5c5144610afa7a1665a58baa5695d3f423.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-03T07:56:23.095299+09:00">Nov 3, 2026 · 7:56 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Latent Reasoning in Continuous Space for Unified Multimodal Models; social attention is tilting toward Anthropic&#x27;s internal AI usage exceeds employee salaries based on retail price. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Latent Reasoning in Continuous Space for Unified Multimodal Models; community pick: Anthropic&#x27;s internal AI usage exceeds employee salaries based on retail price. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Daily Brief: Agent Development, Multimodal Models, and Anthropic&#x27;s Operational Trends</h3>
-        <p data-pretext-target>The AI sector continues to see strong momentum in agentic system development, exemplified by NousResearch&#x27;s hermes-agent leading GitHub velocity. Parallel to this, new research is pushing the boundaries of multimodal models through continuous latent reasoning. Concurrently, community attention has gravitated towards Anthropic, specifically discussions around its internal AI usage and broader financial disclosures.</p>
+        <p data-pretext-target>The AI sector continues to see strong momentum in agentic system development, exemplified by NousResearch&#x27;s hermes-agent among the repository picks. Parallel to this, new research is pushing the boundaries of multimodal models through continuous latent reasoning. Concurrently, community attention has gravitated towards Anthropic, specifically discussions around its internal AI usage and broader financial disclosures.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2610.42149" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -354,7 +354,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">Today in AI</p>
       <h2>The day in one pass</h2>
     </header>
-    <p class="news-digest-section-description" data-pretext-target>Open-source AI agent development remains a central theme, with NousResearch/hermes-agent maintaining its top position on GitHub, demonstrating sustained velocity and community interest. This project, described as an agent that &#x27;grows with you,&#x27; has accumulated over 218,000 stars. Other notable repositories like openai/codex and ggml-org/llama.cpp also continue to show significant activity, underscoring ongoing efforts in coding agents and efficient LLM inference.</p>
+    <p class="news-digest-section-description" data-pretext-target>Open-source AI agent development remains a central theme, with NousResearch/hermes-agent among this issue’s repository picks. This project, described as an agent that &#x27;grows with you,&#x27; has accumulated over 218,000 stars. Other notable repositories like openai/codex and ggml-org/llama.cpp also continue to show significant activity, underscoring ongoing efforts in coding agents and efficient LLM inference.</p>
     <p class="news-digest-section-description" data-pretext-target>In research, a key paper, &#x27;Latent Reasoning in Continuous Space for Unified Multimodal Models,&#x27; is drawing attention on Hugging Face Papers. This work introduces LARC, a method enabling continuous latent reasoning for multimodal models, promising improvements in image generation and scalable test-time performance without discrete token bottlenecks. This highlights a broader trend towards more integrated and efficient multimodal AI architectures.</p>
     <p class="news-digest-section-description" data-pretext-target>Community discussions have notably focused on Anthropic, with reports indicating that its internal AI usage costs are exceeding employee salaries, based on retail pricing. This signal, picked up on GeekNews, points to the significant operational expenditures associated with deploying and utilizing advanced AI models at scale. Further disclosures from Anthropic regarding third-quarter revenue and commitments have also fueled industry dialogue on the financial dynamics of leading AI firms.</p>
     <p class="news-digest-section-description" data-pretext-target>Beyond these primary trends, other papers like &#x27;R^2Orch&#x27; explore recursive self-improvement for agent orchestration, while &#x27;SOMA&#x27; introduces a benchmark for fine-grained egocentric behavior understanding. These diverse research areas reflect the multifaceted advancements occurring across the AI domain, from foundational model improvements to practical agentic applications and their economic implications.</p>
@@ -539,7 +539,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-03-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-03</span>
         <strong>AI News Brief — 2026-11-03</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Latent Reasoning in Continuous Space for Unified Multimodal Models; social attention is tilting toward Anthropic&#x27;s internal AI usage exceeds employee salaries based on retail price. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Latent Reasoning in Continuous Space for Unified Multimodal Models; community pick: Anthropic&#x27;s internal AI usage exceeds employee salaries based on retail price. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-02-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-02</span>

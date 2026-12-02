@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: Agent Development, Video Generation, and System Programming Trends</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI beta brief highlights leading activity in agent development, physics-aware video generation research, and community discussions on system programming, drawn from 30 key items across GitHub, papers, and social platforms.</p>
-      <p class="news-digest-section-description" data-pretext-target>As of November 14, 2026, the AI landscape shows concentrated activity in several key areas. GitHub velocity is notably led by NousResearch/hermes-agent, indicating continued strong interest in adaptable AI agents. Concurrently, paper attention is clustering around advancements in video generation, with PhysLoop exploring how large language models can enhance physics awareness in models. Social discussions are also tilting toward system programming choices, specifically the reasons for selecting Zig over C.</p>
+      <p class="news-digest-section-description" data-pretext-target>As of November 14, 2026, the AI landscape shows concentrated activity in several key areas. This issue highlights NousResearch/hermes-agent, indicating continued strong interest in adaptable AI agents. Concurrently, paper pick: advancements in video generation, with PhysLoop exploring how large language models can enhance physics awareness in models. Social discussions are also tilting toward system programming choices, specifically the reasons for selecting Zig over C.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/e1d467698401bfd305fddfe7a5cab1c77ba80c25cf886291f00b6f31a39dc0c0.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-14T06:04:14.607482+09:00">Nov 14, 2026 · 6:04 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models; social attention is tilting toward 시스템 프로그래밍에서 C보다 Zig를 선택하는 이유. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models; community pick: 시스템 프로그래밍에서 C보다 Zig를 선택하는 이유. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: Agent Development, Video Generation, and System Programming Trends</h3>
-        <p data-pretext-target>As of November 14, 2026, the AI landscape shows concentrated activity in several key areas. GitHub velocity is notably led by NousResearch/hermes-agent, indicating continued strong interest in adaptable AI agents. Concurrently, paper attention is clustering around advancements in video generation, with PhysLoop exploring how large language models can enhance physics awareness in models. Social discussions are also tilting toward system programming choices, specifically the reasons for selecting Zig over C.</p>
+        <p data-pretext-target>As of November 14, 2026, the AI landscape shows concentrated activity in several key areas. This issue highlights NousResearch/hermes-agent, indicating continued strong interest in adaptable AI agents. Concurrently, paper pick: advancements in video generation, with PhysLoop exploring how large language models can enhance physics awareness in models. Social discussions are also tilting toward system programming choices, specifically the reasons for selecting Zig over C.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.16748" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -546,7 +546,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-14-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-14</span>
         <strong>AI News Brief — 2026-11-14</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models; social attention is tilting toward 시스템 프로그래밍에서 C보다 Zig를 선택하는 이유. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models; community pick: 시스템 프로그래밍에서 C보다 Zig를 선택하는 이유. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-13-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-13</span>
@@ -571,7 +571,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-09-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-09</span>
         <strong>AI News Brief — 2026-11-09</strong>
-        <span>Key developments today include leading GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
+        <span>Key developments today include GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-08-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-08</span>

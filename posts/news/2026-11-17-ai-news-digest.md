@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>Daily AI Beta Brief: November 17, 2026</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant activity in agentic coding projects on GitHub, new research in 4D scene generation, and community interest in advanced display technology.</p>
-      <p class="news-digest-section-description" data-pretext-target>On November 17, 2026, the AI development community observed notable momentum in agent-driven coding initiatives, particularly with NousResearch&#x27;s Hermes-agent leading GitHub velocity. Academic attention converged on new benchmarks for agentic coding in 4D scene generation, while social channels highlighted innovative hardware like a 31.5-inch color e-paper display. The day&#x27;s digest included 10 repository signals, 10 paper selections, and 10 community items.</p>
+      <p class="news-digest-section-description" data-pretext-target>On November 17, 2026, the AI development community observed notable momentum in agent-driven coding initiatives, particularly with NousResearch&#x27;s Hermes-agent among the repository picks. Academic attention converged on new benchmarks for agentic coding in 4D scene generation, while social channels highlighted innovative hardware like a 31.5-inch color e-paper display. The day&#x27;s digest included 10 repository signals, 10 paper selections, and 10 community items.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/1cc1ccc7f26af1c15ce29c8b9e86750b6e4b7eed3d055e656579be1e32cc5c3d.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-17T08:34:59.536441+09:00">Nov 17, 2026 · 8:34 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender; social attention is tilting toward Frame - 31.5인치 컬러 전자종이 디스플레이. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender; community pick: Frame - 31.5인치 컬러 전자종이 디스플레이. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>Daily AI Beta Brief: November 17, 2026</h3>
-        <p data-pretext-target>On November 17, 2026, the AI development community observed notable momentum in agent-driven coding initiatives, particularly with NousResearch&#x27;s Hermes-agent leading GitHub velocity. Academic attention converged on new benchmarks for agentic coding in 4D scene generation, while social channels highlighted innovative hardware like a 31.5-inch color e-paper display. The day&#x27;s digest included 10 repository signals, 10 paper selections, and 10 community items.</p>
+        <p data-pretext-target>On November 17, 2026, the AI development community observed notable momentum in agent-driven coding initiatives, particularly with NousResearch&#x27;s Hermes-agent among the repository picks. Academic attention converged on new benchmarks for agentic coding in 4D scene generation, while social channels highlighted innovative hardware like a 31.5-inch color e-paper display. The day&#x27;s digest included 10 repository signals, 10 paper selections, and 10 community items.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.15789" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -545,12 +545,12 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-17-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-17</span>
         <strong>AI News Brief — 2026-11-17</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender; social attention is tilting toward Frame - 31.5인치 컬러 전자종이 디스플레이. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender; community pick: Frame - 31.5인치 컬러 전자종이 디스플레이. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-16-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-16</span>
         <strong>AI News Brief — 2026-11-16</strong>
-        <span>Today&#x27;s AI landscape is marked by sustained GitHub velocity in agent development, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
+        <span>Today&#x27;s AI landscape is marked by a focus on agent development on GitHub, alongside emerging research in physics-aware video generation and community interest in visual reinforcement learning explanations.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-15-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-15</span>

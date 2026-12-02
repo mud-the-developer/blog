@@ -76,7 +76,7 @@ To regenerate the plates, install the [kit’s renderer dependencies](../static/
 
 ## 2. Writing Notes, Code & Math
 
-- **Writing archive (`/writing/`)**: Place long-form essays in `posts/blog/*.md` and paper notes in `posts/papers/*.md`.
+- **Writing archive (`/writing/`)**: Put engineering essays in `posts/blog/*.md` and paper notes in `posts/papers/*.md`. Each published note appears once, newest first, and links to its own sources. Keep project case studies in `/projects/` and daily updates in `/cfp/` or `/news/`; the home page links to the five latest independent notes.
 - **Syntax highlighting**: Fenced code blocks (`rust`, `python`, `js`/`ts`, `bash`, `powershell`, `go`, `cpp`, `json`, `yaml`, `toml`, `latex`, `html`, `css`) are highlighted at build time with a copy button and zero client-side highlighter payload.
 - **LaTeX math**: Inline (`$...$`) and display (`$$...$$`) equations are rendered to static MathML Core at build time (zero CDN dependencies, CSP-safe).
 - **RSS feeds**: `/rss.xml` syndicates projects, writing, and CFP updates; `/news/rss.xml` syndicates daily AI news briefs.
@@ -101,4 +101,4 @@ npm run cv:pdf        # compiles cv/resume.pdf via tectonic (or xelatex if confi
 npm run build         # re-parses cv/resume/*.tex + Scholar cache into /cv/, /, and /cv/jinhyuk-kim-cv.pdf
 ```
 
-The web `/cv/` page, homepage publications summary, BibTeX copy snippets, citation metrics, and downloadable PDF stay synchronized from the same sources.
+For a publication, link its title in `cv/resume/publications.tex` to the DOI. Record shared credit there, using `\cvEqualContribution` for the author note. Verify bibliographic fields against the publisher, place the `.bib` in `static/media/`, and associate it with the DOI in `src/cv.rs`. The copy button and download use exactly those bytes; Scholar supplies citation counts, not bibliographic metadata. Rebuild `cv/resume.pdf` when the LaTeX changes.

@@ -1,6 +1,6 @@
 ---
 title: "AI Beta Brief: November 9, 2026"
-description: "Key developments today include leading GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI."
+description: "Key developments today include GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI."
 date: 2026-11-09
 tags: [news, news-brief, ai, radar]
 publish: true
@@ -11,8 +11,8 @@ content-classes: [news-digest-note]
     <div class="news-digest-hero-copy">
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: November 9, 2026</h1>
-      <p class="news-digest-lead" data-pretext-target>Key developments today include leading GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</p>
-      <p class="news-digest-section-description" data-pretext-target>The AI development community saw active engagement across several fronts today. GitHub velocity was notably led by headroomlabs-ai/headroom, a project focused on efficient token compression for LLM interactions. Concurrently, academic attention clustered around NitroFusion2, a paper exploring adversarial loss in multimodal diffusion transformers. In community news, OpenAI&#x27;s latest funding round garnered significant discussion, reflecting continued investor interest in the sector.</p>
+      <p class="news-digest-lead" data-pretext-target>Key developments today include GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</p>
+      <p class="news-digest-section-description" data-pretext-target>The AI development community saw active engagement across several fronts today. This issue highlights headroomlabs-ai/headroom, a project focused on efficient token compression for LLM interactions. Concurrently, academic attention clustered around NitroFusion2, a paper exploring adversarial loss in multimodal diffusion transformers. In community news, OpenAI&#x27;s latest funding round garnered significant discussion, reflecting continued investor interest in the sector.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/bd084f32b2bc2ce7b4429e4392626a9c35d08cf01c52d096d9b1822c15a9532b.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-09T04:08:22.579989+09:00">Nov 9, 2026 · 4:08 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around NitroFusion2: Bringing Adversarial Loss to the Text Stream of Multimodal Diffusion Transformers; social attention is tilting toward OpenAI raises approximately KRW 14.3 trillion with a corporate value of approximately KRW 1,625… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: headroomlabs-ai/headroom; paper pick: NitroFusion2: Bringing Adversarial Loss to the Text Stream of Multimodal Diffusion Transformers; community pick: OpenAI raises approximately KRW 14.3 trillion with a corporate value of approximately KRW 1,625… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: November 9, 2026</h3>
-        <p data-pretext-target>The AI development community saw active engagement across several fronts today. GitHub velocity was notably led by headroomlabs-ai/headroom, a project focused on efficient token compression for LLM interactions. Concurrently, academic attention clustered around NitroFusion2, a paper exploring adversarial loss in multimodal diffusion transformers. In community news, OpenAI&#x27;s latest funding round garnered significant discussion, reflecting continued investor interest in the sector.</p>
+        <p data-pretext-target>The AI development community saw active engagement across several fronts today. This issue highlights headroomlabs-ai/headroom, a project focused on efficient token compression for LLM interactions. Concurrently, academic attention clustered around NitroFusion2, a paper exploring adversarial loss in multimodal diffusion transformers. In community news, OpenAI&#x27;s latest funding round garnered significant discussion, reflecting continued investor interest in the sector.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.05648" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-09-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-09</span>
         <strong>AI News Brief — 2026-11-09</strong>
-        <span>GitHub velocity is led by headroomlabs-ai/headroom; paper attention is clustering around NitroFusion2: Bringing Adversarial Loss to the Text Stream of Multimodal Diffusion Transformers; social attention is tilting toward OpenAI raises approximately KRW 14.3 trillion with a corporate value of approximately KRW 1,625… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: headroomlabs-ai/headroom; paper pick: NitroFusion2: Bringing Adversarial Loss to the Text Stream of Multimodal Diffusion Transformers; community pick: OpenAI raises approximately KRW 14.3 trillion with a corporate value of approximately KRW 1,625… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-08-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-08</span>

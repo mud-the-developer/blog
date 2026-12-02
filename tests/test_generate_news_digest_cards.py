@@ -96,7 +96,7 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
                 rank_delta=rank if rank % 2 == 0 else None,
             )
 
-        repo_cards = [card("Repo velocity", "Repo", "github.com", 8.6, 1), card("Agent toolkit", "Repo", "github.com", 7.3, 2)]
+        repo_cards = [card("Repo pick", "Repo", "github.com", 8.6, 1), card("Agent toolkit", "Repo", "github.com", 7.3, 2)]
         paper_cards = [card("Paper cluster", "Paper", "huggingface.co", 7.8, 3), card("World model", "Paper", "arxiv.org", 6.9, 4)]
         social_cards = [card("Community thread", "Social", "x.com", 5.4, 5)]
         context = MODULE.DigestContext(
@@ -104,7 +104,7 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
             top_cards=[repo_cards[0], paper_cards[0], social_cards[0]],
             repo_scoreboard=repo_cards,
             sections=[
-                ("repos", "Repository velocity", "Repos moving fastest.", repo_cards),
+                ("repos", "Repository Picks", "GitHub projects selected for this issue.", repo_cards),
                 ("papers", "Paper queue", "Papers worth scanning.", paper_cards),
                 ("social", "Community wire", "Community posts with signal.", social_cards),
             ],
@@ -134,6 +134,9 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
         self.assertIn('data-digest-layout="editorial-signal"', html)
         self.assertIn('class="news-digest-visual-brief"', html)
         self.assertIn('<svg class="news-visual-svg"', html)
+        self.assertIn('aria-label="Curated items by section"', html)
+        self.assertNotIn("not seen in prior issues", html)
+        self.assertNotIn("Share ratio", html)
         self.assertIn('class="news-digest-lead-strip"', html)
         self.assertIn('class="news-digest-signal-board"', html)
         self.assertIn('class="news-digest-compact-row', html)
@@ -158,6 +161,25 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
         self.assertIn(source.action(), beta_html)
         self.assertIn('datetime="2026-04-13T09:30:00+09:00"', beta_html)
         self.assertNotIn("/news/data/latest.json", beta_html)
+
+    def test_topic_chart_counts_memberships_and_preserves_zero(self) -> None:
+        context = MODULE.DigestContext(
+            summary="", top_cards=[], repo_scoreboard=[], sections=[], source_counts=[],
+            trends=[
+                {"label": "Agentic Systems", "count": 3, "fresh_count": 0, "sources": ["GitHub"]},
+                {"label": "AI Coding", "count": 2, "fresh_count": 1, "sources": ["GitHub"]},
+                {"label": "Research", "count": 2, "fresh_count": 3, "sources": ["arXiv"]},
+            ],
+        )
+        html = "\n".join(MODULE.render_digest_visual_summary(context, "2026-12-01", 0, 0, 0))
+        self.assertIn("7 topic memberships · 3 not seen in prior issues", html)
+        self.assertIn("Items can count under two topics.", html)
+        self.assertIn("not seen in issues from the previous seven days", html)
+        self.assertIn('aria-describedby="news-topic-chart-caption"', html)
+        self.assertIn('y="40" width="0.0" height="18" rx="4" fill="var(--accent)"', html)
+        self.assertIn("All memberships", html)
+        self.assertNotIn("24h", html)
+        self.assertNotIn("7d window", html)
 
 
 class GenerateNewsDigestAutomationTests(unittest.TestCase):
@@ -289,6 +311,63 @@ class GenerateNewsDigestAutomationTests(unittest.TestCase):
         self.assertEqual(payload["keyword_focus"], ["open ran"])
         self.assertIn("mempalace_context", payload)
         self.assertIn("O-RAN RIC", payload["mempalace_context"][0]["content"])
+        self.assertIn(MODULE.EDITORIAL_EVIDENCE_RULE, payload["constraints"])
+
+    def test_editorial_summary_does_not_relabel_pick_as_measured_leader(self) -> None:
+        pick = {"title": "pick/coding", "source": "github.com", "url": "https://github.com/pick/coding", "rank": 5}
+        leader = {"title": "leader/agent", "source": "github.com", "url": "https://github.com/leader/agent", "rank": 1}
+        summary = MODULE.issue_summary({"repos": [pick, leader]})
+        self.assertTrue(summary.startswith("Repository pick: pick/coding."))
+        self.assertNotIn("leader/agent", summary)
+        self.assertNotIn("velocity", summary)
+        model_card = MODULE.editorial_card_payload(MODULE.to_card(pick))
+        self.assertNotIn("rank", model_card)
+        self.assertNotIn("score", model_card)
+
+    def test_unsupported_model_claims_use_deterministic_public_copy(self) -> None:
+        context = MODULE.DigestContext(
+            summary="Repository pick: acme/tool.", top_cards=[], repo_scoreboard=[], sections=[], source_counts=[],
+        )
+        issue = datetime(2026, 12, 1, tzinfo=MODULE.KST)
+        expected = MODULE.fallback_beta_digest(issue, context)
+        for field, claim in (
+            ("dek", "GitHub velocity is led by acme/tool."),
+            ("title", "Fastest-growing repository today"),
+            ("lead", "acme/tool is today's biggest GitHub repository."),
+            ("takeaways", ["acme/tool ranked #1 on GitHub."]),
+            ("article_body", ["acme/tool gained significant traction within 24 hours."]),
+        ):
+            with (
+                self.subTest(claim=claim),
+                patch.object(MODULE, "gemma_beta_enabled", return_value=True),
+                patch.dict(MODULE.BETA_DIGEST_CACHE, {}, clear=True),
+                patch.object(MODULE, "gemma_json_request", return_value={field: claim}) as request,
+            ):
+                brief = MODULE.generate_gemma_beta_digest(issue, context)
+                self.assertEqual(brief, expected)
+                unsafe = MODULE.normalize_overview({field: claim}, issue, context)
+                MODULE.BETA_DIGEST_CACHE[MODULE.beta_digest_cache_key(issue, context)] = unsafe.__dict__
+                cached = MODULE.generate_gemma_beta_digest(issue, context)
+                self.assertEqual(cached, expected)
+                request.assert_called_once()
+
+    def test_model_copy_may_report_an_explicit_source_observation(self) -> None:
+        card = MODULE.to_card({
+            "title": "acme/tool", "source": "github.com", "url": "https://github.com/acme/tool",
+            "stars": 63155, "recentStars7d": 674, "repoAgeDays": 396, "publishedHoursAgo": 3214,
+        })
+        context = MODULE.DigestContext(
+            summary="Repository pick: acme/tool.", top_cards=[card], repo_scoreboard=[card], sections=[], source_counts=[],
+        )
+        issue = datetime(2026, 12, 1, tzinfo=MODULE.KST)
+        observation = "The source snapshot reports 674 stars added over seven days for acme/tool."
+        with (
+            patch.object(MODULE, "gemma_beta_enabled", return_value=True),
+            patch.dict(MODULE.BETA_DIGEST_CACHE, {}, clear=True),
+            patch.object(MODULE, "gemma_json_request", return_value={"dek": observation}),
+        ):
+            brief = MODULE.generate_gemma_beta_digest(issue, context)
+        self.assertEqual(brief.dek, observation)
 
 
 class GenerateNewsDigestSnapshotTests(unittest.TestCase):
@@ -519,6 +598,24 @@ class GenerateNewsDigestRetentionTests(unittest.TestCase):
         self.assertGreaterEqual(len(top["sources"]), 2)
         self.assertEqual(len({item["source"] for item in top["items"]}), 2)
         self.assertLessEqual(top["burst_ratio"], 4.5)
+
+    def test_topic_memberships_overlap_and_check_only_seven_prior_dates(self) -> None:
+        issue = datetime(2026, 12, 1, tzinfo=MODULE.KST)
+        items = [
+            {"title": "KV cache serving with vLLM for coding", "source": "arxiv.org", "url": "https://arxiv.org/abs/2611.00111", "publishedHoursAgo": 1},
+            {"title": "Quantized inference on Blackwell for coding", "source": "arxiv.org", "url": "https://arxiv.org/abs/2611.00222", "publishedHoursAgo": 400},
+        ]
+        with tempfile.TemporaryDirectory() as directory, patch.object(MODULE, "POSTS_DIR", Path(directory)):
+            for offset, item in [(0, items[1]), (7, items[0]), (8, items[1])]:
+                day = (issue - timedelta(days=offset)).date()
+                (Path(directory) / f"{day}-ai-news-digest.md").write_text(
+                    f'<a href="{item["url"]}"><h3>{item["title"]}</h3></a>', encoding="utf-8"
+                )
+            memory = MODULE.load_recent_digest_memory(issue)
+        with patch.object(MODULE, "RECENT_DIGEST_MEMORY", memory):
+            trends = MODULE.detect_trend_clusters(items)
+        counts = {trend["slug"]: (trend["count"], trend["fresh_count"]) for trend in trends}
+        self.assertEqual(counts, {"inference": (2, 1), "coding": (2, 1)})
 
 if __name__ == "__main__":
     unittest.main()

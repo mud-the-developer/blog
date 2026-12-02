@@ -12,7 +12,7 @@ content-classes: [news-digest-note]
       <p class="section-kicker">News</p>
       <h1 data-pretext-target>AI Beta Brief: Agent Development, Scientific Discovery, and Gemini 4 Carbon</h1>
       <p class="news-digest-lead" data-pretext-target>Today&#x27;s AI landscape highlights significant advancements in agentic AI, particularly with NousResearch/hermes-agent, alongside new research into metacognitive architectures and the launch of Gemini 4 Carbon for enhanced agent operations.</p>
-      <p class="news-digest-section-description" data-pretext-target>Agent development continues to drive GitHub activity, with NousResearch/hermes-agent leading in repository velocity. Meanwhile, academic attention is drawn to novel approaches in scientific discovery, exemplified by the Sage-Taiyi metacognitive architecture. Community discussions also note the launch of Gemini 4 Carbon, poised to enhance complex long-term agent operations and cybersecurity capabilities.</p>
+      <p class="news-digest-section-description" data-pretext-target>Agent development continues to drive GitHub activity, with NousResearch/hermes-agent among the repository picks. Meanwhile, academic attention is drawn to novel approaches in scientific discovery, exemplified by the Sage-Taiyi metacognitive architecture. Community discussions also note the launch of Gemini 4 Carbon, poised to enhance complex long-term agent operations and cybersecurity capabilities.</p>
       <div class="news-digest-actions" role="group" aria-label="News actions">
         <a class="post-cta-link" href="/news/data/snapshots/1fd53cdffb4472bcada6c858b4cd07360d1bd4aff1354136e7f160471733d823.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-11-11T06:04:37.040222+09:00">Nov 11, 2026 · 6:04 AM KST</time></a>
         <a class="post-cta-link" href="#digest-archive">Digest archive</a>
@@ -39,13 +39,13 @@ content-classes: [news-digest-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Daily Brief</p>
       <h2 data-pretext-target>Today’s read list</h2>
-      <p class="news-digest-section-description" data-pretext-target>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery; social attention is tilting toward Gemini 4 Carbon launches, enhancing complex long-term agent operations and cybersecurity capabi… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
+      <p class="news-digest-section-description" data-pretext-target>Repository pick: NousResearch/hermes-agent; paper pick: Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery; community pick: Gemini 4 Carbon launches, enhancing complex long-term agent operations and cybersecurity capabi… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</p>
     </header>
-    <div class="news-digest-lead-strip" aria-label="Lead signals">
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
       <article class="news-digest-lead-story">
         <p class="section-kicker">Lead read</p>
         <h3 data-pretext-target>AI Beta Brief: Agent Development, Scientific Discovery, and Gemini 4 Carbon</h3>
-        <p data-pretext-target>Agent development continues to drive GitHub activity, with NousResearch/hermes-agent leading in repository velocity. Meanwhile, academic attention is drawn to novel approaches in scientific discovery, exemplified by the Sage-Taiyi metacognitive architecture. Community discussions also note the launch of Gemini 4 Carbon, poised to enhance complex long-term agent operations and cybersecurity capabilities.</p>
+        <p data-pretext-target>Agent development continues to drive GitHub activity, with NousResearch/hermes-agent among the repository picks. Meanwhile, academic attention is drawn to novel approaches in scientific discovery, exemplified by the Sage-Taiyi metacognitive architecture. Community discussions also note the launch of Gemini 4 Carbon, poised to enhance complex long-term agent operations and cybersecurity capabilities.</p>
       </article>
       <div class="news-digest-lead-cards">
         <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
@@ -67,9 +67,9 @@ content-classes: [news-digest-note]
     </div>
     <div class="news-digest-signal-board">
       <section class="news-digest-signal-column">
-        <p class="section-kicker">Repo momentum</p>
-        <h3 data-pretext-target>Repository Momentum</h3>
-        <p data-pretext-target>Fresh GitHub projects worth scanning before the feed turns over.</p>
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
@@ -189,8 +189,8 @@ content-classes: [news-digest-note]
       </section>
       <section class="news-digest-signal-column">
         <p class="section-kicker">Paper queue</p>
-        <h3 data-pretext-target>Fresh Papers</h3>
-        <p data-pretext-target>New research worth bookmarking for a deeper read.</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
       <div class="news-digest-compact-list">
         <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2611.12762" target="_blank" rel="noreferrer">
           <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
@@ -552,7 +552,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-11-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-11</span>
         <strong>AI News Brief — 2026-11-11</strong>
-        <span>GitHub velocity is led by NousResearch/hermes-agent; paper attention is clustering around Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery; social attention is tilting toward Gemini 4 Carbon launches, enhancing complex long-term agent operations and cybersecurity capabi… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
+        <span>Repository pick: NousResearch/hermes-agent; paper pick: Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery; community pick: Gemini 4 Carbon launches, enhancing complex long-term agent operations and cybersecurity capabi… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-10-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-10</span>
@@ -562,7 +562,7 @@ content-classes: [news-digest-note]
       <a class="news-digest-archive-item" href="/posts/2026-11-09-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-09</span>
         <strong>AI News Brief — 2026-11-09</strong>
-        <span>Key developments today include leading GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
+        <span>Key developments today include GitHub projects focused on token compression, new research in multimodal diffusion transformers, and a significant funding round for OpenAI.</span>
       </a>
       <a class="news-digest-archive-item" href="/posts/2026-11-08-ai-news-digest/">
         <span class="news-digest-archive-date">2026-11-08</span>
