@@ -473,27 +473,27 @@ class GenerateNewsDigestSnapshotTests(unittest.TestCase):
         daily = self.posts / f"{MODULE.digest_stem_for(self.today)}.md"
         first_bytes = self.latest.read_bytes()
         first_name = hashlib.sha256(first_bytes).hexdigest() + ".json"
-        self.assertIn(first_name, daily.read_text())
+        self.assertIn(first_name, daily.read_text(encoding="utf-8"))
         originals = tuple(path.read_bytes() for path in (daily, self.latest, self.hub, self.archive))
-        self.assertIn("Latest source snapshot", self.archive.read_text())
+        self.assertIn("Latest source snapshot", self.archive.read_text(encoding="utf-8"))
         self.assertNotIn(b"PRIVATE_CONTEXT_TEST_MARKER", first_bytes)
 
         self.choose_feed(self.today, "second")
         self.run_issue(self.today, "--keywords", "ai")
         focused_stem = MODULE.digest_stem_for(self.today, ["ai"])
         focused = self.posts / f"{focused_stem}.md"
-        second_name = MODULE.SNAPSHOT_LINK_RE.search(focused.read_text())[1]
+        second_name = MODULE.SNAPSHOT_LINK_RE.search(focused.read_text(encoding="utf-8"))[1]
         self.assertNotEqual(first_name, second_name)
         self.assertEqual(tuple(path.read_bytes() for path in (daily, self.latest, self.hub, self.archive)), originals)
         self.assertEqual(json.loads((self.hub.parent / f"{focused_stem}.json").read_bytes())["keywords"], ["ai"])
-        self.assertNotIn(focused_stem, self.archive.read_text())
+        self.assertNotIn(focused_stem, self.archive.read_text(encoding="utf-8"))
 
         self.choose_feed(self.today, "third")
         self.run_issue(self.today)
-        new_name = MODULE.SNAPSHOT_LINK_RE.search(daily.read_text())[1]
+        new_name = MODULE.SNAPSHOT_LINK_RE.search(daily.read_text(encoding="utf-8"))[1]
         self.assertNotIn(new_name, {first_name, second_name})
         self.assertEqual((MODULE.snapshot_archive_dir() / first_name).read_bytes(), first_bytes)
-        self.assertIn(second_name, focused.read_text())
+        self.assertIn(second_name, focused.read_text(encoding="utf-8"))
         self.assertEqual(json.loads((MODULE.snapshot_archive_dir() / second_name).read_bytes())["errors"], ["second"])
 
     def test_historical_run_reuses_exact_bytes_and_does_not_refresh_latest(self) -> None:
@@ -509,7 +509,7 @@ class GenerateNewsDigestSnapshotTests(unittest.TestCase):
         self.run_issue(historical, "--keyword", "open RAN")
         focused = self.posts / f"{MODULE.digest_stem_for(historical, ['open RAN'])}.md"
         for post in (daily, focused):
-            self.assertIn(source.action(), post.read_text())
+            self.assertIn(source.action(), post.read_text(encoding="utf-8"))
         self.assertEqual(path.read_bytes(), content)
         self.assertEqual(tuple(path.read_bytes() for path in (self.latest, self.hub, self.archive)), originals)
         with self.assertRaisesRegex(ValueError, "No archived source snapshot"):
