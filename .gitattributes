@@ -1,3 +1,9 @@
 # Preserve RFC 5545 line endings and meaningful whitespace in folded lines.
 *.ics -text whitespace=-blank-at-eol,cr-at-eol
 posts/cfp/*.md text eol=lf
+
+# The downloadable MWC kit is rebuilt from the exact bytes of these files.
+static/media/mwc26-kit/README.md text eol=lf
+static/media/mwc26-kit/measurements.json text eol=lf
+static/media/mwc26-kit/reproduce.py text eol=lf
+static/media/mwc26-kit/requirements.txt text eol=lf
