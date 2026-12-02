@@ -547,6 +547,10 @@ html:not([data-theme]) .theme-toggle[data-active-theme="system-dark"] .theme-ico
 .v3-demo-figure{margin:1.4em 0 1.8em;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 .v3-demo-figure video,.v3-demo-figure:not(:has(video))::before{display:block;width:100%;aspect-ratio:var(--demo-aspect,16/9);border:0;border-radius:10px;background:var(--paper-2)}
 .v3-demo-figure:not(:has(video))::before{content:""}
+.v3-demo-play{min-block-size:44px;margin-block-start:8px;padding:4px 12px;border:1px solid var(--edge);border-radius:9px;background:var(--paper-2);color:var(--ink);font:600 .9rem/1.4 var(--font-body);cursor:pointer}
+.v3-demo-play:not([aria-disabled]):hover{background:var(--accent-primary);color:var(--accent-text)}
+.v3-demo-play[aria-disabled]{cursor:progress}
+.v3-demo-figure video:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
 .v3-demo-figure figcaption{margin-top:10px;padding:0 4px;font:400 .78rem/1.5 var(--font-mono);color:var(--muted)}
 @media (max-width:600px){
   .v3-demo-figure{--demo-aspect:1;padding:0;border:0;background:transparent}

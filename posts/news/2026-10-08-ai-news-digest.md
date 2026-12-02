@@ -580,16 +580,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-03</strong>
         <span>Today&#x27;s AI landscape highlights strong development in agentic GitHub projects, significant research in streaming video and multimodal models, and a notable undercurrent of public sentiment regarding AI&#x27;s impact.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-02-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-02</span>
-        <strong>AI News Brief — 2026-10-02</strong>
-        <span>Today&#x27;s AI landscape highlights strong momentum in agent development, new research in visual reasoning, and increased regulatory scrutiny on leading AI firms.</span>
-      </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-01-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-01</span>
-        <strong>AI News Brief — 2026-10-01</strong>
-        <span>Today&#x27;s AI landscape highlights advancements in LLM inference, new benchmarks for multimodal memory, and growing community discussion on market competition.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

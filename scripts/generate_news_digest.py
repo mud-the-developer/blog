@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from html import escape as html_escape
 from html import unescape as html_unescape
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 from urllib.parse import quote, urlparse
 from urllib.request import urlopen
 
@@ -42,6 +42,13 @@ BETA_DIGEST_CACHE_PATH = GENERATED_DIR / "gemma-beta-cache.json"
 KST = timezone(timedelta(hours=9), "KST")
 ARCHIVE_STEM = "news-digest-archive"
 ARCHIVE_URL = f"/posts/{ARCHIVE_STEM}/"
+RECENT_ARCHIVE_SECTION = '  <section id="digest-archive" class="news-digest-archive">'
+RECENT_ARCHIVE_LIMIT = 8
+RECENT_ARCHIVE_CARD_RE = re.compile(
+    r'^      <a class="news-digest-archive-item" href="(/posts/[^"\r\n]+/)">\r?\n'
+    r'.*?^      </a>\r?\n',
+    re.MULTILINE | re.DOTALL,
+)
 NEWS_ASSET_DIR = ROOT / "static" / "news" / "assets"
 DEFAULT_GEMMA_REQUEST_TIMEOUT_SECONDS = 35.0
 DEFAULT_GEMMA_REQUEST_ATTEMPTS = 2
@@ -49,7 +56,7 @@ RECENT_DIGEST_LOOKBACK_DAYS = 7
 DEFAULT_MEMPALACE_PATH = Path.home() / ".mempalace" / "palace"
 DEFAULT_MEMPALACE_LIMIT = 6
 DEFAULT_RETENTION_DAYS = 60
-DAILY_DIGEST_FILENAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-ai-news-(?:beta-)?digest\.md$")
+DAILY_DIGEST_FILENAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-ai-news-(?P<beta>beta-)?digest\.md$")
 SNAPSHOT_URL_PREFIX = "/news/data/snapshots/"
 SNAPSHOT_FILENAME_RE = re.compile(r"^[0-9a-f]{64}\.json$")
 SNAPSHOT_LINK_RE = re.compile(rf'href="{re.escape(SNAPSHOT_URL_PREFIX)}([0-9a-f]{{64}}\.json)"')
@@ -93,6 +100,16 @@ UNSUPPORTED_RANKING_CLAIM = re.compile(
     r"[^.!?\n]{0,50}(?:traction|momentum|stars)[^.!?\n]{0,55}"
     r"(?:24[ -]*(?:h\b|hours?\b)|(?:past|last) day\b)"
     r")\b",
+    re.IGNORECASE,
+)
+MODEL_SELECTION_COUNT = re.compile(
+    r"\b(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty|hundred)\s+"
+    r"(?:(?:key|notable|new|selected|featured|research|academic|github|open[- ]source)\s+)*"
+    r"(?:repos?|repositor(?:y|ies)|papers?|community\s+(?:items?|discussions?|posts?|threads?|signals?)|"
+    r"(?:curated|editorial|selected|total|key)\s+(?:items?|picks?|signals?)|"
+    r"github\s+(?:projects?|items?|signals?|picks?)|"
+    r"(?:items?|picks?|signals?)\s+(?:from\s+github|(?:in|across)\s+(?:this|the)\s+(?:issue|digest|brief)))\b",
     re.IGNORECASE,
 )
 TOPIC_CHART_CAPTION = (
@@ -1377,9 +1394,8 @@ def public_summary_text(value: str) -> str:
     return ensure_terminal_punctuation(value) if value else ""
 
 
-def description_from_post(path: Path) -> str:
-    raw = path.read_text(encoding="utf-8")
-    match = re.search(r'^description:\s*(.+)$', raw, flags=re.MULTILINE)
+def description_from_frontmatter(frontmatter: str) -> str:
+    match = re.search(r'^description:\s*(.+)$', frontmatter, flags=re.MULTILINE)
     if not match:
         return ""
     value = match.group(1).strip()
@@ -1770,6 +1786,14 @@ def prefer_fresh_candidates(items: list[dict[str, Any]], *, cooldown_days: int =
     ]
     return fresh if fresh else items
 
+def selection_count_sentence(repo_count: int, paper_count: int, social_count: int) -> str:
+    labels = [
+        f"{count} {noun}{'' if count == 1 else 's'}"
+        for count, noun in ((repo_count, "repo pick"), (paper_count, "paper pick"), (social_count, "community item"))
+    ]
+    return f"{join_phrases(labels)} made this issue."
+
+
 def issue_summary(section_items: dict[str, list[dict[str, Any]]]) -> str:
     repos = section_items.get("repos") or []
     papers = section_items.get("papers") or []
@@ -1785,10 +1809,7 @@ def issue_summary(section_items: dict[str, list[dict[str, Any]]]) -> str:
     if social_item:
         fragments.append(f"community pick: {headline_for(social_item)}")
     lead = ensure_terminal_punctuation("; ".join(fragments)) if fragments else "No items were selected."
-    return (
-        f"{lead} "
-        f"{len(repos)} repo picks, {len(papers)} paper picks, and {len(social)} community items made this issue."
-    )
+    return f"{lead} {selection_count_sentence(len(repos), len(papers), len(social))}"
 
 
 def source_count_rows_from_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -2091,14 +2112,9 @@ def fallback_beta_digest(issue_dt: datetime, context: DigestContext) -> BetaDige
         section_titles[slug] = title
         section_bodies[slug] = paragraphs
 
-    repo_count = next((int(row["value"]) for row in context.source_counts if row["label"] == "GitHub"), 0)
     top_story_labels = join_phrases([card.headline for card in context.top_cards[:3]])
     article_body = [
-        ensure_terminal_punctuation(context.summary),
-        ensure_terminal_punctuation(
-            f"Start with {top_story_labels or 'the editorial picks'}; "
-            f"this issue includes {repo_count} items from GitHub."
-        ),
+        ensure_terminal_punctuation(f"Start with {top_story_labels or 'the editorial picks'}"),
         ensure_terminal_punctuation(
             "The sections below keep the longer tail available without crowding the lead read."
         ),
@@ -2151,6 +2167,7 @@ def gemma_overview_payload(issue_dt: datetime, context: DigestContext) -> dict[s
             "Use restrained newsroom language, not hype.",
             "Be concrete, compact, and readable at a glance.",
             "Do not invent facts, counts, or sources.",
+            "Do not state issue or section item counts in prose. The site renders totals separately from the full selection; supplied cards are examples.",
             "Use keyword_focus and mempalace_context only as editorial preference/context, never as factual evidence unless a supplied card supports it.",
             EDITORIAL_EVIDENCE_RULE,
             "The lead should read like the opening of a short article.",
@@ -2165,7 +2182,6 @@ def gemma_overview_payload(issue_dt: datetime, context: DigestContext) -> dict[s
             "closing": "short closing note",
         },
         "digest": {
-            "summary": context.summary,
             "source_counts": context.source_counts,
             "top_cards": [editorial_card_payload(card) for card in context.top_cards],
             "repo_picks": [editorial_card_payload(card) for card in context.repo_scoreboard[:5]],
@@ -2174,6 +2190,7 @@ def gemma_overview_payload(issue_dt: datetime, context: DigestContext) -> dict[s
                     "slug": slug,
                     "title": title,
                     "description": description,
+                    "selected_count": len(cards),
                     "items": [editorial_card_payload(card) for card in cards[:6]],
                 }
                 for slug, title, description, cards in context.sections
@@ -2334,7 +2351,7 @@ def gemma_json_request(cache_key: str, payload: dict[str, Any], *, temperature: 
     raise GemmaRequestError(f"NVIDIA NIM and Gemini requests failed: {detail}")
 
 
-def normalize_overview(parsed: dict[str, Any], issue_dt: datetime, context: DigestContext) -> BetaDigest:
+def normalize_overview(parsed: dict[str, Any], issue_dt: datetime) -> BetaDigest:
     raw_article_body = parsed.get("article_body") or []
     article_body: list[str] = []
     if isinstance(raw_article_body, list):
@@ -2343,14 +2360,14 @@ def normalize_overview(parsed: dict[str, Any], issue_dt: datetime, context: Dige
         article_body = [raw_article_body.strip()]
 
     if not article_body:
-        article_body = [str(parsed.get("lead") or context.summary).strip()]
+        article_body = [str(parsed.get("lead") or "").strip()]
 
     article_body = rebalance_article_paragraphs(article_body)
 
     return BetaDigest(
         title=str(parsed.get("title") or f"AI News Brief — {issue_dt.strftime('%Y-%m-%d')}").strip(),
-        dek=str(parsed.get("dek") or context.summary).strip(),
-        lead=str(parsed.get("lead") or context.summary).strip(),
+        dek=str(parsed.get("dek") or "").strip(),
+        lead=str(parsed.get("lead") or "").strip(),
         article_body=article_body[:5],
         takeaways=[str(item).strip() for item in (parsed.get("takeaways") or []) if str(item).strip()][:4],
         section_titles={},
@@ -2546,15 +2563,18 @@ def render_beta_remaining_signals(context: DigestContext, used_urls: set[str], s
     return lines
 
 
-def has_unsupported_ranking_claim(brief: BetaDigest) -> bool:
-    # The model has source observations, not comparable growth data. Catch
-    # common unsupported ranking and short-window traction claims in its prose.
+def unsupported_editorial_claim(brief: BetaDigest) -> str | None:
+    # Check both provider responses and cached prose; neither owns issue totals.
     prose = (
         brief.title, brief.dek, brief.lead, brief.closing,
         *brief.article_body, *brief.takeaways, *brief.section_titles.values(),
         *(paragraph for section in brief.section_bodies.values() for paragraph in section),
     )
-    return any(UNSUPPORTED_RANKING_CLAIM.search(text) for text in prose)
+    if any(UNSUPPORTED_RANKING_CLAIM.search(text) for text in prose):
+        return "an unsupported ranking claim"
+    if any(MODEL_SELECTION_COUNT.search(text) for text in prose):
+        return "a selection count reserved for the renderer"
+    return None
 
 
 def generate_gemma_beta_digest(issue_dt: datetime, context: DigestContext) -> BetaDigest | None:
@@ -2565,8 +2585,8 @@ def generate_gemma_beta_digest(issue_dt: datetime, context: DigestContext) -> Be
     if isinstance(cached, dict):
         try:
             brief = BetaDigest(**cached)
-            if has_unsupported_ranking_claim(brief):
-                warn_digest("Cached overview made an unsupported ranking claim; using deterministic fallback.")
+            if claim := unsupported_editorial_claim(brief):
+                warn_digest(f"Cached overview made {claim}; using deterministic fallback.")
                 return fallback_beta_digest(issue_dt, context)
             return brief
         except TypeError:
@@ -2580,13 +2600,12 @@ def generate_gemma_beta_digest(issue_dt: datetime, context: DigestContext) -> Be
                 temperature=0.42,
             ),
             issue_dt,
-            context,
         )
     except GemmaRequestError as error:
         warn_digest(f"Gemma overview failed; using deterministic beta fallback. {error}")
         return fallback_beta_digest(issue_dt, context)
-    if has_unsupported_ranking_claim(overview):
-        warn_digest("Model overview made an unsupported ranking claim; using deterministic fallback.")
+    if claim := unsupported_editorial_claim(overview):
+        warn_digest(f"Model overview made {claim}; using deterministic fallback.")
         return fallback_beta_digest(issue_dt, context)
 
     beta = BetaDigest(
@@ -2609,6 +2628,8 @@ def render_beta_markdown(
     stem = f"{issue_dt.strftime('%Y-%m-%d')}-ai-news-beta-digest"
     structured_url = f"/posts/{issue_dt.strftime('%Y-%m-%d')}-ai-news-digest/"
     title = beta.title or f"AI News Brief — {issue_dt.strftime('%Y-%m-%d')}"
+    section_sizes = {slug: len(cards) for slug, _, _, cards in context.sections}
+    selection = selection_count_sentence(*(section_sizes.get(slug, 0) for slug in ("repos", "papers", "social")))
     frontmatter = "\n".join(
         [
             "---",
@@ -2639,8 +2660,9 @@ def render_beta_markdown(
         '    <div class="news-digest-hero-copy">',
         '      <p class="section-kicker">Beta Brief</p>',
         f'      <h1 data-pretext-target>{safe_text(title)}</h1>',
-        f'      <p class="news-digest-lead" data-pretext-target>{safe_text(beta.dek)}</p>',
-        f'      <p class="news-digest-section-description" data-pretext-target>{safe_text(beta.lead)}</p>',
+        f'      <p class="news-digest-lead" data-pretext-target>{safe_text(beta.dek or context.summary)}</p>',
+        f'      <p class="news-digest-section-description" data-pretext-target>{safe_text(beta.lead)}</p>' if beta.lead else "",
+        f'      <p class="news-digest-section-description" data-pretext-target>{safe_text(selection)}</p>',
         '      <div class="news-digest-actions" role="group" aria-label="Beta digest actions">',
         f'        <a class="post-cta-link" href="{safe_text(structured_url)}">Open structured digest</a>',
         f"        {source.action()}",
@@ -2772,32 +2794,58 @@ def write_beta_post(issue_dt: datetime, generated_dt: datetime, context: DigestC
     return stem
 
 
-def archive_entries(current_stem: str | None, current_summary: str) -> list[dict[str, str]]:
+def read_published_frontmatter(post: TextIO) -> str | None:
+    if post.readline().rstrip() != "---":
+        return None
+    frontmatter = []
+    publish = None
+    for line in post:
+        if line.rstrip() == "---":
+            return None if publish == "false" else "".join(frontmatter)
+        frontmatter.append(line)
+        key, _, value = line.partition(":")
+        if publish is None and key.strip() == "publish":
+            publish = value.partition("#")[0].strip().strip("\"'").casefold()
+    return None
+
+
+def archive_entries(posts_dir: Path) -> list[dict[str, str]]:
     entries: list[dict[str, str]] = []
-    for path in sorted(POSTS_DIR.glob("*-ai-news-digest.md"), reverse=True):
-        stem = path.stem
-        date_label = stem.removesuffix("-ai-news-digest")
-        title = f"AI News Brief — {date_label}"
+    for path in sorted(posts_dir.glob("*-ai-news-digest.md"), reverse=True):
+        match = DAILY_DIGEST_FILENAME_RE.fullmatch(path.name)
+        if not match:
+            continue
+        with path.open(encoding="utf-8") as post:
+            frontmatter = read_published_frontmatter(post)
+        if frontmatter is None:
+            continue
+        date_label = match.group(1)
         entries.append(
             {
-                "title": title,
-                "url": f"/posts/{stem}/",
+                "title": f"AI News Brief — {date_label}",
+                "url": f"/posts/{path.stem}/",
                 "date_label": date_label,
-                "description": description_from_post(path),
+                "description": description_from_frontmatter(frontmatter),
             }
         )
-    if current_stem is not None and not any(entry["url"].endswith(f"/{current_stem}/") for entry in entries):
-        date_label = current_stem.removesuffix("-ai-news-digest")
-        entries.insert(
-            0,
-            {
-                "title": f"AI News Brief — {date_label}",
-                "url": f"/posts/{current_stem}/",
-                "date_label": date_label,
-                "description": current_summary,
-            },
-        )
     return entries
+
+
+def prune_recent_issue_links(posts_dir: Path) -> None:
+    retained_urls = {entry["url"] for entry in archive_entries(posts_dir)}
+    for path in posts_dir.glob("*-digest.md"):
+        with path.open(encoding="utf-8", newline="") as post:
+            if read_published_frontmatter(post) is None:
+                continue
+            post.seek(0)
+            markdown = post.read()
+        before, section_start, tail = markdown.partition(RECENT_ARCHIVE_SECTION)
+        section, section_end, after = tail.partition("  </section>")
+        if not section_start or not section_end:
+            continue
+        filtered = RECENT_ARCHIVE_CARD_RE.sub(lambda card: card[0] if card[1] in retained_urls else "", section)
+        if filtered != section:
+            path.write_bytes((before + section_start + filtered + section_end + after).encode("utf-8"))
 
 
 def prune_old_digests(
@@ -2805,19 +2853,19 @@ def prune_old_digests(
     retention_days: int = DEFAULT_RETENTION_DAYS,
     posts_dir: Path | None = None,
 ) -> list[Path]:
-    if retention_days <= 0:
-        return []
     target_dir = posts_dir or POSTS_DIR
-    cutoff_date = issue_dt.date() - timedelta(days=retention_days - 1)
     removed: list[Path] = []
-    for path in sorted(target_dir.glob("*-ai-news-*digest.md")):
-        match = DAILY_DIGEST_FILENAME_RE.match(path.name)
-        if not match:
-            continue
-        file_date = datetime.strptime(match.group(1), "%Y-%m-%d").date()
-        if file_date < cutoff_date:
-            path.unlink()
-            removed.append(path)
+    if retention_days > 0:
+        cutoff_date = issue_dt.date() - timedelta(days=retention_days - 1)
+        for path in sorted(target_dir.glob("*-ai-news-*digest.md")):
+            match = DAILY_DIGEST_FILENAME_RE.match(path.name)
+            if not match:
+                continue
+            file_date = datetime.strptime(match.group(1), "%Y-%m-%d").date()
+            if file_date < cutoff_date:
+                path.unlink()
+                removed.append(path)
+    prune_recent_issue_links(target_dir)
     return removed
 
 
@@ -2876,8 +2924,10 @@ def prune_caches_to_retained_digests(posts_dir: Path | None = None) -> tuple[int
     return len(stale_beta_keys), len(stale_translation_keys)
 
 
-def recent_archive_entries(current_stem: str | None, current_summary: str, limit: int = 8) -> list[dict[str, str]]:
-    return archive_entries(current_stem, current_summary)[:limit]
+def recent_archive_entries(exclude_stem: str | None = None) -> list[dict[str, str]]:
+    entries = archive_entries(POSTS_DIR)
+    exclude_url = f"/posts/{exclude_stem}/" if exclude_stem else ""
+    return [entry for entry in entries if entry["url"] != exclude_url][:RECENT_ARCHIVE_LIMIT]
 
 
 def grouped_archive_entries(entries: list[dict[str, str]]) -> list[tuple[str, str, list[dict[str, str]]]]:
@@ -3303,8 +3353,7 @@ def render_markdown(
     paper_title, paper_description, paper_cards = cards_for_section(context.sections, "papers")
     social_title, social_description, social_cards = cards_for_section(context.sections, "social")
     article_paragraphs = [paragraph.strip() for paragraph in brief.article_body if paragraph.strip()][:4]
-    if not article_paragraphs:
-        article_paragraphs = [context.summary]
+    selection = selection_count_sentence(len(repo_cards), len(paper_cards), len(social_cards))
     frontmatter = "\n".join(
         [
             "---",
@@ -3372,9 +3421,13 @@ def render_markdown(
             '      <p class="section-kicker">Today in AI</p>',
             '      <h2>The day in one pass</h2>',
             '    </header>',
-            f'    <p class="news-digest-section-description" data-pretext-target>{safe_text(article_paragraphs[0])}</p>',
+            f'    <p class="news-digest-section-description" data-pretext-target>{safe_text(selection)}</p>',
         ]
     )
+    if article_paragraphs:
+        body.append(
+            f'    <p class="news-digest-section-description" data-pretext-target>{safe_text(article_paragraphs[0])}</p>'
+        )
     if len(article_paragraphs) > 1:
         extra_count = len(article_paragraphs) - 1
         body.append(
@@ -3404,7 +3457,7 @@ def render_markdown(
 
     body.extend(
         [
-            '  <section id="digest-archive" class="news-digest-archive">',
+            RECENT_ARCHIVE_SECTION,
             '    <header class="news-digest-section-head">',
             '      <p class="section-kicker">Archive</p>',
             '      <h2 data-pretext-target>Recent issues</h2>',
@@ -3449,7 +3502,7 @@ def render_archive_markdown(
     issue_label = issue_date_label(issue_dt)
     generated_label = generated_timestamp_label(generated_dt)
     grouped = grouped_archive_entries(entries)
-    latest_digest_url = entries[0]["url"] if entries else f"/posts/{issue_dt.strftime('%Y-%m-%d')}-ai-news-digest/"
+    latest_action = f'        <a class="post-cta-link" href="{safe_text(entries[0]["url"])}">Latest issue</a>' if entries else ""
     frontmatter = "\n".join(
         [
             "---",
@@ -3471,7 +3524,7 @@ def render_archive_markdown(
         f"      <h1>{safe_text(title)}</h1>",
         '      <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>',
         '      <div class="news-digest-actions" role="group" aria-label="Archive actions">',
-        f'        <a class="post-cta-link" href="{safe_text(latest_digest_url)}">Latest issue</a>',
+        latest_action,
         '        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>',
         "      </div>",
         "    </div>",
@@ -3484,10 +3537,15 @@ def render_archive_markdown(
         '        <span class="news-digest-meta-label">Issues</span>',
         f"        <strong>{len(entries)}</strong>",
         "      </div>",
-        '      <div class="news-digest-meta-card">',
-        '        <span class="news-digest-meta-label">Latest issue</span>',
-        f'        <strong><time datetime="{issue_dt.strftime("%Y-%m-%d")}">{safe_text(issue_label)}</time></strong>',
-        "      </div>",
+        *(
+            [
+                '      <div class="news-digest-meta-card">',
+                '        <span class="news-digest-meta-label">Latest issue</span>',
+                f'        <strong><time datetime="{issue_dt.strftime("%Y-%m-%d")}">{safe_text(issue_label)}</time></strong>',
+                "      </div>",
+            ]
+            if entries else []
+        ),
         "    </div>",
         "  </section>",
         '  <section class="news-digest-archive news-digest-archive-months">',
@@ -3525,7 +3583,7 @@ def render_archive_markdown(
 
 def write_post(issue_dt: datetime, generated_dt: datetime, context: DigestContext, source: SourceSnapshot) -> str:
     stem = digest_stem_for(issue_dt, context.keywords)
-    archives = recent_archive_entries(None if context.keywords else stem, context.summary)
+    archives = recent_archive_entries(stem)
     brief = generate_gemma_beta_digest(issue_dt, context) or fallback_beta_digest(issue_dt, context)
     markdown, stem = render_markdown(issue_dt, generated_dt, context, brief, archives, source)
     target = POSTS_DIR / f"{stem}.md"
@@ -3537,9 +3595,8 @@ def write_archive_post(
     issue_dt: datetime,
     generated_dt: datetime,
     current_summary: str,
-    digest_stem: str,
+    entries: list[dict[str, str]],
 ) -> None:
-    entries = archive_entries(digest_stem, current_summary)
     markdown = render_archive_markdown(issue_dt, generated_dt, current_summary, entries)
     (POSTS_DIR / f"{ARCHIVE_STEM}.md").write_text(markdown, encoding="utf-8")
 
@@ -3579,7 +3636,7 @@ def write_hub_json(issue_dt: datetime, generated_dt: datetime, context: DigestCo
         },
         "beta_digest": None,
         "archive_url": ARCHIVE_URL,
-        "archives": recent_archive_entries(None if context.keywords else digest_stem, context.summary),
+        "archives": recent_archive_entries(),
     }
     target_name = "latest.json" if not context.keywords else f"{digest_stem}.json"
     (GENERATED_DIR / target_name).write_text(json.dumps(hub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -3595,18 +3652,15 @@ def main() -> None:
     if args.prune_only:
         removed_posts = prune_old_digests(issue_dt, args.retention_days)
         removed_snapshots = prune_old_snapshots(issue_dt, args.retention_days)
-        remaining_posts = sorted(POSTS_DIR.glob("*-ai-news-digest.md"), reverse=True)
-        if remaining_posts:
-            latest_post = remaining_posts[0]
-            latest_stem = latest_post.stem
-            latest_summary = description_from_post(latest_post)
-            latest_issue_dt = issue_date_from_args(latest_stem.removesuffix("-ai-news-digest"))
-            write_archive_post(latest_issue_dt, generated_dt, latest_summary, latest_stem)
-            hub_path = GENERATED_DIR / "latest.json"
-            if hub_path.exists():
-                hub = read_json_object(hub_path)
-                hub["archives"] = recent_archive_entries(latest_stem, latest_summary)
-                hub_path.write_text(json.dumps(hub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        entries = archive_entries(POSTS_DIR)
+        latest_issue_dt = issue_date_from_args(entries[0]["date_label"]) if entries else issue_dt
+        latest_summary = entries[0]["description"] if entries else "No daily issues are retained."
+        write_archive_post(latest_issue_dt, generated_dt, latest_summary, entries)
+        hub_path = GENERATED_DIR / "latest.json"
+        if hub_path.exists():
+            hub = read_json_object(hub_path)
+            hub["archives"] = entries[:RECENT_ARCHIVE_LIMIT]
+            hub_path.write_text(json.dumps(hub, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         removed_beta, removed_translations = prune_caches_to_retained_digests()
         save_translation_cache()
         save_beta_digest_cache()
@@ -3638,7 +3692,7 @@ def main() -> None:
         SNAPSHOT_PATH.write_bytes(snapshot_bytes)
         removed_posts = prune_old_digests(issue_dt, args.retention_days)
         removed_snapshots = prune_old_snapshots(issue_dt, args.retention_days)
-        write_archive_post(issue_dt, generated_dt, context.summary, digest_stem)
+        write_archive_post(issue_dt, generated_dt, context.summary, archive_entries(POSTS_DIR))
         write_hub_json(issue_dt, generated_dt, context, digest_stem)
         if args.retention_days > 0:
             prune_caches_to_retained_digests()

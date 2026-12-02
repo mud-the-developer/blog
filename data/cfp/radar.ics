@@ -30,19 +30,6 @@ URL:https://www.comsoc.org/publications/magazines/ieee-wireless-communicati
 LOCATION:Magazine / online submission
 END:VEVENT
 BEGIN:VEVENT
-UID:MobiSys%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
-DTSTAMP:20261201T060146Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:[CFP] ACM International Conference on Mobile Systems\, Applications
- \, and Services (MobiSys 2027) Submission Deadline
-DESCRIPTION:Field: Wireless / Mobile\nStatus: due in 3 days\nOfficial CFP: 
- https://www.sigmobile.org/mobisys/2027/\nNote: Official MobiSys 2027 submi
- ssion call. Automatically resolved from https://www.sigmobile.org/mobisys/
- 2026/.
-URL:https://www.sigmobile.org/mobisys/2027/
-END:VEVENT
-BEGIN:VEVENT
 UID:CoNEXT%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
 DTSTAMP:20261201T060146Z
 DTSTART:20261205T115900Z
@@ -55,6 +42,19 @@ DESCRIPTION:Field: Networking / Systems\nStatus: due in 4 days\nOfficial CF
  conferences2.sigcomm.org/co-next/2026/partials/cfp.html.\nCutoff: 2026-12-
  04 23:59 AoE (UTC−12) / 2026-12-05 20:59 KST
 URL:https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html
+END:VEVENT
+BEGIN:VEVENT
+UID:MobiSys%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
+DTSTAMP:20261201T060146Z
+DTSTART:20261205T115900Z
+DTEND:20261205T120000Z
+SUMMARY:[CFP] ACM International Conference on Mobile Systems\, Applications
+ \, and Services (MobiSys 2027) Submission Deadline
+DESCRIPTION:Field: Wireless / Mobile\nStatus: due in 4 days\nOfficial CFP: 
+ https://www.sigmobile.org/mobisys/2027/\nNote: Official MobiSys 2027 submi
+ ssion call. Automatically resolved from https://www.sigmobile.org/mobisys/
+ 2026/.\nCutoff: 2026-12-04 23:59 AoE (UTC−12) / 2026-12-05 20:59 KST
+URL:https://www.sigmobile.org/mobisys/2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:DySPAN%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
@@ -256,14 +256,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ISIT%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
 DTSTAMP:20261201T060146Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
+DTSTART:20270111T115900Z
+DTEND:20270111T120000Z
 SUMMARY:[CFP] IEEE International Symposium on Information Theory (ISIT 2027
  ) Submission Deadline
 DESCRIPTION:Field: Communications / Information Theory\nStatus: upcoming in
-  40 days\nOfficial CFP: https://2027.ieee-isit.org/call-papers\nNote: Info
+  41 days\nOfficial CFP: https://2027.ieee-isit.org/call-papers\nNote: Info
  rmation theory flagship CFP source\; useful for coding\, communication the
- ory\, and learning-theoretic communications.
+ ory\, and learning-theoretic communications.\nCutoff: 2027-01-10 23:59 AoE
+  (UTC−12) / 2027-01-11 20:59 KST
 URL:https://2027.ieee-isit.org/call-papers
 END:VEVENT
 BEGIN:VEVENT
@@ -299,19 +300,6 @@ DESCRIPTION:Field: Networking / Softwarization\nStatus: upcoming in 45 days
 URL:https://netsoft2027.ieee-netsoft.org/authors/call-papers
 END:VEVENT
 BEGIN:VEVENT
-UID:ICML%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
-DTSTAMP:20261201T060146Z
-DTSTART;VALUE=DATE:20270122
-DTEND;VALUE=DATE:20270123
-SUMMARY:[CFP] International Conference on Machine Learning (ICML 2027) Subm
- ission Deadline
-DESCRIPTION:Field: AI / ML\nStatus: watching: 52 days out\nOfficial CFP: ht
- tps://icml.cc/Conferences/2027/CallForPapers\nNote: Official ICML 2027 sub
- mission call. Automatically resolved from https://icml.cc/Conferences/2026
- /CallForPapers.
-URL:https://icml.cc/Conferences/2027/CallForPapers
-END:VEVENT
-BEGIN:VEVENT
 UID:IFIP%20Networking%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
 DTSTAMP:20261201T060146Z
 DTSTART;VALUE=DATE:20270122
@@ -324,6 +312,20 @@ DESCRIPTION:Field: Networking / Systems\nStatus: watching: 52 days out\nOff
  Dublin): abstract due Jan 15\, 2027\; paper submission Jan 22\, 2027.
 URL:https://networking.ifip.org/2027/index.php/author-info/call-for-papers
 LOCATION:Dublin\, Ireland
+END:VEVENT
+BEGIN:VEVENT
+UID:ICML%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
+DTSTAMP:20261201T060146Z
+DTSTART:20270123T115900Z
+DTEND:20270123T120000Z
+SUMMARY:[CFP] International Conference on Machine Learning (ICML 2027) Subm
+ ission Deadline
+DESCRIPTION:Field: AI / ML\nStatus: watching: 53 days out\nOfficial CFP: ht
+ tps://icml.cc/Conferences/2027/CallForPapers\nNote: Official ICML 2027 sub
+ mission call. Automatically resolved from https://icml.cc/Conferences/2026
+ /CallForPapers.\nCutoff: 2027-01-22 23:59 AoE (UTC−12) / 2027-01-23 20:5
+ 9 KST
+URL:https://icml.cc/Conferences/2027/CallForPapers
 END:VEVENT
 BEGIN:VEVENT
 UID:IEEE%20IoT-J%20SI%3ANone%3AJournal%20special%20issue%3AIEEE%20Internet%
@@ -810,17 +812,5 @@ DESCRIPTION:Field: Journal Special Issues / IoT and Edge\nStatus: watching:
  line: 2027-06-15. Source hub: https://ieee-iotj.org/special-issues/
 URL:https://ieee-iotj.org/wp-content/uploads/2026/11/In_Orbit_IoT.pdf
 LOCATION:Journal / online submission
-END:VEVENT
-BEGIN:VEVENT
-UID:SEC%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
-DTSTAMP:20261201T060146Z
-DTSTART;VALUE=DATE:20271207
-DTEND;VALUE=DATE:20271208
-SUMMARY:[CFP] ACM/IEEE Symposium on Edge Computing (SEC 2027) Submission De
- adline
-DESCRIPTION:Field: Edge / Cloud / Systems\nStatus: watching: 371 days out\n
- Official CFP: https://acm-ieee-sec.org/2027/\nNote: Official SEC 2027 subm
- ission call. Automatically resolved from https://acm-ieee-sec.org/2026/.
-URL:https://acm-ieee-sec.org/2027/
 END:VEVENT
 END:VCALENDAR

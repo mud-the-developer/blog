@@ -22,6 +22,69 @@ test('daily CFP has no archive and publishes matching dates and calendar feeds',
   expect(await feed.text()).toBe(await mirror.text());
 });
 
+test('both CFP pages keep timed calendar links and undated watch links distinct', async ({ page }) => {
+  const openTimed = snapshot.items.filter((item) =>
+    item.deadlineVerified && item.deadlineCutoff && item.deadlineStatus !== 'closed',
+  );
+  const undated = snapshot.items.find((item) => item.acronym === 'SEC' && !item.configuredDeadline)
+    ?? snapshot.items.find((item) => item.venueType === 'Conference' && !item.configuredDeadline);
+  await page.clock.setFixedTime(asOf);
+  const response = await page.request.get('/cfp/radar.ics');
+  const events = (await response.text()).replaceAll('\r\n ', '').split('BEGIN:VEVENT\r\n').slice(1);
+  for (const path of ['/cfp/', '/posts/cfp-radar/']) {
+    await page.goto(path);
+    const radar = page.locator('.cfp-radar-table tbody tr');
+    for (const item of openTimed) {
+      const name = `${item.acronym} ${item.edition}`;
+      const marker = new Date(item.deadlineCutoff).toISOString().replace(/[-:]|\.\d{3}/g, '');
+      const row = radar.filter({ has: page.getByText(name, { exact: true }) });
+      await expect(row.locator('time')).toHaveAttribute('datetime', item.deadlineCutoff);
+      await expect(row.locator('time')).toContainText('KST');
+      await expect(row.locator('a[href*="calendar.google.com"]').last()).toHaveAttribute(
+        'href',
+        new RegExp(`dates=${marker}/`),
+      );
+      expect(events.find((event) => event.includes(`\r\nURL:${item.url}\r\n`))).toContain(
+        `\r\nDTSTART:${marker}\r\n`,
+      );
+    }
+    if (undated) {
+      const name = `${undated.acronym} ${undated.edition}`;
+      const named = page.getByText(name, { exact: true });
+      await expect(radar.filter({ has: named })).toHaveCount(0);
+      const row = page.locator('.cfp-watchlist-table tbody tr').filter({ has: named }).first();
+      await expect(row.locator('.cfp-mobile-details a')).toHaveAttribute('href', undated.url);
+      await expect(row.locator('a[href*="calendar.google.com"]')).toHaveCount(0);
+      expect(events.some((event) => event.includes(`\r\nURL:${undated.url}\r\n`))).toBe(false);
+    }
+  }
+});
+
+test('a fresh timed call stays open across the KST date change and closes at the cutoff', async ({ page }) => {
+  const eligible = snapshot.items.filter((item) => {
+    const cutoff = Date.parse(item.deadlineCutoff);
+    return item.deadlineVerified && cutoff > asOf.getTime()
+      && cutoff < Date.parse(item.lastVerifiedAt) + 7 * 24 * 60 * 60 * 1000;
+  });
+  const item = eligible.find((item) => item.acronym === 'MobiSys') ?? eligible[0];
+  test.skip(!item, 'This collection has no timed cutoff within the verification window.');
+  const cutoff = Date.parse(item.deadlineCutoff);
+  await page.clock.setFixedTime(new Date(cutoff - 1000));
+  await page.goto('/cfp/');
+  const row = page.locator('.cfp-radar-table tbody tr').filter({
+    has: page.getByText(`${item.acronym} ${item.edition}`, { exact: true }),
+  });
+  await expect(row).toBeVisible();
+  await expect(row.locator('[data-cfp-cutoff-status]')).toContainText('due today');
+  await expect(row.locator('a[href*="calendar.google.com"]').last()).not.toHaveAttribute('hidden');
+
+  await page.clock.setFixedTime(new Date(cutoff));
+  await page.reload();
+  await expect(row).toBeHidden();
+  await expect(row.locator('[data-cfp-cutoff-status]')).toHaveText('(closed)');
+  await expect(row.locator('a[href*="calendar.google.com"]').last()).toHaveAttribute('hidden', '');
+});
+
 test('aging snapshots hide expired or stale calls and recalculate all open counts', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 1000 });
   await page.clock.setFixedTime(new Date(asOf.getTime() + 8 * 24 * 60 * 60 * 1000));
