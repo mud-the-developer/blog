@@ -61,21 +61,28 @@ function getSafeStorage() {
   }
 }
 
-function mountProjectDemo(fallback) {
+function mountProjectDemo(fallback, getPreferences) {
   const base = `/assets/media/${encodeURIComponent(fallback.dataset.projectDemo)}`;
   // Fetch the poster and movie from the same published cut.
   const revision = `?cut=${encodeURIComponent(fallback.dataset.cut ?? '3')}`;
   const video = document.createElement('video');
   video.controls = video.playsInline = video.loop = true;
   video.defaultMuted = video.muted = true;
-  video.preload = 'metadata';
+  const play = document.createElement('button');
+  play.type = 'button';
+  play.className = 'v3-demo-play';
+  play.textContent = 'Play video';
+  play.hidden = true;
   const download = document.createElement('a');
   download.hidden = true;
-  fallback.replaceWith(video, download);
+  fallback.replaceWith(video, play, download);
 
   let selected = '';
+  let canFetch = false;
   let installed = '';
   let loading;
+  let activated = false;
+  let startPlayback = false;
 
   // A second switch before metadata arrives must not replace the saved time with zero.
   let pendingTime = 0;
@@ -86,34 +93,40 @@ function mountProjectDemo(fallback) {
     }
   });
 
-  return async (theme, compact) => {
-    const variant = `${base}${compact ? '-compact' : ''}${theme === 'dark' ? '-dark' : ''}`;
-    const src = `${variant}.mp4${revision}`;
-    if (selected === src) return;
-    selected = src;
-    loading?.abort();
-    download.hidden = true;
-    video.poster = `${variant}-poster.png${revision}`;
-    if (installed === src) return;
+  const handOffPlay = (target) => {
+    const focused = document.activeElement === play;
+    play.hidden = true;
+    if (focused) target.focus({ preventScroll: true });
+  };
 
+  const cancelLoad = () => {
+    loading?.controller.abort();
+    loading = undefined;
+  };
+
+  const load = async (src, theme) => {
     // Pages can send 200 for Range requests. A complete local Blob is seekable
     // even then; keep the current player usable while the new edition downloads.
     const controller = new AbortController();
-    loading = controller;
+    loading = { src, controller };
     let file;
     try {
       const response = await fetch(src, { signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       file = await response.blob();
     } catch {
-      if (!controller.signal.aborted) {
+      if (!controller.signal.aborted && src === selected) {
         download.href = src;
         download.textContent = `Could not load the ${theme} video. Open the MP4 directly.`;
         download.hidden = false;
+        handOffPlay(download);
+        startPlayback = false;
       }
       return;
+    } finally {
+      if (loading?.controller === controller) loading = undefined;
     }
-    if (controller.signal.aborted) return;
+    if (controller.signal.aborted || src !== selected) return;
 
     pendingTime ||= video.currentTime;
     const { paused, playbackRate } = video;
@@ -122,11 +135,64 @@ function mountProjectDemo(fallback) {
     installed = src;
     if (previous) URL.revokeObjectURL(previous);
     video.playbackRate = playbackRate;
-    if (!paused) {
+    video.controls = true;
+    handOffPlay(video);
+    if (startPlayback || !paused) {
+      startPlayback = false;
       // A later swap can abort play(); if the browser blocks it, native play remains available.
       video.play().catch(() => {});
     }
   };
+
+  const render = () => {
+    const { theme, compact, saveData } = getPreferences();
+    const variant = `${base}${compact ? '-compact' : ''}${theme === 'dark' ? '-dark' : ''}`;
+    const src = `${variant}.mp4${revision}`;
+    const allowed = !saveData || activated;
+    if (selected === src && canFetch === allowed) return;
+    selected = src;
+    canFetch = allowed;
+    download.hidden = true;
+    video.poster = `${variant}-poster.png${revision}`;
+    video.preload = allowed ? 'metadata' : 'none';
+
+    if (!allowed) {
+      cancelLoad();
+      if (installed === src) return; // No new transfer is needed for this player.
+      if (installed) {
+        // A preference enabled mid-page can leave a previously preloaded frame.
+        // Clear that frame so the newly selected poster is shown without a movie.
+        const previous = video.getAttribute('src');
+        const { playbackRate } = video;
+        pendingTime ||= video.currentTime;
+        video.removeAttribute('src');
+        video.load();
+        video.playbackRate = playbackRate;
+        URL.revokeObjectURL(previous);
+        installed = '';
+      }
+      video.controls = false;
+      play.hidden = false;
+      return;
+    }
+
+    // Resolve synchronous theme/size changes before replacing a pending request.
+    queueMicrotask(() => {
+      if (!canFetch || src !== selected || loading?.src === src) return;
+      cancelLoad();
+      if (installed !== src) load(src, theme);
+    });
+  };
+
+  play.addEventListener('click', () => {
+    if (startPlayback) return;
+    activated = startPlayback = true;
+    play.setAttribute('aria-disabled', 'true');
+    play.textContent = 'Loading video…';
+    render();
+  });
+  video.addEventListener('play', () => { activated = true; }, { once: true });
+  return render;
 }
 
 function setupThemeToggle() {
@@ -136,15 +202,24 @@ function setupThemeToggle() {
   const storage = getSafeStorage();
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   const systemTheme = () => (media.matches ? 'dark' : 'light');
-  const demos = Array.from(document.querySelectorAll('noscript[data-project-demo]'), mountProjectDemo);
   const compact = window.matchMedia('(max-width: 600px)');
+  const reducedData = window.matchMedia('(prefers-reduced-data: reduce)');
+  const connection = navigator.connection;
   let state = createThemeState({
     systemTheme: systemTheme(),
     overrideTheme: readStoredTheme(storage),
   });
+  const demoPreferences = () => ({
+    theme: state.overrideTheme ?? systemTheme(),
+    compact: compact.matches,
+    saveData: reducedData.matches || connection?.saveData === true,
+  });
+  const demos = Array.from(document.querySelectorAll('noscript[data-project-demo]'), (fallback) => (
+    mountProjectDemo(fallback, demoPreferences)
+  ));
 
   const renderDemos = () => {
-    for (const render of demos) render(state.activeTheme, compact.matches);
+    for (const render of demos) render();
   };
 
   const dispatch = (event) => {
@@ -158,7 +233,11 @@ function setupThemeToggle() {
 
   button.addEventListener('click', () => dispatch({ type: 'theme.toggle' }));
   media.addEventListener?.('change', () => dispatch({ type: 'system-theme.changed', theme: systemTheme() }));
-  if (demos.length) compact.addEventListener('change', renderDemos);
+  if (demos.length) {
+    compact.addEventListener('change', renderDemos);
+    reducedData.addEventListener?.('change', renderDemos);
+    connection?.addEventListener?.('change', renderDemos);
+  }
   window.addEventListener('pageshow', () => {
     dispatch({ type: 'theme.sync', systemTheme: systemTheme(), overrideTheme: readStoredTheme(storage) });
   });

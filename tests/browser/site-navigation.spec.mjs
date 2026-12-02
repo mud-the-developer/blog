@@ -107,6 +107,34 @@ test('arrows announce the chosen result and Enter opens either the choice or the
   await expect(page).toHaveURL(/\/news\/search\/$/);
 });
 
+test('a publication result dismisses search, focuses its own card, and preserves Back', async ({ page }) => {
+  await page.goto('/cv/');
+  const dialog = page.getByRole('dialog');
+  const selected = page.getByRole('article', { name: /Quantum Infidelity/ });
+  for (const activate of ['Enter', 'click']) {
+    await paletteTrigger(page).click();
+    const search = dialog.getByRole('searchbox');
+    await search.fill('Quantum Infidelity');
+    const result = dialog.getByRole('link', { name: /Quantum Infidelity/ });
+    const href = await result.getAttribute('href');
+    if (activate === 'Enter') await search.press('Enter');
+    else await result.click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(new URL(href, page.url()).href);
+    await expect(selected).toBeFocused();
+    await expect(selected).toBeInViewport();
+    await page.keyboard.press('Tab');
+    await expect(selected.getByRole('link').first()).toBeFocused();
+  }
+  await page.goBack();
+  await expect(page).toHaveURL(/\/cv\/$/);
+  await page.goto('/writing/');
+  await paletteTrigger(page).click();
+  await dialog.getByRole('searchbox').fill('Quantum Infidelity');
+  await dialog.getByRole('searchbox').press('Enter');
+  await expect(selected).toBeFocused();
+});
+
 test('a project’s Projects link opens the directory, not the referring article', async ({ page, context }) => {
   await page.goto('/posts/mwc26-ai-ran-beamforming/');
   const referringArticle = page.url();

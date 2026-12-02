@@ -569,26 +569,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-03</strong>
         <span>Today&#x27;s AI landscape highlights strong development in agentic GitHub projects, significant research in streaming video and multimodal models, and a notable undercurrent of public sentiment regarding AI&#x27;s impact.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-02-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-02</span>
-        <strong>AI News Brief — 2026-10-02</strong>
-        <span>Today&#x27;s AI landscape highlights strong momentum in agent development, new research in visual reasoning, and increased regulatory scrutiny on leading AI firms.</span>
-      </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-01-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-01</span>
-        <strong>AI News Brief — 2026-10-01</strong>
-        <span>Today&#x27;s AI landscape highlights advancements in LLM inference, new benchmarks for multimodal memory, and growing community discussion on market competition.</span>
-      </a>
-      <a class="news-digest-archive-item" href="/posts/2026-09-30-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-09-30</span>
-        <strong>AI News Brief — 2026-09-30</strong>
-        <span>Agent development continues to drive GitHub activity, while research into LLM distillation for sample efficiency gains traction, and OpenAI&#x27;s GPT-6.1 Sol draws community attention.</span>
-      </a>
-      <a class="news-digest-archive-item" href="/posts/2026-09-29-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-09-29</span>
-        <strong>AI News Brief — 2026-09-29</strong>
-        <span>Today&#x27;s AI landscape is marked by significant activity in agent development, new research in LLM quantization, and community discussions on broader societal topics.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

@@ -1,4 +1,5 @@
 import { createNewsDeskState, newsDeskReducer, runNewsDeskEffect } from './blog-lab-machine.mjs';
+import { NEWS_SNAPSHOT_PATH, SNAPSHOT_ONLY_SOURCES, snapshotCaptureTime, snapshotSourceItems } from './news-search-snapshot.mjs';
 import { safeUrl } from './safe-url.mjs';
 
 function setStatus(node, message, kind = '') {
@@ -44,6 +45,12 @@ function displaySourceName(value = '') {
 
 function displayMeta(parts = []) {
   return parts.map(displaySourceName).filter(Boolean).join(' · ');
+}
+
+function displayAiModel({ modelName, modelFallbackFrom }) {
+  const model = modelName?.replace(/^models\//, '');
+  const primary = modelFallbackFrom?.replace(/^models\//, '');
+  return model && primary && model !== primary ? `${model} (fallback for ${primary})` : model || 'AI-assisted';
 }
 
 function appendInlineMarkdown(container, text = '') {
@@ -110,7 +117,7 @@ function renderFocusedIssue(output, data) {
   summary.textContent = data.issue?.summary || '';
   const metrics = document.createElement('div');
   metrics.className = 'generated-news-metrics';
-  const modelLabel = data.provider ? String(data.provider).replace(/^models\//, '') : data.usedGemma ? 'AI-assisted' : 'local fallback';
+  const modelLabel = data.usedGemma ? displayAiModel(data) : 'local fallback';
   const metricRows = [
     ['sources', String((data.sources || []).length)],
     ['model', modelLabel],
@@ -201,11 +208,123 @@ async function postJson(path, body, signal) {
   }
 }
 
-function renderSearchResults(container, candidates) {
+const SEARCH_SOURCE_NAMES = {
+  gdelt: 'GDELT',
+  'google-news-rss': 'Google News',
+  'hacker-news': 'Hacker News',
+  'github-repositories': 'GitHub',
+  arxiv: 'arXiv',
+  'huggingface-papers': 'HF Papers',
+  openalex: 'OpenAlex',
+  crossref: 'Crossref',
+  'semantic-scholar': 'Semantic Scholar',
+  'google-scholar': 'Google Scholar',
+};
+const SNAPSHOT_DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  hourCycle: 'h23', timeZone: 'UTC', timeZoneName: 'short',
+});
+
+function appendSnapshotCapture(container, value) {
+  const capturedAt = snapshotCaptureTime(value);
+  if (!capturedAt) {
+    container.append('Capture time unknown.');
+    return;
+  }
+  const time = document.createElement('time');
+  time.dateTime = capturedAt;
+  time.textContent = SNAPSHOT_DATE_FORMAT.format(new Date(capturedAt));
+  container.append('Captured ', time, '.');
+}
+
+async function showSnapshotCoverage(node) {
+  if (!node) return;
+  try {
+    const response = await fetch(NEWS_SNAPSHOT_PATH, { signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) throw new Error('Snapshot request failed');
+    const feed = await response.json();
+    if (!Array.isArray(feed?.all)) throw new Error('Snapshot items unavailable');
+    node.replaceChildren();
+    appendSnapshotCapture(node, feed.generatedAt);
+    for (const [id, [, name]] of Object.entries(SNAPSHOT_ONLY_SOURCES)) {
+      const count = snapshotSourceItems(feed, id).length;
+      node.append(` ${name}: ${count ? `${count} indexed ${count === 1 ? 'entry' : 'entries'}` : 'no indexed entries'}.`);
+    }
+  } catch {
+    node.textContent = 'Snapshot coverage and capture time unavailable.';
+  }
+}
+
+function sourceOutcome(source) {
+  switch (source.status) {
+    case 'ok':
+      return `${source.count} ${source.count === 1 ? 'candidate' : 'candidates'} returned.`;
+    case 'no-matches':
+      return 'No query matches.';
+    case 'not-indexed':
+      return 'No indexed entries.';
+    case 'error':
+      return source.provenance === 'snapshot' ? 'Snapshot could not be loaded.' : 'Live search failed.';
+    case 'cooldown':
+      return 'Temporarily skipped after a provider failure.';
+    case 'link-only':
+      return 'No candidate cards available.';
+    default:
+      return 'Search outcome unavailable.';
+  }
+}
+
+function renderSourceDetails(container, sourceStatus, queryPlan) {
+  if (queryPlan?.usedGemma) {
+    const plan = document.createElement('p');
+    plan.textContent = `AI-assisted query plan: ${displayAiModel(queryPlan)}.`;
+    container.append(plan);
+  }
+  if (!sourceStatus?.length) return;
+  const details = document.createElement('details');
+  details.open = true;
+  const summary = document.createElement('summary');
+  summary.textContent = 'Source search details';
+  details.append(summary);
+  const snapshot = sourceStatus.find((source) => source.provenance === 'snapshot' && source.status !== 'error');
+  if (snapshot) {
+    const capture = document.createElement('p');
+    capture.append('Snapshot used in this search: ');
+    appendSnapshotCapture(capture, snapshot.capturedAt);
+    details.append(capture);
+  }
+  const list = document.createElement('ul');
+  for (const source of sourceStatus) {
+    const item = document.createElement('li');
+    const name = SEARCH_SOURCE_NAMES[source.id] || SNAPSHOT_ONLY_SOURCES[source.id]?.[1] || source.id;
+    const provenance = { live: 'Live', snapshot: 'Snapshot', 'link-only': 'Link only' }[source.provenance] || 'Unknown provenance';
+    item.textContent = `${name} — ${provenance}: ${sourceOutcome(source)}`;
+    const liveFailure = {
+      'no-matches': 'Live search returned no candidate cards.',
+      error: 'Live search failed.',
+      cooldown: 'Live search was temporarily skipped after a provider failure.',
+    }[source.liveStatus];
+    if (liveFailure) item.append(` ${liveFailure}`);
+    const url = source.provenance === 'link-only' && safeUrl(source.url);
+    if (url) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `Open ${name} search`;
+      item.append(' ', link);
+    }
+    list.append(item);
+  }
+  details.append(list);
+  container.append(details);
+}
+
+function renderSearchResults(container, { candidates, sourceStatus, queryPlan }) {
   if (!container) return;
   container.replaceChildren();
   if (!candidates.length) {
-    container.textContent = 'No candidates found. Try a broader query.';
+    renderSourceDetails(container, sourceStatus, queryPlan);
     return;
   }
   const sources = [
@@ -214,7 +333,7 @@ function renderSearchResults(container, candidates) {
   const board = document.createElement('div');
   board.className = 'news-source-radar';
   const boardTitle = document.createElement('strong');
-  boardTitle.textContent = `${candidates.length} source candidates`;
+  boardTitle.textContent = `${candidates.length} source candidate${candidates.length === 1 ? '' : 's'}`;
   const boardRail = document.createElement('span');
   boardRail.textContent = sources.join(' · ');
   board.append(boardTitle, boardRail);
@@ -253,7 +372,8 @@ function renderSearchResults(container, candidates) {
     const title = document.createElement('strong');
     title.textContent = candidate.title || 'Untitled candidate';
     const meta = document.createElement('em');
-    meta.textContent = displayMeta([candidate.source, candidate.type, candidate.publishedAt]);
+    const origin = { 'live-search': 'Live', 'digest-snapshot': 'Snapshot' }[candidate.origin];
+    meta.textContent = displayMeta([origin, candidate.source, candidate.type, candidate.publishedAt]);
     if (candidate.score) meta.title = `Internal match signal ${candidate.score}`;
     const summary = document.createElement('span');
     summary.textContent = candidate.summary || candidate.url || '';
@@ -265,6 +385,7 @@ function renderSearchResults(container, candidates) {
     list.append(label);
   });
   container.append(board, toolbar, list);
+  renderSourceDetails(container, sourceStatus, queryPlan);
 }
 
 function slugify(value = 'generated-news-draft') {
@@ -488,7 +609,7 @@ function setupFocusedIssueLab() {
     } else if (effect.type === 'set-draft-enabled') {
       setDraftEnabled(effect.enabled);
     } else if (effect.type === 'render-candidates') {
-      renderSearchResults(results, effect.candidates);
+      renderSearchResults(results, effect);
     } else if (effect.type === 'render-draft') {
       currentDraft = renderFocusedIssue(output, effect.data);
     } else if (effect.type === 'cancel-request') {
@@ -561,6 +682,7 @@ function setupFocusedIssueLab() {
   }
 
   dispatch({ type: 'lab.mounted' });
+  showSnapshotCoverage(lab.querySelector('[data-news-snapshot-status]'));
 }
 
 setupFocusedIssueLab();

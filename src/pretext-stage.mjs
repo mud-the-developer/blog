@@ -235,7 +235,7 @@ function setupCommandPalette() {
     updateSelection();
   };
 
-  const dispatch = (event) => {
+  const dispatch = (event, destination = null) => {
     const step = v3Reducer(state, event);
     state = step.state;
     for (const effect of step.effects) {
@@ -244,7 +244,7 @@ function setupCommandPalette() {
         cmdBackdrop.hidden = true;
         for (const element of background) element.inert = false;
         background = [];
-        const restore = opener?.isConnected ? opener : cmdOpenBtns[0];
+        const restore = destination ?? (opener?.isConnected ? opener : cmdOpenBtns[0]);
         restore?.focus({ preventScroll: true });
         opener = null;
       } else if (event.type === 'cmd.move') {
@@ -275,6 +275,15 @@ function setupCommandPalette() {
   cmdCloseBtn.addEventListener('click', closeCommand);
   cmdBackdrop.addEventListener('click', (evt) => {
     if (evt.target === cmdBackdrop) closeCommand();
+  });
+  cmdResults.addEventListener('click', (evt) => {
+    if (evt.defaultPrevented || evt.button !== 0 || evt.metaKey || evt.ctrlKey || evt.altKey || evt.shiftKey) return;
+    const link = evt.target.closest('a[href]');
+    if (!link) return;
+    const samePage = link.origin === location.origin && link.pathname === location.pathname && link.search === location.search;
+    const destination = samePage && link.hash ? document.getElementById(link.hash.slice(1)) : null;
+    // Keep native fragment navigation and history, after releasing the inert background.
+    dispatch({ type: 'cmd.close' }, destination);
   });
   cmdInput.addEventListener('input', () => {
     dispatch({ type: 'cmd.query', query: cmdInput.value });
