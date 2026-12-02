@@ -1,5 +1,6 @@
 import { callGemma, jsonResponse, normalizeKeywords, parseMaybeJson, readJsonAsset, sanitizeText } from './_shared.js';
 import { readApiInput, requestLimit } from './_request.js';
+import { NEWS_SNAPSHOT_PATH, SNAPSHOT_ONLY_SOURCES, snapshotCaptureTime, snapshotSourceItems } from '../../src/news-search-snapshot.mjs';
 import { safeUrl } from '../../src/safe-url.mjs';
 
 const SEARCH_RESPONSE_CACHE = new Map();
@@ -154,8 +155,9 @@ const FALLBACK_STOPWORDS = new Set([
   'tools',
 ]);
 
-function fallbackMatchesQuery(item, query) {
-  const haystack = [item.title, item.summary, item.description, item.source, ...(item.categories || [])].join(' ').toLowerCase();
+function snapshotMatchesQuery(item, query) {
+  const categories = Array.isArray(item.categories) ? item.categories : [];
+  const haystack = [item.title, item.summary, item.description, item.source, ...categories].join(' ').toLowerCase();
   const normalizedQuery = String(query || '')
     .toLowerCase()
     .replace(/\s+/g, ' ')
@@ -218,8 +220,15 @@ async function planSearchQuery(query, queryMode, env = {}) {
     ],
   });
   const parsed = parseMaybeJson(gemma.text);
-  if (!parsed) {
-    const keywords = normalizeExpandedKeywords(query, []);
+  const modelKeywords = Array.isArray(parsed?.keywords)
+    ? parsed.keywords.filter((keyword) => typeof keyword === 'string' && sanitizeText(keyword))
+    : [];
+  const parsedSearch = typeof parsed?.searchQuery === 'string' ? sanitizeText(parsed.searchQuery, 260) : '';
+  const keywords = normalizeExpandedKeywords(query, modelKeywords);
+  const usableSearch =
+    parsedSearch &&
+    keywords.some((keyword) => parsedSearch.toLowerCase().includes(keyword.toLowerCase().slice(0, Math.min(keyword.length, 16))));
+  if (!gemma.usedGemma || (!modelKeywords.length && !usableSearch)) {
     return {
       mode,
       originalQuery: query,
@@ -227,30 +236,22 @@ async function planSearchQuery(query, queryMode, env = {}) {
       keywords,
       usedGemma: false,
       warning:
-        gemma.error ||
-        (gemma.missingKey
-          ? 'Gemma keyword expansion is unavailable without a Google AI API key; using the exact query.'
-          : 'Gemma keyword expansion returned no usable keyword plan; using the exact query.'),
+        gemma.error
+          ? `${gemma.error}. Using the exact query.`
+          : gemma.missingKey
+            ? 'AI keyword expansion is unavailable without a Google AI API key; using the exact query.'
+            : 'AI keyword expansion returned no usable keyword plan; using the exact query.',
     };
   }
-  const keywords = normalizeExpandedKeywords(query, Array.isArray(parsed?.keywords) ? parsed.keywords : []);
-  const parsedSearch = sanitizeText(parsed?.searchQuery || '', 260);
-  const searchQuery =
-    parsedSearch &&
-    keywords.some((keyword) => parsedSearch.toLowerCase().includes(keyword.toLowerCase().slice(0, Math.min(keyword.length, 16))))
-      ? parsedSearch
-      : queryFromKeywords(keywords);
+  const searchQuery = usableSearch ? parsedSearch : queryFromKeywords(keywords);
   return {
     mode,
     originalQuery: query,
     searchQuery: searchQuery || query,
     keywords,
-    usedGemma: gemma.usedGemma && !!parsed,
+    usedGemma: true,
     modelName: gemma.modelName,
     modelFallbackFrom: gemma.modelFallbackFrom,
-    warning:
-      gemma.error ||
-      (gemma.missingKey ? 'Gemma keyword expansion is unavailable without a Google AI API key; using the exact query.' : undefined),
   };
 }
 
@@ -261,7 +262,6 @@ function scoreCandidate(candidate, tokens, index = 0) {
     if (haystack.includes(token)) score += 2.5;
   }
   if (candidate.url) score += 0.5;
-  if (/^open .+ results for /i.test(candidate.title || '') || /-search$/.test(candidate.id || '')) score -= 8;
   if (candidate.source === 'GitHub' && Number(candidate.stars || 0) > 100) score += Math.log10(Number(candidate.stars)) * 0.6;
   const published = Date.parse(candidate.publishedAt || '');
   if (Number.isFinite(published)) score += Math.max(0, 2 - (Date.now() - published) / 86_400_000 / 21);
@@ -546,9 +546,9 @@ async function searchHuggingFacePapersLive(query, limit) {
   const items = [];
   for (const match of html.matchAll(/<a\b([^>]*href=["']\/papers\/([^"']+)["'][^>]*)>([\s\S]*?)<\/a>/gi)) {
     const paperId = decodeXml(match[2]);
-    if (!paperId || seen.has(paperId)) continue;
+    if (!/^\d{4}\.\d{4,5}(?:v\d+)?$/.test(paperId) || seen.has(paperId)) continue;
     const title = decodeXml(match[3]);
-    if (!title || title.length < 8) continue;
+    if (!title) continue;
     seen.add(paperId);
     items.push({
       id: `huggingface-paper-${items.length + 1}`,
@@ -574,7 +574,7 @@ async function searchGoogleScholar(query, limit) {
   const response = await fetchWithTimeout(url, { headers: SEARCH_HEADERS });
   if (!response.ok) throw new Error(`Google Scholar ${response.status}`);
   const html = await response.text();
-  const items = [
+  return [
     ...html.matchAll(
       /<div[^>]+class=["'][^"']*gs_r[^"']*["'][^>]*>[\s\S]*?(?=<div[^>]+class=["'][^"']*gs_r[^"']*["']|<div[^>]+id=["']gs_res_ccl_bot["']|<\/body>|$)/gi,
     ),
@@ -592,94 +592,57 @@ async function searchGoogleScholar(query, limit) {
         url: htmlAttr(titleAnchor?.[1] || '', 'href'),
         source: 'Google Scholar',
         summary: decodeXml(block.match(/<div[^>]+class=["'][^"']*gs_rs[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] || meta),
-        publishedAt: year ? `${year}-01-01` : '',
+        publishedAt: year,
         type: 'paper',
       };
     })
-    .filter((item) => item.title && !/Google Scholar result \d+/.test(item.title));
-  if (items.length) return items;
-  return [
-    {
-      id: 'google-scholar-search',
-      title: `Open Google Scholar results for ${query}`,
-      url,
-      source: 'Google Scholar',
-      summary: 'Google Scholar did not expose parseable result cards to this runtime; open the citation search page directly.',
-      publishedAt: '',
-      type: 'paper',
-    },
-  ];
+    .filter((item) => item.title && safeUrl(item.url) && !/Google Scholar result \d+/.test(item.title));
 }
 
-const DIGEST_SOURCE_DOMAINS = {
-  'digest-snapshot': [],
-  gdelt: [],
-  'hacker-news': ['news.ycombinator.com', 'hacker news'],
-  'huggingface-papers': ['huggingface.co'],
-  openalex: ['openalex.org'],
-  crossref: ['doi.org', 'crossref'],
-  'semantic-scholar': ['semanticscholar.org'],
-  x: ['x.com'],
-  linkedin: ['linkedin.com'],
-  geeknews: ['geeknews'],
-  endigest: ['endigest.dev'],
-  arxiv: ['arxiv.org'],
-  'google-scholar': ['scholar.google.com'],
-  'github-repositories': ['github.com'],
-};
+const SEARCH_SOURCE_IDS = new Set([
+  'gdelt',
+  'google-news-rss',
+  'hacker-news',
+  'github-repositories',
+  'arxiv',
+  'huggingface-papers',
+  'openalex',
+  'crossref',
+  'semantic-scholar',
+  'google-scholar',
+  ...Object.keys(SNAPSHOT_ONLY_SOURCES),
+]);
 
-function sourceMatchesSelection(item, sourceIds) {
-  const source = String(item.source || '').toLowerCase();
-  if (sourceIds.includes('digest-snapshot')) return true;
-  return sourceIds.some((id) => (DIGEST_SOURCE_DOMAINS[id] || []).some((domain) => source === domain));
-}
-
-function fallbackFromAsset(feed, query, limit, sourceIds = ['digest-snapshot']) {
-  const tokens = queryTokens(query);
-  return (Array.isArray(feed?.all) ? feed.all : [])
-    .filter((item) => sourceMatchesSelection(item, sourceIds))
-    .filter((item) => tokens.length === 0 || fallbackMatchesQuery(item, query))
+function snapshotBatch(feed, id, queries, limit) {
+  const indexed = snapshotSourceItems(feed, id);
+  if (!indexed) {
+    return { candidates: [], status: { id, provenance: 'snapshot', status: 'error', reason: 'Snapshot could not be loaded' } };
+  }
+  const candidates = indexed
+    .filter((item) => queries.some((query) => snapshotMatchesQuery(item, query)))
     .slice(0, limit)
-    .map((item, index) =>
-      normalizeCandidate(
-        {
-          id: `asset-${index + 1}`,
-          title: item.title,
-          url: item.url,
-          source: item.source || 'latest digest',
-          summary: item.summary || item.description || item.excerpt || '',
-          publishedAt: item.publishedAt || item.date || '',
-          type: (item.categories || [])[0] || 'news',
-          origin: 'digest-snapshot',
-          thumbnail: item.image_url || item.imageUrl,
-        },
-        query,
-        index,
-      ),
-    );
-}
-
-function selectedSourceIds(inputSources) {
-  const allowed = new Set([
-    'gdelt',
-    'google-news-rss',
-    'hacker-news',
-    'github-repositories',
-    'arxiv',
-    'huggingface-papers',
-    'openalex',
-    'crossref',
-    'semantic-scholar',
-    'google-scholar',
-    'x',
-    'linkedin',
-    'geeknews',
-    'endigest',
-  ]);
-  const requested = Array.isArray(inputSources)
-    ? [...new Set(inputSources.map((source) => String(source)).filter((source) => allowed.has(source)))]
-    : [];
-  return requested.length ? requested : [...allowed];
+    .map((item, index) => ({
+      id: `asset-${id}-${index + 1}`,
+      title: item.title,
+      url: item.url,
+      source: item.source,
+      summary: item.summary || item.description || item.excerpt || '',
+      publishedAt: item.publishedAt || item.date || '',
+      type: (Array.isArray(item.categories) && item.categories[0]) || 'news',
+      origin: 'digest-snapshot',
+      thumbnail: item.image_url || item.imageUrl,
+    }));
+  return {
+    candidates,
+    status: {
+      id,
+      provenance: 'snapshot',
+      status: candidates.length ? 'ok' : indexed.length ? 'no-matches' : 'not-indexed',
+      count: candidates.length,
+      indexedCount: indexed.length,
+      capturedAt: snapshotCaptureTime(feed.generatedAt),
+    },
+  };
 }
 
 export async function onRequestPost({ request, env }) {
@@ -691,8 +654,11 @@ export async function onRequestPost({ request, env }) {
   if (!query) return jsonResponse({ ok: false, error: 'Search query is required.' }, { status: 400 });
   const mode = normalizeQueryMode(input.queryMode || input.searchMode);
   const limit = Math.max(3, Math.min(Number(input.limit) || 9, 15));
-  const sourceIds = selectedSourceIds(input.sources).sort();
-  const cacheKey = stableCacheKey({ version: 4, query, mode, limit, sourceIds });
+  const sourceIds =
+    input.sources === undefined ? [...SEARCH_SOURCE_IDS] : [...new Set(input.sources.filter((source) => SEARCH_SOURCE_IDS.has(source)))];
+  if (!sourceIds.length) return jsonResponse({ ok: false, error: 'Select at least one news source.' }, { status: 400 });
+  sourceIds.sort();
+  const cacheKey = stableCacheKey({ version: 5, query, mode, limit, sourceIds });
   const cached = await readCachedSearchResponse(cacheKey, request.url);
   if (cached) {
     return jsonResponse({ ...cached, cacheStatus: 'hit' });
@@ -700,79 +666,81 @@ export async function onRequestPost({ request, env }) {
   const queryPlan = await planSearchQuery(query, mode, env);
   const searchQuery = queryPlan.searchQuery || query;
   const perSource = Math.max(3, Math.ceil(limit / 3));
-  const searched = [];
-  const sourceStatus = [];
-  const warnings = [];
-  const feed = await readJsonAsset(env, request.url, '/news/data/latest.json', { all: [] });
+  const snapshotQueries = queryPlan.usedGemma ? queryPlan.keywords : [searchQuery];
+  let snapshot;
+  const readSnapshot = () => (snapshot ??= readJsonAsset(env, request.url, NEWS_SNAPSHOT_PATH, null));
   const sourceTasks = {
     gdelt: () => searchGdelt(searchQuery, perSource),
     'google-news-rss': () => searchGoogleNews(searchQuery, perSource),
     'hacker-news': () => searchHackerNews(searchQuery, perSource),
     'github-repositories': () => searchGithub(searchQuery, perSource),
     arxiv: () => searchArxiv(searchQuery, perSource),
-    'huggingface-papers': async () => {
-      try {
-        const live = await searchHuggingFacePapersLive(searchQuery, perSource);
-        if (live.length) return live;
-      } catch (_error) {
-        // HF Papers has no stable public search API; keep digest snapshot fallback.
-      }
-      return fallbackFromAsset(feed, searchQuery, perSource, ['huggingface-papers']);
-    },
+    'huggingface-papers': () => searchHuggingFacePapersLive(searchQuery, perSource),
     openalex: () => searchOpenAlex(searchQuery, perSource),
     crossref: () => searchCrossref(searchQuery, perSource),
     'semantic-scholar': () => searchSemanticScholar(searchQuery, perSource, env),
     'google-scholar': () => searchGoogleScholar(searchQuery, perSource),
-    x: () => Promise.resolve(fallbackFromAsset(feed, searchQuery, perSource, ['x'])),
-    linkedin: () => Promise.resolve(fallbackFromAsset(feed, searchQuery, perSource, ['linkedin'])),
-    geeknews: () => Promise.resolve(fallbackFromAsset(feed, searchQuery, perSource, ['geeknews'])),
-    endigest: () => Promise.resolve(fallbackFromAsset(feed, searchQuery, perSource, ['endigest'])),
   };
-  const batches = await Promise.allSettled(
-    sourceIds.map(async (source) => {
-      const cooldown = cooldownFor(source, searchQuery);
+  const batches = await Promise.all(
+    sourceIds.map(async (id) => {
+      if (Object.hasOwn(SNAPSHOT_ONLY_SOURCES, id)) return snapshotBatch(await readSnapshot(), id, snapshotQueries, perSource);
+
+      const cooldown = cooldownFor(id, searchQuery);
+      let liveStatus = 'no-matches';
+      let liveReason;
       if (cooldown) {
+        liveStatus = 'cooldown';
+        liveReason = cooldown.reason;
+      } else {
+        try {
+          const candidates = await sourceTasks[id]();
+          if (candidates.length) return { candidates, status: { id, provenance: 'live', status: 'ok', count: candidates.length } };
+        } catch (error) {
+          liveStatus = 'error';
+          liveReason = error?.message || 'Search failed';
+          putOnCooldown(id, searchQuery, liveReason);
+        }
+      }
+      if (id === 'huggingface-papers') {
+        const batch = snapshotBatch(await readSnapshot(), id, snapshotQueries, perSource);
+        batch.status.liveStatus = liveStatus;
+        batch.status.liveReason = liveReason;
+        return batch;
+      }
+      if (id === 'google-scholar') {
         return {
-          source,
-          skipped: true,
-          reason: cooldown.reason || 'provider cooldown',
+          candidates: [],
+          status: {
+            id,
+            provenance: 'link-only',
+            status: 'link-only',
+            url: `https://scholar.google.com/scholar?hl=en&q=${encodeURIComponent(searchQuery)}`,
+            liveStatus,
+            liveReason,
+          },
         };
       }
-      try {
-        const value = await sourceTasks[source]();
-        return { source, value };
-      } catch (error) {
-        putOnCooldown(source, searchQuery, error?.message || 'search failed');
-        throw error;
-      }
+      const status = { id, provenance: 'live', status: liveStatus };
+      if (liveStatus === 'no-matches') status.count = 0;
+      else status.reason = liveReason;
+      return { candidates: [], status };
     }),
   );
-  const candidates = [];
-  batches.forEach((batch, index) => {
-    const name = sourceIds[index];
-    searched.push(name);
-    if (batch.status === 'fulfilled') {
-      if (batch.value?.skipped) {
-        sourceStatus.push({ id: name, status: 'cooldown', reason: batch.value.reason });
-        warnings.push(`${name}: provider cooldown (${batch.value.reason})`);
-      } else {
-        const values = Array.isArray(batch.value?.value) ? batch.value.value : [];
-        candidates.push(...values);
-        sourceStatus.push({ id: name, status: 'ok', count: values.length });
-      }
-    } else {
-      const message = batch.reason?.message || 'search failed';
-      sourceStatus.push({ id: name, status: 'error', reason: message });
-      warnings.push(`${name}: ${message}`);
+  const sourceStatus = batches.map((batch) => batch.status);
+  const candidates = batches.flatMap((batch) => batch.candidates);
+  const warnings = queryPlan.warning ? [queryPlan.warning] : [];
+  const problem = (status) => status === 'error' || status === 'cooldown';
+  for (const source of sourceStatus) {
+    if (problem(source.status)) {
+      warnings.push(`${source.id}: ${source.status === 'cooldown' ? `provider cooldown (${source.reason})` : source.reason}`);
     }
-  });
-  if (queryPlan.warning) warnings.unshift(queryPlan.warning);
+    if (problem(source.liveStatus)) {
+      warnings.push(`${source.id} live search: ${source.liveStatus === 'cooldown' ? 'provider cooldown' : source.liveReason}`);
+    }
+  }
   const normalized = dedupeCandidates(candidates.map((candidate, index) => normalizeCandidate(candidate, `${query} ${searchQuery}`, index)))
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
-  if (!normalized.length) {
-    normalized.push(...fallbackFromAsset(feed, searchQuery, limit, sourceIds));
-  }
   const body = {
     ok: true,
     query,
@@ -780,13 +748,13 @@ export async function onRequestPost({ request, env }) {
     searchQuery,
     keywords: queryPlan.keywords.length ? queryPlan.keywords : normalizeKeywords(query),
     queryPlan,
-    searched,
+    searched: sourceIds,
     sourceStatus,
     candidates: normalized,
     warning: warnings.length ? warnings.join('; ') : undefined,
     cacheStatus: 'miss',
   };
-  if (sourceStatus.every((source) => source.status === 'ok')) {
+  if (sourceStatus.every((source) => !problem(source.status) && !problem(source.liveStatus))) {
     await writeCachedSearchResponse(cacheKey, request.url, body);
   }
   return jsonResponse(body);

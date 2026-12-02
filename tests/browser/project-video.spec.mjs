@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// The CSS reduced-data signal is available behind this flag in Chromium.
+test.use({ launchOptions: { args: ['--enable-blink-features=PrefersReducedData'] } });
+
 const cuts = {
   'ai-news-digest-system': 3, 'cfp-radar-system': 4, 'hwp-editor-public': 4,
   'licheerv-nano-fido2': 3, mudplot: 5, 'mwc25-drl-beamforming': 4,
@@ -193,6 +196,120 @@ test('the phone downloads only its square cut and keeps its paused frame on rota
   await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeCloseTo(3.25, 2);
   await expect(video).toHaveJSProperty('paused', true);
   await expect(video).toHaveJSProperty('playbackRate', 1.5);
+});
+
+test.describe('data-saving preference', () => {
+  test.use({ hasTouch: true });
+
+  function setPreferences(session, data, colorScheme) {
+    return session.send('Emulation.setEmulatedMedia', {
+      features: [
+        { name: 'prefers-reduced-data', value: data },
+        { name: 'prefers-color-scheme', value: colorScheme },
+      ],
+    });
+  }
+
+  for (const { theme, compact, activate } of [
+    { theme: 'light', compact: false, activate: 'click' },
+    { theme: 'dark', compact: true, activate: 'tap' },
+  ]) {
+    test(`shows only the ${compact ? 'compact' : 'wide'} ${theme} poster until ${activate}`, async ({ page, context }) => {
+      const session = await context.newCDPSession(page);
+      await setPreferences(session, 'reduce', theme);
+      if (compact) await page.setViewportSize({ width: 320, height: 700 });
+      const requests = trackDemoRequests(page, 'mudplot');
+      await page.goto('/posts/mudplot/');
+      expect(await page.evaluate(() => matchMedia('(prefers-reduced-data: reduce)').matches)).toBe(true);
+
+      const play = page.getByRole('button', { name: 'Play video', exact: true });
+      const video = page.locator('video');
+      const stem = `/assets/media/mudplot${compact ? '-compact-dark' : ''}`;
+      const poster = `${stem}-poster.png?cut=5`;
+      await expect(play).toBeVisible();
+      await expect(video).toHaveAttribute('poster', poster);
+      await expect.poll(() => [...requests]).toEqual([poster]);
+      await expect(video).toHaveJSProperty('currentSrc', '');
+      await expect(video).toHaveJSProperty('controls', false);
+
+      await play[activate]();
+      await expectVariant(page, 'mudplot', theme, { compact, startupRequests: requests });
+      await expect(video).toHaveJSProperty('controls', true);
+      await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0.5);
+    });
+  }
+
+  test('keyboard Play coalesces repeated activation and follows the selected cut', async ({ page, context }) => {
+    const session = await context.newCDPSession(page);
+    await setPreferences(session, 'reduce', 'dark');
+    const movies = [];
+    page.on('request', (request) => {
+      const { pathname, search } = new URL(request.url());
+      if (/^\/assets\/media\/mudplot.*\.mp4$/.test(pathname)) movies.push(pathname + search);
+    });
+
+    const compact = '/assets/media/mudplot-compact.mp4?cut=5';
+    // Hold the current cut in flight while repeated keys and a rotation arrive.
+    await page.route(compact, () => {});
+    await page.goto('/posts/mudplot/');
+    await page.locator('[data-theme-toggle]').click();
+    await page.setViewportSize({ width: 320, height: 700 });
+    const video = page.locator('video');
+    await expect(video).toHaveAttribute('poster', '/assets/media/mudplot-compact-poster.png?cut=5');
+    expect(movies).toEqual([]);
+
+    const playRequest = page.waitForRequest(compact);
+    await page.getByRole('button', { name: 'Play video', exact: true }).press('Space');
+    await playRequest;
+    await expect(page.getByRole('button', { name: 'Loading video…' })).toBeFocused();
+    await page.keyboard.press('Space');
+    await page.keyboard.press('Enter');
+    await page.setViewportSize({ width: 780, height: 700 });
+    await expectVariant(page, 'mudplot', 'light');
+    await expect(video).toBeFocused();
+    await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0.5);
+    expect(movies).toEqual([compact, '/assets/media/mudplot.mp4?cut=5']);
+  });
+
+  test('adjusts to data preference changes before the native player has been used', async ({ page, context }) => {
+    const session = await context.newCDPSession(page);
+    await setPreferences(session, 'no-preference', 'light');
+    const requests = trackDemoRequests(page, 'mudplot');
+    await page.goto('/posts/mudplot/');
+    const video = await expectVariant(page, 'mudplot', 'light', { startupRequests: requests });
+    const play = page.getByRole('button', { name: 'Play video', exact: true });
+    await expect(play).toBeHidden();
+
+    await setPreferences(session, 'reduce', 'dark');
+    await expect(play).toBeVisible();
+    await expect(video).toHaveAttribute('poster', '/assets/media/mudplot-dark-poster.png?cut=5');
+    // Chromium may still report the previous currentSrc after unloading it.
+    await expect(video).toHaveJSProperty('readyState', 0); // HAVE_NOTHING: no playable frame.
+    await expect(video).toHaveJSProperty('videoWidth', 0);
+    expect([...requests].filter((path) => path.includes('.mp4'))).toEqual(['/assets/media/mudplot.mp4?cut=5']);
+
+    await setPreferences(session, 'no-preference', 'dark');
+    await expectVariant(page, 'mudplot', 'dark');
+    await expect(play).toBeHidden();
+    await expect(video).toHaveJSProperty('paused', true);
+  });
+
+  test('a failed fetch offers a keyboard-accessible link to the real MP4', async ({ page, context }) => {
+    const session = await context.newCDPSession(page);
+    await setPreferences(session, 'reduce', 'dark');
+    const movie = '/assets/media/mudplot-dark.mp4?cut=5';
+    await page.route(movie, (route) => (
+      route.request().resourceType() === 'fetch' ? route.fulfill({ status: 503 }) : route.continue()
+    ));
+    await page.goto('/posts/mudplot/');
+    await page.getByRole('button', { name: 'Play video', exact: true }).press('Enter');
+    const link = page.getByRole('link', { name: /Open the MP4 directly/ });
+    await expect(link).toHaveAttribute('href', movie);
+    await expect(link).toBeFocused();
+    const response = page.waitForResponse((res) => new URL(res.url()).pathname.endsWith('/mudplot-dark.mp4') && res.ok());
+    await link.press('Enter');
+    expect((await response).headers()['content-type']).toContain('video/mp4');
+  });
 });
 
 test.describe('without JavaScript', () => {

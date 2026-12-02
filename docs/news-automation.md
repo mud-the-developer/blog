@@ -10,7 +10,7 @@ The public `/news/search/` page hosts the interactive news desk. It does **not**
 POST /api/news-search
 ```
 
-The search route fetches candidate cards from selected sources such as Google News RSS, GitHub repositories, and arXiv papers, then normalizes/deduplicates/ranks them. The user reviews and selects candidates before the browser sends those selected cards to:
+The search route fetches, deduplicates, and ranks candidate cards from the selected sources. X, LinkedIn, GeekNews, and Endigest search the latest published source snapshot, not the live services. The picker and results show the snapshot’s capture time when known. The desk distinguishes zero indexed items from no matches for a query or an unavailable feed. HF Papers tries live search first and labels a snapshot fallback. If Google Scholar cannot supply paper cards, its search link is not a draft source. Clearing all sources does not broaden a search. The user reviews and selects candidates before the browser sends the selected cards to:
 
 ```text
 POST /api/focused-issue
@@ -46,9 +46,9 @@ The topic radar counts memberships in the issue’s candidate pool, not articles
 
 `burst_ratio` is a bounded heuristic: the topic’s share of the current candidate pool divided by a smoothed reference share from those prior issues, or a default share when no history is available. The two pools are not identical samples; this ratio is not an engagement rate, a growth measurement, or a rolling seven-day total.
 
-Editorial picks account for relevance, diversity, and prior appearances. Their order is distinct from the raw feed’s rank and score, and neither proves which repository grew fastest or gained the most attention in 24 hours. Model prompts provide source metadata and describe the cards as editorial selections. The generator falls back to deterministic copy when a model overview (including cached text) contains a recognized unsupported ranking or short-window traction claim. Historical wording corrections leave the source snapshots, source links, and capture times unchanged.
+Editorial picks account for relevance, diversity, and prior appearances. Their order is distinct from the raw feed’s rank and score, and neither proves which repository grew fastest or gained the most attention in 24 hours. The overview and hub count the curated repository, paper, and community lists, not the model’s samples or the source snapshot. Model prompts describe the cards as editorial selections and leave counts to the renderer. The generator uses deterministic copy when a model overview (including cached text) contains a recognized selection count, unsupported ranking, or short-window traction claim. Historical wording corrections leave the source snapshots, source links, and capture times unchanged.
 
-Daily and beta issues older than the 60-calendar-day window are pruned, along with old snapshots no remaining issue links to. A snapshot shared by multiple issues stays available while any of them links to it. Regenerating an issue with different bytes creates a different snapshot URL. `--prune-only` applies retention without loading a feed.
+Daily and beta issues older than the 60-calendar-day window are pruned, along with old snapshots no remaining issue links to. The archive and `Recent issues` cards link only to retained, published daily issues; retention removes expired cards without regenerating earlier issues. The monthly archive is the stable entry point. A snapshot shared by multiple issues stays available while any of them links to it. Regenerating an issue with different bytes creates a different snapshot URL. `--prune-only` applies retention without loading a feed.
 
 The initial archive contains 54 issues (October 3–December 1, 2026) and 53 exact public snapshots recovered from the commits that created the issues. October 26 used the October 25, 02:38 KST capture; the Oct 26 commit `a5165208` retained the same blob and its hub records match that capture. November 29, November 30, and December 1 come from the public commits `bafacad524b6`, `dfbe0c963959`, and `d2f6e319b997`, respectively.
 

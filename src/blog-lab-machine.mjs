@@ -53,7 +53,7 @@ export function newsDeskReducer(state, event) {
     }
     const sources = Array.isArray(event.sources) ? event.sources.filter(Boolean) : [];
     if (!sources.length) {
-      const next = { ...state, query, status: { message: 'Select at least one news source.', kind: 'error' } };
+      const next = { ...state, status: { message: 'Select at least one news source.', kind: 'error' } };
       return { state: next, effects: [statusEffect(next.status.message, next.status.kind)] };
     }
     const date = String(event.date || state.date);
@@ -76,7 +76,7 @@ export function newsDeskReducer(state, event) {
       status: {
         message:
           queryMode === 'gemma-expand'
-            ? `Expanding keywords with Gemma 4, then searching ${sources.length} source${sources.length === 1 ? '' : 's'}…`
+            ? `Preparing AI-assisted search for ${sources.length} selected source${sources.length === 1 ? '' : 's'}…`
             : `Searching ${sources.length} selected source${sources.length === 1 ? '' : 's'}…`,
         kind: 'loading',
       },
@@ -104,10 +104,15 @@ export function newsDeskReducer(state, event) {
   if (event.type === 'search.succeeded') {
     const candidates = Array.isArray(event.data?.candidates) ? event.data.candidates : [];
     const selectedCandidateIndexes = defaultSelectedIndexes(candidates);
-    const searched = Array.isArray(event.data?.searched) ? event.data.searched.join(', ') : 'sources';
+    const sourceStatus = Array.isArray(event.data?.sourceStatus) ? event.data.sourceStatus : [];
+    const queryPlan = event.data?.queryPlan;
     const searchKeywords = Array.isArray(event.data?.keywords) && event.data.keywords.length ? event.data.keywords : [state.query];
     const searchQuery = String(event.data?.searchQuery || state.query);
-    const warning = event.data?.warning;
+    const unavailable = (status) => status === 'error' || status === 'cooldown';
+    const degraded = sourceStatus.some((source) => unavailable(source.status) || unavailable(source.liveStatus));
+    const message = candidates.length
+      ? `Found ${candidates.length} source candidate${candidates.length === 1 ? '' : 's'}. Select candidates to draft.`
+      : 'No source candidates available.';
     const draftEnabled = selectedCandidateIndexes.length > 0;
     const next = {
       ...state,
@@ -119,16 +124,14 @@ export function newsDeskReducer(state, event) {
       draftEnabled,
       downloadEnabled: false,
       status: {
-        message:
-          warning ||
-          `Found ${candidates.length} candidates from ${searched}${searchKeywords.length > 1 ? ` using ${searchKeywords.length} keywords` : ''}. Select sources, then draft.`,
-        kind: warning ? 'warning' : 'ready',
+        message: [message, queryPlan?.warning].filter(Boolean).join(' '),
+        kind: degraded || queryPlan?.warning ? 'warning' : candidates.length ? 'ready' : '',
       },
     };
     return {
       state: next,
       effects: [
-        { type: 'render-candidates', candidates },
+        { type: 'render-candidates', candidates, sourceStatus, queryPlan },
         { type: 'set-draft-enabled', enabled: draftEnabled },
         statusEffect(next.status.message, next.status.kind),
       ].slice(0),
@@ -180,7 +183,7 @@ export function newsDeskReducer(state, event) {
       currentDraft: null,
       draftEnabled: false,
       downloadEnabled: false,
-      status: { message: 'Drafting selected sources with Gemma 4…', kind: 'loading' },
+      status: { message: 'Drafting selected sources…', kind: 'loading' },
     };
     return {
       state: next,

@@ -39,6 +39,8 @@ Then run `npm run build` (or push to `main` when ready) — the project automati
 - `/posts/<slug>/` full case-study page with TOC, syntax highlighting, code copy buttons, MathML equations, and prev/next navigation
 - Command palette (`Cmd/Ctrl+K`), `/rss.xml`, and `/sitemap.xml` (with `<lastmod>`)
 
+Use `publish: false` in a post’s frontmatter to exclude it from the site, feeds, sitemap, navigation and search. Omitting `publish` keeps the post public. This controls the generated site only: a draft committed to the public Git repository is still public there.
+
 ### Project discovery and result artifacts
 
 Use `demo_url` and `demo_label` for one action beyond reading the case study: a named release, public test record, live tool or results section. Without a label the link is named “Project resource” plus the project title. Omit a URL if there is no corresponding resource. The directory maps `demo` to Research, `project` to Tools and `system` to Automation; new category names become filters automatically. Search uses card text, tags and themes from frontmatter. `/projects/?category=tools&q=wayland` opens a filtered view, while no-script visitors get the entire linked directory.
@@ -66,7 +68,7 @@ Rendering loads pinned Inter and JetBrains Mono webfonts. The HWP Editor and Rus
 
 Use [`posts/projects/mudplot.md`](../posts/projects/mudplot.md) as the figure template. With JavaScript enabled, the player loads only the matching movie and poster and keeps the playhead when the screen or theme changes. Without JavaScript, the native `<source media>` list selects the layout and system appearance. To replace just one film, increment `data-cut` on its `<noscript>` (default `3`) and use the same `?cut=` value on all four native sources. Render only that film; keep all other revisions unchanged.
 
-The player downloads the selected MP4 into a browser Blob before playback. This keeps seeking and theme switches working when a static host returns the whole file instead of a byte range. Keep `blob:` in the site's `media-src` policy; no server function is needed for the videos.
+The player downloads the selected MP4 into a browser Blob so it remains seekable even if the host ignores byte ranges. When the browser signals a data-saving preference, the matching poster appears first; selecting **Play video** starts the download. Without JavaScript the native player remains available. Keep `blob:` in the site’s `media-src` policy.
 
 The mudplot film (cut 5) opens on a loupe view of the two registered PDF exports. One pullback reveals the whole print; frame 122 is inside the reading hold. Keep the join fixed in paper coordinates so the bar outlines line up at every magnification. Bump the poster URL in both the project directory and the MWC’26 article when replacing this film: they use the still without the video player. The MWC’26 film (cut 4) shows forecast steering during a gap in position reports; its path and timing are schematic, while its throughput strip uses the kit’s measured aggregates.
 

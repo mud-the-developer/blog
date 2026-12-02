@@ -28,6 +28,7 @@ pub mod cfp;
 pub mod cv;
 pub mod highlight;
 pub mod math;
+mod news_snapshot;
 mod project_study;
 
 pub type BlogResult<T> = Result<T, Box<dyn std::error::Error>>;
@@ -48,6 +49,7 @@ const ASSET_HASH_INPUTS: &[&str] = &[
     "src/safe-url.mjs",
     "src/cfp-deadlines.mjs",
     "src/blog-lab.mjs",
+    "src/news-search-snapshot.mjs",
     "src/blog-lab-machine.mjs",
     "src/web-vitals-rum.js",
 ];
@@ -160,6 +162,8 @@ struct NewsMonthGroup<'a> {
 struct AppState {
     posts: Arc<Vec<Post>>,
     archive_json: Arc<String>,
+    search_client: reqwest::Client,
+    news_snapshot: Option<Arc<news_snapshot::Snapshot>>,
     api_windows: Arc<Mutex<HashMap<&'static str, (Instant, u32)>>>,
 }
 
@@ -196,6 +200,8 @@ struct LocalSearchQueryPlan {
     keywords: Vec<String>,
     #[serde(rename = "usedGemma")]
     used_gemma: bool,
+    #[serde(rename = "modelName", skip_serializing_if = "Option::is_none")]
+    model_name: Option<String>,
     warning: Option<String>,
 }
 
@@ -508,15 +514,14 @@ fn add_link_alias(link_index: &mut HashMap<String, String>, alias: &str, url: &s
 
 fn add_post_link_aliases(
     link_index: &mut HashMap<String, String>,
-    source: &str,
+    aliases: Vec<String>,
     fallback_slug: &str,
     post: &Post,
 ) {
     add_link_alias(link_index, fallback_slug, &post.url);
     add_link_alias(link_index, &post.slug, &post.url);
     add_link_alias(link_index, &post.title, &post.url);
-    let (frontmatter, _) = parse_frontmatter(source);
-    for alias in frontmatter_list(&frontmatter, "aliases") {
+    for alias in aliases {
         add_link_alias(link_index, &alias, &post.url);
     }
     if post.folder == "about" {
@@ -843,6 +848,12 @@ fn excerpt_from_markdown(markdown: &str) -> String {
 
 pub fn parse_markdown_post(source: &str, fallback_slug: &str) -> Post {
     let (frontmatter, body) = parse_frontmatter(source);
+    let mut post = post_from_parts(frontmatter, body, fallback_slug);
+    post.html = markdown_to_html(&post.body);
+    post
+}
+
+fn post_from_parts(frontmatter: Vec<(String, String)>, body: String, fallback_slug: &str) -> Post {
     let title =
         frontmatter_value(&frontmatter, "title").unwrap_or_else(|| fallback_slug.to_string());
     let slug = frontmatter_value(&frontmatter, "slug").unwrap_or_else(|| slugify(fallback_slug));
@@ -877,11 +888,11 @@ pub fn parse_markdown_post(source: &str, fallback_slug: &str) -> Post {
     let logo = frontmatter_value(&frontmatter, "logo").unwrap_or_default();
     let lang = detect_post_lang(frontmatter_value(&frontmatter, "lang"), &title, &body);
     let reading_time_minutes = estimate_reading_time_minutes(&body);
-    let html = markdown_to_html(&body);
 
     Post {
         title,
-        slug: slug.clone(),
+        url: format!("/posts/{slug}/"),
+        slug,
         date,
         tags,
         tags_label,
@@ -889,8 +900,7 @@ pub fn parse_markdown_post(source: &str, fallback_slug: &str) -> Post {
         accent,
         excerpt,
         body,
-        html,
-        url: format!("/posts/{slug}/"),
+        html: String::new(),
         folder: "notes".to_string(),
         period,
         role,
@@ -943,24 +953,36 @@ pub async fn load_posts(posts_dir: impl AsRef<Path>) -> BlogResult<Vec<Post>> {
     collect_markdown_files(&posts_dir, &posts_dir, &mut files)?;
 
     files.sort();
-    let mut entries = Vec::new();
+    let mut posts = Vec::with_capacity(files.len());
     let mut link_index = HashMap::new();
     for relative_path in files {
         let path = posts_dir.join(&relative_path);
         let source = fs::read_to_string(&path).await?;
-        let fallback = path
+        let (frontmatter, body) = parse_frontmatter(&source);
+        if frontmatter.iter().any(|(key, value)| {
+            key == "publish"
+                && value
+                    .split('#')
+                    .next()
+                    .unwrap_or_default()
+                    .trim_end()
+                    .trim_matches(['\'', '"'])
+                    .eq_ignore_ascii_case("false")
+        }) {
+            continue;
+        }
+        let fallback = relative_path
             .file_stem()
             .and_then(OsStr::to_str)
-            .unwrap_or("post")
-            .to_string();
-        let mut post = parse_markdown_post(&source, &fallback);
+            .unwrap_or("post");
+        let aliases = frontmatter_list(&frontmatter, "aliases");
+        let mut post = post_from_parts(frontmatter, body, fallback);
         post.folder = folder_for_relative_path(&relative_path);
-        add_post_link_aliases(&mut link_index, &source, &fallback, &post);
-        entries.push((source, post));
+        add_post_link_aliases(&mut link_index, aliases, fallback, &post);
+        posts.push(post);
     }
 
-    let mut posts = Vec::new();
-    for (source, mut post) in entries {
+    for post in &mut posts {
         let title_id = slugify(&post.title);
         let (rendered_html, toc) = markdown_to_html_with_links(
             &post.body,
@@ -979,8 +1001,6 @@ pub async fn load_posts(posts_dir: impl AsRef<Path>) -> BlogResult<Vec<Post>> {
         } else {
             post.html = strip_leading_h1_matching_title(&post.html, &post.title);
         }
-        debug_assert!(!source.is_empty());
-        posts.push(post);
     }
     posts.sort_by(|a, b| b.date.cmp(&a.date).then_with(|| a.title.cmp(&b.title)));
     Ok(posts)
@@ -1151,7 +1171,7 @@ fn build_command_index_json(cv: &cv::CvData, posts: &[Post]) -> BlogResult<Strin
         items.push(json!({
             "label": pub_item.title,
             "section": format!("Paper · {}", pub_item.venue_short),
-            "url": if !pub_item.note_url.is_empty() { pub_item.note_url.clone() } else { "/cv/#publications".to_string() },
+            "url": format!("/cv/#{}", pub_item.anchor_id),
             "shortcut": ""
         }));
     }
@@ -1847,7 +1867,11 @@ pub async fn build_static_site(
     let news_search_dir = news_dir.join("search");
     let cfp_dir = out_dir.join("cfp");
 
-    fs::remove_dir_all(out_dir).await.ok();
+    if let Err(error) = fs::remove_dir_all(out_dir).await
+        && error.kind() != std::io::ErrorKind::NotFound
+    {
+        return Err(error.into());
+    }
     fs::create_dir_all(&assets_dir).await?;
     fs::create_dir_all(&projects_dir).await?;
     fs::create_dir_all(&cv_dir).await?;
@@ -1896,6 +1920,11 @@ pub async fn build_static_site(
         fs::copy("static/_headers", out_dir.join("_headers")).await?;
     }
     fs::copy("src/blog-lab.mjs", assets_dir.join("blog-lab.mjs")).await?;
+    fs::copy(
+        "src/news-search-snapshot.mjs",
+        assets_dir.join("news-search-snapshot.mjs"),
+    )
+    .await?;
     fs::copy("src/safe-url.mjs", assets_dir.join("safe-url.mjs")).await?;
     fs::copy(
         "src/blog-lab-machine.mjs",
@@ -1989,12 +2018,18 @@ pub async fn build_static_site(
 
 pub fn router(posts: Vec<Post>, assets_root: impl Into<PathBuf>) -> BlogResult<Router> {
     let archive_json = archive_json(&posts)?;
+    let assets_root = assets_root.into();
     let state = AppState {
         posts: Arc::new(posts),
         archive_json: Arc::new(archive_json),
+        search_client: reqwest::Client::builder()
+            .use_rustls_tls()
+            .timeout(Duration::from_secs(12))
+            .build()?,
+        news_snapshot: news_snapshot::Snapshot::load(&assets_root.join("news/data/latest.json"))
+            .map(Arc::new),
         api_windows: Arc::new(Mutex::new(HashMap::new())),
     };
-    let assets_root = assets_root.into();
 
     Ok(Router::new()
         .route("/", get(index_handler))
@@ -2628,7 +2663,7 @@ fn search_query_from_keywords(keywords: &[String]) -> String {
         .join(" OR ")
 }
 
-async fn call_gemma_for_query_plan(query: &str) -> Result<(Vec<String>, String), String> {
+async fn call_gemma_for_query_plan(query: &str) -> Result<(Vec<String>, String, String), String> {
     if let Some(api_key) = nvidia_api_key() {
         let payload = json!({
             "task": "Expand an editorial news search query into precise source-search keywords.",
@@ -2671,7 +2706,7 @@ async fn call_gemma_for_query_plan(query: &str) -> Result<(Vec<String>, String),
                 Some((keywords, search_query))
             }
         }) {
-            return Ok((keywords, search_query));
+            return Ok((keywords, search_query, nvidia_model_name()));
         }
     }
     let Some(api_key) = google_api_key() else {
@@ -2688,10 +2723,9 @@ async fn call_gemma_for_query_plan(query: &str) -> Result<(Vec<String>, String),
             "Do not invent specific paper titles, dates, companies, or claims."
         ]
     });
+    let model = google_model_name();
     let endpoint = format!(
-        "https://generativelanguage.googleapis.com/v1beta/{}:generateContent?key={}",
-        google_model_name(),
-        api_key
+        "https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={api_key}"
     );
     let client = reqwest::Client::builder()
         .use_rustls_tls()
@@ -2744,7 +2778,7 @@ async fn call_gemma_for_query_plan(query: &str) -> Result<(Vec<String>, String),
         .as_str()
         .unwrap_or_default()
         .to_string();
-    Ok((keywords, search_query))
+    Ok((keywords, search_query, model))
 }
 
 async fn plan_local_search_query(query: &str, request: &NewsSearchRequest) -> LocalSearchQueryPlan {
@@ -2757,11 +2791,12 @@ async fn plan_local_search_query(query: &str, request: &NewsSearchRequest) -> Lo
             search_query: query.to_string(),
             keywords,
             used_gemma: false,
+            model_name: None,
             warning: None,
         };
     }
     match call_gemma_for_query_plan(query).await {
-        Ok((raw_keywords, raw_search_query)) => {
+        Ok((raw_keywords, raw_search_query, model_name)) => {
             let keywords = normalize_expanded_keywords(query, raw_keywords);
             let search_query = if raw_search_query.trim().is_empty() {
                 search_query_from_keywords(&keywords)
@@ -2777,6 +2812,7 @@ async fn plan_local_search_query(query: &str, request: &NewsSearchRequest) -> Lo
                 search_query,
                 keywords,
                 used_gemma: true,
+                model_name: Some(model_name),
                 warning: None,
             }
         }
@@ -2788,6 +2824,7 @@ async fn plan_local_search_query(query: &str, request: &NewsSearchRequest) -> Lo
                 search_query: query.to_string(),
                 keywords,
                 used_gemma: false,
+                model_name: None,
                 warning: Some(message),
             }
         }
@@ -2811,25 +2848,13 @@ fn selected_news_sources(request: &NewsSearchRequest) -> Vec<&'static str> {
         "geeknews",
         "endigest",
     ];
-    let mut seen = std::collections::HashSet::new();
-    let requested = request
-        .sources
-        .as_deref()
-        .unwrap_or(&[])
-        .iter()
-        .filter_map(|source| {
-            allowed
-                .iter()
-                .copied()
-                .find(|allowed_source| allowed_source == source)
-        })
-        .filter(|source| seen.insert(*source))
-        .collect::<Vec<_>>();
-    if requested.is_empty() {
-        allowed.to_vec()
-    } else {
-        requested
-    }
+    let Some(selected) = &request.sources else {
+        return allowed.to_vec();
+    };
+    allowed
+        .into_iter()
+        .filter(|source| selected.iter().any(|id| id == source))
+        .collect()
 }
 
 fn candidate_score(candidate: &serde_json::Value, keywords: &[String], index: usize) -> f32 {
@@ -2957,6 +2982,7 @@ async fn fetch_google_news_candidates(
         .header("user-agent", "mud-blog-news-search/1.0")
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("google-news-rss: {error}"))?
         .text()
         .await
@@ -3002,6 +3028,7 @@ async fn fetch_github_candidates(
         .header("user-agent", "mud-blog-news-search/1.0")
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("github-repositories: {error}"))?
         .json::<serde_json::Value>()
         .await
@@ -3043,6 +3070,7 @@ async fn fetch_arxiv_candidates(
         .header("user-agent", "mud-blog-news-search/1.0")
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("arxiv: {error}"))?
         .text()
         .await
@@ -3101,6 +3129,7 @@ async fn fetch_gdelt_candidates(
         )
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("gdelt: {error}"))?
         .json::<serde_json::Value>()
         .await
@@ -3142,6 +3171,7 @@ async fn fetch_openalex_candidates(
         .header("user-agent", "mud-blog-news-search/1.0")
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("openalex: {error}"))?
         .json::<serde_json::Value>()
         .await
@@ -3188,6 +3218,7 @@ async fn fetch_crossref_candidates(
         .header("user-agent", "mud-blog-news-search/1.0")
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("crossref: {error}"))?
         .json::<serde_json::Value>()
         .await
@@ -3233,6 +3264,7 @@ async fn fetch_semantic_scholar_candidates(
     let body = request
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("semantic-scholar: {error}"))?
         .json::<serde_json::Value>()
         .await
@@ -3273,6 +3305,7 @@ async fn fetch_hacker_news_candidates(
         .header("user-agent", "mud-blog-news-search/1.0")
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("hacker-news: {error}"))?
         .json::<serde_json::Value>()
         .await
@@ -3317,23 +3350,46 @@ async fn fetch_huggingface_paper_candidates(
         )
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("huggingface-papers: {error}"))?
         .text()
         .await
         .map_err(|error| format!("huggingface-papers: {error}"))?;
+    static PAPER_LINKS: std::sync::LazyLock<scraper::Selector> = std::sync::LazyLock::new(|| {
+        scraper::Selector::parse("a[href^='/papers/']").expect("static paper link selector")
+    });
+    let document = scraper::Html::parse_document(&html);
+    let mut seen = std::collections::HashSet::new();
     let mut candidates = Vec::new();
-    let mut rest = html.as_str();
-    while let Some(pos) = rest.find("/papers/") {
-        rest = &rest[pos + "/papers/".len()..];
-        let paper_id = rest.split(['"', '\'', '?', '#']).next().unwrap_or_default();
-        if paper_id.is_empty()
-            || candidates.iter().any(|item: &serde_json::Value| {
-                item["url"].as_str().unwrap_or_default().ends_with(paper_id)
-            })
+    for link in document.select(&PAPER_LINKS) {
+        let Some(paper_id) = link
+            .attr("href")
+            .and_then(|href| href.strip_prefix("/papers/"))
+        else {
+            continue;
+        };
+        let (base, version) = paper_id.split_once('v').unwrap_or((paper_id, "1"));
+        let Some((month, number)) = base.split_once('.') else {
+            continue;
+        };
+        if month.len() != 4
+            || !(4..=5).contains(&number.len())
+            || version.is_empty()
+            || !month
+                .bytes()
+                .chain(number.bytes())
+                .chain(version.bytes())
+                .all(|c| c.is_ascii_digit())
+            || seen.contains(paper_id)
         {
             continue;
         }
-        let title = format!("Hugging Face paper {paper_id}");
+        let title = link.text().collect::<String>();
+        let title = title.trim();
+        if title.is_empty() {
+            continue;
+        }
+        seen.insert(paper_id);
         candidates.push(json!({
             "id": format!("huggingface-paper-{}", candidates.len() + 1),
             "title": title,
@@ -3397,35 +3453,39 @@ fn html_link(block: &str) -> (String, String) {
     (decode_xml_text(&href), title)
 }
 
+fn scholar_search_url(query: &str) -> String {
+    format!(
+        "https://scholar.google.com/scholar?hl=en&q={}",
+        simple_url_encode(query)
+    )
+}
+
 async fn fetch_google_scholar_candidates(
     client: &reqwest::Client,
     query: &str,
     limit: usize,
 ) -> Result<Vec<serde_json::Value>, String> {
-    let url = format!(
-        "https://scholar.google.com/scholar?hl=en&q={}",
-        simple_url_encode(query)
-    );
     let html = client
-        .get(&url)
+        .get(scholar_search_url(query))
         .header(
             "user-agent",
             "mud-blog-news-search/1.0 (+https://mud.blog/news/search)",
         )
         .send()
         .await
+        .and_then(reqwest::Response::error_for_status)
         .map_err(|error| format!("google-scholar: {error}"))?
         .text()
         .await
         .map_err(|error| format!("google-scholar: {error}"))?;
-    let mut items = html
+    let items = html
         .split("gs_r gs_or")
         .skip(1)
         .take(limit)
         .enumerate()
         .filter_map(|(index, block)| {
             let (url, title) = html_link(block);
-            if title.is_empty() {
+            if title.is_empty() || safe_news_url(&url).is_empty() {
                 return None;
             }
             let meta = html_class_text(block, "gs_a");
@@ -3447,18 +3507,6 @@ async fn fetch_google_scholar_candidates(
             }))
         })
         .collect::<Vec<_>>();
-    if items.is_empty() {
-        items.push(json!({
-            "id": "google-scholar-search",
-            "title": format!("Open Google Scholar results for {query}"),
-            "url": url,
-            "source": "Google Scholar",
-            "summary": "Google Scholar did not expose parseable result cards to this runtime; open the citation search page directly.",
-            "publishedAt": "",
-            "origin": "live-search",
-            "type": "paper"
-        }));
-    }
     Ok(items)
 }
 
@@ -3497,77 +3545,109 @@ async fn news_search_handler(
         )
             .into_response();
     }
+    let searched = selected_news_sources(&request);
+    if searched.is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "ok": false, "error": "Select at least one news source." })),
+        )
+            .into_response();
+    }
     let limit = request.limit.unwrap_or(9).clamp(3, 15);
-    let per_source = ((limit as f32 / 3.0).ceil() as usize).max(3);
+    let per_source = limit.div_ceil(3).max(3);
     let query_plan = plan_local_search_query(&query, &request).await;
-    let search_query = if query_plan.search_query.trim().is_empty() {
-        query.clone()
-    } else {
-        query_plan.search_query.clone()
+    let search_query = &query_plan.search_query;
+    let keywords = &query_plan.keywords;
+    let client = &state.search_client;
+    let mut snapshot_queries = None;
+    let mut snapshot_search = |source| {
+        let queries = snapshot_queries.get_or_insert_with(|| {
+            let terms = if query_plan.used_gemma {
+                keywords.as_slice()
+            } else {
+                std::slice::from_ref(search_query)
+            };
+            terms.iter().map(|s| s.to_lowercase()).collect::<Vec<_>>()
+        });
+        news_snapshot::search(state.news_snapshot.as_deref(), source, queries, per_source)
     };
-    let keywords = query_plan.keywords.clone();
-    let client = reqwest::Client::builder()
-        .use_rustls_tls()
-        .timeout(Duration::from_secs(12))
-        .build()
-        .unwrap_or_else(|_| reqwest::Client::new());
     let mut warnings = Vec::new();
     if let Some(warning) = query_plan.warning.clone() {
         warnings.push(warning);
     }
     let mut candidates = Vec::new();
-    let mut searched = Vec::new();
-    for source in selected_news_sources(&request) {
-        searched.push(source);
+    let mut source_status = Vec::with_capacity(searched.len());
+    for &source in &searched {
+        if news_snapshot::snapshot_only(source) {
+            let (status, cards) = snapshot_search(source);
+            source_status.push(status);
+            candidates.extend(cards);
+            continue;
+        }
         let result = match source {
-            "gdelt" => fetch_gdelt_candidates(&client, &search_query, per_source).await,
+            "gdelt" => fetch_gdelt_candidates(client, search_query, per_source).await,
             "google-news-rss" => {
-                fetch_google_news_candidates(&client, &search_query, per_source).await
+                fetch_google_news_candidates(client, search_query, per_source).await
             }
-            "hacker-news" => fetch_hacker_news_candidates(&client, &search_query, per_source).await,
+            "hacker-news" => fetch_hacker_news_candidates(client, search_query, per_source).await,
             "github-repositories" => {
-                fetch_github_candidates(&client, &search_query, per_source).await
+                fetch_github_candidates(client, search_query, per_source).await
             }
-            "arxiv" => fetch_arxiv_candidates(&client, &search_query, per_source).await,
+            "arxiv" => fetch_arxiv_candidates(client, search_query, per_source).await,
             "huggingface-papers" => {
-                fetch_huggingface_paper_candidates(&client, &search_query, per_source).await
+                fetch_huggingface_paper_candidates(client, search_query, per_source).await
             }
-            "openalex" => fetch_openalex_candidates(&client, &search_query, per_source).await,
-            "crossref" => fetch_crossref_candidates(&client, &search_query, per_source).await,
+            "openalex" => fetch_openalex_candidates(client, search_query, per_source).await,
+            "crossref" => fetch_crossref_candidates(client, search_query, per_source).await,
             "semantic-scholar" => {
-                fetch_semantic_scholar_candidates(&client, &search_query, per_source).await
+                fetch_semantic_scholar_candidates(client, search_query, per_source).await
             }
             "google-scholar" => {
-                fetch_google_scholar_candidates(&client, &search_query, per_source).await
+                fetch_google_scholar_candidates(client, search_query, per_source).await
             }
-            _ => Ok(Vec::new()),
+            _ => unreachable!("selected_news_sources only returns known providers"),
         };
-        match result {
-            Ok(mut items) => candidates.append(&mut items),
-            Err(message) => warnings.push(message),
+        let error = match result {
+            Ok(cards) if !cards.is_empty() => {
+                source_status.push(
+                    json!({"id":source,"provenance":"live","status":"ok","count":cards.len()}),
+                );
+                candidates.extend(cards);
+                continue;
+            }
+            Ok(_) => None,
+            Err(message) => Some(message),
+        };
+        let live_status = if error.is_some() {
+            "error"
+        } else {
+            "no-matches"
+        };
+        let mut status = match source {
+            "huggingface-papers" => {
+                let (status, cards) = snapshot_search(source);
+                candidates.extend(cards);
+                status
+            }
+            "google-scholar" => {
+                json!({"id":source,"provenance":"link-only","status":"link-only","url":scholar_search_url(search_query)})
+            }
+            _ if error.is_none() => {
+                json!({"id":source,"provenance":"live","status":"no-matches","count":0})
+            }
+            _ => json!({"id":source,"provenance":"live","status":"error"}),
+        };
+        let fallback = status["provenance"] != "live";
+        if fallback {
+            status["liveStatus"] = json!(live_status);
         }
+        if let Some(reason) = error {
+            status[if fallback { "liveReason" } else { "reason" }] = json!(reason);
+            warnings.push(reason);
+        }
+        source_status.push(status);
     }
-    let mut candidates = dedupe_candidates(candidates);
-    if candidates.is_empty() {
-        candidates = ranked_post_sources(&state.posts, &keywords, limit)
-            .into_iter()
-            .map(|source| {
-                json!({
-                    "id": source["url"].as_str().unwrap_or_default(),
-                    "title": source["title"].as_str().unwrap_or_default(),
-                    "url": source["url"].as_str().unwrap_or_default(),
-                    "source": "blog news archive",
-                    "summary": source["summary"].as_str().unwrap_or_default(),
-                    "publishedAt": source["publishedAt"].as_str().unwrap_or_default(),
-                    "score": source["score"].as_f64().unwrap_or_default(),
-                    "origin": "archive-fallback",
-                    "type": "archive"
-                })
-            })
-            .collect();
-    }
-    let mut candidates = normalize_selected_candidates(candidates, &keywords, limit);
-    candidates.truncate(limit);
+    let candidates = normalize_selected_candidates(dedupe_candidates(candidates), keywords, limit);
     Json(json!({
         "ok": true,
         "query": query,
@@ -3576,6 +3656,7 @@ async fn news_search_handler(
         "keywords": keywords,
         "queryPlan": query_plan,
         "searched": searched,
+        "sourceStatus": source_status,
         "candidates": candidates,
         "warning": if warnings.is_empty() { None::<String> } else { Some(warnings.join("; ")) }
     }))
@@ -3735,6 +3816,8 @@ mod news_api_tests {
         let state = AppState {
             posts: Arc::new(vec![]),
             archive_json: Arc::new("[]".into()),
+            news_snapshot: None,
+            search_client: reqwest::Client::new(),
             api_windows: Arc::new(Mutex::new(HashMap::new())),
         };
         for _ in 0..6 {

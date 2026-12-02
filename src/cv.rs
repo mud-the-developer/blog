@@ -30,6 +30,7 @@ pub struct CvEntry {
 
 #[derive(Debug, Clone, Serialize)]
 pub struct CvPublication {
+    pub anchor_id: String,
     pub venue: String,
     pub venue_short: String,
     pub title: String,
@@ -545,8 +546,12 @@ fn parse_publications(raw: &str) -> Vec<CvPublication> {
         let arxiv_url = extract_macro_args(&args[4], "href", 2)
             .map(|link| link[0].clone())
             .unwrap_or_default();
+        let anchor_key = publisher_url
+            .strip_prefix("https://doi.org/")
+            .unwrap_or(&title);
 
         pubs.push(CvPublication {
+            anchor_id: format!("paper-{}", crate::slugify(anchor_key)),
             venue,
             venue_short,
             title,

@@ -135,6 +135,7 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
         self.assertIn('class="news-digest-visual-brief"', html)
         self.assertIn('<svg class="news-visual-svg"', html)
         self.assertIn('aria-label="Curated items by section"', html)
+        self.assertIn("2 repo picks, 2 paper picks, and 1 community item made this issue.", html)
         self.assertNotIn("not seen in prior issues", html)
         self.assertNotIn("Share ratio", html)
         self.assertIn('class="news-digest-lead-strip"', html)
@@ -159,6 +160,7 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
             source,
         )
         self.assertIn(source.action(), beta_html)
+        self.assertIn("2 repo picks, 2 paper picks, and 1 community item made this issue.", beta_html)
         self.assertIn('datetime="2026-04-13T09:30:00+09:00"', beta_html)
         self.assertNotIn("/news/data/latest.json", beta_html)
 
@@ -345,7 +347,7 @@ class GenerateNewsDigestAutomationTests(unittest.TestCase):
             ):
                 brief = MODULE.generate_gemma_beta_digest(issue, context)
                 self.assertEqual(brief, expected)
-                unsafe = MODULE.normalize_overview({field: claim}, issue, context)
+                unsafe = MODULE.normalize_overview({field: claim}, issue)
                 MODULE.BETA_DIGEST_CACHE[MODULE.beta_digest_cache_key(issue, context)] = unsafe.__dict__
                 cached = MODULE.generate_gemma_beta_digest(issue, context)
                 self.assertEqual(cached, expected)
@@ -368,6 +370,65 @@ class GenerateNewsDigestAutomationTests(unittest.TestCase):
         ):
             brief = MODULE.generate_gemma_beta_digest(issue, context)
         self.assertEqual(brief.dek, observation)
+
+    def test_overview_and_caches_cannot_override_curated_counts(self) -> None:
+        raw = {
+            slug: [
+                {"title": f"AI research selection {index}", "source": host, "url": f"https://{host}/test-{index}"}
+                for index in range(count)
+            ]
+            for slug, host, count in (("repos", "github.com", 2), ("papers", "arxiv.org", 8), ("social", "x.com", 1))
+        }
+        cards = {slug: [MODULE.to_card(item) for item in items] for slug, items in raw.items()}
+        cards["hot24"] = [cards["repos"][0], cards["papers"][0]]
+        context = MODULE.DigestContext(
+            summary=MODULE.issue_summary(raw),
+            top_cards=cards["hot24"], repo_scoreboard=cards["repos"], source_counts=[],
+            sections=[(slug, heading, description, cards[slug]) for slug, heading, description in MODULE.SECTION_SPECS],
+        )
+        issue = datetime(2026, 12, 1, tzinfo=MODULE.KST)
+        source = MODULE.SourceSnapshot("a" * 64 + ".json", issue)
+        payload = MODULE.gemma_overview_payload(issue, context)
+        paper_section = next(section for section in payload["digest"]["sections"] if section["slug"] == "papers")
+        self.assertEqual(paper_section["selected_count"], 8)
+        self.assertEqual(len(paper_section["items"]), 6)
+        totals = "2 repo picks, 8 paper picks, and 1 community item made this issue."
+        self.assertIn(totals, context.summary)
+
+        safe = {"dek": "An open-source approach to AI research."}
+        wrong = {
+            "article_body": [
+                "The issue includes five community discussions.",
+                "It also covers 7 key repository picks and 6 papers.",
+            ]
+        }
+        for mode, draft in (("model", safe), ("model", wrong), ("raw-cache", wrong), ("brief-cache", wrong)):
+            with (
+                self.subTest(mode=mode, draft=draft),
+                patch.object(MODULE, "gemma_beta_enabled", return_value=True),
+                patch.dict(MODULE.BETA_DIGEST_CACHE, {}, clear=True),
+                patch.object(MODULE.urllib.request, "urlopen", side_effect=AssertionError("unexpected network request")),
+            ):
+                if mode == "model":
+                    with patch.object(MODULE, "gemma_json_request", return_value=draft):
+                        brief = MODULE.generate_gemma_beta_digest(issue, context)
+                else:
+                    if mode == "raw-cache":
+                        MODULE.BETA_DIGEST_CACHE[MODULE.overview_cache_key(issue, context)] = draft
+                    else:
+                        cached = MODULE.normalize_overview(draft, issue)
+                        MODULE.BETA_DIGEST_CACHE[MODULE.beta_digest_cache_key(issue, context)] = cached.__dict__
+                    brief = MODULE.generate_gemma_beta_digest(issue, context)
+                self.assertIsNotNone(brief)
+                html, _ = MODULE.render_markdown(issue, issue, context, brief, [], source)
+                overview = html.split("The day in one pass", 1)[1].split("</section>", 1)[0]
+                self.assertIn(totals, overview)
+                if draft is safe:
+                    self.assertIn(safe["dek"], html)
+                else:
+                    self.assertEqual(brief, MODULE.fallback_beta_digest(issue, context))
+                    for paragraph in wrong["article_body"]:
+                        self.assertNotIn(paragraph, html)
 
 
 class GenerateNewsDigestSnapshotTests(unittest.TestCase):
@@ -456,6 +517,67 @@ class GenerateNewsDigestSnapshotTests(unittest.TestCase):
         path.write_bytes(content + b"\n")
         with self.assertRaisesRegex(ValueError, "does not match its URL"):
             self.run_issue(historical)
+
+    def test_daily_and_prune_only_keep_recent_navigation_on_published_issues(self) -> None:
+        self.posts.mkdir()
+        expired = self.today - timedelta(days=3)
+        boundary = expired + timedelta(days=1)
+        draft = boundary + timedelta(days=1)
+
+        def stub(issue, publish="true", keywords=None):
+            stem = MODULE.digest_stem_for(issue, keywords)
+            path = self.posts / f"{stem}.md"
+            path.write_text(f"---\ndescription: {stem}\npublish: {publish}\n---\n", encoding="utf-8")
+            return path, f"/posts/{stem}/"
+
+        def card(url):
+            return f'      <a class="news-digest-archive-item" href="{url}">\n        <span>Saved excerpt</span>\n      </a>\n'
+
+        expired_post, expired_url = stub(expired)
+        draft_post, draft_url = stub(draft, publish="False # still drafting")
+        boundary_post, boundary_url = stub(boundary, publish='"True" # retained')
+        focused_post, _ = stub(boundary, keywords=["open RAN"])
+        frozen_prefix = (
+            'Editorial copy and <time datetime="2026-04-01T08:00:00+09:00">capture time</time>.\n'
+            f'An editorial <a href="{expired_url}">reference outside navigation</a>.\n'
+            '  <section id="digest-archive" class="news-digest-archive">\n'
+            '    <header><h2>Recent issues</h2></header>\n'
+            '    <div class="news-digest-archive-list">\n'
+        )
+        frozen_suffix = (
+            '    </div>\n'
+            '    <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>\n'
+            '  </section>\n'
+        )
+
+        def frozen_bytes(prefix, cards):
+            return (prefix + "".join(cards) + frozen_suffix).replace("\n", "\r\n").encode()
+
+        originals = {post: post.read_text(encoding="utf-8") + frozen_prefix for post in (boundary_post, focused_post)}
+        for post, prefix in originals.items():
+            post.write_bytes(frozen_bytes(prefix, [card(boundary_url), card(draft_url), card(expired_url)]))
+
+        self.choose_feed(self.today, "daily")
+        self.run_issue(self.today, "--retention-days", "3")
+        today_url = f"/posts/{MODULE.digest_stem_for(self.today)}/"
+        today_post = self.posts / f"{MODULE.digest_stem_for(self.today)}.md"
+        self.assertFalse(expired_post.exists())
+        self.assertTrue(draft_post.exists())
+        self.assertIn(boundary_url, today_post.read_text(encoding="utf-8"))
+        for post, prefix in originals.items():
+            self.assertEqual(post.read_bytes(), frozen_bytes(prefix, [card(boundary_url)]))
+        for text in (today_post.read_text(encoding="utf-8"), self.archive.read_text(encoding="utf-8")):
+            self.assertNotIn(expired_url, text)
+            self.assertNotIn(draft_url, text)
+        hub = json.loads(self.hub.read_bytes())
+        self.assertEqual([entry["url"] for entry in hub["archives"]], [today_url, boundary_url])
+
+        self.run_issue(self.today + timedelta(days=1), "--prune-only", "--retention-days", "3")
+        self.assertFalse(boundary_post.exists())
+        self.assertEqual(focused_post.read_bytes(), frozen_bytes(originals[focused_post], []))
+        for text in (today_post.read_text(encoding="utf-8"), self.archive.read_text(encoding="utf-8")):
+            self.assertNotIn(boundary_url, text)
+        self.assertEqual([entry["url"] for entry in json.loads(self.hub.read_bytes())["archives"]], [today_url])
 
     def test_prune_only_preserves_old_snapshot_referenced_by_retained_issue(self) -> None:
         self.choose_feed(self.today, "rolling")
