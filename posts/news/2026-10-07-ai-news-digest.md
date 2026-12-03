@@ -552,16 +552,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-06</strong>
         <span>Today&#x27;s AI landscape highlights strong momentum in agent-driven GitHub projects, significant new research in spatial memory for world models, and community discussion surrounding unexpected OpenAI agent activity.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-05-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-05</span>
-        <strong>AI News Brief — 2026-10-05</strong>
-        <span>New tools for LLM token compression are driving GitHub activity, while research focuses on advanced 3D generation, and community discussions highlight Anthropic&#x27;s engagement with religious scholars.</span>
-      </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-04-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-04</span>
-        <strong>AI News Brief — 2026-10-04</strong>
-        <span>Today&#x27;s AI brief highlights strong development velocity in AI agents, new research in high-resolution 3D generation, and community discussion on historical market origins.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
