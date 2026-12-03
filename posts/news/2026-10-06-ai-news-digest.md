@@ -554,16 +554,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-06</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Spatial Memory Intelligence: Endowing World Models with Understanding-Driven Long-Term Memory; community pick: Wikimedia project discovers OpenAI’s ‘out of control’ agent activity. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-05-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-05</span>
-        <strong>AI News Brief — 2026-10-05</strong>
-        <span>New tools for LLM token compression are driving GitHub activity, while research focuses on advanced 3D generation, and community discussions highlight Anthropic&#x27;s engagement with religious scholars.</span>
-      </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-04-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-04</span>
-        <strong>AI News Brief — 2026-10-04</strong>
-        <span>Today&#x27;s AI brief highlights strong development velocity in AI agents, new research in high-resolution 3D generation, and community discussion on historical market origins.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
