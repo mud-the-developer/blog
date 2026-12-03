@@ -22,15 +22,15 @@ publish: true
 A two-part desktop companion stack built for the [Niri](https://github.com/YaLTeR/niri) scrollable-tiling Wayland compositor: **`niri-notch-rs`**, a native Rust top-center companion notch running on GTK3 + `gtk-layer-shell`, paired with **`niri-hermes-control-center`**, a hackable Wofi + Bash command palette integrating local window management with Hermes Agent and Codex workflows.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="niri-desktop-suite">
+  <noscript data-project-demo="niri-desktop-suite" data-cut="4">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-compact-dark.mp4?cut=3">
-      <source media="(max-width: 600px)" src="/assets/media/niri-desktop-suite-compact.mp4?cut=3">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-dark.mp4?cut=3">
-      <source src="/assets/media/niri-desktop-suite.mp4?cut=3">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-compact-dark.mp4?cut=4">
+      <source media="(max-width: 600px)" src="/assets/media/niri-desktop-suite-compact.mp4?cut=4">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-dark.mp4?cut=4">
+      <source src="/assets/media/niri-desktop-suite.mp4?cut=4">
     </video>
   </noscript>
-  <figcaption>Illustration: Scrolling over the notch switches workspaces. The terminal and image viewer are examples.</figcaption>
+  <figcaption>Illustrated desktop: scroll over the notch to switch workspaces, open the separately installed Wofi command palette with Alt+Space, then use Mod+I to identify the focused window.</figcaption>
 </figure>
 
 The [public notch smoke-test screenshots](https://github.com/mud-the-developer/niri-notch-rs/tree/c85397bc24d8ab9cc93b32e9e24f8f5589bcb73b/video/public/assets) show the real compact, expanded and notification states. They do not show the workspace switch in this illustration.

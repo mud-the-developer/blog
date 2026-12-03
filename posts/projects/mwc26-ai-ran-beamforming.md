@@ -22,15 +22,15 @@ publish: true
 Developed as part of the joint **Yonsei University (RAMO Lab) – VIAVI Solutions – SUTD** AI-RAN demonstration exhibited at **MWC'26 Barcelona** inside the AI-RAN Alliance booth. Building on our MWC'25 DRL beamforming demo, this system uses an **LLM-based AI-RIC** with **in-context learning** and **one-step-ahead predictive beamforming** to sustain throughput and energy efficiency under real-world network anomalies without retraining.
 
 <figure class="v3-demo-figure" id="signal-gap-film">
-  <noscript data-project-demo="mwc26-ai-ran-beamforming" data-cut="4">
+  <noscript data-project-demo="mwc26-ai-ran-beamforming" data-cut="5">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-compact-dark.mp4?cut=4">
-      <source media="(max-width: 600px)" src="/assets/media/mwc26-ai-ran-beamforming-compact.mp4?cut=4">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-dark.mp4?cut=4">
-      <source src="/assets/media/mwc26-ai-ran-beamforming.mp4?cut=4">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-compact-dark.mp4?cut=5">
+      <source media="(max-width: 600px)" src="/assets/media/mwc26-ai-ran-beamforming-compact.mp4?cut=5">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-dark.mp4?cut=5">
+      <source src="/assets/media/mwc26-ai-ran-beamforming.mp4?cut=5">
     </video>
   </noscript>
-  <figcaption>During a gap in position reports, both cell sites steer toward a one-step forecast, not an observed fix. The path and timing are schematic; the strip compares <a href="#experimental-highlights">measured VIAVI downlink throughput</a> for irregular UE reports. For another way to examine a result, <a href="/posts/mudplot/#inspect-the-print">inspect the mudplot print</a>.</figcaption>
+  <figcaption>When position reports stop, the LLM controller forecasts one step ahead rather than waiting for a new fix. The path is schematic. In the irregular-report test, <a href="#experimental-highlights">measured downlink throughput</a> was 7.03 Mbps with conventional steering and 16.45 Mbps with predictive steering. You can also <a href="/posts/mudplot/#inspect-the-print">inspect the mudplot print</a>.</figcaption>
 </figure>
 
 ## Technical Scope
@@ -49,8 +49,8 @@ For the design trade-off behind these timings, read [When a slower beam controll
 
 <figure class="study-print">
   <picture>
-    <source media="(max-width: 600px)" srcset="/assets/media/mudplot-compact-poster.png?cut=5" width="960" height="960">
-    <img src="/assets/media/mudplot-poster.png?cut=5" width="1920" height="1080" loading="lazy" alt="Two treatments of the same downlink chart: plain grayscale on the left, stripes for conventional and dots for predictive on the right.">
+    <source media="(max-width: 600px)" srcset="/assets/media/mudplot-compact-poster.png?cut=6" width="960" height="960">
+    <img src="/assets/media/mudplot-poster.png?cut=6" width="1920" height="1080" loading="lazy" alt="Two print proofs of the same downlink data. One uses plain gray; the other uses stripes for conventional beamforming and dots for predictive beamforming.">
   </picture>
   <figcaption><a href="/posts/mudplot/#inspect-the-print">Inspect the mudplot print</a> to compare the two ink treatments of the same downlink aggregates.</figcaption>
 </figure>

@@ -1,14 +1,16 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import { DemoStage, FONT_MONO, PALETTE, Pointer, phase, useCompactDemo } from './theme';
+import { SummaryFilm } from './SummaryFilm';
+import { FONT_MONO, PALETTE, Pointer, phase } from './theme';
 
-export const NIRI_SUITE_DURATION = 240;
+export const NIRI_SUITE_DURATION = 540;
 
-const WindowBar: React.FC<{ title: string }> = ({ title }) => (
+const DesktopWindow: React.FC<React.PropsWithChildren<{ title: string }>> = ({ title, children }) => (
   <g>
-    <rect x="87" y="171" width="1106" height="468" rx="10" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
-    <text x="117" y="216" fontSize="33" fontWeight="550">{title}</text>
-    <path d="M87 238H1193 M1142 194l13 13m0-13-13 13" stroke={PALETTE.muted} strokeWidth="2" />
+    <rect x="46" y="89" width="508" height="214" rx="12" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
+    <text x="64" y="126" fontSize="30" fontWeight="620">{title}</text>
+    <path d="M47 141H553 M519 110l12 12m0-12-12 12" fill="none" stroke={PALETTE.border} strokeWidth="2" />
+    {children}
   </g>
 );
 
@@ -36,119 +38,86 @@ const artworkDefs = (
 
 const desktopWindows = (
   <>
-    <WindowBar title="Terminal" />
-    <g transform="translate(132 313)" fontSize="38" fontFamily={FONT_MONO}>
-      <text fill={PALETTE.teal}>~/prints</text>
-      <text y="72"><tspan fill={PALETTE.muted}>$ </tspan>ls</text>
-      <text y="135">inlet.svg   shoal.svg</text>
-      <text y="222" fill={PALETTE.muted}>$</text>
-      <rect x="46" y="191" width="18" height="37" fill={PALETTE.ink} />
-    </g>
-    <g transform="translate(0 515)">
-      <WindowBar title="shoal.svg" />
-      <rect x="111" y="256" width="1058" height="361" fill="#244456" />
-      <path d="M127 272h1026v329H127z" fill="none" stroke="#92b2b3" opacity=".6" strokeWidth="1.4" />
-      <use href="#niri-fish" transform="translate(175 335) rotate(-5) scale(1.62)" />
-      <use href="#niri-fish" transform="translate(690 370) rotate(8) scale(1.38)" />
-      <use href="#niri-fish" transform="translate(440 495) rotate(-6) scale(1.07)" />
+    <DesktopWindow title="Terminal">
+      <g fontSize="27" fontFamily={FONT_MONO}>
+        <text x="65" y="179" fill={PALETTE.teal}>~/prints</text>
+        <text x="65" y="221"><tspan fill={PALETTE.muted}>$ </tspan>ls</text>
+        <text x="65" y="262">inlet.svg  shoal.svg</text>
+      </g>
+    </DesktopWindow>
+    <g transform="translate(0 233)">
+      <DesktopWindow title="shoal.svg">
+        <rect x="61" y="151" width="478" height="137" fill="#244456" />
+        <path d="M69 159H531V280H69Z" fill="none" stroke="#92b2b3" opacity=".6" />
+        <use href="#niri-fish" transform="translate(82 181) rotate(-5) scale(.66)" />
+        <use href="#niri-fish" transform="translate(342 180) rotate(8) scale(.62)" />
+        <use href="#niri-fish" transform="translate(233 235) rotate(-6) scale(.46)" />
+      </DesktopWindow>
     </g>
   </>
 );
 
 export const NiriDesktopSuiteDemo: React.FC = () => {
   const frame = useCurrentFrame();
-  const compact = useCompactDemo();
-  const approach = phase(frame, 0, 44);
-  const leave = phase(frame, 145, 201);
-  const hover = phase(frame, 35, 62) * (1 - phase(frame, 159, 181));
-  const scroll = phase(frame, 78, 123);
-  const second = frame >= 95;
-  const wheel = phase(frame, 59, 71) * (1 - phase(frame, 120, 137));
-  if (compact) {
-    const notchHalf = 157 + 25 * hover;
-    const l = 320 - notchHalf;
-    const r = 320 + notchHalf;
-    const depth = 80 + 8 * hover;
-    return (
-      <DemoStage>
-        {artworkDefs}
-        <defs><clipPath id="niri-compact-desks"><rect x="30" y="163" width="580" height="399" /></clipPath></defs>
-        <rect x="16" y="26" width="608" height="565" rx="18" fill="url(#niri-wallpaper)" stroke={PALETTE.border} strokeWidth="3" />
-        <g clipPath="url(#niri-compact-desks)">
-          <g transform={`translate(0 ${-408 * scroll})`}>
-            <rect x="37" y="175" width="566" height="376" rx="11" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="3" />
-            <text x="65" y="233" fontSize="46" fontWeight="600">Terminal</text>
-            <path d="M38 254H602" stroke={PALETTE.border} strokeWidth="2" />
-            <g transform="translate(66 314)" fontSize="40" fontFamily={FONT_MONO}>
-              <text fill={PALETTE.teal}>~/prints</text>
-              <text y="57"><tspan fill={PALETTE.muted}>$ </tspan>ls</text>
-              <text y="114">inlet.svg  shoal.svg</text>
-              <text y="178" fill={PALETTE.muted}>$</text>
-              <rect x="39" y="145" width="19" height="36" fill={PALETTE.ink} />
-            </g>
-            <g transform="translate(0 408)">
-              <rect x="37" y="175" width="566" height="376" rx="11" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="3" />
-              <text x="65" y="233" fontSize="46" fontWeight="600">shoal.svg</text>
-              <rect x="52" y="254" width="536" height="281" fill="#244456" />
-              <path d="M64 267h512v255H64z" fill="none" stroke="#92b2b3" strokeWidth="2" opacity=".6" />
-              <use href="#niri-fish" transform="translate(80 313) rotate(-5) scale(1.02)" />
-              <use href="#niri-fish" transform="translate(322 363) rotate(8) scale(.86)" />
-              <use href="#niri-fish" transform="translate(132 435) rotate(-6) scale(.72)" />
-            </g>
-          </g>
-        </g>
-        <g transform="translate(0 26)">
-          <path d={`M${l - 19} 0H${r + 19}Q${r} 0 ${r} 20V${depth - 28}Q${r} ${depth} ${r - 29} ${depth}H${l + 29}Q${l} ${depth} ${l} ${depth - 28}V20Q${l} 0 ${l - 19} 0Z`} fill="#171c20" />
-          <text x="320" y={55 + 3 * hover} textAnchor="middle" fill="#f0f5ed" fontSize="42" fontWeight="600">Workspace {second ? 2 : 1}</text>
-        </g>
-        <g opacity={wheel} transform="translate(388 118)">
-          <rect width="212" height="59" rx="13" fill={PALETTE.ink} />
-          <rect x="17" y="9" width="27" height="40" rx="13" fill="none" stroke={PALETTE.card} strokeWidth="3" />
-          <rect x="27" y={14 + 9 * phase(frame, 71, 83)} width="7" height="13" rx="3" fill={PALETTE.card} />
-          <text x="57" y="42" fill={PALETTE.card} fontSize="36" fontWeight="600">Wheel ↓</text>
-        </g>
-        <Pointer x={498 - 46 * approach + 87 * leave} y={282 - 201 * approach + 151 * leave} />
-      </DemoStage>
-    );
-  }
-  const notchWidth = 297 + 62 * hover;
-  const notchDepth = 67 + 9 * hover;
-  const l = 640 - notchWidth / 2;
-  const r = 640 + notchWidth / 2;
+  const scroll = phase(frame, 163, 199);
+  const second = scroll >= 0.5;
+  const pointer = phase(frame, 132, 159);
+  const wheel = phase(frame, 151, 161) * (1 - phase(frame, 199, 212));
+  const palette = phase(frame, 258, 271) * (1 - phase(frame, 390, 399));
+  const hud = phase(frame, 402, 413);
+  const caption =
+    frame < 126 ? 'A fixed notch shows which Niri workspace you are using.' :
+    frame < 258 ? 'Scroll the notch to switch workspaces.' :
+    frame < 390 ? 'Alt+Space opens the separately installed Wofi palette.' :
+    'Outside the palette, Mod+I identifies the focused window.';
 
   return (
-    <DemoStage>
+    <SummaryFilm name="Niri Desktop Suite" topic="Wayland companions" caption={caption}>
       {artworkDefs}
       <defs>
-        <clipPath id="niri-desks"><rect x="39" y="143" width="1202" height="503" /></clipPath>
+        <clipPath id="niri-desks"><rect x="42" y="83" width="516" height="224" /></clipPath>
       </defs>
-      <rect x="34" y="37" width="1212" height="643" rx="19" fill="url(#niri-wallpaper)" stroke={PALETTE.border} strokeWidth="2" />
+      <rect x="24" y="16" width="552" height="308" rx="17" fill="url(#niri-wallpaper)" stroke={PALETTE.border} strokeWidth="2" />
       <g clipPath="url(#niri-desks)">
-        <g transform={`translate(0 ${-515 * scroll})`}>{desktopWindows}</g>
+        <g transform={`translate(0 ${-233 * scroll})`}>{desktopWindows}</g>
       </g>
 
-      <g transform="translate(68 60)">
-        <rect width="186" height="60" rx="30" fill={PALETTE.card} />
-        <rect x={second ? 92 : 9} y="7" width="83" height="46" rx="23" fill={PALETTE.ink} />
-        <text x="52" y="42" textAnchor="middle" fontWeight="650" fontSize="33" fill={second ? PALETTE.muted : PALETTE.card}>1</text>
-        <text x="134" y="42" textAnchor="middle" fontWeight="650" fontSize="33" fill={second ? PALETTE.card : PALETTE.muted}>2</text>
-      </g>
-      <g transform="translate(1114 60)" fill={PALETTE.muted}>
-        <rect width="98" height="60" rx="30" fill={PALETTE.card} />
-        <path d="M18 25q14-13 28 0m-23 5q9-8 18 0m-13 6q4-4 8 0 M59 24h18v13H59z M80 28v5" fill="none" stroke={PALETTE.muted} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-      <g transform="translate(0 37)">
-        <path d={`M${l - 18} 0H${r + 18}Q${r} 0 ${r} 20V${notchDepth - 25}Q${r} ${notchDepth} ${r - 27} ${notchDepth}H${l + 27}Q${l} ${notchDepth} ${l} ${notchDepth - 25}V20Q${l} 0 ${l - 18} 0Z`} fill="#171c20" />
-        <text x="640" y={45 + 3 * hover} textAnchor="middle" fill="#f0f5ed" fontSize="32" fontWeight="600">{second ? '2 · shoal.svg' : '1 · Terminal'}</text>
-      </g>
+      {/* The notch stays outside the scrolling workspace viewport. */}
+      <path d="M148 16H452Q435 16 435 31V48Q435 73 410 73H190Q165 73 165 48V31Q165 16 148 16Z" fill="#171c20" />
+      <text x="300" y="54" textAnchor="middle" fill="#f0f5ed" fontSize="30" fontWeight="620">Workspace {second ? 2 : 1}</text>
+      {frame >= 132 && frame < 231 && (
+        <>
+          <g opacity={wheel}>
+            <rect x="397" y="89" width="147" height="43" rx="10" fill={PALETTE.ink} />
+            <text x="470.5" y="119" textAnchor="middle" fill={PALETTE.card} fontSize="25" fontWeight="630">Scroll ↓</text>
+          </g>
+          <g opacity={1 - phase(frame, 212, 230)}>
+            <Pointer x={504 - 91 * pointer} y={229 - 171 * pointer} />
+          </g>
+        </>
+      )}
 
-      <g opacity={wheel} transform="translate(722 124)">
-        <rect width="205" height="62" rx="15" fill={PALETTE.ink} />
-        <rect x="19" y="10" width="27" height="42" rx="13" fill="none" stroke={PALETTE.card} strokeWidth="2.5" />
-        <rect x="29" y={17 + 7 * phase(frame, 71, 83)} width="7" height="12" rx="3" fill={PALETTE.card} />
-        <text x="62" y="41" fill={PALETTE.card} fontSize="30" fontWeight="600">Wheel ↓</text>
-      </g>
-      <Pointer x={883 - 180 * approach + 302 * leave} y={270 - 177 * approach + 158 * leave} />
-    </DemoStage>
+      {palette > 0 && (
+        <g transform={`translate(0 ${8 * (1 - palette)})`} opacity={palette}>
+          <rect x="102" y="100" width="396" height="184" rx="14" fill={PALETTE.card} stroke={PALETTE.blue} strokeWidth="2.5" />
+          <text x="124" y="143" fontSize="32" fontWeight="670">Wofi</text>
+          <rect x="322" y="111" width="155" height="42" rx="9" fill={PALETTE.cardSoft} stroke={PALETTE.border} />
+          <text x="399.5" y="140" textAnchor="middle" fill={PALETTE.navy} fontSize="25" fontFamily={FONT_MONO}>Alt+Space</text>
+          <rect x="124" y="165" width="352" height="46" rx="8" fill={PALETTE.cardSoft} stroke={PALETTE.border} />
+          <path d="M155 194l8 8m-5-17a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" fill="none" stroke={PALETTE.muted} strokeWidth="2" strokeLinecap="round" />
+          <text x="176" y="197" fontSize="27" fill={PALETTE.muted}>Search commands</text>
+          <text x="124" y="251" fontSize="27" fontWeight="550">Niri · Wayland · App</text>
+        </g>
+      )}
+      {hud > 0 && (
+        <g transform={`translate(0 ${8 * (1 - hud)})`} opacity={hud}>
+          <rect x="135" y="153" width="330" height="117" rx="14" fill={PALETTE.card} stroke={PALETTE.teal} strokeWidth="2.5" />
+          <text x="156" y="195" fontSize="32" fontWeight="670">Focused window</text>
+          <text x="156" y="242" fontSize="32" fontFamily={FONT_MONO}>shoal.svg</text>
+          <rect x="337" y="211" width="107" height="42" rx="9" fill={PALETTE.cardSoft} stroke={PALETTE.border} />
+          <text x="390.5" y="240" textAnchor="middle" fill={PALETTE.muted} fontSize="25" fontFamily={FONT_MONO}>Mod+I</text>
+        </g>
+      )}
+    </SummaryFilm>
   );
 };

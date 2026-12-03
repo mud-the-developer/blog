@@ -31,6 +31,9 @@
   {% if post.folder == "projects" && post.slug == "mudplot" %}
   <link rel="stylesheet" href="/assets/print-inspector.css?v={{ asset_v }}" />
   {% endif %}
+  {% if post.folder == "projects" && post.slug == "hwp-editor-public" %}
+  <link rel="stylesheet" href="/assets/hwp-form.css?v={{ asset_v }}" />
+  {% endif %}
 </head>
 <body data-layout="reader-post" data-folder="{{ post.folder }}" data-palette="pair-07">
   <header class="site-header v3-glass-bar">

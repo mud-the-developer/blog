@@ -1,78 +1,37 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import { DemoStage, FONT_MONO, PALETTE, phase, useCompactDemo } from './theme';
+import { SummaryFilm } from './SummaryFilm';
+import { FONT_MONO, PALETTE, phase } from './theme';
 
-export const CFP_DURATION = 210;
+export const CFP_DURATION = 510;
 
-// The official ICC snapshots in tests/fixtures/cfp move the same deadline
-// from Friday the 16th to Friday the 30th. October 1, 2026 was a Thursday.
-const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const gridX = 88, gridY = 182, cellW = 158, cellH = 62;
-const dates = Array.from({ length: 31 }, (_, i) => ({
-  day: i + 1, x: gridX + ((i + 3) % 7) * cellW, y: gridY + Math.floor((i + 3) / 7) * cellH,
-}));
-const from = dates[15], to = dates[29];
-
+// The two official ICC fixtures show the extension as a date, not a verified time.
 export const CfpPipelineDemo: React.FC = () => {
-  const frame = useCurrentFrame();
-  const compact = useCompactDemo();
-  const notice = phase(frame, 11, 42);
-  const move = phase(frame, 58, 108);
-  const landed = phase(frame, 109, 133);
-  if (compact) {
-    const eventY = 195 + 192 * move;
-    return (
-      <DemoStage>
-        <rect x="20" y="36" width="600" height="538" rx="22" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="3" />
-        <text x="50" y="103" fontSize="54" fontWeight="700">October 2026</text>
-        <text x="52" y="157" fontSize="37" fill={PALETTE.muted}>Paper deadline</text>
-        <path d="M48 178h544M48 352h544" stroke={PALETTE.border} strokeWidth="3" />
-        <g fontSize="110" fontWeight="680">
-          <text x="51" y="296" fill={move > .5 ? PALETTE.muted : PALETTE.ink}>16</text>
-          <text x="51" y="488" fill={move > .5 ? PALETTE.teal : PALETTE.ink}>30</text>
-        </g>
-        <path d={`M48 261h${135 * notice}`} stroke={PALETTE.ink} strokeWidth="6" />
-        <g transform={`translate(${235 + 18 * Math.sin(move * Math.PI)} ${eventY})`}>
-          <rect width="302" height="100" rx="14" fill={PALETTE.teal} />
-          <text x="151" y="67" textAnchor="middle" fontSize="47" fontWeight="680" fill={PALETTE.onAccent}>ICC 2027</text>
-        </g>
-      </DemoStage>
-    );
-  }
-
-  const tagX = from.x + 3 + 31 * Math.sin(Math.PI * move);
-  const tagY = from.y + 37 + (to.y - from.y) * move;
-
-  return (
-    <DemoStage>
-      <rect x="56" y="37" width="1168" height="566" rx="22" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
-      <text x="88" y="116" fontSize="54" fontWeight="700">October <tspan fill={PALETTE.muted} fontWeight="450">2026</tspan></text>
-      <text x="1190" y="107" textAnchor="end" fontFamily={FONT_MONO} fontSize="26" fill={PALETTE.teal}>radar.ics</text>
-      {weekdays.map((d, i) => (
-        <text key={d} x={gridX + cellW * i + 12} y="171" fontSize="25" fill={PALETTE.muted}>{d}</text>
-      ))}
-      {Array.from({ length: 5 }, (_, i) => (
-        <path key={i} d={`M88 ${gridY + i * cellH}h1106`} stroke={PALETTE.border} strokeWidth="1.4" />
-      ))}
-      {dates.map(({ day, x, y }) => (
-        <text key={day} x={x + 12} y={y + 31} fontSize="29" fontWeight={day === 16 || day === 30 ? 720 : 450}>{day}</text>
-      ))}
-      <rect x={from.x + 3} y={from.y + 37} width="149" height="38" rx="8" fill="none" stroke={PALETTE.muted}
-        strokeDasharray="5 6" strokeWidth="1.8" opacity={move * (1 - landed)} />
-      <g transform={`translate(${tagX} ${tagY})`}>
-        <rect width="149" height="38" rx="8" fill={PALETTE.teal} />
-        <text x="74.5" y="28" textAnchor="middle" fontSize="26" fontWeight="700" fill={PALETTE.onAccent}>ICC 2027</text>
-      </g>
-
-      <path d="M56 521h1168" stroke={PALETTE.border} strokeWidth="2" />
-      <text x="88" y="573" fontSize="31" fill={PALETTE.muted}>Paper deadline</text>
-      <text x="631" y="573" fontFamily={FONT_MONO} fontSize="32" fill={notice === 0 ? PALETTE.ink : PALETTE.muted}>16 Oct</text>
-      <path d={`M627 562h${130 * notice}`} stroke={PALETTE.ink} strokeWidth="3" />
-      <g opacity={notice} transform={`translate(${(1 - notice) * 14} 0)`}>
-        <path d="M783 562h32m-10-9 10 9-10 9" fill="none" stroke={PALETTE.muted} strokeWidth="3" />
-        <text x="844" y="573" fontSize="36" fontWeight="720" fill={PALETTE.teal}>30 Oct</text>
-        <text x="996" y="573" fontSize="31" fill={PALETTE.muted}>Firm deadline</text>
-      </g>
-    </DemoStage>
-  );
+  const f = useCurrentFrame();
+  const notice = f >= 137;
+  const moved = f >= 299;
+  const slide = phase(f, 270, 319);
+  const eventX = 37 + 274 * slide;
+  const caption = f < 133 ? 'CFP Radar checks official calls for paper submission deadlines.'
+    : f < 271 ? 'ICC extended its paper deadline from October 16 to October 30.'
+    : f < 380 ? 'The verified date updates the existing event in the subscribed calendar.'
+    : 'The dashboard and calendar agree. No second event was added.';
+  return <SummaryFilm name="CFP Radar" topic="Conference deadlines" caption={caption}>
+    <rect x="9" y="6" width="582" height="141" rx="9" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
+    <text x="29" y="43" fontSize="27" fill={PALETTE.muted}>Official call · ICC 2027</text>
+    <text x="29" y="93" fontSize="36" fontWeight="660">Paper submission</text>
+    <text x="29" y="129" fontSize="26" fill={notice ? PALETTE.teal : PALETTE.ink}>
+      {notice ? 'Firm deadline: 30 October 2026' : 'Deadline: 16 October 2026'}
+    </text>
+    <text x="15" y="194" fontFamily={FONT_MONO} fontSize="27">radar.ics</text>
+    <text x="585" y="193" textAnchor="end" fill={PALETTE.muted} fontSize="25">Subscribed calendar</text>
+    <path d="M15 209H585M300 209v116" stroke={PALETTE.border} strokeWidth="2" />
+    <text x="37" y="246" fontSize="27" fill={PALETTE.muted}>Fri · Oct 16</text>
+    <text x="311" y="246" fontSize="27" fill={PALETTE.muted}>Fri · Oct 30</text>
+    <g transform={`translate(${eventX} 260)`}>
+      <rect width="241" height="57" rx="7" fill={PALETTE.teal} />
+      <text x="120" y="39" textAnchor="middle" fontSize="31" fontWeight="660" fill={PALETTE.onAccent}>ICC papers</text>
+    </g>
+    {moved && <text x="37" y="300" fontSize="25" fill={PALETTE.muted}>Extended</text>}
+  </SummaryFilm>;
 };

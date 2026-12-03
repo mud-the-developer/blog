@@ -63,6 +63,9 @@ function getSafeStorage() {
 
 function mountProjectDemo(fallback, getPreferences) {
   const base = `/assets/media/${encodeURIComponent(fallback.dataset.projectDemo)}`;
+  const film = fallback.parentElement;
+  const form = film.closest('figure')?.querySelector('[data-hwp-form]');
+  let updateForm;
   // Fetch the poster and movie from the same published cut.
   const revision = `?cut=${encodeURIComponent(fallback.dataset.cut ?? '3')}`;
   const video = document.createElement('video');
@@ -144,11 +147,16 @@ function mountProjectDemo(fallback, getPreferences) {
     }
   };
 
+  let formSession = 0;
   const render = () => {
     const { theme, compact, saveData } = getPreferences();
+    if (form) {
+      updateForm?.({ theme, compact, active: film.hidden, session: formSession });
+      if (film.hidden) return;
+    }
     const variant = `${base}${compact ? '-compact' : ''}${theme === 'dark' ? '-dark' : ''}`;
     const src = `${variant}.mp4${revision}`;
-    const allowed = !saveData || activated;
+    const allowed = activated || (!form && !saveData);
     if (selected === src && canFetch === allowed) return;
     selected = src;
     canFetch = allowed;
@@ -192,6 +200,37 @@ function mountProjectDemo(fallback, getPreferences) {
     render();
   });
   video.addEventListener('play', () => { activated = true; }, { once: true });
+  if (form) {
+    const host = form.querySelector('[data-hwp-player]');
+    const summary = form.querySelector('summary');
+    form.hidden = false;
+    form.addEventListener('toggle', async () => {
+      film.hidden = form.open;
+      summary.textContent = form.open ? 'Close interactive form' : 'Edit the sample form';
+      if (form.open) {
+        formSession++;
+        // Cancel a pending native play before mounting the interactive timeline.
+        selected = '';
+        startPlayback = false;
+        cancelLoad();
+        video.pause();
+        play.removeAttribute('aria-disabled');
+        play.textContent = 'Play video';
+        if (!updateForm) {
+          host.textContent = 'Opening the interactive form…';
+          try {
+            const { mountFormPlayer } = await import(`/assets/media/hwp-form-player.mjs${revision}`);
+            if (!form.open) return;
+            updateForm ??= mountFormPlayer(host);
+          } catch {
+            host.textContent = 'The interactive form is unavailable. You can still play the walkthrough below.';
+            film.hidden = false;
+          }
+        }
+      }
+      render();
+    });
+  }
   return render;
 }
 
