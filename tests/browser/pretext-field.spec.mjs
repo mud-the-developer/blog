@@ -184,7 +184,13 @@ test('local preview serves focused issue API and a dedicated news page', async (
   await expect(page.locator('[data-news-monthly-archive] .news-month-link')).toHaveCount(newsIssues);
   await expect(page.locator('[data-news-utility]').getByRole('link', { name: 'Latest source snapshot' })).toHaveAttribute('href', '/news/data/latest.json');
   await expect(page.locator('[data-news-digest-json]')).toHaveCount(0);
-  await expect(page.locator('[data-news-featured] .news-feature-card strong')).toContainText('Brief');
+  const latest = page.locator('[data-news-monthly-archive] .news-month-link').first();
+  const title = await latest.locator('strong').textContent();
+  const featured = page.locator('[data-news-featured] .news-feature-card');
+  await expect(featured).toHaveAttribute('href', await latest.getAttribute('href'));
+  await expect(featured.locator('strong')).toHaveText(title);
+  await featured.click();
+  await expect(page.locator('article.post-reader > h1')).toHaveText(title);
   await page.goto('/news/search/');
   await expect(page.locator('html')).toHaveAttribute('data-askama-template', 'news-search');
   await expect(page.locator('.site-header nav a[href="/news/"]')).toHaveAttribute('aria-current', 'page');

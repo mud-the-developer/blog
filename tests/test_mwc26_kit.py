@@ -15,9 +15,9 @@ class Mwc26KitTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             rebuilt = Path(temp) / "rebuilt.zip"
             REPRODUCE["build_archive"](rebuilt)
-            self.assertEqual(rebuilt.read_bytes(), (KIT / "kit.zip").read_bytes())
+            self.assertEqual(rebuilt.read_bytes(), (KIT / "kit-v2.zip").read_bytes())
 
-        with ZipFile(KIT / "kit.zip") as archive:
+        with ZipFile(KIT / "kit-v2.zip") as archive:
             self.assertEqual(archive.namelist(),
                              ["README.md", "measurements.json", "reproduce.py", "requirements.txt"])
             for name in archive.namelist():
@@ -46,7 +46,8 @@ class Mwc26KitTests(unittest.TestCase):
         self.assertEqual(edited_row["calculated_gain_pct"], "119.77")
         discrepancy = rows["Irregular UE reports", "robustness"]
         self.assertEqual(discrepancy["reported_gain_pct"], "310.34")
-        self.assertEqual(discrepancy["calculated_gain_pct"], "260.00")
+        self.assertEqual(discrepancy["conventional"], "0.29")
+        self.assertEqual(discrepancy["calculated_gain_pct"], "210.34")
         regional = rows["Regional interference", "robustness"]
         self.assertEqual(regional["conventional"], "0.530")
         self.assertEqual(regional["reported_gain_pct"], "23.40")

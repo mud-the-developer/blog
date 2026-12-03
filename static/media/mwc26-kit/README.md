@@ -27,10 +27,10 @@ Copy `measurements.json` to `edited.json`, change a throughput value (for exampl
 
 ## Source and limits
 
-- The [case study, Experimental Highlights](https://github.com/mud-the-developer/blog/blob/14b7f57d38824302e4110930a154dee494b46756/posts/projects/mwc26-ai-ran-beamforming.md#experimental-highlights) is the source of the exact displayed operands and percentages. The [AI-RAN Alliance demonstration](https://youtu.be/IlL3bR87Vkg) provides context for the VIAVI TeraVM AI RSG evaluation.
-- For **irregular UE reports**, robustness is published as **+310.34%**. The displayed operands **0.25 → 0.90** give **+260%**. The difference is unresolved; the kit preserves the reported percentage and shows the arithmetic separately. Some other reported gains also differ from the calculation on the displayed operands.
+- The original AI-RAN Alliance recording shows throughput under [irregular reports (03:29)](https://youtu.be/IlL3bR87Vkg?t=209) and [regional interference (03:36)](https://youtu.be/IlL3bR87Vkg?t=216). The [04:33](https://youtu.be/IlL3bR87Vkg?t=273) and [04:44](https://youtu.be/IlL3bR87Vkg?t=284) summary slides supply the robustness and efficiency operands.
+- For irregular reports, the summary shows **0.29 → 0.90**, labelled **+310.34%**. With those rounded values, the result is **310.34% of baseline**, a **+210.34% relative increase**. The v1 kit and [earlier project table](https://github.com/mud-the-developer/blog/blob/14b7f57d38824302e4110930a154dee494b46756/posts/projects/mwc26-ai-ran-beamforming.md#experimental-highlights) transcribed the baseline as 0.25. The corrected kit changes no downlink value, ink pattern or print PDF.
 - No raw runs, sample counts, confidence intervals or uncertainty estimates are included. The four bars are published downlink aggregates, not individual observations. Reproducing the plots does not independently verify the underlying experiment.
 
 ## Rebuild the download
 
-Run `python reproduce.py --package` to recreate `kit.zip` beside the script. It packs the four source files in a fixed order with fixed timestamps and permissions and needs only Python’s standard library. Generated PDFs and CSV are not included.
+Run `python reproduce.py --package` to recreate `kit-v2.zip` beside the script. It packs the four source files in a fixed order with fixed timestamps and permissions and needs only Python’s standard library. Generated PDFs and CSV are not included. The [historical v1 ZIP](https://mud-blog.pages.dev/assets/media/mwc26-kit/kit.zip) retains its original bytes; use v2 for the corrected comparison.

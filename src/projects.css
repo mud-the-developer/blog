@@ -15,7 +15,7 @@
 .proof-links .proof-primary:hover,.directory-empty button:hover { background:var(--paper-2); text-decoration:underline }
 .proof-links small { font:500 .72rem var(--font-mono); color:var(--muted) }
 .proof-print { margin:0; min-width:0; padding:.5rem .5rem 0; border:1px solid var(--line); border-radius:9px; background:var(--paper-2) }
-.proof-print img { display:block; width:100%; height:auto; border-radius:4px; background:white }
+.proof-print img { display:block; width:100%; height:auto; border-radius:4px; background:var(--paper-2) }
 .proof-print figcaption { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 .8rem; padding:.4rem .25rem }
 .proof-print a { color:var(--ink); padding:.3rem 0 }
 .directory-index { margin-top:clamp(2rem,4.5vw,4.3rem); scroll-margin-top:6rem }

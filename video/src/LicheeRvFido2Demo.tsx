@@ -58,55 +58,57 @@ const Board: React.FC<{ press: number }> = ({ press }) => (
   </g>
 );
 
+// Three successive requests over the same physical USB connection.
+const trials = [
+  { title: '1 · Registration', request: 32, arrive: 57, approve: 85, reply: 99, accepted: 126 },
+  { title: '2 · Authentication', request: 173, arrive: 196, approve: 224, reply: 238, accepted: 265 },
+  { title: '3 · Authentication after restart', request: 373, arrive: 397, approve: 426, reply: 444, accepted: 476 },
+] as const;
+
 export const LicheeRvFido2Demo: React.FC = () => {
   const frame = useCurrentFrame();
-  const restarted = frame >= 366;
-  const request = restarted ? 385 : 120;
-  const arrive = restarted ? 401 : 144;
-  const approve = restarted ? 412 : 217;
-  const reply = restarted ? 421 : 228;
-  const accepted = restarted ? 437 : 248;
+  const step = frame < 155 ? 0 : frame < 316 ? 1 : 2;
+  const { title, request, arrive, approve, reply, accepted } = trials[step];
+  const restarting = step === 2 && frame < 362;
   const sending = frame >= request && frame < arrive;
   const returning = frame >= reply && frame < accepted;
-  const signed = frame >= accepted;
+  const verified = frame >= accepted;
   const waiting = frame >= arrive && frame < reply;
-  const touch = phase(frame, approve, approve + 5) * (1 - phase(frame, reply, reply + 6));
-  const finger = phase(frame, approve - 11, approve + 2) * (1 - phase(frame, reply, reply + 10));
+  const touch = phase(frame, approve, approve + 4) * (1 - phase(frame, reply - 5, reply + 1));
+  const finger = phase(frame, approve - 9, approve + 4) * (1 - phase(frame, reply - 3, reply + 10));
   const packet = returning ? 1 - phase(frame, reply, accepted) : phase(frame, request, arrive);
   const caption =
-    frame < 120 ? 'A LicheeRV Nano board becomes a USB key for signing in.' :
-    frame < 240 ? 'A browser request waits for a physical USER press.' :
-    frame < 366 ? 'After approval, the key returns a signed response.' :
-    'After its process restarted, the key signed a fresh request.';
+    step === 0 ? 'Register over USB. A physical USER press approves the request.' :
+    step === 1 ? 'Press USER again. The host verifies the assertion and reads counter 1.' :
+    restarting ? 'Restart the authenticator process, not the board. It reloads the SD vault.' :
+    !verified ? 'Authenticate with the same credential and press USER a third time.' :
+    'The host verifies the new assertion. The counter advances from 1 to 2.';
   const status =
-    signed ? ['Signed', 'response'] :
-    returning ? ['Returning', 'response'] :
-    waiting ? ['Awaiting', 'approval'] :
-    sending ? [restarted ? 'New' : 'Browser', 'request'] :
-    restarted ? ['Ready for', 'new request'] :
+    verified ? [step === 0 ? 'Attestation' : 'Assertion', 'verified'] :
+    returning ? ['Checking', 'reply'] :
+    waiting ? ['Waiting for', 'USER press'] :
+    sending ? ['Sending', 'request'] :
+    restarting ? ['Waiting for', 'key process'] :
     ['USB key', 'connected'];
 
   return (
-    <SummaryFilm name="LicheeRV Nano FIDO2" topic="Research key / not FIDO-certified" caption={caption}>
-      <path d="M258 159H332" fill="none" stroke="#687174" strokeWidth="11" />
-      <path d="M259 156H332" fill="none" stroke="#a1aaab" strokeWidth="2" />
-      <rect x="22" y="70" width="240" height="154" rx="15" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
-      <path d="M23 120H261" stroke={PALETTE.border} strokeWidth="2" />
-      <text x="43" y="104" fontSize="26" fontWeight="560" fill={PALETTE.muted}>
-        {restarted ? 'USB test host' : 'Browser'}
-      </text>
-      {signed && <path d="m220 97 8 9 18-21" fill="none" stroke={PALETTE.teal} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
-      <text x="43" y="162" fontSize="32" fontWeight="650">{status[0]}</text>
-      <text x="43" y="200" fontSize="32" fontWeight="650">{status[1]}</text>
+    <SummaryFilm name="LicheeRV Nano FIDO2" topic="Physical USB test · Not certified" caption={caption}>
+      <text x="22" y="46" fontSize="33" fontWeight="680">{title}</text>
+      <path d="M240 173H334" fill="none" stroke="#687174" strokeWidth="10" />
+      <path d="M240 170H334" fill="none" stroke="#a1aaab" strokeWidth="2" />
+      <text x="291" y="146" textAnchor="middle" fontSize="23" fontFamily={FONT_MONO} fill={PALETTE.muted}>USB</text>
+      <rect x="22" y="93" width="230" height="146" rx="15" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
+      <path d="M23 143H251" stroke={PALETTE.border} strokeWidth="2" />
+      <text x="41" y="128" fontSize="26" fontWeight="580" fill={PALETTE.muted}>Test verifier</text>
+      {verified && <path d="m212 119 8 8 17-19" fill="none" stroke={PALETTE.teal} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
+      <text x="41" y="182" fontSize="32" fontWeight="660">{status[0]}</text>
+      <text x="41" y="218" fontSize="32" fontWeight="660">{status[1]}</text>
 
-      <text x="450" y="65" textAnchor="middle" fontSize="25" fontWeight="590" fill={PALETTE.muted}>
-        {restarted ? 'Key process restarted' : 'Research key'}
-      </text>
       <g transform="translate(326 92) scale(.34) translate(-492 -162)">
         <Board press={touch} />
       </g>
-      {waiting && touch === 0 && (
-        <circle cx="541" cy="180" r="17" fill="none" stroke="#e7cd80" strokeWidth="2.5" />
+      {waiting && (
+        <circle cx="541" cy="180" r={17 + 3 * touch} fill="none" stroke="#A4BBFF" strokeWidth="3.5" />
       )}
       {finger > 0 && (
         <g opacity={finger} transform={`translate(${541 + 20 * (1 - finger)} ${179 + 29 * (1 - finger) + 2 * touch}) rotate(-27)`}>
@@ -115,19 +117,22 @@ export const LicheeRvFido2Demo: React.FC = () => {
         </g>
       )}
       {(sending || returning) && (
-        <g transform={`translate(${268 + 52 * packet} 159) scale(${returning ? -1 : 1} 1)`}>
-          <circle r="12" fill={PALETTE.card} stroke={returning ? PALETTE.teal : PALETTE.blue} strokeWidth="2.5" />
-          <path d="M-5 0H5 M1-4l4 4-4 4" fill="none" stroke={returning ? PALETTE.teal : PALETTE.blue} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <g transform={`translate(${260 + 58 * packet} 173) scale(${returning ? -1 : 1} 1)`}>
+          {returning
+            ? <path d="m0-14 14 14-14 14-14-14Z" fill="#49D9B9" stroke="#606060" strokeWidth="2.5" />
+            : <circle r="13" fill="#A4BBFF" stroke="#606060" strokeWidth="2.5" />}
+          <path d="M-5 0H5 M1-4l4 4-4 4" fill="none" stroke="#242424" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       )}
 
-      {restarted && (
-        <g>
-          <rect x="22" y="260" width="552" height="60" rx="13" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
-          <text x="43" y="299" fontSize="28" fontWeight="600">Signature counter</text>
-          <text x="550" y="301" textAnchor="end" fontSize="34" fontWeight="680" fontFamily={FONT_MONO}
-            fill={signed ? PALETTE.teal : PALETTE.ink}>{signed ? '1 → 2' : '1'}</text>
-        </g>
+      <rect x="22" y="260" width="552" height="61" rx="13" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
+      <text x="43" y="299" fontSize="28" fontWeight="620">
+        {restarting ? 'Reloading SD test vault' : frame >= 265 ? 'Signature counter' : `USER press ${step + 1} of 3`}
+      </text>
+      {frame >= 265 && !restarting && (
+        <text x="550" y="301" textAnchor="end" fontSize="34" fontWeight="680" fontFamily={FONT_MONO} fill={step === 2 && verified ? PALETTE.teal : PALETTE.ink}>
+          {step === 2 && verified ? '1 → 2' : '1'}
+        </text>
       )}
     </SummaryFilm>
   );

@@ -1,5 +1,5 @@
 <div class="study-results">
-  <p>Compare conventional and one-step-ahead predictive beamforming in two VIAVI TeraVM AI RSG scenarios. Each value is a published aggregate, not an individual run.</p>
+  <p>Compare conventional and predictive beamforming in two VIAVI TeraVM AI RSG simulations. Each value summarizes a scenario, not an individual run or a field measurement.</p>
   <nav id="comparison-index" class="study-jumps" aria-label="Jump to a measurement">
     <p class="study-label">Jump to a comparison</p>
     {% for scenario in scenarios %}
@@ -8,7 +8,7 @@
     </div>
     {% endfor %}
   </nav>
-  <p><strong>Reading the gains.</strong> Reported gains are transcribed from the <a href="{{ source.case_study }}">original results table</a>. “From displayed” is 100 × (predictive − conventional) / conventional, rounded to two decimal places from the displayed endpoints.</p>
+  <p><strong>Reading the gains.</strong> “Reported gain” copies the percentage printed on the slides; “From displayed” is 100 × (predictive − conventional) / conventional. Compare the original throughput graphs at <a href="{{ source.demo }}?t=209">03:29</a> and <a href="{{ source.demo }}?t=216">03:36</a>, then the irregular-report and regional summaries at <a href="{{ source.demo }}?t=273">04:33</a> and <a href="{{ source.demo }}?t=284">04:44</a>.</p>
   {% for scenario in scenarios %}
   <section class="study-scenario" aria-labelledby="{{ scenario.id }}">
     <div class="scenario-heading">
@@ -31,6 +31,6 @@
     </div>
   </section>
   {% endfor %}
-  <aside class="study-note" aria-label="Unresolved discrepancy"><strong>Unresolved discrepancy</strong><p>{{ source.discrepancy }}</p></aside>
-  <p class="study-source"><strong>Provenance.</strong> {{ source.scope }} The <a href="{{ source.demo }}">AI-RAN Alliance demonstration</a> provides context; it is not an independent check of the measurements.</p>
+  <aside class="study-note" aria-label="Robustness correction"><strong>Robustness: percentage of baseline versus increase</strong><p>{{ source.robustness_note }} The <a href="{{ source.case_study }}">earlier project table</a> transcribed the baseline as 0.25.</p></aside>
+  <p class="study-source"><strong>Provenance.</strong> {{ source.scope }} The <a href="{{ source.demo }}">AI-RAN Alliance recording</a> documents the reported results, not an independent replication.</p>
 </div>

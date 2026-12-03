@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { cancelRender, continueRender, delayRender, useRemotionEnvironment, useVideoConfig } from 'remotion';
+import { cancelRender, continueRender, delayRender, useVideoConfig } from 'remotion';
 
 export const PALETTE = {
   bg: 'light-dark(#F4F6FA, #141416)',
@@ -45,11 +45,8 @@ async function loadFonts() {
 }
 
 function useWebFonts() {
-  const { isPlayer } = useRemotionEnvironment();
-  // The embedded player uses the article's fonts; never block editing on a third-party request.
-  const [handle] = useState(() => isPlayer ? null : delayRender('Loading demo fonts'));
+  const [handle] = useState(() => delayRender('Loading demo fonts'));
   useEffect(() => {
-    if (handle === null) return;
     let mounted = true;
     (fontsReady ??= loadFonts()).then(
       () => { if (mounted) continueRender(handle); },

@@ -55,7 +55,11 @@ test('dark narrow directory shows a static print and usable category controls wi
   await page.goto(`${directory}?category=automation#proof-title`);
   await expect(page.locator('[data-project-card]:visible')).toHaveCount(2);
   await expect(page.locator('.proof-print img')).toBeVisible();
-  await expect(page.locator('.proof-print img')).toHaveJSProperty('currentSrc', new URL('/assets/media/mudplot-compact-poster.png?cut=6', page.url()).href);
+  const thumbnail = page.locator('.proof-print img');
+  const poster = (suffix) => new URL(`/assets/media/mudplot-compact${suffix}-poster.png?cut=7`, page.url()).href;
+  await expect(thumbnail).toHaveJSProperty('currentSrc', poster('-dark'));
+  await page.locator('[data-theme-toggle]').click();
+  await expect(thumbnail).toHaveJSProperty('currentSrc', poster(''));
   await expect(page.locator('.proof-print img')).toHaveJSProperty('naturalWidth', 960);
   await expect(page.getByRole('link', { name: 'Search news sources' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Browse CFP deadlines' })).toBeVisible();
@@ -98,11 +102,9 @@ test.describe('without JavaScript', () => {
 
   test('metric and scenario links expose all six published and calculated comparisons without scripts', async ({ page }) => {
     await page.goto(`${study}#experimental-highlights`);
-    const print = page.locator('.study-print img');
-    await print.scrollIntoViewIfNeeded();
-    await expect(print).toHaveJSProperty('currentSrc', new URL('/assets/media/mudplot-compact-poster.png?cut=6', page.url()).href);
-    await expect(print).toHaveJSProperty('naturalWidth', 960);
-    const data = await (await page.request.get('/assets/media/mwc26-kit/measurements.json')).json();
+    await expect(page.locator('article a[href="/posts/mudplot/#inspect-the-print"]')).toBeVisible();
+    const inputs = await page.getByRole('link', { name: 'six simulation results (JSON)' }).getAttribute('href');
+    const data = await (await page.request.get(inputs)).json();
     await expect(page.locator('table.comparison-table')).toHaveCount(6);
     const jump = page.getByRole('navigation', { name: 'Jump to a measurement' });
     await jump.getByRole('link', { name: 'Regional interference' }).press('Enter');
@@ -122,13 +124,15 @@ test.describe('without JavaScript', () => {
       await expect(table.locator('tbody td')).toHaveText([row.conventional, row.predictive, `+${row.reported_gain_pct}%`, `+${gain}%`]);
       await expect(table.locator('th[scope="row"]')).toHaveCount(4);
     }
-    await expect(page.getByRole('complementary', { name: 'Unresolved discrepancy' })).toContainText('+260%');
+    const correction = page.getByRole('complementary', { name: 'Robustness correction' });
+    await expect(correction).toContainText('310.34% of 0.29');
+    await expect(correction).toContainText('relative increase is +210.34%');
     for (const path of [study, '/posts/mudplot/']) {
       await page.goto(path);
       const resources = page.locator('.study-downloads');
       await expect(resources).toContainText('python reproduce.py --data measurements.json --output out');
       for (const ext of ['.zip', '.py', '.json', 'plain.pdf', 'hatched.pdf']) {
-        const link = resources.locator(`a[href$="${ext}"]`);
+        const link = resources.locator(`a[href$="${ext}"], a[href*="${ext}?"]`);
         expect((await page.request.head(await link.getAttribute('href'))).ok()).toBe(true);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);

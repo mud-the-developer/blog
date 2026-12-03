@@ -138,7 +138,7 @@ test('a publication result dismisses search, focuses its own card, and preserves
 test('a project’s Projects link opens the directory, not the referring article', async ({ page, context }) => {
   await page.goto('/posts/mwc26-ai-ran-beamforming/');
   const referringArticle = page.url();
-  await page.locator('figcaption').getByRole('link', { name: 'inspect the mudplot print', exact: true }).click();
+  await page.getByRole('article').locator('a[href="/posts/mudplot/#inspect-the-print"]').click();
   await expect(page).toHaveURL(/\/posts\/mudplot\/#inspect-the-print$/);
   const project = page.url();
   const projects = page.getByRole('article').getByRole('link', { name: 'Projects', exact: true });
