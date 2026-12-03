@@ -22,15 +22,15 @@ publish: true
 The Windows edition of **Rusty Note** is a native **editable Markdown sticky note** for Windows 10/11 x64. The v1.1.0 portable release includes an unsigned executable and SHA-256 checksums. Extract the ZIP and run `rusty-note.exe`; no browser engine, WebView, or JavaScript runtime is required.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="rusty-note" data-cut="4">
+  <noscript data-project-demo="rusty-note" data-cut="5">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/rusty-note-compact-dark.mp4?cut=4">
-      <source media="(max-width: 600px)" src="/assets/media/rusty-note-compact.mp4?cut=4">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/rusty-note-dark.mp4?cut=4">
-      <source src="/assets/media/rusty-note.mp4?cut=4">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/rusty-note-compact-dark.mp4?cut=5">
+      <source media="(max-width: 600px)" src="/assets/media/rusty-note-compact.mp4?cut=5">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/rusty-note-dark.mp4?cut=5">
+      <source src="/assets/media/rusty-note.mp4?cut=5">
     </video>
   </noscript>
-  <figcaption>Illustration of a Windows Korean IME test: ㅎ becomes 하, then 한. Saving during composition left the original file unchanged and created no backup.</figcaption>
+  <figcaption>Edit a single task in a native Windows Markdown sticky note. The surrounding blocks stay formatted; the file on disk changes only when the edit is saved with Ctrl+S.</figcaption>
 </figure>
 
 The [v1.1.0 release notes](https://github.com/mud-the-developer/rusty-note/releases/tag/v1.1.0) link to the [earlier v1.0.1 validation](https://github.com/mud-the-developer/rusty-note/blob/v1.1.0/docs/v1-validation.md#installed-microsoft-korean-ime-dubeolsik-and-hanja). That run used the installed Microsoft Korean IME in both the in-place and full-source editors. It is not a new v1.1.0 test.

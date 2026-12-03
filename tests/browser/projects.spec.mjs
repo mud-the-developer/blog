@@ -55,7 +55,7 @@ test('dark narrow directory shows a static print and usable category controls wi
   await page.goto(`${directory}?category=automation#proof-title`);
   await expect(page.locator('[data-project-card]:visible')).toHaveCount(2);
   await expect(page.locator('.proof-print img')).toBeVisible();
-  await expect(page.locator('.proof-print img')).toHaveJSProperty('currentSrc', new URL('/assets/media/mudplot-compact-poster.png?cut=5', page.url()).href);
+  await expect(page.locator('.proof-print img')).toHaveJSProperty('currentSrc', new URL('/assets/media/mudplot-compact-poster.png?cut=6', page.url()).href);
   await expect(page.locator('.proof-print img')).toHaveJSProperty('naturalWidth', 960);
   await expect(page.getByRole('link', { name: 'Search news sources' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Browse CFP deadlines' })).toBeVisible();
@@ -100,7 +100,7 @@ test.describe('without JavaScript', () => {
     await page.goto(`${study}#experimental-highlights`);
     const print = page.locator('.study-print img');
     await print.scrollIntoViewIfNeeded();
-    await expect(print).toHaveJSProperty('currentSrc', new URL('/assets/media/mudplot-compact-poster.png?cut=5', page.url()).href);
+    await expect(print).toHaveJSProperty('currentSrc', new URL('/assets/media/mudplot-compact-poster.png?cut=6', page.url()).href);
     await expect(print).toHaveJSProperty('naturalWidth', 960);
     const data = await (await page.request.get('/assets/media/mwc26-kit/measurements.json')).json();
     await expect(page.locator('table.comparison-table')).toHaveCount(6);

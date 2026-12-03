@@ -22,15 +22,15 @@ publish: true
 An automated research signal desk that aggregates arXiv papers, GitHub repositories, and technical sources into daily structured digests while providing an interactive search-and-draft tool for custom topics.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="ai-news-digest-system">
+  <noscript data-project-demo="ai-news-digest-system" data-cut="4">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/ai-news-digest-system-compact-dark.mp4?cut=3">
-      <source media="(max-width: 600px)" src="/assets/media/ai-news-digest-system-compact.mp4?cut=3">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/ai-news-digest-system-dark.mp4?cut=3">
-      <source src="/assets/media/ai-news-digest-system.mp4?cut=3">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/ai-news-digest-system-compact-dark.mp4?cut=4">
+      <source media="(max-width: 600px)" src="/assets/media/ai-news-digest-system-compact.mp4?cut=4">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/ai-news-digest-system-dark.mp4?cut=4">
+      <source src="/assets/media/ai-news-digest-system.mp4?cut=4">
     </video>
   </noscript>
-  <figcaption>Uncheck one paper. Only the two selected sources appear in the draft.</figcaption>
+  <figcaption>The November 28 snapshot includes three papers in this example. The <a href="/news/search/">search desk</a> lets a reader keep the two on video research and export their links alongside a Markdown draft. The draft is not published.</figcaption>
 </figure>
 
 ## Architecture

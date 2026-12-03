@@ -22,15 +22,15 @@ publish: true
 **LicheeRV Nano FIDO2** turns an SG2002 RISC-V (`C906`) LicheeRV Nano running Buildroot Linux 5.10 into an experimental USB FIDO2/CTAP2 authenticator bridged to Linux's USB HID gadget subsystem.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="licheerv-nano-fido2">
+  <noscript data-project-demo="licheerv-nano-fido2" data-cut="4">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/licheerv-nano-fido2-compact-dark.mp4?cut=3">
-      <source media="(max-width: 600px)" src="/assets/media/licheerv-nano-fido2-compact.mp4?cut=3">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/licheerv-nano-fido2-dark.mp4?cut=3">
-      <source src="/assets/media/licheerv-nano-fido2.mp4?cut=3">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/licheerv-nano-fido2-compact-dark.mp4?cut=4">
+      <source media="(max-width: 600px)" src="/assets/media/licheerv-nano-fido2-compact.mp4?cut=4">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/licheerv-nano-fido2-dark.mp4?cut=4">
+      <source src="/assets/media/licheerv-nano-fido2.mp4?cut=4">
     </video>
   </noscript>
-  <figcaption>Illustration: The experimental key waits for a press of its USER button before returning a signed response.</figcaption>
+  <figcaption>This experimental USB key signs after a physical USER press. In a separate hardware test, authentication still worked after the key process restarted, and the signature counter advanced from 1 to 2.</figcaption>
 </figure>
 
 The [operator’s Token2 screenshot](https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/images/token2-demo-success.png) shows successful browser registration and login. It does not identify the browser, browser version or authenticator. The [separate physical USB test](https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/TEST-STATUS.md#physical-user-test-on-2026-10-15) records three on-board USER presses: registration, authentication and authentication after restart.

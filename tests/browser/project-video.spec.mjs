@@ -4,10 +4,11 @@ import { expect, test } from '@playwright/test';
 test.use({ launchOptions: { args: ['--enable-blink-features=PrefersReducedData'] } });
 
 const cuts = {
-  'ai-news-digest-system': 3, 'cfp-radar-system': 4, 'hwp-editor-public': 4,
-  'licheerv-nano-fido2': 3, mudplot: 5, 'mwc25-drl-beamforming': 4,
-  'mwc26-ai-ran-beamforming': 4, 'niri-desktop-suite': 3, 'rusty-note': 4,
+  'ai-news-digest-system': 4, 'cfp-radar-system': 5, 'hwp-editor-public': 7,
+  'licheerv-nano-fido2': 4, mudplot: 6, 'mwc25-drl-beamforming': 5,
+  'mwc26-ai-ran-beamforming': 5, 'niri-desktop-suite': 4, 'rusty-note': 5,
 };
+const asset = (slug, filename) => `/assets/media/${slug}${filename}?cut=${cuts[slug]}`;
 
 function trackDemoRequests(page, slug) {
   const files = new Set();
@@ -20,10 +21,9 @@ function trackDemoRequests(page, slug) {
 
 async function expectVariant(page, slug, theme, { compact = false, startupRequests } = {}) {
   const video = page.locator('video');
-  const base = `/assets/media/${slug}${compact ? '-compact' : ''}${theme === 'dark' ? '-dark' : ''}`;
-  const cut = `?cut=${cuts[slug]}`;
-  const src = `${base}.mp4${cut}`;
-  const poster = `${base}-poster.png${cut}`;
+  const variant = `${compact ? '-compact' : ''}${theme === 'dark' ? '-dark' : ''}`;
+  const src = asset(slug, `${variant}.mp4`);
+  const poster = asset(slug, `${variant}-poster.png`);
   await expect.poll(() => video.evaluate((v) => (
     v.poster && new URL(v.poster).pathname + new URL(v.poster).search
   ))).toBe(poster);
@@ -50,6 +50,13 @@ for (const slug of Object.keys(cuts)) {
     await page.emulateMedia({ colorScheme: 'dark' });
     const requests = trackDemoRequests(page, slug);
     await page.goto(`/posts/${slug}/`);
+    if (slug === 'hwp-editor-public') {
+      // The HWP visitor chooses an interactive composition or a native film, not both.
+      await expect.poll(() => [...requests]).toEqual([asset(slug, '-dark-poster.png')]);
+      await page.getByRole('button', { name: 'Play video' }).click();
+      await expect.poll(() => page.locator('video').evaluate((v) => v.currentTime)).toBeGreaterThan(0);
+      await page.locator('video').evaluate((v) => v.pause());
+    }
     const video = await expectVariant(page, slug, 'dark', { startupRequests: requests });
     for (const property of ['controls', 'loop', 'muted', 'playsInline', 'paused']) {
       await expect(video).toHaveJSProperty(property, true);
@@ -124,7 +131,7 @@ test('native playback retains a paused seek and resumes at speed after rapid tog
   await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(resumed + 0.25);
 });
 
-test('mudplot at 320px requests the matching cut 5 movie and poster', async ({ page }) => {
+test('mudplot at 320px requests only the matching movie and poster', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.emulateMedia({ colorScheme: 'dark' });
   const media = [];
@@ -136,43 +143,43 @@ test('mudplot at 320px requests the matching cut 5 movie and poster', async ({ p
   const video = await expectVariant(page, 'mudplot', 'dark', { compact: true });
   await expect(video).toHaveJSProperty('controls', true);
   expect([...new Set(media)].sort()).toEqual([
-    '/assets/media/mudplot-compact-dark-poster.png?cut=5',
-    '/assets/media/mudplot-compact-dark.mp4?cut=5',
+    asset('mudplot', '-compact-dark-poster.png'),
+    asset('mudplot', '-compact-dark.mp4'),
   ]);
 });
 
-test('MWC cut 4 switches at 320px, preserving paused seek and native playback', async ({ page }) => {
+test('MWC switches at 320px, preserving paused seek and native playback', async ({ page }) => {
   const slug = 'mwc26-ai-ran-beamforming';
   await page.setViewportSize({ width: 320, height: 700 });
   await page.emulateMedia({ colorScheme: 'dark' });
-  const dark = page.waitForResponse(`/assets/media/${slug}-compact-dark.mp4?cut=4`);
+  const dark = page.waitForResponse(asset(slug, '-compact-dark.mp4'));
   await page.goto(`/posts/${slug}/#signal-gap-film`);
   expect((await dark).ok()).toBe(true);
   const video = await expectVariant(page, slug, 'dark', { compact: true });
   await expect(video).toHaveJSProperty('controls', true);
   await expect(video).toHaveJSProperty('paused', true);
-  await expect(video).toHaveAttribute('poster', /-compact-dark-poster\.png\?cut=4$/);
+  await expect(video).toHaveAttribute('poster', asset(slug, '-compact-dark-poster.png'));
   await video.evaluate((player) => { player.currentTime = 2.5; });
   await expect.poll(() => video.evaluate((player) => player.seeking)).toBe(false);
-  const light = page.waitForResponse(`/assets/media/${slug}-compact.mp4?cut=4`);
+  const light = page.waitForResponse(asset(slug, '-compact.mp4'));
   await page.locator('[data-theme-toggle]').click();
   expect((await light).ok()).toBe(true);
   await expectVariant(page, slug, 'light', { compact: true });
-  await expect(video).toHaveAttribute('poster', /-compact-poster\.png\?cut=4$/);
+  await expect(video).toHaveAttribute('poster', asset(slug, '-compact-poster.png'));
   await expect(video).toHaveJSProperty('paused', true);
   await expect.poll(() => video.evaluate((player) => player.currentTime)).toBeCloseTo(2.5, 1);
   await video.press('Space');
   await expect.poll(() => video.evaluate((player) => player.currentTime)).toBeGreaterThan(2.65);
 });
 
-test('MWC cut 4 uses the wide poster and decoded frame at 1280px', async ({ page }) => {
+test('MWC uses the wide poster and decoded frame at 1280px', async ({ page }) => {
   const slug = 'mwc26-ai-ran-beamforming';
   await page.emulateMedia({ colorScheme: 'light' });
-  const movie = page.waitForResponse(`/assets/media/${slug}.mp4?cut=4`);
+  const movie = page.waitForResponse(asset(slug, '.mp4'));
   await page.goto(`/posts/${slug}/#signal-gap-film`);
   expect((await movie).ok()).toBe(true);
   const video = await expectVariant(page, slug, 'light');
-  await expect(video).toHaveAttribute('poster', /mwc26-ai-ran-beamforming-poster\.png\?cut=4$/);
+  await expect(video).toHaveAttribute('poster', asset(slug, '-poster.png'));
   await expect(video).toHaveJSProperty('controls', true);
 });
 
@@ -224,8 +231,8 @@ test.describe('data-saving preference', () => {
 
       const play = page.getByRole('button', { name: 'Play video', exact: true });
       const video = page.locator('video');
-      const stem = `/assets/media/mudplot${compact ? '-compact-dark' : ''}`;
-      const poster = `${stem}-poster.png?cut=5`;
+      const stem = compact ? '-compact-dark' : '';
+      const poster = asset('mudplot', `${stem}-poster.png`);
       await expect(play).toBeVisible();
       await expect(video).toHaveAttribute('poster', poster);
       await expect.poll(() => [...requests]).toEqual([poster]);
@@ -248,14 +255,14 @@ test.describe('data-saving preference', () => {
       if (/^\/assets\/media\/mudplot.*\.mp4$/.test(pathname)) movies.push(pathname + search);
     });
 
-    const compact = '/assets/media/mudplot-compact.mp4?cut=5';
+    const compact = asset('mudplot', '-compact.mp4');
     // Hold the current cut in flight while repeated keys and a rotation arrive.
     await page.route(compact, () => {});
     await page.goto('/posts/mudplot/');
     await page.locator('[data-theme-toggle]').click();
     await page.setViewportSize({ width: 320, height: 700 });
     const video = page.locator('video');
-    await expect(video).toHaveAttribute('poster', '/assets/media/mudplot-compact-poster.png?cut=5');
+    await expect(video).toHaveAttribute('poster', asset('mudplot', '-compact-poster.png'));
     expect(movies).toEqual([]);
 
     const playRequest = page.waitForRequest(compact);
@@ -268,7 +275,7 @@ test.describe('data-saving preference', () => {
     await expectVariant(page, 'mudplot', 'light');
     await expect(video).toBeFocused();
     await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0.5);
-    expect(movies).toEqual([compact, '/assets/media/mudplot.mp4?cut=5']);
+    expect(movies).toEqual([compact, asset('mudplot', '.mp4')]);
   });
 
   test('adjusts to data preference changes before the native player has been used', async ({ page, context }) => {
@@ -282,11 +289,11 @@ test.describe('data-saving preference', () => {
 
     await setPreferences(session, 'reduce', 'dark');
     await expect(play).toBeVisible();
-    await expect(video).toHaveAttribute('poster', '/assets/media/mudplot-dark-poster.png?cut=5');
+    await expect(video).toHaveAttribute('poster', asset('mudplot', '-dark-poster.png'));
     // Chromium may still report the previous currentSrc after unloading it.
     await expect(video).toHaveJSProperty('readyState', 0); // HAVE_NOTHING: no playable frame.
     await expect(video).toHaveJSProperty('videoWidth', 0);
-    expect([...requests].filter((path) => path.includes('.mp4'))).toEqual(['/assets/media/mudplot.mp4?cut=5']);
+    expect([...requests].filter((path) => path.includes('.mp4'))).toEqual([asset('mudplot', '.mp4')]);
 
     await setPreferences(session, 'no-preference', 'dark');
     await expectVariant(page, 'mudplot', 'dark');
@@ -297,7 +304,7 @@ test.describe('data-saving preference', () => {
   test('a failed fetch offers a keyboard-accessible link to the real MP4', async ({ page, context }) => {
     const session = await context.newCDPSession(page);
     await setPreferences(session, 'reduce', 'dark');
-    const movie = '/assets/media/mudplot-dark.mp4?cut=5';
+    const movie = asset('mudplot', '-dark.mp4');
     await page.route(movie, (route) => (
       route.request().resourceType() === 'fetch' ? route.fulfill({ status: 503 }) : route.continue()
     ));
@@ -312,14 +319,102 @@ test.describe('data-saving preference', () => {
   });
 });
 
+test.describe('interactive HWP form', () => {
+  test.use({ hasTouch: true });
+  const path = '/posts/hwp-editor-public/#edit-the-form';
+  const bundle = `/assets/media/hwp-form-player.mjs?cut=${cuts['hwp-editor-public']}`;
+  for (const [width, theme] of [[320, 'dark'], [1180, 'light']]) {
+    test(`a visitor edits the same form at ${width}px without transferring a movie`, async ({ page, context }) => {
+      await page.setViewportSize({ width, height: 840 });
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Emulation.setEmulatedMedia', { features: [
+        { name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-data', value: 'reduce' },
+        { name: 'prefers-reduced-motion', value: 'reduce' },
+      ] });
+      const transfers = [];
+      page.on('request', (request) => {
+        const url = new URL(request.url());
+        if (url.pathname.endsWith('.mp4') || url.pathname.endsWith('hwp-form-player.mjs')) transfers.push(url.pathname + url.search);
+      });
+      await page.goto(path);
+      const summary = page.locator('#edit-the-form summary');
+      await expect(summary).toBeVisible();
+      expect(transfers).toEqual([]);
+      if (width === 320) await summary.tap(); else await summary.press('Enter');
+      const paper = page.getByRole('group', { name: 'Field visit request, form FV-04' });
+      const point = paper.getByRole('textbox', { name: 'Meeting point' });
+      await expect(point).toHaveValue('East Gate');
+      await expect(paper).toHaveCSS('color-scheme', theme);
+      // A keyboard visitor enters the document first. Width, not just maxLength, matters for a fixed cell.
+      await summary.press('Tab');
+      await expect(point).toBeFocused();
+      await point.fill('Ｗ'.repeat(12));
+      await expect(point).toHaveAttribute('aria-invalid', 'true');
+      await expect(page.getByRole('status').filter({ hasText: 'Too wide for this cell' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Replay edit' })).toBeDisabled();
+      await point.fill('West');
+      await point.press('End');
+      await point.press('Space');
+      await point.pressSequentially('Pier');
+      const value = paper.getByRole('row', { name: /Meeting point/ }).getByRole('cell');
+      // Compare the actual grid and signature rule, not an "unchanged" message.
+      const grid = paper.getByRole('table');
+      const cells = () => grid.locator('[role="rowheader"], [role="cell"]').evaluateAll((els) => els.map((el) => {
+        const r = el.getBoundingClientRect(), base = el.closest('[role="table"]').getBoundingClientRect();
+        return [r.x - base.x, r.y - base.y, r.width, r.height].map((n) => n.toFixed(2)).concat(getComputedStyle(el).font);
+      }));
+      const signature = paper.getByText('Supervisor signature');
+      const signatureLine = () => signature.evaluate((label) => {
+        const line = label.nextElementSibling.getBoundingClientRect(), base = label.closest('[role="group"]').getBoundingClientRect();
+        return [line.x - base.x, line.y - base.y, line.width].map((n) => n.toFixed(2)).concat(getComputedStyle(label.nextElementSibling).borderBottom);
+      });
+      const layout = await cells(), line = await signatureLine();
+      await page.getByRole('radio', { name: 'Original', exact: true }).check();
+      await expect(value).toHaveText('North Gate');
+      expect(await cells()).toEqual(layout);
+      expect(await signatureLine()).toEqual(line);
+      await page.getByRole('radio', { name: 'Your edit' }).check();
+      await expect(point).toHaveValue('West Pier');
+      await page.locator('[data-theme-toggle]').click();
+      await expect(paper).toHaveCSS('color-scheme', theme === 'dark' ? 'light' : 'dark');
+      await page.setViewportSize({ width: width === 320 ? 900 : 320, height: 840 });
+      await expect(point).toHaveValue('West Pier');
+      await page.getByRole('button', { name: 'Replay edit' }).click();
+      await expect(value).toHaveText('North Gate');
+      await expect(value).toHaveText('West Pier', { timeout: 12_000 });
+      const diff = page.getByRole('group', { name: 'Meeting point change' });
+      await expect(diff.locator('del')).toHaveText('North Gate');
+      await expect(diff.locator('ins')).toHaveText('West Pier');
+      if (width === 1180) {
+        // A rapid close/reopen can be delivered as a single native details toggle.
+        await summary.evaluate((control) => { control.click(); control.click(); });
+      } else {
+        await summary.press('Enter');
+        await expect(paper).toBeHidden();
+        await summary.press('Enter');
+      }
+      await expect(point).toHaveValue('West Pier');
+      expect(transfers).toEqual([bundle]);
+    });
+  }
+  test('an unavailable interactive bundle leaves the native walkthrough playable', async ({ page }) => {
+    await page.route(bundle, (route) => route.fulfill({ status: 503, body: '' }));
+    await page.goto(path);
+    await page.locator('#edit-the-form summary').press('Enter');
+    await expect(page.getByText(/interactive form is unavailable/)).toBeVisible();
+    await page.getByRole('button', { name: 'Play video' }).click();
+    await expect.poll(() => page.locator('video').evaluate((v) => v.currentTime)).toBeGreaterThan(.2);
+  });
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  test('MWC cut 4 selects the dark square native video and plays it without scripts', async ({ page }) => {
+  test('MWC selects the dark square native video and plays it without scripts', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/posts/mwc26-ai-ran-beamforming/#signal-gap-film');
     const video = page.locator('video');
-    await expect.poll(() => video.evaluate((player) => player.currentSrc)).toMatch(/-compact-dark\.mp4\?cut=4$/);
+    await expect(video).toHaveJSProperty('currentSrc', new URL(asset('mwc26-ai-ran-beamforming', '-compact-dark.mp4'), page.url()).href);
     await expect.poll(() => video.evaluate((player) => player.videoWidth / player.videoHeight)).toBe(1);
     await expect(video).toHaveJSProperty('controls', true);
     await video.press('Space');
@@ -327,15 +422,15 @@ test.describe('without JavaScript', () => {
   });
 
   for (const slug of ['cfp-radar-system', 'hwp-editor-public', 'mwc25-drl-beamforming', 'rusty-note']) {
-    test(`${slug} serves all four cut 4 native sources`, async ({ page }) => {
+    test(`${slug} serves all four native versions`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 700 });
       await page.emulateMedia({ colorScheme: 'dark' });
       await page.goto(`/posts/${slug}/`);
       const video = page.locator('video');
       const sources = await video.locator('source').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src')));
       expect(sources).toEqual(['-compact-dark', '-compact', '-dark', '']
-        .map((suffix) => `/assets/media/${slug}${suffix}.mp4?cut=4`));
-      await expect.poll(() => video.evaluate((v) => v.currentSrc)).toMatch(/-compact-dark\.mp4\?cut=4$/);
+        .map((suffix) => asset(slug, `${suffix}.mp4`)));
+      await expect(video).toHaveJSProperty('currentSrc', new URL(asset(slug, '-compact-dark.mp4'), page.url()).href);
       await video.press('Space');
       await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0.1);
     });
@@ -350,8 +445,7 @@ test.describe('without JavaScript', () => {
       await page.emulateMedia({ colorScheme: theme });
       await page.goto('/posts/mudplot/');
       const video = page.locator('video');
-      await expect.poll(() => video.evaluate((v) => v.currentSrc && new URL(v.currentSrc).search)).toBe('?cut=5');
-      await expect.poll(() => video.evaluate((v) => v.currentSrc && new URL(v.currentSrc).pathname)).toBe(`/assets/media/mudplot${suffix}.mp4`);
+      await expect(video).toHaveJSProperty('currentSrc', new URL(asset('mudplot', `${suffix}.mp4`), page.url()).href);
       await expect(video).toHaveJSProperty('controls', true);
       await video.focus();
       await video.press('Space');

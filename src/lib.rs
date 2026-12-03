@@ -41,6 +41,7 @@ const ASSET_HASH_INPUTS: &[&str] = &[
     "src/project-study.css",
     "src/print-inspector.css",
     "src/print-inspector.mjs",
+    "src/hwp-form.css",
     "src/site-chrome.mjs",
     "src/site-chrome-state.mjs",
     "src/site-chrome-effects.mjs",
@@ -1906,7 +1907,12 @@ pub async fn build_static_site(
         let reader_css = fs::read_to_string("src/post-reader.css").await?;
         fs::write(assets_dir.join("post-reader.css"), minify_css(&reader_css)).await?;
     }
-    for name in ["projects.css", "project-study.css", "print-inspector.css"] {
+    for name in [
+        "projects.css",
+        "project-study.css",
+        "print-inspector.css",
+        "hwp-form.css",
+    ] {
         let css = fs::read_to_string(Path::new("src").join(name)).await?;
         fs::write(assets_dir.join(name), minify_css(&css)).await?;
     }

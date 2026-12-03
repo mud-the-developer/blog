@@ -22,15 +22,15 @@ publish: true
 **Call for Papers (CFP)** is an automated static-plus-data pipeline built in Rust that monitors official conference, workshop, and journal special issue calls across wireless communications, AI-RAN, networking, and ML systems.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="cfp-radar-system" data-cut="4">
+  <noscript data-project-demo="cfp-radar-system" data-cut="5">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/cfp-radar-system-compact-dark.mp4?cut=4">
-      <source media="(max-width: 600px)" src="/assets/media/cfp-radar-system-compact.mp4?cut=4">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/cfp-radar-system-dark.mp4?cut=4">
-      <source src="/assets/media/cfp-radar-system.mp4?cut=4">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/cfp-radar-system-compact-dark.mp4?cut=5">
+      <source media="(max-width: 600px)" src="/assets/media/cfp-radar-system-compact.mp4?cut=5">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/cfp-radar-system-dark.mp4?cut=5">
+      <source src="/assets/media/cfp-radar-system.mp4?cut=5">
     </video>
   </noscript>
-  <figcaption>ICC 2027 moved its paper deadline from October 16 to <a href="https://icc2027.ieee-icc.org/authors/call-symposium-papers">October 30, 2026</a>. The calendar feed updates the same event.</figcaption>
+  <figcaption>When <a href="https://icc2027.ieee-icc.org/authors/call-symposium-papers">ICC extended its paper deadline</a> from October 16 to October 30, 2026, the radar updated the same event in its subscribed calendar.</figcaption>
 </figure>
 
 ## Architecture

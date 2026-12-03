@@ -55,22 +55,24 @@ Implementation precedents, not dependencies:
 
 ### Project demo videos
 
-Show one action in a single shot. Start with the object in use and hold the result long enough to read. Use a wide shot for desktop and a square close-up for screens up to 600px. Both framings share the same timeline. Put context in the figure caption rather than an opening slide.
+Make each film a self-contained project summary. Name the tool or experiment, follow one worked example, and hold the outcome long enough to read. The viewer should understand the result with the sound off and without reading the article. Use the caption next to the player for the source or a qualification, not as a substitute for the explanation.
 
 ```bash
 npm --prefix video run render:mudplot              # both sizes and themes
 npm --prefix video run render:all -- dark compact  # just the square dark versions
 ```
 
-The wide MP4 is 1920×1080; the square MP4 is 960×960. Each has a PNG poster taken at the frame chosen in `video/render.mjs`. In `static/media/`, append `-compact` for square and then `-dark` for dark; posters end in `-poster.png`. At a 320px viewport, check the actual square video. Reframe the action instead of shrinking the wide shot: give key labels at least 36 units on its 640-unit canvas and keep results above the native controls.
+The wide MP4 is 1920×1080; the square MP4 is 960×960. Each has a PNG poster taken at the frame chosen in `video/render.mjs`. In `static/media/`, append `-compact` for square and then `-dark` for dark; posters end in `-poster.png`. In the square version, put the explanation above the example and keep its type at least 36 units on the 640-unit canvas. Check at a 320px viewport with the native controls visible: the play button, time and seek bar must not cover the result.
 
-Rendering loads pinned Inter and JetBrains Mono webfonts. The HWP Editor and Rusty Note films also require the locally installed [Noto Sans CJK KR](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE) to render their Korean text. Check those glyphs in the actual exports; the finished videos do not need a font download.
+Use English for all on-screen text, including sample documents, interface labels, captions and posters. Rendering uses the pinned Inter and JetBrains Mono faces. The finished videos do not load fonts.
 
 Use [`posts/projects/mudplot.md`](../posts/projects/mudplot.md) as the figure template. With JavaScript enabled, the player loads only the matching movie and poster and keeps the playhead when the screen or theme changes. Without JavaScript, the native `<source media>` list selects the layout and system appearance. To replace just one film, increment `data-cut` on its `<noscript>` (default `3`) and use the same `?cut=` value on all four native sources. Render only that film; keep all other revisions unchanged.
 
 The player downloads the selected MP4 into a browser Blob so it remains seekable even if the host ignores byte ranges. When the browser signals a data-saving preference, the matching poster appears first; selecting **Play video** starts the download. Without JavaScript the native player remains available. Keep `blob:` in the site’s `media-src` policy.
 
-The mudplot film (cut 5) opens on a loupe view of the two registered PDF exports. One pullback reveals the whole print; frame 122 is inside the reading hold. Keep the join fixed in paper coordinates so the bar outlines line up at every magnification. Bump the poster URL in both the project directory and the MWC’26 article when replacing this film: they use the still without the video player. The MWC’26 film (cut 4) shows forecast steering during a gap in position reports; its path and timing are schematic, while its throughput strip uses the kit’s measured aggregates.
+The [HWP form study](../posts/projects/hwp-editor-public.md) starts with only a poster. **Edit the sample form** loads a self-hosted [Remotion Player](https://www.remotion.dev/docs/player/player); **Play video** loads the MP4 instead. Both use `HwpEditorDemo.tsx`. Keep the sample’s grid, type and signature line fixed, put the before/after text outside the paper, and check that a wide entry cannot replay across a cell border. This illustrates a bounded edit, not arbitrary HWPX parsing or a guarantee about pagination. `npm --prefix video run render:hwp` rebuilds the player bundle, films and posters together; keep their cut revision in sync.
+
+Choose a poster that makes sense before playback. The mudplot poster also appears in the project directory and the MWC’26 article; bump both references when replacing the film. Keep its grayscale and patterned PDF proofs in the same frame and registered to the same scale. In the two MWC films, label the radio paths as schematic and keep the VIAVI measurements separate from the illustration.
 
 The mudplot article’s `<!-- mudplot-print-inspector -->` marker inserts the split print at `#inspect-the-print`; the original PDFs and kit remain at `#rebuild-the-print-proofs`. The site build requires both PNGs in `video/public/mudplot-print/` and copies them unchanged to `assets/proofs/mudplot/`. It does not render the PDFs or the plates. The inspector shows both registered plates without JavaScript; its optional controls change the split and crop the same plate pixels to show the ink.
 
