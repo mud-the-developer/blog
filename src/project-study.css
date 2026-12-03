@@ -1,6 +1,6 @@
 /* Consecutive fragment jumps must land before the reader can choose the next result. */
 html:has(.study-results) { scroll-behavior:auto }
-#experimental-highlights { scroll-margin-top:6rem }
+#experimental-highlights,#inspect-the-print,#rebuild-the-print-proofs { scroll-margin-top:6rem }
 .study-jumps,.study-downloads { padding:clamp(.9rem,2vw,1.6rem); border:1px solid var(--glass-line); border-radius:12px; background:var(--paper) }
 .post-body .study-label { margin:0 0 .6rem; color:var(--muted); font:600 .8rem/1.45 var(--font-mono); letter-spacing:.045em }
 .study-jumps>div { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1.4rem; padding:.5rem 0; border-top:1px solid var(--line) }
@@ -26,9 +26,6 @@ html:has(.study-results) { scroll-behavior:auto }
 .study-note { margin:1.25rem 0; padding:.7rem 1rem; border-left:3px solid var(--accent); background:var(--paper-2) }
 .post-body .study-note p { margin:.2rem 0 }
 .post-body .study-source { font-size:.96rem }
-.study-print { margin:1rem 0; max-width:42rem }
-.study-print img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px }
-.study-print figcaption { font:.85rem/1.5 var(--font-body); color:var(--muted); margin-top:.45rem }
 .study-downloads p { overflow-wrap:anywhere }
 .study-downloads p:last-child { margin-bottom:0 }
 .edition-links { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.4rem }

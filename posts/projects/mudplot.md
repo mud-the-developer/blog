@@ -21,21 +21,19 @@ publish: true
 
 **mudplot** is a Python plotting library built on Matplotlib for publication figures, paired with a local Rust (`Axum + Askama`) figure editor. Its core goal is to make multi-series research figures stay distinguishable under greyscale printing and colour-vision deficiency without sacrificing explicit, serializable figure state.
 
-<figure class="v3-demo-figure">
-  <noscript data-project-demo="mudplot" data-cut="6">
-    <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mudplot-compact-dark.mp4?cut=6">
-      <source media="(max-width: 600px)" src="/assets/media/mudplot-compact.mp4?cut=6">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/mudplot-dark.mp4?cut=6">
-      <source src="/assets/media/mudplot.mp4?cut=6">
-    </video>
-  </noscript>
-  <figcaption>Two PDF proofs use the <a href="/posts/mwc26-ai-ran-beamforming/#experimental-highlights">same VIAVI downlink measurements</a>. Compare the plain gray bars with stripes for conventional beamforming and dots for predictive beamforming. Both prints use the same scale and bar lengths.</figcaption>
-</figure>
-
 ## Inspect the print
 
-<!-- mudplot-print-inspector -->
+<figure class="v3-demo-figure">
+  <noscript data-project-demo="mudplot" data-cut="7">
+    <video controls playsinline muted loop preload="metadata">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mudplot-compact-dark.mp4?cut=7">
+      <source media="(max-width: 600px)" src="/assets/media/mudplot-compact.mp4?cut=7">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/mudplot-dark.mp4?cut=7">
+      <source src="/assets/media/mudplot.mp4?cut=7">
+    </video>
+  </noscript>
+  <figcaption>One plot specification, with redundant encoding off and on. Both proofs use the <a href="/posts/mwc26-ai-ran-beamforming/#experimental-highlights">same VIAVI simulation results</a>. The dark film maps paper and ink to screen tones without moving a bar or changing a pattern. The downloadable PDFs keep their original white paper.</figcaption>
+</figure>
 
 ## Rebuild the print proofs
 

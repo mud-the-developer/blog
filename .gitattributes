@@ -7,3 +7,6 @@ static/media/mwc26-kit/README.md text eol=lf
 static/media/mwc26-kit/measurements.json text eol=lf
 static/media/mwc26-kit/reproduce.py text eol=lf
 static/media/mwc26-kit/requirements.txt text eol=lf
+
+# Byte-for-byte output from Rusty Note's save path, including its CRLF.
+static/media/rusty-note-example/saved.md -text whitespace=cr-at-eol

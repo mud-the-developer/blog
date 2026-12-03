@@ -3,8 +3,8 @@
     "case_study": "https://github.com/mud-the-developer/blog/blob/14b7f57d38824302e4110930a154dee494b46756/posts/projects/mwc26-ai-ran-beamforming.md#experimental-highlights",
     "case_study_blob": "0df212a1b8fbb27a3fb7deb320c437d9849d8c0f",
     "demo": "https://youtu.be/IlL3bR87Vkg",
-    "scope": "Published aggregates from VIAVI TeraVM AI RSG scenarios, not raw runs or uncertainty estimates.",
-    "discrepancy": "For irregular UE reports, robustness is reported as +310.34%; 0.25 to 0.90 gives +260%. The discrepancy is unresolved."
+    "scope": "Published aggregates from VIAVI TeraVM AI RSG simulations, not raw runs or uncertainty estimates.",
+    "robustness_note": "The 04:33 summary shows 0.29 to 0.90 and labels it +310.34%. Using the displayed values, 0.90 is 310.34% of 0.29. The relative increase is +210.34%, not +310.34%."
   },
   "rows": [
     {
@@ -19,7 +19,7 @@
       "scenario": "Irregular UE reports",
       "metric": "robustness",
       "unit": "normalized throughput",
-      "conventional": "0.25",
+      "conventional": "0.29",
       "predictive": "0.90",
       "reported_gain_pct": "310.34"
     },

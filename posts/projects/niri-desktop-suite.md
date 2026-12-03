@@ -13,53 +13,36 @@ repo: https://github.com/mud-the-developer/niri-notch-rs
 demo_url: https://github.com/mud-the-developer/niri-hermes-control-center
 demo_label: Explore the control center
 tags: [project, oss, rust, wayland, niri, desktop, agent]
-description: Paired Wayland companion tools for the Niri compositor: a Rust Dynamic Island-style layer-shell notch daemon (niri-notch-rs) integrated with a Wofi + Hermes Agent keyboard control center.
+description: Two separate Niri companions: a Rust layer-shell notch for workspace context and a Wofi command palette that can explicitly hand focused-window state to Hermes.
 publish: true
 ---
 
 ## Overview
 
-A two-part desktop companion stack built for the [Niri](https://github.com/YaLTeR/niri) scrollable-tiling Wayland compositor: **`niri-notch-rs`**, a native Rust top-center companion notch running on GTK3 + `gtk-layer-shell`, paired with **`niri-hermes-control-center`**, a hackable Wofi + Bash command palette integrating local window management with Hermes Agent and Codex workflows.
+**`niri-notch-rs`** shows workspace and window context on the [Niri](https://github.com/YaLTeR/niri) desktop. **`niri-hermes-control-center`** is a separate Wofi and Bash command palette. They both read or act on the Niri session, but the notch does not send window data to Hermes.
 
 <figure class="v3-demo-figure">
-  <noscript data-project-demo="niri-desktop-suite" data-cut="4">
+  <noscript data-project-demo="niri-desktop-suite" data-cut="5">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-compact-dark.mp4?cut=4">
-      <source media="(max-width: 600px)" src="/assets/media/niri-desktop-suite-compact.mp4?cut=4">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-dark.mp4?cut=4">
-      <source src="/assets/media/niri-desktop-suite.mp4?cut=4">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-compact-dark.mp4?cut=5">
+      <source media="(max-width: 600px)" src="/assets/media/niri-desktop-suite-compact.mp4?cut=5">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-dark.mp4?cut=5">
+      <source src="/assets/media/niri-desktop-suite.mp4?cut=5">
     </video>
   </noscript>
-  <figcaption>Illustrated desktop: scroll over the notch to switch workspaces, open the separately installed Wofi command palette with Alt+Space, then use Mod+I to identify the focused window.</figcaption>
+  <figcaption>Illustrated handoff: use the notch to reach the target workspace, then choose AI · Hermes Agent → Niri+AI · Explain focused window state in the separately installed Wofi palette. The film ends at the command handoff; no Hermes run or reply is shown.</figcaption>
 </figure>
 
-The [public notch smoke-test screenshots](https://github.com/mud-the-developer/niri-notch-rs/tree/c85397bc24d8ab9cc93b32e9e24f8f5589bcb73b/video/public/assets) show the real compact, expanded and notification states. They do not show the workspace switch in this illustration.
+## From workspace to command
 
-## 1. `niri-notch-rs` — Layer-Shell Companion Daemon
+1. **Find the window.** The [notch daemon at `c85397bc`](https://github.com/mud-the-developer/niri-notch-rs/blob/c85397bc24d8ab9cc93b32e9e24f8f5589bcb73b/README.md#features) owns a standalone GTK3 layer-shell surface, not a compositor plugin. It shows the current workspace and focused-window title. [Scrolling over it](https://github.com/mud-the-developer/niri-notch-rs/blob/c85397bc24d8ab9cc93b32e9e24f8f5589bcb73b/src/core.rs#L164-L172) asks Niri to switch workspaces.
+2. **Choose what to send.** With the control center installed, its [suggested Alt+Space binding](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/config/keybinds.kdl#L1-L6) opens Wofi. [AI · Hermes Agent](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/scripts/niri-control-center#L209-L215) opens a submenu. Choosing **Niri+AI · Explain focused window state** makes the script read `niri msg focused-window` and [pass the result to Hermes](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/scripts/niri-hermes-menu#L226-L239). It sends window metadata, not a screenshot or file contents.
 
-`niri-notch-rs` runs out-of-process as a standalone GTK3 + `gtk-layer-shell` overlay surface rather than an in-process compositor plugin, keeping Waybar as left/right companion rails and owning the center Dynamic Island surface.
+Opening the palette is not a Hermes request. The focused-window action needs Hermes and a supported terminal; the browser film calls neither. The daemon's optional right-click integration depends on the launcher path in that build, so the film uses the palette's own keybinding.
 
-- **Pure reducer internals**: `src/core.rs` handles all state transitions (`reduce(AppState, AppEvent) -> (AppState, Vec<Effect>)`) with zero I/O; `src/install.rs` performs idempotent managed-block edits on `~/.config/niri/config.kdl` with timestamped backups; `src/main.rs` owns GTK rendering and process effects.
-- **Live desktop awareness**: tracks Niri workspaces and focused-window titles, intercepts `mako` notifications (auto-expanding with a chip and dismissing duplicate cards), and falls back to `playerctl` media status.
-- **Pointer controls**: Hover to expand the notch, left-click to clear notifications or toggle media, and scroll to switch workspaces.
-
-```bash
-niri-notch-rs doctor --json
-niri-notch-rs install --user --dry-run
-niri-notch-rs install --user
-```
-
-## 2. `niri-hermes-control-center` — Wofi + Hermes Agent Palette
-
-Built as transparent, dependency-light Bash scripts styled with an emerald/cyan glass Wofi theme under `~/.config/niri-control-center/`.
-
-Install the control center separately and add its [suggested keybinding](https://github.com/mud-the-developer/niri-hermes-control-center#keybinds) to open it with `Alt+Space`. Right-clicking the notch is optional and depends on whether the notch build can find the installed launcher. If it cannot, use the keybinding.
-
-- **Structured command vocabulary (`ALT+SPACE`)**: exposes `Niri ·`, `Wayland ·`, `AI ·`, `System ·`, and `App ·` actions with `auto`/`ko`/`en` localization and Spotlight-style fallback (`wofi --show drun --search <text>`).
-- **Hermes & Codex integration**: launches interactive `hermes --tui chat` in a real PTY terminal, runs one-shot `hermes chat -q` prompts from Wofi, forwards focused Niri window context to Hermes, and triggers `codex exec` tasks with completion notifications.
-- **Everyday Wayland ergonomics**: floating scratch terminal (`MOD+SHIFT+ENTER`), focused-window HUD (`MOD+I`), confirmation-gated power/session menu (`MOD+ALT+P`), and `awww` wallpaper fade transitions (`MOD+CTRL+W`).
+The [notch smoke-test screenshots](https://github.com/mud-the-developer/niri-notch-rs/tree/c85397bc24d8ab9cc93b32e9e24f8f5589bcb73b/video/public/assets) show real compact, expanded and notification states. The workspace, example window and handoff in the film are illustrations of the pinned code, not captured desktop activity.
 
 ## Links
 
 - [niri-notch-rs — GitHub Repository (Rust)](https://github.com/mud-the-developer/niri-notch-rs)
-- [niri-hermes-control-center — GitHub Repository (Shell / Wofi)](https://github.com/mud-the-developer/niri-hermes-control-center)
+- [niri-hermes-control-center · README at `4abc620f`](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/README.md)

@@ -59,20 +59,21 @@ const desktopWindows = (
 
 export const NiriDesktopSuiteDemo: React.FC = () => {
   const frame = useCurrentFrame();
-  const scroll = phase(frame, 163, 199);
+  const scroll = phase(frame, 82, 113);
   const second = scroll >= 0.5;
-  const pointer = phase(frame, 132, 159);
-  const wheel = phase(frame, 151, 161) * (1 - phase(frame, 199, 212));
-  const palette = phase(frame, 258, 271) * (1 - phase(frame, 390, 399));
-  const hud = phase(frame, 402, 413);
+  const pointer = phase(frame, 37, 77);
+  const wheel = phase(frame, 64, 77) * (1 - phase(frame, 113, 127));
+  const menu = phase(frame, 142, 155);
+  const submenu = frame >= 246;
+  const handoff = frame >= 379;
   const caption =
-    frame < 126 ? 'A fixed notch shows which Niri workspace you are using.' :
-    frame < 258 ? 'Scroll the notch to switch workspaces.' :
-    frame < 390 ? 'Alt+Space opens the separately installed Wofi palette.' :
-    'Outside the palette, Mod+I identifies the focused window.';
+    frame < 128 ? 'Scroll on the notch to reach the workspace with your target window.' :
+    frame < 246 ? 'Open the separate Wofi palette and choose AI · Hermes Agent.' :
+    frame < 379 ? 'Choose Explain focused window state to send context.' :
+    'The script passes Niri’s window state to Hermes. No reply is shown.';
 
   return (
-    <SummaryFilm name="Niri Desktop Suite" topic="Wayland companions" caption={caption}>
+    <SummaryFilm name="Niri Desktop Suite" topic="Illustrated desktop" caption={caption}>
       {artworkDefs}
       <defs>
         <clipPath id="niri-desks"><rect x="42" y="83" width="516" height="224" /></clipPath>
@@ -82,40 +83,45 @@ export const NiriDesktopSuiteDemo: React.FC = () => {
         <g transform={`translate(0 ${-233 * scroll})`}>{desktopWindows}</g>
       </g>
 
-      {/* The notch stays outside the scrolling workspace viewport. */}
+      {/* The notch remains on the desktop; Wofi is a separate surface. */}
       <path d="M148 16H452Q435 16 435 31V48Q435 73 410 73H190Q165 73 165 48V31Q165 16 148 16Z" fill="#171c20" />
-      <text x="300" y="54" textAnchor="middle" fill="#f0f5ed" fontSize="30" fontWeight="620">Workspace {second ? 2 : 1}</text>
-      {frame >= 132 && frame < 231 && (
+      <text x="300" y="54" textAnchor="middle" fill="#f4f4f6" fontSize="30" fontWeight="620">Workspace {second ? 2 : 1}</text>
+      {frame >= 37 && frame < 136 && (
         <>
           <g opacity={wheel}>
-            <rect x="397" y="89" width="147" height="43" rx="10" fill={PALETTE.ink} />
-            <text x="470.5" y="119" textAnchor="middle" fill={PALETTE.card} fontSize="25" fontWeight="630">Scroll ↓</text>
+            <rect x="397" y="91" width="147" height="43" rx="10" fill="#A4BBFF" stroke="#606060" strokeWidth="2" />
+            <text x="470.5" y="121" textAnchor="middle" fill="#242424" fontSize="25" fontWeight="630">Scroll ↓</text>
           </g>
-          <g opacity={1 - phase(frame, 212, 230)}>
-            <Pointer x={504 - 91 * pointer} y={229 - 171 * pointer} />
+          <g opacity={1 - phase(frame, 120, 136)}>
+            <Pointer x={515 - 102 * pointer} y={226 - 171 * pointer} />
           </g>
         </>
       )}
 
-      {palette > 0 && (
-        <g transform={`translate(0 ${8 * (1 - palette)})`} opacity={palette}>
-          <rect x="102" y="100" width="396" height="184" rx="14" fill={PALETTE.card} stroke={PALETTE.blue} strokeWidth="2.5" />
-          <text x="124" y="143" fontSize="32" fontWeight="670">Wofi</text>
-          <rect x="322" y="111" width="155" height="42" rx="9" fill={PALETTE.cardSoft} stroke={PALETTE.border} />
-          <text x="399.5" y="140" textAnchor="middle" fill={PALETTE.navy} fontSize="25" fontFamily={FONT_MONO}>Alt+Space</text>
-          <rect x="124" y="165" width="352" height="46" rx="8" fill={PALETTE.cardSoft} stroke={PALETTE.border} />
-          <path d="M155 194l8 8m-5-17a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" fill="none" stroke={PALETTE.muted} strokeWidth="2" strokeLinecap="round" />
-          <text x="176" y="197" fontSize="27" fill={PALETTE.muted}>Search commands</text>
-          <text x="124" y="251" fontSize="27" fontWeight="550">Niri · Wayland · App</text>
+      {menu > 0 && !handoff && (
+        <g transform={`translate(0 ${8 * (1 - menu)})`} opacity={menu}>
+          <rect x="66" y="101" width="468" height="196" rx="15" fill={PALETTE.card} stroke={PALETTE.navy} strokeWidth="2.5" />
+          <text x="88" y="148" fontSize="34" fontWeight="680">{submenu ? 'Hermes menu' : 'Wofi palette'}</text>
+          <rect x="355" y="115" width="157" height="42" rx="8" fill={PALETTE.cardSoft} stroke={PALETTE.border} />
+          <text x="433.5" y="144" textAnchor="middle" fontSize="25" fontFamily={FONT_MONO}>{frame < 192 ? 'Alt+Space' : 'Enter'}</text>
+          <rect x="88" y="174" width="424" height="99" rx="10" fill="#A4BBFF" stroke="#606060" strokeWidth="2" />
+          <path d="m107 211 10 9-10 9" fill="none" stroke="#242424" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="136" y={submenu ? 214 : 232} fill="#242424" fontSize="32" fontWeight="640">
+            {submenu ? 'Niri+AI · Explain' : 'AI · Hermes Agent'}
+            {submenu && <tspan x="136" dy="36">focused window state</tspan>}
+          </text>
         </g>
       )}
-      {hud > 0 && (
-        <g transform={`translate(0 ${8 * (1 - hud)})`} opacity={hud}>
-          <rect x="135" y="153" width="330" height="117" rx="14" fill={PALETTE.card} stroke={PALETTE.teal} strokeWidth="2.5" />
-          <text x="156" y="195" fontSize="32" fontWeight="670">Focused window</text>
-          <text x="156" y="242" fontSize="32" fontFamily={FONT_MONO}>shoal.svg</text>
-          <rect x="337" y="211" width="107" height="42" rx="9" fill={PALETTE.cardSoft} stroke={PALETTE.border} />
-          <text x="390.5" y="240" textAnchor="middle" fill={PALETTE.muted} fontSize="25" fontFamily={FONT_MONO}>Mod+I</text>
+
+      {handoff && (
+        <g opacity={phase(frame, 378, 394)}>
+          <rect x="66" y="101" width="468" height="196" rx="15" fill={PALETTE.card} stroke={PALETTE.teal} strokeWidth="2.5" />
+          <text x="88" y="148" fontSize="34" fontWeight="680">Command handoff</text>
+          <path d="M103 190v54m-8-10 8 10 8-10" fill="none" stroke={PALETTE.teal} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="103" cy="187" r="7" fill="#A4BBFF" stroke="#606060" strokeWidth="2" />
+          <path d="m103 245 9 9-9 9-9-9Z" fill="#49D9B9" stroke="#606060" strokeWidth="2" />
+          <text x="127" y="198" fontSize="29" fontWeight="580">Niri context: shoal.svg</text>
+          <text x="127" y="265" fontSize="31" fontFamily={FONT_MONO}>hermes chat -q</text>
         </g>
       )}
     </SummaryFilm>

@@ -21,4 +21,4 @@ With irregular position reports in the VIAVI testbed, downlink throughput was **
 
 These are [aggregate results](/posts/mwc26-ai-ran-beamforming/#experimental-highlights), not a trace of each beam change. They do not tell us how long a reporting gap has to be before prediction pays off, or separate the effect of forecasting from the other differences between the controllers. To decide whether to use prediction on another network, compare the two decisions on the same trajectories, grouped by the age of the last report. Record when each beam actually takes effect, not only when inference finishes.
 
-The [controller description](/posts/mwc26-ai-ran-beamforming/#technical-scope) gives the inference timings; the [published measurements](/assets/media/mwc26-kit/measurements.json) provide the throughput values and units.
+The [controller description](/posts/mwc26-ai-ran-beamforming/#technical-scope) gives the inference timings; the [published simulation results](/assets/media/mwc26-kit/measurements.json?v=2) provide the throughput values and units.

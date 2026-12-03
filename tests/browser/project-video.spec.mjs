@@ -4,9 +4,8 @@ import { expect, test } from '@playwright/test';
 test.use({ launchOptions: { args: ['--enable-blink-features=PrefersReducedData'] } });
 
 const cuts = {
-  'ai-news-digest-system': 4, 'cfp-radar-system': 5, 'hwp-editor-public': 7,
-  'licheerv-nano-fido2': 4, mudplot: 6, 'mwc25-drl-beamforming': 5,
-  'mwc26-ai-ran-beamforming': 5, 'niri-desktop-suite': 4, 'rusty-note': 5,
+  'hwp-editor-public': 9, 'licheerv-nano-fido2': 5, mudplot: 7,
+  'mwc25-drl-beamforming': 7, 'mwc26-ai-ran-beamforming': 7, 'niri-desktop-suite': 5,
 };
 const asset = (slug, filename) => `/assets/media/${slug}${filename}?cut=${cuts[slug]}`;
 
@@ -50,13 +49,8 @@ for (const slug of Object.keys(cuts)) {
     await page.emulateMedia({ colorScheme: 'dark' });
     const requests = trackDemoRequests(page, slug);
     await page.goto(`/posts/${slug}/`);
-    if (slug === 'hwp-editor-public') {
-      // The HWP visitor chooses an interactive composition or a native film, not both.
-      await expect.poll(() => [...requests]).toEqual([asset(slug, '-dark-poster.png')]);
-      await page.getByRole('button', { name: 'Play video' }).click();
-      await expect.poll(() => page.locator('video').evaluate((v) => v.currentTime)).toBeGreaterThan(0);
-      await page.locator('video').evaluate((v) => v.pause());
-    }
+    await expect(page.getByRole('article').locator('video')).toHaveCount(1);
+    await expect(page.locator('figure[data-project-action]')).toHaveCount(0);
     const video = await expectVariant(page, slug, 'dark', { startupRequests: requests });
     for (const property of ['controls', 'loop', 'muted', 'playsInline', 'paused']) {
       await expect(video).toHaveJSProperty(property, true);
@@ -148,6 +142,40 @@ test('mudplot at 320px requests only the matching movie and poster', async ({ pa
   ]);
 });
 
+for (const width of [320, 1280]) {
+  test(`both mudplot plates change their paper, not just the frame, at ${width}px`, async ({ page }) => {
+    const compact = width === 320;
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/posts/mudplot/#inspect-the-print');
+    for (const theme of ['dark', 'light']) {
+      const video = await expectVariant(page, 'mudplot', theme, { compact });
+      const plates = await video.evaluate((v, square) => {
+        const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const areas = square ? [[.34, .41, .50, .11], [.34, .61, .50, .11]]
+          : [[.10, .41, .32, .30], [.57, .41, .32, .30]];
+        return areas.map(([x, y, w, h]) => {
+          ctx.drawImage(v, x * v.videoWidth, y * v.videoHeight, w * v.videoWidth, h * v.videoHeight, 0, 0, 128, 96);
+          const pixels = ctx.getImageData(0, 0, 128, 96).data;
+          let paperWhite = 0, midtone = 0;
+          for (let i = 0; i < pixels.length; i += 4) {
+            const r = pixels[i];
+            if (r > 224) paperWhite++;
+            if (r >= 85 && r <= 200) midtone++;
+          }
+          return [paperWhite / (128 * 96), midtone / (128 * 96)];
+        });
+      }, compact);
+      for (const [paperWhite, ink] of plates) {
+        if (theme === 'dark') expect(paperWhite).toBeLessThan(.15);
+        else expect(paperWhite).toBeGreaterThan(.22);
+        expect(ink).toBeGreaterThan(.035);
+      }
+      if (theme === 'dark') await page.locator('[data-theme-toggle]').click();
+    }
+  });
+}
+
 test('MWC switches at 320px, preserving paused seek and native playback', async ({ page }) => {
   const slug = 'mwc26-ai-ran-beamforming';
   await page.setViewportSize({ width: 320, height: 700 });
@@ -184,7 +212,7 @@ test('MWC uses the wide poster and decoded frame at 1280px', async ({ page }) =>
 });
 
 test('the phone downloads only its square cut and keeps its paused frame on rotation', async ({ page }) => {
-  const slug = 'cfp-radar-system';
+  const slug = 'niri-desktop-suite';
   await page.setViewportSize({ width: 320, height: 700 });
   await page.emulateMedia({ colorScheme: 'dark' });
   const requests = trackDemoRequests(page, slug);
@@ -319,94 +347,6 @@ test.describe('data-saving preference', () => {
   });
 });
 
-test.describe('interactive HWP form', () => {
-  test.use({ hasTouch: true });
-  const path = '/posts/hwp-editor-public/#edit-the-form';
-  const bundle = `/assets/media/hwp-form-player.mjs?cut=${cuts['hwp-editor-public']}`;
-  for (const [width, theme] of [[320, 'dark'], [1180, 'light']]) {
-    test(`a visitor edits the same form at ${width}px without transferring a movie`, async ({ page, context }) => {
-      await page.setViewportSize({ width, height: 840 });
-      const cdp = await context.newCDPSession(page);
-      await cdp.send('Emulation.setEmulatedMedia', { features: [
-        { name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-data', value: 'reduce' },
-        { name: 'prefers-reduced-motion', value: 'reduce' },
-      ] });
-      const transfers = [];
-      page.on('request', (request) => {
-        const url = new URL(request.url());
-        if (url.pathname.endsWith('.mp4') || url.pathname.endsWith('hwp-form-player.mjs')) transfers.push(url.pathname + url.search);
-      });
-      await page.goto(path);
-      const summary = page.locator('#edit-the-form summary');
-      await expect(summary).toBeVisible();
-      expect(transfers).toEqual([]);
-      if (width === 320) await summary.tap(); else await summary.press('Enter');
-      const paper = page.getByRole('group', { name: 'Field visit request, form FV-04' });
-      const point = paper.getByRole('textbox', { name: 'Meeting point' });
-      await expect(point).toHaveValue('East Gate');
-      await expect(paper).toHaveCSS('color-scheme', theme);
-      // A keyboard visitor enters the document first. Width, not just maxLength, matters for a fixed cell.
-      await summary.press('Tab');
-      await expect(point).toBeFocused();
-      await point.fill('Ｗ'.repeat(12));
-      await expect(point).toHaveAttribute('aria-invalid', 'true');
-      await expect(page.getByRole('status').filter({ hasText: 'Too wide for this cell' })).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Replay edit' })).toBeDisabled();
-      await point.fill('West');
-      await point.press('End');
-      await point.press('Space');
-      await point.pressSequentially('Pier');
-      const value = paper.getByRole('row', { name: /Meeting point/ }).getByRole('cell');
-      // Compare the actual grid and signature rule, not an "unchanged" message.
-      const grid = paper.getByRole('table');
-      const cells = () => grid.locator('[role="rowheader"], [role="cell"]').evaluateAll((els) => els.map((el) => {
-        const r = el.getBoundingClientRect(), base = el.closest('[role="table"]').getBoundingClientRect();
-        return [r.x - base.x, r.y - base.y, r.width, r.height].map((n) => n.toFixed(2)).concat(getComputedStyle(el).font);
-      }));
-      const signature = paper.getByText('Supervisor signature');
-      const signatureLine = () => signature.evaluate((label) => {
-        const line = label.nextElementSibling.getBoundingClientRect(), base = label.closest('[role="group"]').getBoundingClientRect();
-        return [line.x - base.x, line.y - base.y, line.width].map((n) => n.toFixed(2)).concat(getComputedStyle(label.nextElementSibling).borderBottom);
-      });
-      const layout = await cells(), line = await signatureLine();
-      await page.getByRole('radio', { name: 'Original', exact: true }).check();
-      await expect(value).toHaveText('North Gate');
-      expect(await cells()).toEqual(layout);
-      expect(await signatureLine()).toEqual(line);
-      await page.getByRole('radio', { name: 'Your edit' }).check();
-      await expect(point).toHaveValue('West Pier');
-      await page.locator('[data-theme-toggle]').click();
-      await expect(paper).toHaveCSS('color-scheme', theme === 'dark' ? 'light' : 'dark');
-      await page.setViewportSize({ width: width === 320 ? 900 : 320, height: 840 });
-      await expect(point).toHaveValue('West Pier');
-      await page.getByRole('button', { name: 'Replay edit' }).click();
-      await expect(value).toHaveText('North Gate');
-      await expect(value).toHaveText('West Pier', { timeout: 12_000 });
-      const diff = page.getByRole('group', { name: 'Meeting point change' });
-      await expect(diff.locator('del')).toHaveText('North Gate');
-      await expect(diff.locator('ins')).toHaveText('West Pier');
-      if (width === 1180) {
-        // A rapid close/reopen can be delivered as a single native details toggle.
-        await summary.evaluate((control) => { control.click(); control.click(); });
-      } else {
-        await summary.press('Enter');
-        await expect(paper).toBeHidden();
-        await summary.press('Enter');
-      }
-      await expect(point).toHaveValue('West Pier');
-      expect(transfers).toEqual([bundle]);
-    });
-  }
-  test('an unavailable interactive bundle leaves the native walkthrough playable', async ({ page }) => {
-    await page.route(bundle, (route) => route.fulfill({ status: 503, body: '' }));
-    await page.goto(path);
-    await page.locator('#edit-the-form summary').press('Enter');
-    await expect(page.getByText(/interactive form is unavailable/)).toBeVisible();
-    await page.getByRole('button', { name: 'Play video' }).click();
-    await expect.poll(() => page.locator('video').evaluate((v) => v.currentTime)).toBeGreaterThan(.2);
-  });
-});
-
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('MWC selects the dark square native video and plays it without scripts', async ({ page }) => {
@@ -421,7 +361,7 @@ test.describe('without JavaScript', () => {
     await expect.poll(() => video.evaluate((player) => player.currentTime)).toBeGreaterThan(0.1);
   });
 
-  for (const slug of ['cfp-radar-system', 'hwp-editor-public', 'mwc25-drl-beamforming', 'rusty-note']) {
+  for (const slug of ['hwp-editor-public', 'mwc25-drl-beamforming', 'niri-desktop-suite', 'licheerv-nano-fido2']) {
     test(`${slug} serves all four native versions`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 700 });
       await page.emulateMedia({ colorScheme: 'dark' });

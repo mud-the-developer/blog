@@ -28,11 +28,9 @@
   {% if post.folder == "projects" && (post.slug == "mudplot" || post.slug == "mwc26-ai-ran-beamforming") %}
   <link rel="stylesheet" href="/assets/project-study.css?v={{ asset_v }}" />
   {% endif %}
-  {% if post.folder == "projects" && post.slug == "mudplot" %}
-  <link rel="stylesheet" href="/assets/print-inspector.css?v={{ asset_v }}" />
-  {% endif %}
-  {% if post.folder == "projects" && post.slug == "hwp-editor-public" %}
-  <link rel="stylesheet" href="/assets/hwp-form.css?v={{ asset_v }}" />
+  {% if post.folder == "projects" && (post.slug == "ai-news-digest-system" || post.slug == "cfp-radar-system" || post.slug == "rusty-note") %}
+  <link rel="stylesheet" href="/assets/project-actions.css?v={{ asset_v }}" />
+  <script type="module" src="/assets/{{ post.slug }}.mjs?v={{ asset_v }}"></script>
   {% endif %}
 </head>
 <body data-layout="reader-post" data-folder="{{ post.folder }}" data-palette="pair-07">
@@ -169,9 +167,6 @@
   <script id="command-index-data" type="application/json">{{ command_index_json|safe }}</script>
   {% if post.folder == "cfp" %}
   <script type="module" src="/assets/cfp-deadlines.mjs?v={{ asset_v }}"></script>
-  {% endif %}
-  {% if post.folder == "projects" && post.slug == "mudplot" %}
-  <script type="module" src="/assets/print-inspector.mjs?v={{ asset_v }}"></script>
   {% endif %}
   <script type="module" src="/assets/site-chrome.mjs?v={{ asset_v }}"></script>
   <script type="module" src="/assets/pretext-stage.mjs?v={{ asset_v }}"></script>

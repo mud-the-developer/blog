@@ -65,18 +65,20 @@
       <div class="proof-copy">
         <p class="project-label">Featured artifact <span>/</span> MWC’26 × mudplot</p>
         <h2 id="proof-title">Beamforming in print</h2>
-        <p>With irregular UE reports, conventional beamforming delivered <strong>{{ row.conventional }} {{ row.unit }}</strong>; predictive beamforming delivered <strong>{{ row.predictive }} {{ row.unit }}</strong>. The prints show those same measurements with different fills.</p>
+        <p>In a VIAVI simulation with irregular UE reports, downlink throughput was <strong>{{ row.conventional }} {{ row.unit }}</strong> with conventional steering and <strong>{{ row.predictive }} {{ row.unit }}</strong> with predictive steering. The two prints show the same values with different fills.</p>
         <div class="proof-links">
           <a class="proof-primary" href="/posts/mwc26-ai-ran-beamforming/#experimental-highlights">Compare the results <span aria-hidden="true">→</span></a>
-          <a href="/assets/media/mwc26-kit/kit.zip" download>Download figure kit <small>ZIP</small></a>
+          <a href="/assets/media/mwc26-kit/kit-v2.zip" download>Download figure kit <small>ZIP</small></a>
         </div>
       </div>
       <figure class="proof-print">
         <picture>
-          <source media="(max-width: 600px)" srcset="/assets/media/mudplot-compact-poster.png?cut=6" width="960" height="960" />
-          <img src="/assets/media/mudplot-poster.png?cut=6" alt="Two print proofs of the same downlink data. One uses plain gray; the other uses stripes for conventional beamforming and dots for predictive beamforming." width="1920" height="1080" fetchpriority="high" />
+          <source data-dark-layout="(max-width: 600px)" media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="/assets/media/mudplot-compact-dark-poster.png?cut=7" width="960" height="960" />
+          <source media="(max-width: 600px)" srcset="/assets/media/mudplot-compact-poster.png?cut=7" width="960" height="960" />
+          <source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/mudplot-dark-poster.png?cut=7" width="1920" height="1080" />
+          <img src="/assets/media/mudplot-poster.png?cut=7" alt="The same VIAVI downlink bars with plain gray and with stripes and dots; both editions use the same scale." width="1920" height="1080" fetchpriority="high" />
         </picture>
-        <figcaption><span>Print comparison</span><a href="/posts/mudplot/#inspect-the-print">Inspect the print <span aria-hidden="true">↗</span></a></figcaption>
+        <figcaption><span>Print comparison</span><a href="/posts/mudplot/#inspect-the-print">Watch the print comparison <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
     </section>
     {% when None %}

@@ -3,14 +3,14 @@ use std::{path::Path, sync::LazyLock};
 use askama::Template;
 use serde::Deserialize;
 
-use crate::{BlogResult, Post, fnv1a_64_update, highlight, slugify};
+use crate::{BlogResult, Post, highlight, slugify};
 
 #[derive(Deserialize)]
 struct Source {
     case_study: String,
     demo: String,
     scope: String,
-    discrepancy: String,
+    robustness_note: String,
 }
 
 #[derive(Deserialize)]
@@ -114,7 +114,7 @@ pub(super) fn featured_measurement(projects: &[&Post]) -> BlogResult<Option<&'st
             "mudplot-poster.png",
             "mudplot-print-plain.pdf",
             "mudplot-print-hatched.pdf",
-            "mwc26-kit/kit.zip",
+            "mwc26-kit/kit-v2.zip",
         ]
         .iter()
         .all(|file| Path::new("static/media").join(file).is_file())
@@ -140,40 +140,9 @@ struct Downloads {
     commands: String,
 }
 
-pub(super) const PRINT_PLATES: [(&str, &str); 2] = [
-    ("plain.png", "video/public/mudplot-print/plain.png"),
-    ("hatched.png", "video/public/mudplot-print/hatched.png"),
-];
-
-#[derive(Template)]
-#[template(path = "print-inspector.html")]
-struct PrintInspector {
-    revision: String,
-}
-
-impl PrintInspector {
-    fn load() -> BlogResult<Self> {
-        let mut hash = 0xcbf2_9ce4_8422_2325;
-        for (_, source) in PRINT_PLATES {
-            let bytes = std::fs::read(source).map_err(|error| format!("{source}: {error}"))?;
-            hash = fnv1a_64_update(hash, &bytes);
-        }
-        Ok(Self {
-            revision: format!("{hash:016x}"),
-        })
-    }
-}
-
 pub(super) fn expand_article(html: &mut String) -> BlogResult<()> {
     const RESULTS: &str = "<!-- mwc26-results -->";
     const DOWNLOADS: &str = "<!-- mwc26-downloads -->";
-    const INSPECTOR: &str = "<!-- mudplot-print-inspector -->";
-    if let Some(start) = html.find(INSPECTOR) {
-        html.replace_range(
-            start..start + INSPECTOR.len(),
-            &PrintInspector::load()?.render()?,
-        );
-    }
     if let Some(start) = html.find(RESULTS) {
         html.replace_range(start..start + RESULTS.len(), &study()?.render()?);
     }

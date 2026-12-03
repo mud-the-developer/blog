@@ -39,9 +39,10 @@ const ASSET_HASH_INPUTS: &[&str] = &[
     "src/projects.css",
     "src/projects.mjs",
     "src/project-study.css",
-    "src/print-inspector.css",
-    "src/print-inspector.mjs",
-    "src/hwp-form.css",
+    "src/project-actions.css",
+    "src/ai-news-digest-system.mjs",
+    "src/cfp-radar-system.mjs",
+    "src/rusty-note.mjs",
     "src/site-chrome.mjs",
     "src/site-chrome-state.mjs",
     "src/site-chrome-effects.mjs",
@@ -1890,11 +1891,6 @@ pub async fn build_static_site(
         &assets_dir.join("pretext"),
     )?;
     copy_dir_sync(Path::new("static/media"), &assets_dir.join("media"))?;
-    let proofs_dir = assets_dir.join("proofs/mudplot");
-    fs::create_dir_all(&proofs_dir).await?;
-    for (name, source) in project_study::PRINT_PLATES {
-        fs::copy(source, proofs_dir.join(name)).await?;
-    }
     copy_dir_sync(Path::new("static/news/assets"), &assets_dir.join("news"))?;
     copy_dir_sync(Path::new("static/news/data"), &out_dir.join("news/data"))?;
     copy_dir_sync(Path::new("static/cfp"), &out_dir.join("cfp"))?;
@@ -1907,21 +1903,18 @@ pub async fn build_static_site(
         let reader_css = fs::read_to_string("src/post-reader.css").await?;
         fs::write(assets_dir.join("post-reader.css"), minify_css(&reader_css)).await?;
     }
-    for name in [
-        "projects.css",
-        "project-study.css",
-        "print-inspector.css",
-        "hwp-form.css",
-    ] {
+    for name in ["projects.css", "project-study.css", "project-actions.css"] {
         let css = fs::read_to_string(Path::new("src").join(name)).await?;
         fs::write(assets_dir.join(name), minify_css(&css)).await?;
     }
-    fs::copy("src/projects.mjs", assets_dir.join("projects.mjs")).await?;
-    fs::copy(
-        "src/print-inspector.mjs",
-        assets_dir.join("print-inspector.mjs"),
-    )
-    .await?;
+    for name in [
+        "projects.mjs",
+        "ai-news-digest-system.mjs",
+        "cfp-radar-system.mjs",
+        "rusty-note.mjs",
+    ] {
+        fs::copy(Path::new("src").join(name), assets_dir.join(name)).await?;
+    }
     if Path::new("static/_headers").exists() {
         fs::copy("static/_headers", out_dir.join("_headers")).await?;
     }

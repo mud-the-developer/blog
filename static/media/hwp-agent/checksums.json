@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/mud-the-developer/hwp-editor-public/tree/e7809d46bce5214f144c8c70cd53df401c3f02f8",
+  "command": [
+    "python",
+    "scripts/hwp_desktop.py",
+    "--hwpx-edit",
+    "visit.hwpx",
+    "--find",
+    "North Gate",
+    "--replace",
+    "East Gate"
+  ],
+  "sha256": {
+    "original.hwpx": "eb2efcce33b91f7656a5210f49779d07aec20c7a5d2fdc0b5d422553ca748a00",
+    "revised.hwpx": "278aa6c93b7b2dab98e38958398a7707435ba6679ad306e7b57fbac29a5b9332"
+  }
+}

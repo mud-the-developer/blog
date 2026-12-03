@@ -1,93 +1,87 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
-import { DemoStage, FONT_MONO, FONT_SANS, PALETTE } from './theme';
+import checksums from '../../static/media/hwp-agent/checksums.json';
+import { DemoStage, FONT_MONO, FONT_SANS, PALETTE, phase } from './theme';
 
 export const HWP_EDITOR_DURATION = 540;
-export const HWP_RESULT_FRAME = 430;
-const ORIGINAL_POINT = 'North Gate';
-export const EXAMPLE_POINT = 'East Gate';
-const fieldLimit = 12;
 
-type FormProps = {
-  theme?: 'light' | 'dark';
-  revision?: string;
-  tooWide?: boolean;
-  onEdit?: (value: string, fits: boolean) => void;
-};
+// Actual arguments and result of the offline edit reproduced by export-hwp-example.py.
+const savedAt = 288;
+const callAt = 116;
+const originalHash = `${checksums.sha256['original.hwpx'].slice(0, 8)}…`;
+const revisedHash = `${checksums.sha256['revised.hwpx'].slice(0, 8)}…`;
 
-/** The paper is one fixed master. Only the content of the meeting-point cell changes. */
-export const HwpEditorDemo: React.FC<FormProps> = ({ revision = EXAMPLE_POINT, tooWide, onEdit }) => {
+export const HwpEditorDemo: React.FC = () => {
   const frame = useCurrentFrame();
   const { width, height, props } = useVideoConfig();
   const compact = width === height;
-  const dark = props.theme === 'dark';
-  const replacing = frame >= 170 && frame < 226;
-  const revised = frame >= 226;
-  const value = onEdit ? revision : revised ? revision : replacing
-    ? revision.slice(0, Math.floor((frame - 170) * revision.length / 56)) : ORIGINAL_POINT;
-  const showDiff = !onEdit && frame >= 275 && revision !== ORIGINAL_POINT;
-  const caption = onEdit ? (tooWide ? 'Shorten the meeting point to fit this cell.' : 'Type a new meeting point in the outlined cell.')
-    : frame < 100 ? 'Start with the original field visit form.'
-    : frame < 275 ? 'Replace the meeting point, not the table.'
-    : revision === ORIGINAL_POINT ? 'The working copy matches the original form.'
-    : revision.trim() ? 'Same form. New meeting point.' : 'The meeting point is blank.';
-  const paperScale = compact ? 0.98 : 1.22;
-  const rule = `2px solid ${PALETTE.muted}`;
-  const row = (label: string, content: React.ReactNode, size: number, target = false) => (
-    <div role="row" style={{ display: 'grid', gridTemplateColumns: '165px 1fr', height: size,
-      borderTop: rule, boxSizing: 'border-box', alignItems: 'stretch' }}>
-      <div role="rowheader" style={{ display: 'flex', alignItems: 'center', paddingLeft: 12, background: PALETTE.cardSoft,
-        borderRight: rule, fontSize: 24, fontWeight: 620, lineHeight: 1.1 }}>{label}</div>
-      <div role="cell" style={{ display: 'flex', alignItems: 'center', minWidth: 0, padding: '0 10px', position: 'relative',
-        fontFamily: target ? FONT_MONO : FONT_SANS, fontSize: target ? 32 : 27, fontWeight: target ? 600 : 450,
-        lineHeight: 1.1, whiteSpace: 'pre' }}>{content}</div>
-    </div>
-  );
-  return <AbsoluteFill lang="en" style={{ fontFamily: FONT_SANS, colorScheme: dark ? 'dark' : 'light',
-    color: PALETTE.ink, background: PALETTE.bg, textAlign: 'left', letterSpacing: 'normal' }}>
+  const called = frame >= callAt;
+  const saved = frame >= savedAt;
+  const reviewing = frame >= 369;
+  const caption = !called ? 'Ask OMP to revise the existing HWPX form.'
+    : !saved ? 'OMP calls hwpx_edit on one matching phrase.'
+    : !reviewing ? 'The tool saves the file. The preview follows.'
+    : 'OMP saved the edit. Ctrl+B compares versions.';
+  const plateWidth = compact ? 592 : 555;
+  const plateHeight = plateWidth * 166 / 560;
+  const accent = saved ? PALETTE.teal : PALETTE.blue;
+  return <AbsoluteFill lang="en" style={{ fontFamily: FONT_SANS, color: PALETTE.ink,
+    colorScheme: props.theme === 'dark' ? 'dark' : 'light' }}>
     <DemoStage>
-      <text x={compact ? 27 : 60} y={compact ? 48 : 80} fontSize={compact ? 36 : 48} fontWeight="690">HWP Editor</text>
-      <text x={width - (compact ? 28 : 60)} y={compact ? 46 : 77} textAnchor="end" fontFamily={FONT_MONO}
-        fontSize={compact ? 22 : 26} fill={PALETTE.muted}>Illustration · sample form</text>
-      <path d={compact ? 'M27 61H613' : 'M60 107H1220'} stroke={PALETTE.border} strokeWidth="2" />
+      <text x={compact ? 25 : 60} y={compact ? 45 : 76} fontSize={compact ? 36 : 48} fontWeight="680">HWP Editor</text>
+      <text x={width - (compact ? 25 : 60)} y={compact ? 43 : 73} textAnchor="end"
+        fontSize={compact ? 22 : 26} fontFamily={FONT_MONO} fill={PALETTE.muted}>Source e7809d4 · illustrated</text>
+      <path d={compact ? 'M25 59H615' : 'M60 104H1220'} stroke={PALETTE.border} strokeWidth="2" />
+
+      <svg x={compact ? 24 : 60} y={compact ? 150 : 245} width={plateWidth} height={plateHeight} viewBox="0 0 560 166">
+        <rect x="1" y="1" width="558" height="164" rx="5" fill={PALETTE.card} stroke={PALETTE.border} strokeWidth="2" />
+        <text x="17" y="28" fontSize="22" fontFamily={FONT_MONO} fill={PALETTE.muted}>Page preview</text>
+        <text x="542" y="28" textAnchor="end" fontFamily={FONT_MONO} fontSize="22">visit.hwpx</text>
+        <path d="M17 39H542" stroke={PALETTE.border} strokeWidth="2" />
+        <text x="17" y="72" fontSize="30" letterSpacing=".6" fontWeight="700">FIELD VISIT REQUEST</text>
+        <rect x="13" y="82" width="533" height="41" rx="3" fill={PALETTE.greenSoft}
+          opacity={phase(frame, savedAt, savedAt + 12) * (1 - phase(frame, savedAt + 48, savedAt + 72))} />
+        <text x="17" y="113" fontSize="32">Meeting point: <tspan fontWeight="650">{saved ? 'East Gate' : 'North Gate'}</tspan></text>
+        <text x="17" y="151" fontSize="24" fill={PALETTE.muted}>Supervisor:</text>
+        <path d="M156 150H535" stroke={PALETTE.muted} strokeWidth="2" />
+      </svg>
+
+      <svg x={compact ? 24 : 664} y={compact ? 334 : 245} width={plateWidth} height={plateHeight} viewBox="0 0 560 166">
+        <rect x="1" y="1" width="558" height="164" rx="5" fill={PALETTE.cardSoft} stroke={PALETTE.border} strokeWidth="2" />
+        <text x="17" y="28" fontFamily={FONT_MONO} fontSize="22" fontWeight="650" fill={PALETTE.navy}>OMP AGENT</text>
+        <text x="542" y="28" textAnchor="end" fontFamily={FONT_MONO} fontSize="22" fill={accent}>
+          {saved ? 'Tool result' : called ? 'Tool call' : 'User request'}
+        </text>
+        <path d="M17 39H542" stroke={PALETTE.border} strokeWidth="2" />
+        {!called ? <g fontSize="32" fontWeight="550">
+          <text x="17" y="82">“Move the meeting point to</text>
+          <text x="17" y="120">East Gate. Keep the form.”</text>
+        </g> : <>
+          <text x="17" y="75" fontFamily={FONT_MONO} fontSize="31" fontWeight="650">hwpx_edit</text>
+          <text x="541" y="74" textAnchor="end" fontFamily={FONT_MONO} fontSize="24" fill={accent}>
+            {saved ? 'ok: true' : 'visit.hwpx'}
+          </text>
+          <g fontSize="25" fontFamily={FONT_MONO}>
+            <text x="17" y="112" fill={PALETTE.muted}>{saved ? 'Original' : 'find'}</text>
+            <text x="160" y="112">{saved && !compact ? originalHash : 'North Gate'}</text>
+            <text x="17" y="147" fill={PALETTE.muted}>{saved ? 'Saved' : 'replace'}</text>
+            <text x="160" y="147" fill={accent}>{saved && !compact ? revisedHash : 'East Gate'}</text>
+          </g>
+        </>}
+      </svg>
+      {!compact && <>
+        <path d="M60 454H1220" stroke={PALETTE.border} strokeWidth="2" />
+        <text x="60" y="503" fontSize="27" fontFamily={FONT_MONO} fill={PALETTE.muted}>
+          {reviewing ? 'File history' : 'Working folder'}
+        </text>
+        <text x="60" y="554" fontSize="38" fontWeight="610">
+          {reviewing ? 'North Gate → East Gate' : 'visit.hwpx'}
+        </text>
+        {reviewing && <text x="1218" y="552" textAnchor="end" fontSize="29" fill={PALETTE.teal}>Only the body text changed</text>}
+      </>}
     </DemoStage>
-    <div style={{ position: 'absolute', left: compact ? 28 : 60, top: compact ? 73 : 177,
-      width: compact ? 580 : 372, fontSize: compact ? 36 : 47, fontWeight: 610, lineHeight: 1.08,
-      letterSpacing: '-0.035em' }}>{caption}
-      {showDiff && <div role="group" aria-label="Meeting point change" style={{ display: 'flex',
-        flexDirection: compact ? 'row' : 'column', gap: compact ? 10 : 9, marginTop: compact ? 3 : 18,
-        fontFamily: FONT_MONO, fontWeight: 550, fontSize: 28, lineHeight: 1.15, letterSpacing: 'normal', whiteSpace: 'pre' }}>
-        <span style={{ color: PALETTE.muted }}>− <del>{ORIGINAL_POINT}</del></span>
-        <span style={{ color: PALETTE.teal }}>+ <ins>{revision.trim() ? revision : '(blank)'}</ins></span>
-      </div>}
-    </div>
-    <div role="group" aria-label="Field visit request, form FV-04" style={{ position: 'absolute',
-      left: compact ? 26 : 485, top: compact ? 156 : 147, width: 600, height: 350, boxSizing: 'border-box',
-      transform: `scale(${paperScale})`, transformOrigin: 'top left', background: PALETTE.card,
-      border: `2px solid ${PALETTE.border}`, borderRadius: 3, padding: '12px 19px', lineHeight: 1 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-        fontFamily: FONT_MONO, fontSize: 20, color: PALETTE.muted }}>
-        <span>FIELD OPERATIONS</span><span>FV-04</span>
-      </div>
-      <div style={{ margin: '7px 0 10px', fontSize: 39, fontWeight: 700,
-        letterSpacing: '-.025em' }}>Field visit request</div>
-      <div role="table" aria-label="Visit details" style={{ border: rule, borderTop: 'none' }}>
-        {row('Visit date', '14 May 2026', 48)}
-        {row('Meeting point', <>
-          {(onEdit || (frame >= 100 && frame < 275)) && <span aria-hidden="true" style={{ position: 'absolute',
-            inset: 4, border: `2px dashed ${PALETTE.blue}`, pointerEvents: 'none' }} />}
-          {onEdit ? <input aria-label="Meeting point" aria-describedby="hwp-edit-help" aria-invalid={tooWide || undefined}
-            type="text" maxLength={fieldLimit} value={revision} onChange={({ currentTarget: input }) => {
-              onEdit(input.value, input.scrollWidth <= input.clientWidth);
-            }} autoComplete="off" spellCheck={false}
-            style={{ display: 'block', width: '100%', height: '100%', minWidth: 0, boxSizing: 'border-box', margin: 0,
-              padding: 0, border: 0, borderRadius: 0, appearance: 'none', background: 'transparent',
-              color: 'inherit', font: 'inherit', letterSpacing: 'inherit' }} /> : <span>{value}</span>}
-        </>, 102, true)}
-        {row('Team', 'Survey crew', 48)}
-      </div>
-      <div style={{ display: 'flex', alignItems: 'end', gap: 14, marginTop: 15, color: PALETTE.muted,
-        fontSize: 24 }}><span>Supervisor signature</span><span aria-hidden="true" style={{ flex: 1, borderBottom: rule }} /></div>
-    </div>
+    <div style={{ position: 'absolute', left: compact ? 26 : 60, top: compact ? 72 : 128,
+      width: compact ? 586 : 1156, fontSize: compact ? 36 : 46, lineHeight: 1.06, fontWeight: 590,
+      letterSpacing: '-.033em' }}>{caption}</div>
   </AbsoluteFill>;
 };

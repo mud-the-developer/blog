@@ -45,7 +45,7 @@ Use `publish: false` in a post’s frontmatter to exclude it from the site, feed
 
 Use `demo_url` and `demo_label` for one action beyond reading the case study: a named release, public test record, live tool or results section. Without a label the link is named “Project resource” plus the project title. Omit a URL if there is no corresponding resource. The directory maps `demo` to Research, `project` to Tools and `system` to Automation; new category names become filters automatically. Search uses card text, tags and themes from frontmatter. `/projects/?category=tools&q=wayland` opens a filtered view, while no-script visitors get the entire linked directory.
 
-`static/media/mwc26-kit/measurements.json` supplies the MWC’26 feature, tables and figure kit. Keep operands and reported percentages as decimal strings to retain displayed precision. Keep the article’s `Experimental Highlights` heading and `<!-- mwc26-results -->` marker: Rust inserts the six comparisons there. Both the research article and mudplot use `<!-- mwc26-downloads -->` for resource links and run instructions. The kit recreates figures and checks arithmetic, not the beamforming experiment. See the [kit README](../static/media/mwc26-kit/README.md) to edit the inputs or rebuild its ZIP.
+`static/media/mwc26-kit/measurements.json` supplies the MWC’26 feature, tables and current `kit-v2.zip`. Keep the original `kit.zip` available with its published v1 bytes. Preserve the precision and the percentages printed on the primary source slides; show changes calculated from the displayed operands separately. Keep `Experimental Highlights` and `<!-- mwc26-results -->` in the article. Both the research article and mudplot use `<!-- mwc26-downloads -->` for files and run instructions. The [kit](../static/media/mwc26-kit/README.md) reproduces the figures, not the experiment.
 
 Implementation precedents, not dependencies:
 
@@ -53,9 +53,27 @@ Implementation precedents, not dependencies:
 - [Sphinx-Gallery’s example generator](https://github.com/sphinx-gallery/sphinx-gallery/blob/dbbd67623a36ccba192d10ba6eab992f321a1f29/sphinx_gallery/gen_rst.py) puts downloadable source and a ZIP beside the output, so the reader can take the example they just inspected.
 - [GOV.UK Frontend’s table template](https://github.com/alphagov/govuk-frontend/blob/186a1fc79cd8de364de3509ff5cac95de935f4c5/packages/govuk-frontend/src/govuk/components/table/template.njk) uses native captions and scoped row/column headers. Keep those relationships when styling the comparisons for narrow screens.
 
-### Project demo videos
+### One project, one demonstration
 
-Make each film a self-contained project summary. Name the tool or experiment, follow one worked example, and hold the outcome long enough to read. The viewer should understand the result with the sound off and without reading the article. Use the caption next to the player for the source or a qualification, not as a substitute for the explanation.
+Choose the medium by what the reader can actually do. If the browser can produce the project's output, let the reader do that operation. If the interesting work requires hardware, a desktop, an agent, or an experimental testbed, follow one documented run in a film. A download or source citation is evidence, not a reason to embed another player. Use English on screen, including sample documents and posters.
+
+| Project | Medium | What the reader gets |
+| --- | --- | --- |
+| [Rusty Note](../posts/projects/rusty-note.md) | Interactive | Edit one rendered task and download a Markdown copy. Unedited blocks and CRLF bytes survive; this does not simulate native conflict detection. |
+| [AI News Digest](../posts/projects/ai-news-digest-system.md) | Interactive | Select actual papers from one dated, linked snapshot. The Markdown packet includes only the selected titles, links and provenance. It is not a generated issue. |
+| [CFP Radar](../posts/projects/cfp-radar-system.md) | Interactive | Compare an official submission record with the current published JSON and iCalendar. Distinguish an all-day marker, an exact cutoff and no event. Keep historical evidence dated. |
+| [HWP Editor](../posts/projects/hwp-editor-public.md) | Film | A request in the OMP pane becomes a `hwpx_edit` call on an existing document. Compare the actual before/after HWPX files. The agent dialogue and preview are illustrations, not a recording. |
+| [mudplot](../posts/projects/mudplot.md) | Film | Compare two exports from the same data and scale: plain gray versus stripes and dots. Keep both visible. Narrow screens get the same crop from each plate. |
+| [MWC’25](../posts/projects/mwc25-drl-beamforming.md) | Film | A learned association hands off one UE; both sites adjust beams. Attribute simulated average power to the recorded VIAVI console, not physical base stations or the animated handover. |
+| [MWC’26](../posts/projects/mwc26-ai-ran-beamforming.md) | Film | Contrast steering at the last report with steering at a one-step forecast. Label the schematic separately from the case study’s VIAVI simulation aggregates. |
+| [Niri Desktop Suite](../posts/projects/niri-desktop-suite.md) | Film | A notch scroll changes workspace. The user then selects a separate Wofi action to hand focused-window metadata to Hermes. Do not invent a model reply. |
+| [LicheeRV Nano FIDO2](../posts/projects/licheerv-nano-fido2.md) | Film | Follow registration, assertion, and another assertion after service restart on a physical USB key. Show the reported counter change, not a simulated WebAuthn login. |
+
+In an interactive article, keep reference content and usable source links in the HTML. Load only its own module. A failed fetch must not be presented as evidence of a missing record. A browser download creates a new file; it does not save changes to a visitor’s open document.
+
+Rusty Note’s `static/media/rusty-note-example/saved.md` is a CRLF reference, not hand-written expected output. To replace it, initialize the upstream v1.1.0 `inline_session::Note` with the page’s original Markdown, activate the task’s parsed source range, use `sync_styled` with a single plain run and call `save_original`. Keep the original backup identical to the page input. The browser test compares the downloaded copy with that file for the documented task text.
+
+### Rendering and evidence
 
 ```bash
 npm --prefix video run render:mudplot              # both sizes and themes
@@ -64,19 +82,15 @@ npm --prefix video run render:all -- dark compact  # just the square dark versio
 
 The wide MP4 is 1920×1080; the square MP4 is 960×960. Each has a PNG poster taken at the frame chosen in `video/render.mjs`. In `static/media/`, append `-compact` for square and then `-dark` for dark; posters end in `-poster.png`. In the square version, put the explanation above the example and keep its type at least 36 units on the 640-unit canvas. Check at a 320px viewport with the native controls visible: the play button, time and seek bar must not cover the result.
 
-Use English for all on-screen text, including sample documents, interface labels, captions and posters. Rendering uses the pinned Inter and JetBrains Mono faces. The finished videos do not load fonts.
+Rendering uses pinned Inter and JetBrains Mono faces. Finished movies do not load fonts or execute JavaScript.
 
 Use [`posts/projects/mudplot.md`](../posts/projects/mudplot.md) as the figure template. With JavaScript enabled, the player loads only the matching movie and poster and keeps the playhead when the screen or theme changes. Without JavaScript, the native `<source media>` list selects the layout and system appearance. To replace just one film, increment `data-cut` on its `<noscript>` (default `3`) and use the same `?cut=` value on all four native sources. Render only that film; keep all other revisions unchanged.
 
 The player downloads the selected MP4 into a browser Blob so it remains seekable even if the host ignores byte ranges. When the browser signals a data-saving preference, the matching poster appears first; selecting **Play video** starts the download. Without JavaScript the native player remains available. Keep `blob:` in the site’s `media-src` policy.
 
-The [HWP form study](../posts/projects/hwp-editor-public.md) starts with only a poster. **Edit the sample form** loads a self-hosted [Remotion Player](https://www.remotion.dev/docs/player/player); **Play video** loads the MP4 instead. Both use `HwpEditorDemo.tsx`. Keep the sample’s grid, type and signature line fixed, put the before/after text outside the paper, and check that a wide entry cannot replay across a cell border. This illustrates a bounded edit, not arbitrary HWPX parsing or a guarantee about pagination. `npm --prefix video run render:hwp` rebuilds the player bundle, films and posters together; keep their cut revision in sync.
+For the HWP example, use the [document tool revision](https://github.com/mud-the-developer/hwp-editor-public/blob/e7809d46bce5214f144c8c70cd53df401c3f02f8/native/HWPReview.Native/Bridge/omp-hwpx-edit.mjs) linked in the article, not the older rc.5 installer. In a virtual environment with its Python requirements, run `python video/export-hwp-example.py /path/to/hwp-editor-public`. It runs the public offline command, checks the retained original and every ZIP member, and writes the downloadable pair to `static/media/hwp-agent/`. It does not run a model or check Hancom pagination.
 
-Choose a poster that makes sense before playback. The mudplot poster also appears in the project directory and the MWC’26 article; bump both references when replacing the film. Keep its grayscale and patterned PDF proofs in the same frame and registered to the same scale. In the two MWC films, label the radio paths as schematic and keep the VIAVI measurements separate from the illustration.
-
-The mudplot article’s `<!-- mudplot-print-inspector -->` marker inserts the split print at `#inspect-the-print`; the original PDFs and kit remain at `#rebuild-the-print-proofs`. The site build requires both PNGs in `video/public/mudplot-print/` and copies them unchanged to `assets/proofs/mudplot/`. It does not render the PDFs or the plates. The inspector shows both registered plates without JavaScript; its optional controls change the split and crop the same plate pixels to show the ink.
-
-To regenerate the plates, install the [kit’s renderer dependencies](../static/media/mwc26-kit/requirements.txt) and Poppler’s `pdftocairo`, then run `python video/export-mudplot-print.py`. The wrapper reads the kit data, writes the downloadable PDFs to `static/media/` and rasterizes them into `video/public/mudplot-print/`. Normal site builds and film renders use these checked-in plates and do not need Python. If the figure geometry changes, check that the inspector crop still frames the upper pair of bars and that the whole-sheet split still crosses all four.
+The mudplot directory thumbnail uses the film’s poster. Bump all four `<picture>` sources in `templates/projects.html` with the film cut. `#inspect-the-print` points to the single native film; `#rebuild-the-print-proofs` keeps the paper PDFs and figure kit. Run `python video/export-mudplot-print.py` with the [kit dependencies](../static/media/mwc26-kit/requirements.txt) and Poppler to regenerate the PDF plates, or `python video/export-mudplot-print.py --dark-from-plates` with Pillow to regenerate only their dark display versions. The dark mapping changes the paper and ink tones without redrawing any bar, hatch or dot. Do not recolor the downloadable print PDFs.
 
 ## 2. Writing Notes, Code & Math
 

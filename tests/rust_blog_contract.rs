@@ -293,20 +293,20 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         "projects.css",
         "projects.mjs",
         "project-study.css",
-        "print-inspector.css",
-        "print-inspector.mjs",
+        "project-actions.css",
         "media/mwc26-kit/kit.zip",
+        "media/mwc26-kit/kit-v2.zip",
     ] {
         assert!(
             out_dir.join("assets").join(file).is_file(),
             "missing {file}"
         );
     }
-    for plate in ["plain.png", "hatched.png"] {
+    for file in ["original.hwpx", "revised.hwpx", "checksums.json"] {
         assert_eq!(
-            fs::read(out_dir.join("assets/proofs/mudplot").join(plate))?,
-            fs::read(root.join("video/public/mudplot-print").join(plate))?,
-            "published {plate} must preserve the canonical raster"
+            fs::read(out_dir.join("assets/media/hwp-agent").join(file))?,
+            fs::read(root.join("static/media/hwp-agent").join(file))?,
+            "the download must match the demonstrated artifact: {file}"
         );
     }
 
@@ -386,18 +386,25 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         fs::read_to_string(out_dir.join("posts/mwc26-ai-ran-beamforming/index.html"))?;
     assert!(project_post.contains("class=\"post-reader\""));
     assert!(project_post.contains("data-folder=\"projects\""));
+    for slug in ["ai-news-digest-system", "cfp-radar-system", "rusty-note"] {
+        let article = fs::read_to_string(out_dir.join(format!("posts/{slug}/index.html")))?;
+        assert!(article.contains(&format!("data-project-action=\"{slug}\"")));
+        assert!(article.contains(&format!("/assets/{slug}.mjs?v=")));
+        assert!(article.contains("/assets/project-actions.css?v="));
+        assert!(!article.contains("<video"));
+        assert!(out_dir.join(format!("assets/{slug}.mjs")).is_file());
+    }
     for slug in [
-        "ai-news-digest-system",
-        "cfp-radar-system",
         "hwp-editor-public",
         "licheerv-nano-fido2",
         "mudplot",
         "mwc25-drl-beamforming",
         "mwc26-ai-ran-beamforming",
         "niri-desktop-suite",
-        "rusty-note",
     ] {
-        assert!(out_dir.join(format!("posts/{slug}/index.html")).is_file());
+        let article = fs::read_to_string(out_dir.join(format!("posts/{slug}/index.html")))?;
+        assert!(article.contains("<video"));
+        assert!(!article.contains("data-project-action="));
         for framing in ["", "-compact"] {
             for suffix in [".mp4", "-poster.png", "-dark.mp4", "-dark-poster.png"] {
                 let media = format!("assets/media/{slug}{framing}{suffix}");
@@ -611,10 +618,6 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(index_html.contains(&format!("/assets/style.css?v={asset_v}")));
     assert!(index_html.contains(&format!("/assets/site-chrome.mjs?v={asset_v}")));
     assert!(mudplot_post.contains(&format!("/assets/post-reader.css?v={asset_v}")));
-    for asset in ["print-inspector.css", "print-inspector.mjs"] {
-        assert!(mudplot_post.contains(&format!("/assets/{asset}?v={asset_v}")));
-        assert!(!projects_html.contains(asset));
-    }
     let not_found_html = fs::read_to_string(out_dir.join("404.html"))?;
     assert!(not_found_html.contains(&format!("/assets/style.css?v={asset_v}")));
 

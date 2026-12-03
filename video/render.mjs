@@ -2,12 +2,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const demos = new Map([
-  ['mwc26', ['Mwc26AiRanDemo', 'mwc26-ai-ran-beamforming', 432]],
-  ['mwc25', ['Mwc25DrlDemo', 'mwc25-drl-beamforming', 424]],
-  ['cfp', ['CfpPipelineDemo', 'cfp-radar-system', 421]],
-  ['news', ['AiNewsDigestDemo', 'ai-news-digest-system', 380]],
+  ['mwc26', ['Mwc26AiRanDemo', 'mwc26-ai-ran-beamforming', 356]],
+  ['mwc25', ['Mwc25DrlDemo', 'mwc25-drl-beamforming', 360]],
   ['mudplot', ['MudplotDemo', 'mudplot', 395]],
-  ['rusty-note', ['RustyNoteDemo', 'rusty-note', 420]],
   ['fido2', ['LicheeRvFido2Demo', 'licheerv-nano-fido2', 495]],
   ['hwp', ['HwpEditorDemo', 'hwp-editor-public', 430]],
   ['niri', ['NiriDesktopSuiteDemo', 'niri-desktop-suite', 475]],
@@ -18,7 +15,6 @@ if ((project !== 'all' && !demos.has(project)) || !['both', 'light', 'dark'].inc
     || !['both', 'wide', 'compact'].includes(framing)) {
   throw new Error('Usage: node render.mjs <all|project> [both|light|dark] [both|wide|compact]');
 }
-if (project === 'all' || project === 'hwp') await import('./build-hwp-player.mjs');
 
 const cli = fileURLToPath(new URL('remotion-cli.js', import.meta.resolve('@remotion/cli/package.json')));
 for (const [key, [composition, slug, posterFrame]] of demos) {

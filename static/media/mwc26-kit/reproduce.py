@@ -167,12 +167,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, help="input JSON (default: measurements.json beside the script)")
     parser.add_argument("--output", type=Path, help="output directory (default: ./out)")
-    parser.add_argument("--package", action="store_true", help="rebuild the adjacent kit.zip instead of rendering")
+    parser.add_argument("--package", action="store_true", help="rebuild the corrected kit-v2.zip instead of rendering")
     args = parser.parse_args()
     if args.package:
         if args.data is not None or args.output is not None:
             parser.error("--package cannot be combined with --data or --output")
-        build_archive(KIT / "kit.zip")
+        build_archive(KIT / "kit-v2.zip")
         return
 
     data = args.data if args.data is not None else KIT / "measurements.json"
