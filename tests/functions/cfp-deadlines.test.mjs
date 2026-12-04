@@ -51,10 +51,10 @@ test('date refresh preserves cached warnings and distinguishes stale and unverif
   assert.equal(cells[2].dataset.cfpCurrentOpen, 'false');
 });
 
-test('CoNEXT stays open across both midnight boundaries and closes at the exact KST cutoff', () => {
+test('date-only CoNEXT closes at the end of its KST planning day, before the timed MobiSys cutoff', () => {
   const verified = '2026-12-01T06:01:41Z';
   const timed = cell('2026-12-04', true, false, verified);
-  const dateOnly = cell('2026-12-05', true, false, verified);
+  const dateOnly = cell('2026-12-04', true, false, verified);
   const clock = '2026-12-04 23:59 AoE (UTC−12) / 2026-12-05 20:59 KST';
   const status = {};
   timed.textContent = clock;
@@ -66,11 +66,15 @@ test('CoNEXT stays open across both midnight boundaries and closes at the exact 
   const root = { querySelectorAll: () => [timed, dateOnly] };
   refreshCfpDeadlineCells(root, new Date('2026-12-04T14:59:59Z'));
   assert.equal(timed.dataset.cfpDays, '1');
+  assert.equal(dateOnly.textContent, '2026-12-04 (due today)');
+  assert.equal(dateOnly.dataset.cfpCurrentOpen, 'true');
   for (const instant of ['2026-12-04T15:00:00Z', '2026-12-05T00:00:00Z', '2026-12-05T11:58:59Z']) {
     refreshCfpDeadlineCells(root, new Date(instant));
     assert.equal(status.textContent, '(due today)');
     assert.equal(timed.dataset.cfpCurrentOpen, 'true');
     assert.equal(timed.dataset.cfpDays, '0');
+    assert.equal(dateOnly.textContent, '2026-12-04 (closed)');
+    assert.equal(dateOnly.dataset.cfpExpired, 'true');
   }
   refreshCfpDeadlineCells(root, new Date('2026-12-05T11:59:00Z'));
   assert.equal(timed.textContent, clock);
@@ -78,7 +82,7 @@ test('CoNEXT stays open across both midnight boundaries and closes at the exact 
   assert.equal(timed.dataset.cfpCurrentOpen, 'false');
   assert.equal(timed.dataset.cfpExpired, 'true');
   assert.equal(timed.dataset.cfpUrgency, 'closed');
-  assert.equal(dateOnly.dataset.cfpCurrentOpen, 'true');
+  assert.equal(dateOnly.dataset.cfpCurrentOpen, 'false');
 });
 
 test('expired rows leave the radar, later rows fill the gap, and counts exclude stale dates', () => {

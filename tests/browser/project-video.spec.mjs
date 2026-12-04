@@ -5,7 +5,7 @@ test.use({ launchOptions: { args: ['--enable-blink-features=PrefersReducedData']
 
 const cuts = {
   'hwp-editor-public': 9, 'licheerv-nano-fido2': 5, mudplot: 7,
-  'mwc25-drl-beamforming': 7, 'mwc26-ai-ran-beamforming': 7, 'niri-desktop-suite': 5,
+  'mwc25-drl-beamforming': 8, 'mwc26-ai-ran-beamforming': 8, 'niri-desktop-suite': 6,
 };
 const asset = (slug, filename) => `/assets/media/${slug}${filename}?cut=${cuts[slug]}`;
 
@@ -209,6 +209,45 @@ test('MWC uses the wide poster and decoded frame at 1280px', async ({ page }) =>
   const video = await expectVariant(page, slug, 'light');
   await expect(video).toHaveAttribute('poster', asset(slug, '-poster.png'));
   await expect(video).toHaveJSProperty('controls', true);
+});
+
+test('both MWC posters show the simulation result before the reader presses play', async ({ page }) => {
+  for (const [width, theme] of [[320, 'dark'], [1280, 'light']]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ colorScheme: theme });
+    for (const slug of ['mwc25-drl-beamforming', 'mwc26-ai-ran-beamforming']) {
+      await page.goto(`/posts/${slug}/`);
+      const video = await expectVariant(page, slug, theme, { compact: width === 320 });
+      const { schematic, result } = await video.evaluate(async (v) => {
+        const poster = new Image();
+        poster.src = v.poster;
+        await poster.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = 160;
+        canvas.height = Math.round(canvas.width * v.videoHeight / v.videoWidth);
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const sample = (source) => {
+          ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+          return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        };
+        const pixels = sample(poster);
+        const difference = () => {
+          const frame = sample(v);
+          let error = 0;
+          for (let i = 0; i < frame.length; i++) error += Math.abs(pixels[i] - frame[i]);
+          return error / frame.length;
+        };
+        const schematic = difference();
+        await new Promise((resolve) => {
+          v.addEventListener('seeked', resolve, { once: true });
+          v.currentTime = v.duration - 1;
+        });
+        return { schematic, result: difference() };
+      });
+      // Allow PNG/H.264 compression differences, but not an earlier diagram as the poster.
+      expect(result).toBeLessThan(schematic / 3);
+    }
+  }
 });
 
 test('the phone downloads only its square cut and keeps its paused frame on rotation', async ({ page }) => {

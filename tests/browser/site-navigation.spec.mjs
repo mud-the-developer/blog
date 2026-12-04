@@ -160,3 +160,35 @@ test('a project’s Projects link opens the directory, not the referring article
   await page.goBack();
   await expect(page).toHaveURL(referringArticle);
 });
+
+for (const javaScriptEnabled of [true, false]) {
+  test.describe(`project anchors with JavaScript ${javaScriptEnabled ? 'enabled' : 'disabled'}`, () => {
+    test.use({ javaScriptEnabled, reducedMotion: 'reduce' });
+
+    test('headings and films land below the visible navigation', async ({ page }) => {
+      for (const width of [600, 601, 768, 1024]) {
+        await page.setViewportSize({ width, height: 820 });
+        for (const [link, target] of [
+          ['Compare the results', '#experimental-highlights'],
+          ['Watch the print comparison', '#inspect-the-print'],
+          [null, '#signal-gap-film'],
+        ]) {
+          if (link) {
+            await page.goto('/projects/');
+            await page.getByRole('link', { name: link }).press('Enter');
+          } else {
+            await page.goto(`/posts/mwc26-ai-ran-beamforming/${target}`);
+          }
+          await expect(page).toHaveURL(new RegExp(`${target}$`));
+          if (width === 1024) await expect(page.locator('header.site-header')).toBeInViewport();
+          await expect.poll(() => page.locator(target).evaluate((element) => {
+            const { left, top, height } = element.getBoundingClientRect();
+            const headerBottom = document.querySelector('header.site-header').getBoundingClientRect().bottom;
+            return top >= Math.max(0, headerBottom) - 1
+              && element.contains(document.elementFromPoint(left + 24, top + Math.min(16, height / 2)));
+          })).toBe(true);
+        }
+      }
+    });
+  });
+}

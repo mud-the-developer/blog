@@ -30,7 +30,7 @@ publish: true
       <source src="/assets/media/licheerv-nano-fido2.mp4?cut=5">
     </video>
   </noscript>
-  <figcaption>Illustration of the physical USB test: an on-board USER press for registration, a second for authentication, and a third after restarting the authenticator process. The host verified both assertions; the signature counter advanced from 1 to 2.</figcaption>
+  <figcaption>The film illustrates a physical USB test. A disposable FIDO PIN verified the user; pressing the on-board USER button established physical presence. The three presses approved registration, authentication and a second authentication after the process restarted. The host verified both assertions; the signature counter advanced from 1 to 2.</figcaption>
 </figure>
 
 ## What the physical test established

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
-import measurements from '../../static/media/mwc26-kit/measurements.json';
+import measurements from '../../static/media/mwc26-kit/v3/measurements.json';
 import { SummaryFilm } from './SummaryFilm';
 import { PALETTE, phase } from './theme';
 
@@ -143,7 +143,7 @@ export const Mwc26AiRanDemo: React.FC = () => {
   const caption = frame < contextFrame ? 'During a reporting gap, reactive steering aims at the last fix.'
     : frame < forecastFrame ? 'The LLM combines recent network reports with offline guidance.'
     : frame < steerFrame ? 'It forecasts one step ahead. That forecast is not a new report.'
-    : frame < resultFrame ? 'Both sites aim ahead to account for slower inference.'
+    : frame < resultFrame ? 'Both sites aim ahead. Times show inference per decision.'
     : 'With irregular reports, simulated downlink rose to 16.45 Mbps.';
   return (
     <SummaryFilm name="MWC 2026" topic="Predictive beam steering" caption={caption}>

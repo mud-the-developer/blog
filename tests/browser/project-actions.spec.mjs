@@ -24,6 +24,13 @@ test('the source packet exports only the selected real papers and their snapshot
   await action.getByLabel('Include ProxyVerse-15K').press('Space');
   await action.getByLabel('Include DuoEdit').press('Space');
   await expect(action.getByRole('status')).toHaveText('2 of 4 sources selected');
+  await action.getByRole('link', { name: 'Open News Search' }).press('Enter');
+  await expect(page).toHaveURL(/\/news\/search\/$/);
+  await page.goBack();
+  await expect(action.getByLabel('Include ProxyVerse-15K')).toBeChecked();
+  await expect(action.getByLabel('Include DuoEdit')).toBeChecked();
+  await expect(action.getByRole('status')).toHaveText('2 of 4 sources selected');
+  await expect(button).toBeEnabled();
   const packet = await downloadWithKeyboard(page, button);
   expect(packet.name).toBe('video-research-sources-2026-12-02.md');
   expect(packet.text).toContain(await action.locator('[data-news-snapshot]').getAttribute('href'));

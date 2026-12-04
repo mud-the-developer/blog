@@ -45,7 +45,9 @@ Use `publish: false` in a post’s frontmatter to exclude it from the site, feed
 
 Use `demo_url` and `demo_label` for one action beyond reading the case study: a named release, public test record, live tool or results section. Without a label the link is named “Project resource” plus the project title. Omit a URL if there is no corresponding resource. The directory maps `demo` to Research, `project` to Tools and `system` to Automation; new category names become filters automatically. Search uses card text, tags and themes from frontmatter. `/projects/?category=tools&q=wayland` opens a filtered view, while no-script visitors get the entire linked directory.
 
-`static/media/mwc26-kit/measurements.json` supplies the MWC’26 feature, tables and current `kit-v2.zip`. Keep the original `kit.zip` available with its published v1 bytes. Preserve the precision and the percentages printed on the primary source slides; show changes calculated from the displayed operands separately. Keep `Experimental Highlights` and `<!-- mwc26-results -->` in the article. Both the research article and mudplot use `<!-- mwc26-downloads -->` for files and run instructions. The [kit](../static/media/mwc26-kit/README.md) reproduces the figures, not the experiment.
+`static/media/mwc26-kit/v3/measurements.json` supplies the MWC’26 feature, tables and current `kit-v3.zip`. Serve the four v3 source files under `/assets/media/mwc26-kit/v3/`. The original standalone URLs must still return the files from `kit-v2.zip`, even with a `?v=2` query. Keep both historical ZIPs (`kit.zip` and `kit-v2.zip`) intact. Store the slide’s literal percentage and its basis separately. Label a percentage of baseline as such in the table itself; calculate relative change from the displayed operands. The [kit](../static/media/mwc26-kit/v3/README.md) reproduces the figures and table, not the experiment. Both the research article and mudplot use `<!-- mwc26-downloads -->` for the same files and run instructions.
+
+Keep the `Experimental Highlights` heading and `<!-- mwc26-results -->` in the research article: the project directory links to that section.
 
 Implementation precedents, not dependencies:
 
@@ -60,7 +62,7 @@ Choose the medium by what the reader can actually do. If the browser can produce
 | Project | Medium | What the reader gets |
 | --- | --- | --- |
 | [Rusty Note](../posts/projects/rusty-note.md) | Interactive | Edit one rendered task and download a Markdown copy. Unedited blocks and CRLF bytes survive; this does not simulate native conflict detection. |
-| [AI News Digest](../posts/projects/ai-news-digest-system.md) | Interactive | Select actual papers from one dated, linked snapshot. The Markdown packet includes only the selected titles, links and provenance. It is not a generated issue. |
+| [AI News Digest](../posts/projects/ai-news-digest-system.md) | Interactive | Select papers from a dated candidate snapshot, not necessarily from the finished issue. The download includes the selected titles, links and provenance. Going back must keep its count and button in sync with the restored checkboxes. |
 | [CFP Radar](../posts/projects/cfp-radar-system.md) | Interactive | Compare an official submission record with the current published JSON and iCalendar. Distinguish an all-day marker, an exact cutoff and no event. Keep historical evidence dated. |
 | [HWP Editor](../posts/projects/hwp-editor-public.md) | Film | A request in the OMP pane becomes a `hwpx_edit` call on an existing document. Compare the actual before/after HWPX files. The agent dialogue and preview are illustrations, not a recording. |
 | [mudplot](../posts/projects/mudplot.md) | Film | Compare two exports from the same data and scale: plain gray versus stripes and dots. Keep both visible. Narrow screens get the same crop from each plate. |
@@ -80,7 +82,7 @@ npm --prefix video run render:mudplot              # both sizes and themes
 npm --prefix video run render:all -- dark compact  # just the square dark versions
 ```
 
-The wide MP4 is 1920×1080; the square MP4 is 960×960. Each has a PNG poster taken at the frame chosen in `video/render.mjs`. In `static/media/`, append `-compact` for square and then `-dark` for dark; posters end in `-poster.png`. In the square version, put the explanation above the example and keep its type at least 36 units on the 640-unit canvas. Check at a 320px viewport with the native controls visible: the play button, time and seek bar must not cover the result.
+The wide MP4 is 1920×1080; the square MP4 is 960×960. Pick the poster frame in `video/render.mjs` from the final result: someone who never starts the film should still see what changed. In `static/media/`, append `-compact` for square and then `-dark` for dark; posters end in `-poster.png`. In the square version, put the explanation above the example and keep its type at least 36 units on the 640-unit canvas. Check at a 320px viewport with the native controls visible: the play button, time and seek bar must not cover the result.
 
 Rendering uses pinned Inter and JetBrains Mono faces. Finished movies do not load fonts or execute JavaScript.
 
@@ -90,7 +92,7 @@ The player downloads the selected MP4 into a browser Blob so it remains seekable
 
 For the HWP example, use the [document tool revision](https://github.com/mud-the-developer/hwp-editor-public/blob/e7809d46bce5214f144c8c70cd53df401c3f02f8/native/HWPReview.Native/Bridge/omp-hwpx-edit.mjs) linked in the article, not the older rc.5 installer. In a virtual environment with its Python requirements, run `python video/export-hwp-example.py /path/to/hwp-editor-public`. It runs the public offline command, checks the retained original and every ZIP member, and writes the downloadable pair to `static/media/hwp-agent/`. It does not run a model or check Hancom pagination.
 
-The mudplot directory thumbnail uses the film’s poster. Bump all four `<picture>` sources in `templates/projects.html` with the film cut. `#inspect-the-print` points to the single native film; `#rebuild-the-print-proofs` keeps the paper PDFs and figure kit. Run `python video/export-mudplot-print.py` with the [kit dependencies](../static/media/mwc26-kit/requirements.txt) and Poppler to regenerate the PDF plates, or `python video/export-mudplot-print.py --dark-from-plates` with Pillow to regenerate only their dark display versions. The dark mapping changes the paper and ink tones without redrawing any bar, hatch or dot. Do not recolor the downloadable print PDFs.
+The mudplot directory thumbnail uses the film’s poster. Bump all four `<picture>` sources in `templates/projects.html` with the film cut. `#inspect-the-print` points to the single native film; `#rebuild-the-print-proofs` keeps the paper PDFs and figure kit. Run `python video/export-mudplot-print.py` with the [kit dependencies](../static/media/mwc26-kit/v3/requirements.txt) and Poppler to regenerate the PDF plates, or `python video/export-mudplot-print.py --dark-from-plates` with Pillow to regenerate only their dark display versions. The dark mapping changes the paper and ink tones without redrawing any bar, hatch or dot. Do not recolor the downloadable print PDFs.
 
 ## 2. Writing Notes, Code & Math
 

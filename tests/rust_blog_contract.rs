@@ -289,6 +289,7 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(projects_html.contains("data-directory-controls hidden"));
     assert!(projects_html.contains("/posts/mwc26-ai-ran-beamforming/#experimental-highlights"));
     assert!(projects_html.contains("/posts/mudplot/#inspect-the-print"));
+    assert!(projects_html.contains("href=\"/assets/media/mwc26-kit/kit-v3.zip\""));
     for file in [
         "projects.css",
         "projects.mjs",
@@ -296,6 +297,9 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         "project-actions.css",
         "media/mwc26-kit/kit.zip",
         "media/mwc26-kit/kit-v2.zip",
+        "media/mwc26-kit/kit-v3.zip",
+        "media/mwc26-kit/v3/measurements.json",
+        "media/mwc26-kit/v3/reproduce.py",
     ] {
         assert!(
             out_dir.join("assets").join(file).is_file(),
@@ -386,6 +390,11 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         fs::read_to_string(out_dir.join("posts/mwc26-ai-ran-beamforming/index.html"))?;
     assert!(project_post.contains("class=\"post-reader\""));
     assert!(project_post.contains("data-folder=\"projects\""));
+    assert!(project_post.contains("href=\"/assets/media/mwc26-kit/kit-v3.zip\""));
+    assert!(project_post.contains("href=\"/assets/media/mwc26-kit/v3/measurements.json\""));
+    let slower_beam_post =
+        fs::read_to_string(out_dir.join("posts/slower-beam-controller/index.html"))?;
+    assert!(slower_beam_post.contains("href=\"/assets/media/mwc26-kit/v3/measurements.json\""));
     for slug in ["ai-news-digest-system", "cfp-radar-system", "rusty-note"] {
         let article = fs::read_to_string(out_dir.join(format!("posts/{slug}/index.html")))?;
         assert!(article.contains(&format!("data-project-action=\"{slug}\"")));
@@ -606,6 +615,7 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(mudplot_post.contains("<math xmlns=\"http://www.w3.org/1998/Math/MathML\""));
     assert!(mudplot_post.contains("class=\"post-pager\""));
     assert!(!mudplot_post.contains("/assets/cfp-deadlines.mjs"));
+    assert!(mudplot_post.contains("href=\"/assets/media/mwc26-kit/kit-v3.zip\""));
     assert!(cv_html.contains("href=\"/rss.xml\""));
     let writing_html = fs::read_to_string(out_dir.join("writing/index.html"))?;
     assert!(writing_html.contains("href=\"/rss.xml\""));
