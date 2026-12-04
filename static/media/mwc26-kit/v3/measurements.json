@@ -1,0 +1,65 @@
+{
+  "source": {
+    "case_study": "https://github.com/mud-the-developer/blog/blob/14b7f57d38824302e4110930a154dee494b46756/posts/projects/mwc26-ai-ran-beamforming.md#experimental-highlights",
+    "case_study_blob": "0df212a1b8fbb27a3fb7deb320c437d9849d8c0f",
+    "demo": "https://youtu.be/IlL3bR87Vkg",
+    "scope": "Published aggregates from VIAVI TeraVM AI RSG simulations, not raw runs or uncertainty estimates.",
+    "original_robustness_comparison": "For irregular UE reports, the 04:33 slide shows 0.29 to 0.90 and prints \"+310.34%\". The final value is 310.34% of baseline, a +210.34% relative increase from 0.29."
+  },
+  "rows": [
+    {
+      "scenario": "Irregular UE reports",
+      "metric": "throughput",
+      "unit": "Mbps",
+      "conventional": "7.03",
+      "predictive": "16.45",
+      "reported_percentage": "+133.99%",
+      "reported_percentage_basis": "relative_change"
+    },
+    {
+      "scenario": "Irregular UE reports",
+      "metric": "robustness",
+      "unit": "normalized throughput",
+      "conventional": "0.29",
+      "predictive": "0.90",
+      "reported_percentage": "+310.34%",
+      "reported_percentage_basis": "percent_of_baseline"
+    },
+    {
+      "scenario": "Irregular UE reports",
+      "metric": "energy_efficiency",
+      "unit": "TP/J",
+      "conventional": "75.38",
+      "predictive": "147.53",
+      "reported_percentage": "+95.7%",
+      "reported_percentage_basis": "relative_change"
+    },
+    {
+      "scenario": "Regional interference",
+      "metric": "throughput",
+      "unit": "Mbps",
+      "conventional": "8.04",
+      "predictive": "10.12",
+      "reported_percentage": "+25.87%",
+      "reported_percentage_basis": "relative_change"
+    },
+    {
+      "scenario": "Regional interference",
+      "metric": "robustness",
+      "unit": "normalized throughput",
+      "conventional": "0.530",
+      "predictive": "0.654",
+      "reported_percentage": "+23.40%",
+      "reported_percentage_basis": "relative_change"
+    },
+    {
+      "scenario": "Regional interference",
+      "metric": "energy_efficiency",
+      "unit": "TP/J",
+      "conventional": "85.39",
+      "predictive": "88.08",
+      "reported_percentage": "+3.15%",
+      "reported_percentage_basis": "relative_change"
+    }
+  ]
+}

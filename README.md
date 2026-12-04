@@ -51,4 +51,4 @@ accent: '#b87945'
 Body...
 ```
 
-See the [content guide](docs/content-guide.md#project-discovery-and-result-artifacts) for project facets, primary action links and the measurement source. The [MWC’26 figure kit](static/media/mwc26-kit/README.md) explains how to reproduce the two prints and calculated gains from the published aggregates.
+See the [content guide](docs/content-guide.md#project-discovery-and-result-artifacts) for project facets, primary action links and the measurement source. The [MWC’26 figure kit](static/media/mwc26-kit/v3/README.md) explains how to reproduce the two prints and calculate relative changes from the published aggregates.

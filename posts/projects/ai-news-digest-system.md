@@ -23,7 +23,7 @@ An automated research signal desk that aggregates arXiv papers, GitHub repositor
 
 <figure class="project-action" data-project-action="ai-news-digest-system">
   <figcaption><strong>Build a source packet: video research</strong></figcaption>
-  <p class="action-note">Four papers from the <a data-news-snapshot href="https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/static/news/data/snapshots/2ec85f8f4b1727ba14f277463a7eb8b89c921e2b111e95d6b3ae630ba6b6c1ed.json">December 2, 2026 published snapshot</a>, captured <time datetime="2026-12-02T21:41:18.870234+09:00">at 9:41 PM KST</time>. The packet contains only your selected titles and links, not an AI-written issue.</p>
+  <p class="action-note">Choose from four papers in the <a data-news-snapshot href="https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/static/news/data/snapshots/2ec85f8f4b1727ba14f277463a7eb8b89c921e2b111e95d6b3ae630ba6b6c1ed.json">December 2, 2026 candidate snapshot</a>, captured <time datetime="2026-12-02T21:41:18.870234+09:00">at 9:41 PM KST</time>. The snapshot includes papers the issue did not cite. Your download is a reading list with the selected titles, links and capture time, not an AI-written issue.</p>
   <div class="action-grid" role="group" aria-label="Video research sources">
     <div class="action-panel" data-news-source>
       <p><strong>Survey</strong><br><a href="https://huggingface.co/papers/2612.02428">Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</a></p>

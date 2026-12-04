@@ -70,7 +70,7 @@ export const NiriDesktopSuiteDemo: React.FC = () => {
     frame < 128 ? 'Scroll on the notch to reach the workspace with your target window.' :
     frame < 246 ? 'Open the separate Wofi palette and choose AI · Hermes Agent.' :
     frame < 379 ? 'Choose Explain focused window state to send context.' :
-    'The script passes Niri’s window state to Hermes. No reply is shown.';
+    'The script passes a prompt with the focused window’s details.';
 
   return (
     <SummaryFilm name="Niri Desktop Suite" topic="Illustrated desktop" caption={caption}>
@@ -120,8 +120,8 @@ export const NiriDesktopSuiteDemo: React.FC = () => {
           <path d="M103 190v54m-8-10 8 10 8-10" fill="none" stroke={PALETTE.teal} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="103" cy="187" r="7" fill="#A4BBFF" stroke="#606060" strokeWidth="2" />
           <path d="m103 245 9 9-9 9-9-9Z" fill="#49D9B9" stroke="#606060" strokeWidth="2" />
-          <text x="127" y="198" fontSize="29" fontWeight="580">Niri context: shoal.svg</text>
-          <text x="127" y="265" fontSize="31" fontFamily={FONT_MONO}>hermes chat -q</text>
+          <text x="127" y="198" fontSize="29" fontWeight="580">Example title: shoal.svg</text>
+          <text x="127" y="265" fontSize="27" fontFamily={FONT_MONO}>hermes chat -q "$prompt"</text>
         </g>
       )}
     </SummaryFilm>

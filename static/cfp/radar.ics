@@ -8,15 +8,14 @@ X-WR-TIMEZONE:Asia/Seoul
 BEGIN:VEVENT
 UID:CoNEXT%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev
 DTSTAMP:20261203T172759Z
-DTSTART:20261205T115900Z
-DTEND:20261205T120000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
 SUMMARY:[CFP] ACM International Conference on Emerging Networking Experimen
  ts and Technologies (CoNEXT 2027) Submission Deadline
-DESCRIPTION:Field: Networking / Systems\nStatus: due in 1 days\nOfficial CF
- P: https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html\nNote: 
- Official CoNEXT 2027 submission call. Automatically resolved from https://
- conferences2.sigcomm.org/co-next/2026/partials/cfp.html.\nCutoff: 2026-12-
- 04 23:59 AoE (UTC−12) / 2026-12-05 20:59 KST
+DESCRIPTION:Field: Networking / Systems\nStatus: due today\nOfficial CFP: h
+ ttps://conferences2.sigcomm.org/co-next/2027/partials/cfp.html\nNote: Offi
+ cial CoNEXT 2027 submission call. Automatically resolved from https://conf
+ erences2.sigcomm.org/co-next/2026/partials/cfp.html.
 URL:https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html
 END:VEVENT
 BEGIN:VEVENT
@@ -43,6 +42,7 @@ DESCRIPTION:Field: Wireless / Spectrum\nStatus: due in 3 days\nOfficial CFP
  : https://dyspan2027.ieee-dyspan.org/call-papers\nNote: Spectrum sharing\,
   cognitive radio\, and dynamic spectrum access CFP source.
 URL:https://dyspan2027.ieee-dyspan.org/call-papers
+LOCATION:Ottawa\, Canada
 END:VEVENT
 BEGIN:VEVENT
 UID:IEEE%20ComMag%20CFP%3ANone%3AJournal%20special%20issue%3AIEEE%20Communi

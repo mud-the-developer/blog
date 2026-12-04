@@ -10,7 +10,6 @@ struct Source {
     case_study: String,
     demo: String,
     scope: String,
-    robustness_note: String,
 }
 
 #[derive(Deserialize)]
@@ -38,19 +37,37 @@ impl Metric {
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum PercentageBasis {
+    RelativeChange,
+    PercentOfBaseline,
+}
+
+impl PercentageBasis {
+    fn label(&self) -> &'static str {
+        match self {
+            Self::RelativeChange => "relative change",
+            Self::PercentOfBaseline => "% of baseline",
+        }
+    }
+}
+
+#[derive(Deserialize)]
 pub(super) struct Measurement {
     scenario: String,
     metric: Metric,
     pub(super) conventional: String,
     pub(super) predictive: String,
     pub(super) unit: String,
-    reported_gain_pct: String,
+    reported_percentage: String,
+    reported_percentage_basis: PercentageBasis,
 }
 
 struct Comparison {
     id: String,
     measured: Measurement,
-    calculated_gain: String,
+    calculated_percent_of_baseline: Option<String>,
+    calculated_relative_change: String,
 }
 
 struct Scenario {
@@ -68,8 +85,9 @@ struct Study {
 
 impl Study {
     fn load() -> BlogResult<Self> {
-        let published: Published =
-            serde_json::from_str(include_str!("../static/media/mwc26-kit/measurements.json"))?;
+        let published: Published = serde_json::from_str(include_str!(
+            "../static/media/mwc26-kit/v3/measurements.json"
+        ))?;
         let mut scenarios: Vec<Scenario> = Vec::new();
         for measured in published.rows {
             let scenario =
@@ -85,11 +103,17 @@ impl Study {
                 };
             let baseline: f64 = measured.conventional.parse()?;
             let predictive: f64 = measured.predictive.parse()?;
-            let gain = (predictive - baseline) * 100.0 / baseline;
+            let relative_change = (predictive - baseline) * 100.0 / baseline;
+            let calculated_percent_of_baseline = matches!(
+                measured.reported_percentage_basis,
+                PercentageBasis::PercentOfBaseline
+            )
+            .then(|| format!("{:.2}%", predictive * 100.0 / baseline));
             scenario.comparisons.push(Comparison {
                 id: format!("{}-{}", scenario.id, slugify(measured.metric.label())),
                 measured,
-                calculated_gain: format!("{gain:+.2}%"),
+                calculated_percent_of_baseline,
+                calculated_relative_change: format!("{relative_change:+.2}%"),
             });
         }
         Ok(Self {
@@ -114,7 +138,7 @@ pub(super) fn featured_measurement(projects: &[&Post]) -> BlogResult<Option<&'st
             "mudplot-poster.png",
             "mudplot-print-plain.pdf",
             "mudplot-print-hatched.pdf",
-            "mwc26-kit/kit-v2.zip",
+            "mwc26-kit/kit-v3.zip",
         ]
         .iter()
         .all(|file| Path::new("static/media").join(file).is_file())

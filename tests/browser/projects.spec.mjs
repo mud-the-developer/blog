@@ -86,6 +86,7 @@ test.describe('without JavaScript', () => {
   test('every project and its distinct primary resource remain available', async ({ page }) => {
     await page.goto(`${directory}?category=tools&q=wayland`);
     await expect(page.locator('[data-project-card]:visible')).toHaveCount(9);
+    await expect(page.getByRole('link', { name: 'Download figure kit ZIP' })).toHaveAttribute('href', '/assets/media/mwc26-kit/kit-v3.zip');
     await expect(page.getByRole('searchbox')).toHaveCount(0);
     await page.getByRole('link', { name: 'Browse 9 projects' }).press('Enter');
     await expect(page).toHaveURL(/#project-directory$/);
@@ -103,7 +104,9 @@ test.describe('without JavaScript', () => {
   test('metric and scenario links expose all six published and calculated comparisons without scripts', async ({ page }) => {
     await page.goto(`${study}#experimental-highlights`);
     await expect(page.locator('article a[href="/posts/mudplot/#inspect-the-print"]')).toBeVisible();
-    const inputs = await page.getByRole('link', { name: 'six simulation results (JSON)' }).getAttribute('href');
+    const inputLink = page.getByRole('link', { name: 'six simulation results (JSON)' });
+    await expect(inputLink).toHaveAttribute('href', '/assets/media/mwc26-kit/v3/measurements.json');
+    const inputs = await inputLink.getAttribute('href');
     const data = await (await page.request.get(inputs)).json();
     await expect(page.locator('table.comparison-table')).toHaveCount(6);
     const jump = page.getByRole('navigation', { name: 'Jump to a measurement' });
@@ -119,21 +122,45 @@ test.describe('without JavaScript', () => {
     const names = { throughput: 'Downlink throughput', robustness: 'Robustness', energy_efficiency: 'Energy efficiency' };
     for (const row of data.rows) {
       const table = page.getByRole('table', { name: new RegExp(`${names[row.metric]}.*${row.scenario}`) });
-      const gain = (100 * (Number(row.predictive) - Number(row.conventional)) / Number(row.conventional)).toFixed(2);
+      const baseline = Number(row.conventional);
+      const predictive = Number(row.predictive);
+      const change = (100 * (predictive - baseline) / baseline).toFixed(2);
+      const percentOfBaseline = row.reported_percentage_basis === 'percent_of_baseline';
       await expect(table.locator('caption')).toContainText(row.unit);
-      await expect(table.locator('tbody td')).toHaveText([row.conventional, row.predictive, `+${row.reported_gain_pct}%`, `+${gain}%`]);
-      await expect(table.locator('th[scope="row"]')).toHaveCount(4);
+      await expect(table.locator('tbody th[scope="row"]')).toHaveText([
+        'Conventional',
+        'Predictive',
+        `Slide quotation (${percentOfBaseline ? '% of baseline' : 'relative change'})`,
+        ...(percentOfBaseline ? ['Percent of baseline (calculated)'] : []),
+        'Relative change (calculated)',
+      ]);
+      await expect(table.locator('tbody td')).toHaveText([
+        row.conventional,
+        row.predictive,
+        row.reported_percentage,
+        ...(percentOfBaseline ? [`${(100 * predictive / baseline).toFixed(2)}%`] : []),
+        `${Number(change) >= 0 ? '+' : ''}${change}%`,
+      ]);
+      await expect(table.locator('q')).toHaveText(row.reported_percentage);
     }
-    const correction = page.getByRole('complementary', { name: 'Robustness correction' });
-    await expect(correction).toContainText('310.34% of 0.29');
-    await expect(correction).toContainText('relative increase is +210.34%');
+    const robustness = page.locator('#irregular-ue-reports-robustness');
+    await expect(robustness.locator('q')).toHaveText('+310.34%');
+    await expect(robustness.locator('tr').filter({ hasText: 'Percent of baseline (calculated)' }).getByRole('cell')).toHaveText('310.34%');
+    await expect(robustness.locator('tr').filter({ hasText: 'Relative change (calculated)' }).getByRole('cell')).toHaveText('+210.34%');
+    await expect(page.getByRole('complementary', { name: 'Robustness correction' })).toContainText('baseline as 0.25');
     for (const path of [study, '/posts/mudplot/']) {
       await page.goto(path);
       const resources = page.locator('.study-downloads');
       await expect(resources).toContainText('python reproduce.py --data measurements.json --output out');
-      for (const ext of ['.zip', '.py', '.json', 'plain.pdf', 'hatched.pdf']) {
-        const link = resources.locator(`a[href$="${ext}"], a[href*="${ext}?"]`);
-        expect((await page.request.head(await link.getAttribute('href'))).ok()).toBe(true);
+      for (const asset of ['kit-v3.zip', 'v3/reproduce.py', 'v3/measurements.json', 'v3/requirements.txt', 'v3/README.md']) {
+        const href = `/assets/media/mwc26-kit/${asset}`;
+        await expect(resources.locator(`a[href="${href}"]`)).toBeVisible();
+        expect((await page.request.head(href)).ok()).toBe(true);
+      }
+      for (const edition of ['plain', 'hatched']) {
+        const href = `/assets/media/mudplot-print-${edition}.pdf`;
+        await expect(resources.locator(`a[href="${href}"]`)).toBeVisible();
+        expect((await page.request.head(href)).ok()).toBe(true);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
     }

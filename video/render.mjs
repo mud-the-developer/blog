@@ -2,8 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const demos = new Map([
-  ['mwc26', ['Mwc26AiRanDemo', 'mwc26-ai-ran-beamforming', 356]],
-  ['mwc25', ['Mwc25DrlDemo', 'mwc25-drl-beamforming', 360]],
+  ['mwc26', ['Mwc26AiRanDemo', 'mwc26-ai-ran-beamforming', 450]],
+  ['mwc25', ['Mwc25DrlDemo', 'mwc25-drl-beamforming', 450]],
   ['mudplot', ['MudplotDemo', 'mudplot', 395]],
   ['fido2', ['LicheeRvFido2Demo', 'licheerv-nano-fido2', 495]],
   ['hwp', ['HwpEditorDemo', 'hwp-editor-public', 430]],

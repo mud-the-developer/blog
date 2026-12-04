@@ -22,12 +22,12 @@ publish: true
 Joint **Yonsei University (RAMO Lab) – SUTD – VIAVI Solutions** AI-for-RAN demonstration sponsored by the **AI-RAN Alliance** and exhibited at **MWC'25 Barcelona**. Evaluates a two-step hierarchical **mobility-aware AI-RIC** on the **VIAVI TeraVM AI RAN Scenario Generator (FR1 3.6 GHz, 64×64 massive MIMO, 37 dBm Tx power)** to eliminate overlapping beams and prune unnecessary base-station transmissions under UE mobility.
 
 <figure class="v3-demo-figure" id="association-film">
-  <noscript data-project-demo="mwc25-drl-beamforming" data-cut="7">
+  <noscript data-project-demo="mwc25-drl-beamforming" data-cut="8">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc25-drl-beamforming-compact-dark.mp4?cut=7">
-      <source media="(max-width: 600px)" src="/assets/media/mwc25-drl-beamforming-compact.mp4?cut=7">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc25-drl-beamforming-dark.mp4?cut=7">
-      <source src="/assets/media/mwc25-drl-beamforming.mp4?cut=7">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc25-drl-beamforming-compact-dark.mp4?cut=8">
+      <source media="(max-width: 600px)" src="/assets/media/mwc25-drl-beamforming-compact.mp4?cut=8">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc25-drl-beamforming-dark.mp4?cut=8">
+      <source src="/assets/media/mwc25-drl-beamforming.mp4?cut=8">
     </video>
   </noscript>
   <figcaption>In the schematic, the policy hands UE 2 from A to B. Both sites re-aim; A turns off only its old beam to UE 2. The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI AVE console at 04:09</a> separately compares two simulations: average power was 37.7 kW with AI off and 21.3 kW with AI on. These are not power readings from physical base stations.</figcaption>

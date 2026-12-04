@@ -1,6 +1,6 @@
 """Rebuild the registered mudplot PDFs and, by default, the movie's PNG plates.
 
-Use the renderer pins in static/media/mwc26-kit/requirements.txt. Poppler's
+Use the renderer pins in static/media/mwc26-kit/v3/requirements.txt. Poppler's
 pdftocairo is only needed for the PNG plates; neither output needs Remotion.
 """
 
@@ -11,7 +11,7 @@ import subprocess
 
 VIDEO = Path(__file__).resolve().parent
 MEDIA = VIDEO.parent / "static" / "media"
-KIT = MEDIA / "mwc26-kit"
+KIT = MEDIA / "mwc26-kit" / "v3"
 PLATES = VIDEO / "public" / "mudplot-print"
 
 

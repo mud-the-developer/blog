@@ -23,10 +23,11 @@ publish: true
 
 <figure class="project-action" data-project-action="cfp-radar-system">
   <figcaption><strong>From author deadline to calendar entry</strong></figcaption>
-  <p class="action-note">Open a call to see its evidence and what the radar published in the <a href="https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/data/cfp/latest.json">December 2, 2026 collection</a>. Compare that record with the published feeds. Use the official call to check for updates before submitting.</p>
+  <p class="action-note">Open a call to see its evidence and what the radar published in the <a href="https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/data/cfp/latest.json">original December 2, 2026 capture</a>. Compare that historical record with the published feeds. Use the official call to check for updates before submitting.</p>
   <details class="action-panel" data-cfp-example="DySPAN" data-cfp-edition="2027" data-cfp-uid="DySPAN%3ASome%282027%29%3AConference%3A@mud-blog.pages.dev" data-cfp-captured-start="DTSTART;VALUE=DATE:20261207" open>
     <summary>DySPAN 2027 · Date only</summary>
     <p><a data-cfp-official href="https://dyspan2027.ieee-dyspan.org/call-papers">Official DySPAN call</a>: “Paper Submission Deadline” — “7 December 2026”. The submission row gives neither a time nor a timezone.</p>
+    <p><strong>Event:</strong> May 17–20, 2027, in Ottawa, Canada. These are conference dates, not submission dates.</p>
     <p><strong>Calendar at capture:</strong> All-day planning marker on December 7, not a midnight submission cutoff.</p>
     <div class="action-controls" data-cfp-controls hidden>
       <button type="button" data-cfp-check>Check published feeds</button>
@@ -62,7 +63,7 @@ publish: true
 
 ## Deadline precision
 
-The radar keeps date-only calls as all-day calendar entries. It publishes a timed event only when the official call establishes both the time and timezone. For example, the [CoNEXT 2027 CFP](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) lists its December submission deadline as **December 4, 2026 at 23:59 Anywhere on Earth (UTC−12)**. That is **December 5 at 11:59 UTC / 20:59 KST**. The dashboard uses that instant to determine when the call closes.
+The radar keeps date-only calls as all-day planning markers. It publishes a timed event only when the submission record itself gives both a clock and a supported timezone. The [CoNEXT 2027 CFP](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) lists two paper-submission dates, **December 4, 2026** and **June 4, 2027**, without a time in either row. The radar does not apply the schedule-wide clock to those rows. By contrast, the ISIT submission row explicitly gives **23:59 AoE**, and the dashboard closes that call at the corresponding instant.
 
 An extension keeps the same event ID in the subscribed feed, but an earlier date's cutoff is not assumed to apply to the new date. A Google Calendar add link creates a separate copy that does not receive later changes.
 

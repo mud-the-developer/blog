@@ -2905,15 +2905,14 @@
         "edge"
       ],
       "configuredDeadline": "2026-12-04",
-      "deadlineCutoff": "2026-12-04T23:59:00-12:00",
-      "daysUntilDeadline": 1,
-      "deadlineStatus": "due in 1 days",
+      "daysUntilDeadline": 0,
+      "deadlineStatus": "due today",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper Submission: December 4, 2026",
-        "Paper Submission: June 4, 2027",
-        "All deadline times are at 23:59 Anywhere on Earth (AoE)."
+        "Paper Submission: June 4, 2027"
       ],
+      "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
       "lastVerifiedAt": "2026-12-03T17:27:51Z",
@@ -2947,6 +2946,7 @@
       "deadlineSignals": [
         "Paper Submission December 4, 2026 23:59 AoE"
       ],
+      "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
       "lastVerifiedAt": "2026-12-03T17:27:51Z",
@@ -2958,8 +2958,8 @@
       "venueType": "Conference",
       "track": "Wireless / Spectrum",
       "url": "https://dyspan2027.ieee-dyspan.org/call-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
+      "conferenceDates": "May 17–20, 2027",
+      "location": "Ottawa, Canada",
       "verifiedRank": "",
       "verifiedRankSource": "",
       "verifiedRankYear": "",
@@ -3380,6 +3380,7 @@
       "deadlineSignals": [
         "Paper submission deadline: January 10, 2027 (23:59 AoE) Acceptance notification : March 27, 2027 Final manuscript submission : April 17, 2027 (23:59 AoE) Early registration deadline : April 17, 2027"
       ],
+      "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
       "lastVerifiedAt": "2026-12-03T17:27:52Z",
@@ -3509,6 +3510,7 @@
       "deadlineSignals": [
         "Full paper submission deadline: January 22, 2027 11:59 PM AOE or"
       ],
+      "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
       "lastVerifiedAt": "2026-12-03T17:27:51Z",

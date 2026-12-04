@@ -22,12 +22,12 @@ publish: true
 Developed as part of the joint **Yonsei University (RAMO Lab) – VIAVI Solutions – SUTD** AI-RAN demonstration exhibited at **MWC'26 Barcelona** in the AI-RAN Alliance booth. Where the MWC’25 demo used a learned policy to choose associations before selecting beams, this demo asks what to aim at when the next report is missing or delayed. Its **LLM-based AI-RIC** uses recent reports and offline guidance to forecast the next location and prepare beam actions without retraining.
 
 <figure class="v3-demo-figure" id="signal-gap-film">
-  <noscript data-project-demo="mwc26-ai-ran-beamforming" data-cut="7">
+  <noscript data-project-demo="mwc26-ai-ran-beamforming" data-cut="8">
     <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-compact-dark.mp4?cut=7">
-      <source media="(max-width: 600px)" src="/assets/media/mwc26-ai-ran-beamforming-compact.mp4?cut=7">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-dark.mp4?cut=7">
-      <source src="/assets/media/mwc26-ai-ran-beamforming.mp4?cut=7">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-compact-dark.mp4?cut=8">
+      <source media="(max-width: 600px)" src="/assets/media/mwc26-ai-ran-beamforming-compact.mp4?cut=8">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/mwc26-ai-ran-beamforming-dark.mp4?cut=8">
+      <source src="/assets/media/mwc26-ai-ran-beamforming.mp4?cut=8">
     </video>
   </noscript>
   <figcaption>Dots are position reports. The diamond is a one-step forecast, not a new fix. Both sites steer toward it instead of the last reported position. The final card shows the case study’s <a href="#experimental-highlights">simulated downlink results for irregular reports</a>, not samples from this animation or measurements in the field.</figcaption>

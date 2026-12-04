@@ -22,9 +22,13 @@ test('daily CFP has no archive and publishes matching dates and calendar feeds',
   expect(await feed.text()).toBe(await mirror.text());
 });
 
-test('both CFP pages keep timed calendar links and undated watch links distinct', async ({ page }) => {
+test('both CFP pages keep timed, date-only and undated calls distinct', async ({ page }) => {
   const openTimed = snapshot.items.filter((item) =>
     item.deadlineVerified && item.deadlineCutoff && item.deadlineStatus !== 'closed',
+  );
+  const openDateOnly = snapshot.items.filter((item) =>
+    ['CoNEXT', 'DySPAN'].includes(item.acronym) && item.configuredDeadline
+    && item.deadlineVerified && !item.deadlineCutoff && item.deadlineStatus !== 'closed',
   );
   const undated = snapshot.items.find((item) => item.acronym === 'SEC' && !item.configuredDeadline)
     ?? snapshot.items.find((item) => item.venueType === 'Conference' && !item.configuredDeadline);
@@ -47,6 +51,25 @@ test('both CFP pages keep timed calendar links and undated watch links distinct'
       expect(events.find((event) => event.includes(`\r\nURL:${item.url}\r\n`))).toContain(
         `\r\nDTSTART:${marker}\r\n`,
       );
+    }
+    for (const item of openDateOnly) {
+      const start = item.configuredDeadline.replaceAll('-', '');
+      const end = new Date(`${item.configuredDeadline}T00:00:00Z`);
+      end.setUTCDate(end.getUTCDate() + 1);
+      const endDate = end.toISOString().slice(0, 10).replaceAll('-', '');
+      const row = radar.filter({ has: page.getByText(`${item.acronym} ${item.edition}`, { exact: true }) });
+      await expect(row.locator('[data-cfp-deadline]')).toHaveAttribute('data-cfp-deadline', item.configuredDeadline);
+      await expect(row.locator('time')).toHaveCount(0);
+      await expect(row.locator('a[href*="calendar.google.com"]').last()).toHaveAttribute(
+        'href',
+        new RegExp(`dates=${start}/${endDate}&`),
+      );
+      const event = events.find((entry) => entry.includes(`\r\nURL:${item.url}\r\n`));
+      expect(event).toContain(`\r\nDTSTART;VALUE=DATE:${start}\r\nDTEND;VALUE=DATE:${endDate}\r\n`);
+      if (item.acronym === 'DySPAN' && item.edition === 2027 && item.location === 'Ottawa, Canada') {
+        await expect(row.locator('.cfp-mobile-details')).toContainText('May 17–20, 2027');
+        expect(event).toContain('\r\nLOCATION:Ottawa\\, Canada\r\n');
+      }
     }
     if (undated) {
       const name = `${undated.acronym} ${undated.edition}`;

@@ -8,7 +8,7 @@
     </div>
     {% endfor %}
   </nav>
-  <p><strong>Reading the gains.</strong> “Reported gain” copies the percentage printed on the slides; “From displayed” is 100 × (predictive − conventional) / conventional. Compare the original throughput graphs at <a href="{{ source.demo }}?t=209">03:29</a> and <a href="{{ source.demo }}?t=216">03:36</a>, then the irregular-report and regional summaries at <a href="{{ source.demo }}?t=273">04:33</a> and <a href="{{ source.demo }}?t=284">04:44</a>.</p>
+  <p><strong>Reading the percentages.</strong> Slide quotations preserve the printed text and identify its basis. The relative change is 100 × (predictive − conventional) / conventional; the percentage of baseline is 100 × predictive / conventional. Compare the original throughput graphs at <a href="{{ source.demo }}?t=209">03:29</a> and <a href="{{ source.demo }}?t=216">03:36</a>, then the irregular-report and regional summaries at <a href="{{ source.demo }}?t=273">04:33</a> and <a href="{{ source.demo }}?t=284">04:44</a>.</p>
   {% for scenario in scenarios %}
   <section class="study-scenario" aria-labelledby="{{ scenario.id }}">
     <div class="scenario-heading">
@@ -23,14 +23,19 @@
         <tbody>
           <tr><th scope="row">Conventional</th><td>{{ comparison.measured.conventional }}</td></tr>
           <tr><th scope="row">Predictive</th><td>{{ comparison.measured.predictive }}</td></tr>
-          <tr class="gain-start"><th scope="row">Reported gain</th><td>+{{ comparison.measured.reported_gain_pct }}%</td></tr>
-          <tr><th scope="row">From displayed</th><td>{{ comparison.calculated_gain }}</td></tr>
+          <tr class="gain-start"><th scope="row">Slide quotation ({{ comparison.measured.reported_percentage_basis.label() }})</th><td><q>{{ comparison.measured.reported_percentage }}</q></td></tr>
+          {% match comparison.calculated_percent_of_baseline %}
+          {% when Some with (percentage) %}
+          <tr><th scope="row">Percent of baseline (calculated)</th><td>{{ percentage }}</td></tr>
+          {% when None %}
+          {% endmatch %}
+          <tr><th scope="row">Relative change (calculated)</th><td>{{ comparison.calculated_relative_change }}</td></tr>
         </tbody>
       </table>
       {% endfor %}
     </div>
   </section>
   {% endfor %}
-  <aside class="study-note" aria-label="Robustness correction"><strong>Robustness: percentage of baseline versus increase</strong><p>{{ source.robustness_note }} The <a href="{{ source.case_study }}">earlier project table</a> transcribed the baseline as 0.25.</p></aside>
+  <aside class="study-note" aria-label="Robustness correction"><strong>Historical baseline correction</strong><p>The <a href="{{ source.case_study }}">earlier project table</a> transcribed the irregular-report robustness baseline as 0.25.</p></aside>
   <p class="study-source"><strong>Provenance.</strong> {{ source.scope }} The <a href="{{ source.demo }}">AI-RAN Alliance recording</a> documents the reported results, not an independent replication.</p>
 </div>

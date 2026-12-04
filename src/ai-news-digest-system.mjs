@@ -49,6 +49,8 @@ function mountSourcePacket(root) {
     input.addEventListener('change', updateSelection);
     label.hidden = false;
   }
+  // History traversal may restore checkbox values after pageshow without a change event.
+  window.addEventListener('pageshow', () => requestAnimationFrame(updateSelection));
   updateSelection();
   root.querySelector('[data-news-export-controls]').hidden = false;
 }

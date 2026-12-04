@@ -33,7 +33,7 @@ A successful collection replaces the daily artifacts and triggers the existing C
 
 The HTML parser reads submission dates in their own table row, paragraph, list item, definition entry, or conference date block before falling back to text evidence. Paragraphs inside a record do not discard the enclosing label/date pair; containers of multiple nested records are skipped instead. Organizer milestones such as “workshop proposal submission” and “call for papers due” are not author submission deadlines, including when their dates are extended. Adjacent abstract, camera-ready, acceptance, or event dates must not be substituted. Deleted/struck-out dates and scripts are ignored. Journal topic/link/date triples stay together; explicitly extended/final dates take precedence over an earlier date in the same cell. Ambiguous multiple-date cells are not guessed.
 
-The paper cutoff is timed only when its submission record identifies both a clock and Anywhere on Earth (AoE, UTC−12). Times belonging to nearby abstract, notification, camera-ready, or other records do not apply; date-only evidence stays all-day. [CoNEXT 2027](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) is the exception: its published schedule-wide clock applies to the two verified paper-submission rows, but not to changed or ambiguous dates.
+The paper cutoff is timed only when the submission record itself identifies both a clock and a supported timezone (currently Anywhere on Earth, UTC−12). Do not borrow a clock from another record, a schedule-wide note, or flattened page text. The two [CoNEXT 2027](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) paper-submission rows give dates only: December 4, 2026 and June 4, 2027. Collections use the nearest open planning day, so the next collection after December 4 ends in KST selects the June round.
 
 The reviewed snapshot records these official paper cutoffs:
 
@@ -45,9 +45,13 @@ The reviewed snapshot records these official paper cutoffs:
 
 [SEC 2027](https://acm-ieee-sec.org/2027/call_for_papers.php) lists paper submission as TBD and December 7–10, 2027 as tentative conference dates. It stays on the watchlist, not in the deadline radar or calendars.
 
+[DySPAN 2027](https://dyspan2027.ieee-dyspan.org/call-papers) lists Ottawa, Canada, and May 17–20, 2027 as the event location and dates. Its December 7, 2026 submission is date-only. `eventMetadataEdition` ties those details to the confirmed 2027 edition. A temporary fetch failure keeps the same location and dates if the fresh cache confirms them for that edition. A different edition, missing confirmation or stale cache does not inherit them.
+
 The collector follows at most two official venue links (catalog → venue → CFP) before accepting an event-catalog date. Main papers and workshops remain separate. Candidate next editions must identify the edition and a plausible submission date. ICC uses its live symposium CFP; its ComSoc catalog template is only for discovering future editions.
 
 Cache matching uses venue, edition, and call type, with journal topic identity as well. The source URL can change without discarding a confirmed date. Expiring date verification does not erase the discovered edition or official URL: repeated fetch failures retain that identity and the original evidence without making the stale deadline current again. `evidenceUrl` and `lastVerifiedAt` identify where and when the cached fact was checked; another edition or workshop cannot reuse it. A successful page that no longer contains valid dated submission evidence does not automatically keep a previous verified date.
+
+On a failed fetch, a fresh cache can advance to the next paper-submission round without changing `lastVerifiedAt` or `evidenceUrl`. A cutoff requires a clock and timezone attached to that round’s date in the same submission record. `structuredDeadlineSignals` records that the cited evidence came from an HTML record rather than flattened text. An extension never inherits the old date’s clock. Old snapshots without record boundaries can still advance on a standalone date-only submission row, but cannot establish or restore an exact time. A schedule-wide clock is not a submission cutoff.
 
 HTTPS uses Rust TLS first and native TLS on connection failure; both verify certificates and official-domain redirects. HTTP 403/418 responses remain failures, not an excuse to disable verification. Optional Google Search assistance remains quota/target bounded and must return official-venue evidence matching its date.
 

@@ -1,6 +1,5 @@
 /* Consecutive fragment jumps must land before the reader can choose the next result. */
 html:has(.study-results) { scroll-behavior:auto }
-#experimental-highlights,#inspect-the-print,#rebuild-the-print-proofs { scroll-margin-top:6rem }
 .study-jumps,.study-downloads { padding:clamp(.9rem,2vw,1.6rem); border:1px solid var(--glass-line); border-radius:12px; background:var(--paper) }
 .post-body .study-label { margin:0 0 .6rem; color:var(--muted); font:600 .8rem/1.45 var(--font-mono); letter-spacing:.045em }
 .study-jumps>div { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1.4rem; padding:.5rem 0; border-top:1px solid var(--line) }
@@ -14,7 +13,7 @@ html:has(.study-results) { scroll-behavior:auto }
 .study-scenario h3 a,.comparison-table caption a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--line) }
 .study-scenario h3 a:hover,.comparison-table caption a:hover { text-decoration-color:currentColor }
 .comparison-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.7rem; align-items:start }
-.post-body .comparison-table { display:table; width:100%; margin:0; overflow:visible; background:var(--paper); border-radius:6px; box-shadow:none; scroll-margin-top:6rem; font-variant-numeric:tabular-nums }
+.post-body .comparison-table { display:table; width:100%; margin:0; overflow:visible; background:var(--paper); border-radius:6px; box-shadow:none; font-variant-numeric:tabular-nums }
 .comparison-table caption { padding:.6rem .7rem; background:var(--paper-2); border:1px solid var(--line); border-bottom:0; text-align:left; font-weight:680; font-size:1rem }
 .study-unit { display:block; font:500 .78rem/1.4 var(--font-mono); color:var(--muted) }
 .post-body .comparison-table :is(th,td) { position:static; min-width:0; max-width:none; white-space:normal; padding:.42rem .65rem; background:transparent; border:0; color:var(--ink); font:400 .89rem/1.5 var(--font-body); letter-spacing:normal; text-transform:none }
@@ -22,7 +21,7 @@ html:has(.study-results) { scroll-behavior:auto }
 .post-body .comparison-table :is(td,th):last-child { text-align:right; white-space:nowrap }
 .post-body .comparison-table td { font-family:var(--font-mono); font-weight:600 }
 .post-body .comparison-table .gain-start>* { border-top:1px solid var(--line) }
-.study-results :target { outline:2px solid var(--focus); outline-offset:2px; scroll-margin-top:6rem }
+.study-results :target { outline:2px solid var(--focus); outline-offset:2px }
 .study-note { margin:1.25rem 0; padding:.7rem 1rem; border-left:3px solid var(--accent); background:var(--paper-2) }
 .post-body .study-note p { margin:.2rem 0 }
 .post-body .study-source { font-size:.96rem }
