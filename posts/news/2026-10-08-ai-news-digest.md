@@ -555,11 +555,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-08</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Rethinking Cross-Tokenizer On-Policy Distillation: From Alignment Coverage to Supervision Relia…; community pick: Hackers obtain fake TLS certificates from Google and other large services. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-07-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-07</span>
-        <strong>AI News Brief — 2026-10-07</strong>
-        <span>Today&#x27;s AI landscape highlights significant velocity in agent development, particularly with NousResearch/hermes-agent, alongside emerging research in variational autoencoders and a notable community discussion on the future of open source.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
