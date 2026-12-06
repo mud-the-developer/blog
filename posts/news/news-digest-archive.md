@@ -1,7 +1,7 @@
 ---
 title: "Daily AI News Archive"
 description: "Monthly archive of every daily AI news issue."
-date: 2026-12-06
+date: 2026-12-07
 tags: [news, news-digest, ai, archive]
 publish: true
 content-classes: [news-digest-note, news-digest-archive-note]
@@ -13,14 +13,14 @@ content-classes: [news-digest-note, news-digest-archive-note]
       <h1>Daily AI News Archive</h1>
       <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>
       <div class="news-digest-actions" role="group" aria-label="Archive actions">
-        <a class="post-cta-link" href="/posts/2026-12-06-ai-news-digest/">Latest issue</a>
+        <a class="post-cta-link" href="/posts/2026-12-07-ai-news-digest/">Latest issue</a>
         <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>
       </div>
     </div>
     <div class="news-digest-meta-grid">
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Updated</span>
-        <strong><time datetime="2026-12-06T07:20:19.016873+09:00">Dec 6, 2026 · 7:20 AM KST</time></strong>
+        <strong><time datetime="2026-12-07T07:23:25.118372+09:00">Dec 7, 2026 · 7:23 AM KST</time></strong>
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Issues</span>
@@ -28,7 +28,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Latest issue</span>
-        <strong><time datetime="2026-12-06">Dec 6, 2026</time></strong>
+        <strong><time datetime="2026-12-07">Dec 7, 2026</time></strong>
       </div>
     </div>
   </section>
@@ -36,12 +36,17 @@ content-classes: [news-digest-note, news-digest-archive-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Monthly View</p>
       <h2>Digest archive</h2>
-      <p class="news-digest-section-description">Repository pick: browser-use/browser-use; paper pick: Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning; community pick: Joint statement from Anthropic and OpenAI on recent advances in cryptography. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
+      <p class="news-digest-section-description">Repository pick: agentes-chat/agentes-chat; paper pick: Programmatic Multimodal Memory: Learning to Read Long Videos with Code; community pick: OpenAI CFO, “광고 매출 연환산 30억 달러”는 단 하루 실적을 연간으로 환산한 수치라고 밝혀. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
     </header>
     <div class="news-digest-month-groups">
       <details class="news-digest-month-group" open>
-        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">5 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">6 digests</span></summary>
         <div class="news-digest-month-list">
+          <a class="news-digest-archive-item" href="/posts/2026-12-07-ai-news-digest/">
+            <span class="news-digest-archive-date">2026-12-07</span>
+            <strong>AI News Brief — 2026-12-07</strong>
+            <span>A daily briefing examining open-source agent infrastructure, video reasoning memory, and community discussions.</span>
+          </a>
           <a class="news-digest-archive-item" href="/posts/2026-12-06-ai-news-digest/">
             <span class="news-digest-archive-date">2026-12-06</span>
             <strong>AI News Brief — 2026-12-06</strong>
@@ -220,7 +225,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
         </div>
       </details>
       <details class="news-digest-month-group">
-        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">19 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">18 digests</span></summary>
         <div class="news-digest-month-list">
           <a class="news-digest-archive-item" href="/posts/2026-10-26-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-26</span>
@@ -311,11 +316,6 @@ content-classes: [news-digest-note, news-digest-archive-note]
             <span class="news-digest-archive-date">2026-10-09</span>
             <strong>AI News Brief — 2026-10-09</strong>
             <span>High-throughput LLM inference, advanced video event prediction research, and community discussion on OpenAI&#x27;s withdrawn math results define today&#x27;s AI development landscape.</span>
-          </a>
-          <a class="news-digest-archive-item" href="/posts/2026-10-08-ai-news-digest/">
-            <span class="news-digest-archive-date">2026-10-08</span>
-            <strong>AI News Brief — 2026-10-08</strong>
-            <span>Agentic AI development, cross-tokenizer distillation research, and cybersecurity concerns shaped today&#x27;s AI landscape, with 30 key items identified across repositories, papers, and community discussions.</span>
           </a>
         </div>
       </details>
