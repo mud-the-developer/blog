@@ -59,6 +59,8 @@ Implementation precedents, not dependencies:
 
 Choose the medium by what the reader can actually do. If the browser can produce the project's output, let the reader do that operation. If the interesting work requires hardware, a desktop, an agent, or an experimental testbed, follow one documented run in a film. A download or source citation is evidence, not a reason to embed another player. Use English on screen, including sample documents and posters.
 
+Open a case study with a static plate that shows its result or a limit of its evidence. Put the takeaway in the image alternative and the source in a short caption. The plate is not a second demonstration. Follow the [drawing and export guide](../scripts/project-plates/README.md) for the light and dark PNGs; both must remain legible on a 320px screen.
+
 | Project | Medium | What the reader gets |
 | --- | --- | --- |
 | [Rusty Note](../posts/projects/rusty-note.md) | Interactive | Edit one rendered task and download a Markdown copy. Unedited blocks and CRLF bytes survive; this does not simulate native conflict detection. |
@@ -68,7 +70,7 @@ Choose the medium by what the reader can actually do. If the browser can produce
 | [mudplot](../posts/projects/mudplot.md) | Film | Compare two exports from the same data and scale: plain gray versus stripes and dots. Keep both visible. Narrow screens get the same crop from each plate. |
 | [MWC’25](../posts/projects/mwc25-drl-beamforming.md) | Film | A learned association hands off one UE; both sites adjust beams. Attribute simulated average power to the recorded VIAVI console, not physical base stations or the animated handover. |
 | [MWC’26](../posts/projects/mwc26-ai-ran-beamforming.md) | Film | Contrast steering at the last report with steering at a one-step forecast. Label the schematic separately from the case study’s VIAVI simulation aggregates. |
-| [Niri Desktop Suite](../posts/projects/niri-desktop-suite.md) | Film | A notch scroll changes workspace. The user then selects a separate Wofi action to hand focused-window metadata to Hermes. Do not invent a model reply. |
+| [Rusty Island](../posts/projects/niri-desktop-suite.md) | Film | Hover over the notch, then expand two sample Build notifications. The pixels come from the Rust renderer, not a desktop recording. Windows has a backend; niri is on the roadmap. |
 | [LicheeRV Nano FIDO2](../posts/projects/licheerv-nano-fido2.md) | Film | Follow registration, assertion, and another assertion after service restart on a physical USB key. Show the reported counter change, not a simulated WebAuthn login. |
 
 In an interactive article, keep reference content and usable source links in the HTML. Load only its own module. A failed fetch must not be presented as evidence of a missing record. A browser download creates a new file; it does not save changes to a visitor’s open document.
@@ -87,6 +89,8 @@ The wide MP4 is 1920×1080; the square MP4 is 960×960. Pick the poster frame in
 Rendering uses pinned Inter and JetBrains Mono faces. Finished movies do not load fonts or execute JavaScript.
 
 Use [`posts/projects/mudplot.md`](../posts/projects/mudplot.md) as the figure template. With JavaScript enabled, the player loads only the matching movie and poster and keeps the playhead when the screen or theme changes. Without JavaScript, the native `<source media>` list selects the layout and system appearance. To replace just one film, increment `data-cut` on its `<noscript>` (default `3`) and use the same `?cut=` value on all four native sources. Render only that film; keep all other revisions unchanged.
+
+For Rusty Island, regenerate the three native frames on Linux with Noto Sans installed: `cargo run --locked --manifest-path video/rusty-island-fixture/Cargo.toml -- video/public/rusty-island`. The fixture pins the upstream revision and uses two notifications already in the history, not an arrival banner. Run `python scripts/project-plates/render.py niri-desktop-suite` and `npm --prefix video run render:niri` to rebuild only this plate and film. Keep the old article address, anchors and directly linked `niri-desktop-suite` media; the current film uses `rusty-island` filenames.
 
 The player downloads the selected MP4 into a browser Blob so it remains seekable even if the host ignores byte ranges. When the browser signals a data-saving preference, the matching poster appears first; selecting **Play video** starts the download. Without JavaScript the native player remains available. Keep `blob:` in the site’s `media-src` policy.
 

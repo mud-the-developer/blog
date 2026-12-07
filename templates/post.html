@@ -71,12 +71,23 @@
       {% else %}
       <a class="back-link" href="/writing/"><span class="ui-icon" data-icon="arrow-left" aria-hidden="true"></span><span>Writing</span></a>
       {% endif %}
-      <p class="eyebrow">{% if !post.period.is_empty() %}{{ post.period }}{% else %}{{ post.date }}{% endif %} · {{ post.folder }} · {{ post.tags_label }}{% if post.folder != "cfp" %} · {{ post.reading_time_minutes }} min read{% endif %}</p>
+      <p class="eyebrow">{% if !post.period.is_empty() %}{{ post.period }}{% else %}{{ post.date }}{% endif %}{% if post.folder != "projects" %} · {{ post.folder }} · {{ post.tags_label }}{% endif %}{% if post.folder != "cfp" %} · {{ post.reading_time_minutes }} min read{% endif %}</p>
       {% if post.folder == "cfp" %}
       <h1>{{ post.title }}</h1>
       {% else %}
       <h1 id="{{ title_id }}">{{ post.title }}</h1>
       {% endif %}
+      {% if post.folder != "cfp" && post.toc.len() >= 2 %}
+      <details class="post-toc"{% if post.folder != "projects" %} open{% endif %}>
+        <summary><span>Contents</span><span>{{ post.toc.len() }} sections</span></summary>
+        <ol class="post-toc-list">
+          {% for item in post.toc %}
+          <li class="post-toc-item" data-level="{{ item.level }}"><a href="#{{ item.id }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ol>
+      </details>
+      {% endif %}
+      <div class="post-body">{{ post.html|safe }}</div>
       {% if post.folder == "projects" %}
       <div class="v3-post-project-meta">
         {% if !post.role.is_empty() %}
@@ -102,17 +113,6 @@
         </div>
       </div>
       {% endif %}
-      {% if post.folder != "cfp" && post.toc.len() >= 2 %}
-      <details class="post-toc" open>
-        <summary><span>Contents</span><span>{{ post.toc.len() }} sections</span></summary>
-        <ol class="post-toc-list">
-          {% for item in post.toc %}
-          <li class="post-toc-item" data-level="{{ item.level }}"><a href="#{{ item.id }}">{{ item.title }}</a></li>
-          {% endfor %}
-        </ol>
-      </details>
-      {% endif %}
-      <div class="post-body">{{ post.html|safe }}</div>
       {% if prev_post.is_some() || next_post.is_some() %}
       <nav class="post-pager" aria-label="Post navigation">
         {% match prev_post %}

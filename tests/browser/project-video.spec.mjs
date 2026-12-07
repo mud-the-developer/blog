@@ -5,15 +5,17 @@ test.use({ launchOptions: { args: ['--enable-blink-features=PrefersReducedData']
 
 const cuts = {
   'licheerv-nano-fido2': 5, mudplot: 7,
-  'mwc25-drl-beamforming': 8, 'mwc26-ai-ran-beamforming': 8, 'niri-desktop-suite': 6,
+  'mwc25-drl-beamforming': 8, 'mwc26-ai-ran-beamforming': 8, 'niri-desktop-suite': 7,
 };
-const asset = (slug, filename) => `/assets/media/${slug}${filename}?cut=${cuts[slug]}`;
+const filmStem = (slug) => slug === 'niri-desktop-suite' ? 'rusty-island' : slug;
+const asset = (slug, filename) => `/assets/media/${filmStem(slug)}${filename}?cut=${cuts[slug]}`;
 
 function trackDemoRequests(page, slug) {
   const files = new Set();
+  const prefixes = [slug, filmStem(slug)].map((name) => `/assets/media/${name}`);
   page.on('request', (request) => {
     const { pathname, search } = new URL(request.url());
-    if (pathname.startsWith(`/assets/media/${slug}`)) files.add(pathname + search);
+    if (prefixes.some((prefix) => pathname.startsWith(prefix))) files.add(pathname + search);
   });
   return files;
 }

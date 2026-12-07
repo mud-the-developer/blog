@@ -16,10 +16,14 @@ tags: [project, demo, ai-ran, llm, mwc]
 description: Joint Yonsei–VIAVI–SUTD AI-RAN demonstration at MWC'26 Barcelona using LLM in-context learning and predictive beamforming for anomaly-resilient 5G interference mitigation and energy efficiency.
 publish: true
 ---
+<figure class="project-plate">
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=1" width="1280" height="720" alt="On the same zero-based timing scale, conventional control takes 34 ms per decision and language-model inference takes 1,475 ms per decision." decoding="async"></picture>
+  <figcaption>The <a href="https://youtu.be/IlL3bR87Vkg?t=240">demo slide at 04:00</a> compares time per decision, not the forecast horizon or end-to-end delay.</figcaption>
+</figure>
 
 ## Overview
 
-Developed as part of the joint **Yonsei University (RAMO Lab) – VIAVI Solutions – SUTD** AI-RAN demonstration exhibited at **MWC'26 Barcelona** in the AI-RAN Alliance booth. Where the MWC’25 demo used a learned policy to choose associations before selecting beams, this demo asks what to aim at when the next report is missing or delayed. Its **LLM-based AI-RIC** uses recent reports and offline guidance to forecast the next location and prepare beam actions without retraining.
+At MWC'26 Barcelona, Yonsei University (RAMO Lab), VIAVI, and SUTD asked where to aim a beam when the next position report is late or missing. Their language-model controller forecasts the next location using recent reports and offline guidance, without retraining.
 
 <figure class="v3-demo-figure" id="signal-gap-film">
   <noscript data-project-demo="mwc26-ai-ran-beamforming" data-cut="8">
@@ -30,7 +34,7 @@ Developed as part of the joint **Yonsei University (RAMO Lab) – VIAVI Solution
       <source src="/assets/media/mwc26-ai-ran-beamforming.mp4?cut=8">
     </video>
   </noscript>
-  <figcaption>Dots are position reports. The diamond is a one-step forecast, not a new fix. Both sites steer toward it instead of the last reported position. The final card shows the case study’s <a href="#experimental-highlights">simulated downlink results for irregular reports</a>, not samples from this animation or measurements in the field.</figcaption>
+  <figcaption>The dots are position reports; the diamond is a one-step forecast. Both sites steer toward the forecast. The film ends with <a href="#experimental-highlights">simulated downlink results for irregular reports</a>, not field measurements or data from the schematic.</figcaption>
 </figure>
 
 ## Technical Scope
@@ -47,7 +51,7 @@ The [irregular-report power and efficiency slide at 04:17](https://youtu.be/IlL3
 
 ### Rebuild the print proofs
 
-On the [mudplot print page](/posts/mudplot/#inspect-the-print), compare the plain and hatched editions of the same downlink aggregates. The PDFs and figure kit below reproduce those prints, not the beamforming experiment.
+The [mudplot print page](/posts/mudplot/#inspect-the-print) compares plain and hatched prints of the same downlink aggregates. The downloads reproduce those prints, not the experiment.
 
 <!-- mwc26-downloads -->
 

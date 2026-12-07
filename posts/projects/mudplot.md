@@ -17,9 +17,14 @@ description: LCH-based perceptually uniform, colourblind-aware scientific plotti
 publish: true
 ---
 
+<figure class="project-plate">
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mudplot-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/mudplot.png?v=1" width="1280" height="720" alt="Magnified ink from the two prints. In plain gray the conventional and predictive bars have identical fills. With redundant encoding the conventional bar is striped and the predictive bar dotted." decoding="async"></picture>
+  <figcaption>Ink samples from the <a href="/posts/mwc26-ai-ran-beamforming/#experimental-highlights">MWC’26 VIAVI downlink simulation with irregular device reports</a>. Each window magnifies a bar’s interior, not its length.</figcaption>
+</figure>
+
 ## Overview
 
-**mudplot** is a Python plotting library built on Matplotlib for publication figures, paired with a local Rust (`Axum + Askama`) figure editor. Its core goal is to make multi-series research figures stay distinguishable under greyscale printing and colour-vision deficiency without sacrificing explicit, serializable figure state.
+mudplot makes Matplotlib figures that survive black-and-white printing. The two prints below come from the same `FigureSpec`; only the fill encoding changes.
 
 ## Inspect the print
 
@@ -32,33 +37,27 @@ publish: true
       <source src="/assets/media/mudplot.mp4?cut=7">
     </video>
   </noscript>
-  <figcaption>One plot specification, with redundant encoding off and on. Both proofs use the <a href="/posts/mwc26-ai-ran-beamforming/#experimental-highlights">same VIAVI simulation results</a>. The dark film maps paper and ink to screen tones without moving a bar or changing a pattern. The downloadable PDFs keep their original white paper.</figcaption>
+  <figcaption>The bars keep the same lengths in both prints. The dark film changes screen tones; the downloadable PDFs keep their white paper.</figcaption>
 </figure>
 
 ## Rebuild the print proofs
 
-Both editions use the MWC’26 study’s downlink throughput aggregates and the same axis. Only the fill encoding changes. For context and the other measured quantities, [compare the six published results](/posts/mwc26-ai-ran-beamforming/#experimental-highlights).
+Reproduce the plain and hatched editions from the same data and axis. The kit rebuilds the figures, not the radio experiment.
 
 <!-- mwc26-downloads -->
 
 ## LCH Perceptual Colour Engine
-Instead of picking arbitrary RGB palettes, `mudplot` synthesizes palettes in cylindrical CIELAB ($L^* C^* h^\circ$) space and evaluates worst-case perceptual separation using CIEDE2000 ($\Delta E_{00}$):
+The palette report scores its least distinguishable colour pair using CIEDE2000 ($\Delta E_{00}$) across normal, protan and deutan vision:
 
 $$
 \Delta E_{\min}(P) = \min_{i \neq j} \min_{v \in \{\text{normal},\,\text{protan},\,\text{deutan}\}} \Delta E_{00}\!\left(c_i^{(v)}, c_j^{(v)}\right)
 $$
 
-- **Fixed lightness ($L^*$)**: keeps series fair when printed in black and white.
-- **Colour-vision deficiency checks**: simulates protanopia and deuteranopia via Machado (2009) matrices and reports measurable contrast through `Palette.report()`.
-- **Redundant non-colour encoding**: grouped bar, box, and violin fills cycle finite hatch patterns for greyscale readability.
+At fixed lightness ($L^*$), colour alone cannot carry the distinction into grayscale. Grouped bar, box and violin fills can also encode series by hatch.
 
 ## Spec-Centric Architecture
 
-Every figure is stored as a declarative, JSON-serializable `FigureSpec` (`.mplot.json`). State transitions go through a side-effect-free reducer before Matplotlib renders PNG/PDF/SVG output.
-
-- **Functional core / imperative shell**: `reduce(state, action) -> state'` keeps undo/redo, JSON snapshots, and validation deterministic across CLI and editor workflows.
-- **Opt-in visual linting**: `lint(visual=True)` checks legend/data collisions and scale readability at target publication dimensions.
-- **Rust editor bridge**: the `mudplot-editor` interface shares the same declarative action/JSON schema while delegating canonical rendering to Matplotlib.
+A CLI or Rust editor action updates the serializable `FigureSpec` through `reduce(state, action)`. Matplotlib renders the result; the `.mplot.json` file retains the editable specification.
 
 ## Links
 

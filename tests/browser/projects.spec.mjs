@@ -16,15 +16,15 @@ test('keyboard discovery restores a shared project view, history, and empty rese
   await page.keyboard.press('ArrowRight');
   await expect(count).toHaveText('5 projects');
   await search.focus();
-  await search.pressSequentially('Wayland GTK3');
+  await search.pressSequentially('Rusty Island');
   await expect(count).toHaveText('1 project');
-  const niri = page.getByRole('link', { name: /Niri Wayland Companion Suite/ });
+  const niri = page.getByRole('link', { name: /Rusty Island — Desktop Notifications/ });
   await expect(niri).toBeVisible();
   const url = await page.getByRole('link', { name: 'Link to this view' }).getAttribute('href');
   const shared = await context.newPage();
   await shared.goto(url);
   await expect(shared.getByRole('radio', { name: 'Tools' })).toBeChecked();
-  await expect(shared.getByRole('searchbox')).toHaveValue('Wayland GTK3');
+  await expect(shared.getByRole('searchbox')).toHaveValue('Rusty Island');
   await expect(shared.locator('[data-project-card]:visible')).toHaveCount(1);
   await shared.close();
   await page.goBack();
@@ -35,16 +35,18 @@ test('keyboard discovery restores a shared project view, history, and empty rese
   await niri.focus();
   await niri.press('Enter');
   await expect(page).toHaveURL(/\/posts\/niri-desktop-suite\/$/);
-  await expect(page.locator('.v3-post-project-meta').getByRole('link', { name: 'Explore the control center' })).toBeVisible();
+  await expect(page.locator('.v3-post-project-meta').getByRole('link', { name: 'Watch the notification stack' }))
+    .toHaveAttribute('href', '/posts/niri-desktop-suite/#notification-stack-film');
+  await expect(page.locator('#workspace-handoff-film #notification-stack-film video')).toHaveCount(1);
   await page.goBack();
-  await expect(search).toHaveValue('Wayland GTK3');
+  await expect(search).toHaveValue('Rusty Island');
   await search.fill('no matching project');
   await expect(count).toHaveText('0 projects');
   await page.getByRole('button', { name: 'Clear search and filters' }).press('Enter');
   await expect(search).toBeFocused();
   await expect(count).toHaveText('9 projects');
   await expect(page).toHaveURL(/\/projects\/$/);
-  expect(movies.filter((url) => !url.includes('niri-desktop-suite'))).toEqual([]);
+  expect(movies.filter((url) => !new URL(url).pathname.startsWith('/assets/media/rusty-island'))).toEqual([]);
 });
 
 test('dark narrow directory shows a static print and usable category controls without movie requests', async ({ page, context }) => {

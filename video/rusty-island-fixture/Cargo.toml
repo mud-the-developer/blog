@@ -1,0 +1,14 @@
+[package]
+name = "render-rusty-island-fixture"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "render-rusty-island-fixture"
+path = "main.rs"
+
+[dependencies]
+island-core = { git = "https://github.com/mud-the-developer/rusty-island", rev = "68d0af775ceb84496913998b46b0150714e05765" }
+island-draw = { git = "https://github.com/mud-the-developer/rusty-island", rev = "68d0af775ceb84496913998b46b0150714e05765" }
+island-platform = { git = "https://github.com/mud-the-developer/rusty-island", rev = "68d0af775ceb84496913998b46b0150714e05765" }

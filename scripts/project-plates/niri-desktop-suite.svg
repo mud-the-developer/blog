@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f5f5f5"/>
+  <g font-family="Instrument Sans, sans-serif" fill="#1c1c1e">
+    <text x="32" y="55" font-size="38" font-weight="700">One notch, two targets</text>
+    <rect x="32" y="82" width="576" height="90" fill="#c6c8cd"/>
+    <svg x="32" y="82" width="576" height="90" viewBox="119 0 240 37.5">
+      <image x="0" y="0" width="478" height="28" xlink:href="../../video/public/rusty-island/compact.png"/>
+    </svg>
+    <path d="M320 172v26H169v28" fill="none" stroke="#125d4e" stroke-width="3"/>
+    <path d="M320 198h151v28" fill="none" stroke="#505054" stroke-width="3" stroke-dasharray="7 6"/>
+    <circle cx="169" cy="226" r="5" fill="#125d4e"/>
+    <circle cx="471" cy="226" r="5" fill="#f5f5f5" stroke="#505054" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="169" y="275" font-size="36" font-weight="700">Windows</text>
+      <text x="471" y="275" font-size="36" font-weight="700">niri / Linux</text>
+      <text x="169" y="318" font-size="30" fill="#125d4e">Implemented</text>
+      <text x="471" y="318" font-size="30" fill="#505054">Planned</text>
+    </g>
+  </g>
+</svg>

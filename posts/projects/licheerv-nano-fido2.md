@@ -17,9 +17,14 @@ description: Experimental Go USB FIDO2/CTAP2 authenticator running on a RISC-V L
 publish: true
 ---
 
+<figure class="project-plate">
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/licheerv-nano-fido2-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/licheerv-nano-fido2.png?v=1" width="1280" height="720" alt="Three separate physical USER-button presses: one for registration and one for each assertion. The host verified assertion counter 1, then counter 2 after the authenticator process restarted." decoding="async"></picture>
+  <figcaption>Sequence from the <a href="https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/TEST-STATUS.md#physical-user-test-on-2026-10-15">October 15, 2026 physical USB test</a>.</figcaption>
+</figure>
+
 ## Overview
 
-**LicheeRV Nano FIDO2** turns an SG2002 RISC-V (`C906`) LicheeRV Nano running Buildroot Linux 5.10 into an experimental USB FIDO2/CTAP2 authenticator bridged to Linux's USB HID gadget subsystem.
+The Go authenticator runs on an SG2002 RISC-V (`C906`) LicheeRV Nano with Buildroot Linux 5.10. Linux’s USB HID gadget carries FIDO2/CTAP2 requests.
 
 <figure class="v3-demo-figure">
   <noscript data-project-demo="licheerv-nano-fido2" data-cut="5">
@@ -30,18 +35,12 @@ publish: true
       <source src="/assets/media/licheerv-nano-fido2.mp4?cut=5">
     </video>
   </noscript>
-  <figcaption>The film illustrates a physical USB test. A disposable FIDO PIN verified the user; pressing the on-board USER button established physical presence. The three presses approved registration, authentication and a second authentication after the process restarted. The host verified both assertions; the signature counter advanced from 1 to 2.</figcaption>
+  <figcaption>The film illustrates the USB verifier run. The Windows dialog was only a cue to press the button on the Nano.</figcaption>
 </figure>
 
 ## What the physical test established
 
-In the [October 15 physical USER test](https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/TEST-STATUS.md#physical-user-test-on-2026-10-15), a Windows USB test host sent CTAP requests to the Nano and independently verified the replies. The Windows dialog only indicated when to press; the approval was the **physical USER button** on the board. The test used a disposable SD vault, not an owner's account or credentials.
-
-| Operation | What the test verified |
-| --- | --- |
-| Register, then press USER | The authenticator created a credential; the host verified the packed attestation. |
-| Authenticate, then press USER again | The host verified the signed assertion and read counter **1**. |
-| Restart the authenticator process, authenticate and press USER | The same credential loaded from SD, the host verified the new assertion, and the counter reached **2**. |
+The Windows USB host independently verified the packed attestation and both signed assertions. A disposable FIDO PIN verified the user; a separate on-board **USER** press proved presence for each operation. After restarting, the process loaded the same credential from a disposable SD vault that held no owner credentials.
 
 The separate [operator-provided Token2 screenshot](https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/TEST-STATUS.md#operator-reported-token2-browser-test) shows browser registration and login success. It does not identify the browser, version or authenticator, and it is not the independent USB verifier run shown in the film.
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f5f5f5"/>
+  <text x="26" y="41" fill="#505054" font-family="Instrument Sans, sans-serif" font-size="30">Capture · Dec 2, 2026</text>
+  <path d="M26 60H614V340H26Z" fill="#ffffff"/>
+  <path d="M26 146H614M26 246H614M226 60V340" fill="none" stroke="#c6c8cd"/>
+  <path d="M227 64H614V142H227Z" fill="#d9eee7"/>
+  <path d="M227 150H614V242H227Z" fill="#e0e7f6"/>
+  <!-- All-day calendar, clock, and an empty event slot share a register. -->
+  <g transform="translate(0 23)" fill="none" stroke="#125d4e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M251 67H283V95H251ZM251 76H283M258 62V71M276 62V71"/>
+    <path d="M257 84H277V90H257Z" fill="#125d4e" stroke="none"/>
+  </g>
+  <g transform="translate(0 16)" fill="none" stroke="#24408a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="267" cy="180" r="16"/>
+    <path d="M267 170V180L274 184"/>
+  </g>
+  <path d="M251 280H283V308H251Z" fill="none" stroke="#505054" stroke-width="2" stroke-dasharray="4 4"/>
+  <g font-family="Instrument Sans, sans-serif">
+    <g font-size="30" font-weight="700" fill="#1c1c1e">
+      <text x="45" y="114">DySPAN</text>
+      <text x="45" y="175">ISIT</text>
+      <text x="45" y="303">SEC</text>
+    </g>
+    <g font-size="30" fill="#505054">
+      <text x="45" y="205">Jan 10</text>
+      <text x="45" y="236">23:59 AoE</text>
+      <text x="306" y="278">TBD</text>
+    </g>
+    <text x="306" y="116" fill="#125d4e" font-size="40" font-weight="700">Dec 7</text>
+    <text x="451" y="115" fill="#125d4e" font-size="30">All day</text>
+    <text x="306" y="184" fill="#24408a" font-size="30">Jan 11</text>
+    <text x="306" y="226" fill="#24408a" font-size="40" font-weight="700">11:59 UTC</text>
+    <text x="306" y="322" fill="#1c1c1e" font-size="36" font-weight="700">No event</text>
+  </g>
+</svg>

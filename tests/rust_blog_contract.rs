@@ -414,25 +414,30 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         ("mudplot", "mudplot"),
         ("mwc25-drl-beamforming", "mwc25-drl-beamforming"),
         ("mwc26-ai-ran-beamforming", "mwc26-ai-ran-beamforming"),
-        ("niri-desktop-suite", "niri-desktop-suite"),
+        ("niri-desktop-suite", "rusty-island"),
     ] {
         let article = fs::read_to_string(out_dir.join(format!("posts/{slug}/index.html")))?;
-        assert!(article.contains("<video"));
-        if slug == "hwp-editor-public" {
-            assert_eq!(article.matches("<video ").count(), 1);
-            assert!(article.contains("id=\"edit-the-form\""));
-            assert!(article.contains("data-project-demo=\"hwp-form-comparison\" data-cut=\"10\""));
+        assert_eq!(article.matches("<video ").count(), 1);
+        let revision = match slug {
+            "hwp-editor-public" => Some(("edit-the-form", 10)),
+            "niri-desktop-suite" => Some(("notification-stack-film", 7)),
+            _ => None,
+        };
+        if let Some((anchor, cut)) = revision {
+            assert!(article.contains(&format!("id=\"{anchor}\"")));
+            assert!(article.contains(&format!("data-project-demo=\"{stem}\" data-cut=\"{cut}\"")));
         }
         assert!(!article.contains("data-project-action="));
         for framing in ["", "-compact"] {
             for suffix in [".mp4", "-poster.png", "-dark.mp4", "-dark-poster.png"] {
                 let media = format!("assets/media/{stem}{framing}{suffix}");
                 assert!(out_dir.join(&media).is_file(), "missing {media}");
-                if slug == "hwp-editor-public" {
+                if let Some((_, cut)) = revision {
                     let archive = format!("assets/media/{slug}{framing}{suffix}");
                     assert!(out_dir.join(&archive).is_file(), "missing {archive}");
+                    assert!(!article.contains(&format!("src=\"/{archive}?")));
                     if suffix.ends_with(".mp4") {
-                        assert!(article.contains(&format!("src=\"/{media}?cut=10\"")));
+                        assert!(article.contains(&format!("src=\"/{media}?cut={cut}\"")));
                     }
                 }
             }

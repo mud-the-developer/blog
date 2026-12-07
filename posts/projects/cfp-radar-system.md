@@ -17,9 +17,14 @@ description: Daily Rust pipeline that tracks official calls for papers across wi
 publish: true
 ---
 
+<figure class="project-plate">
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/cfp-radar-system-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/cfp-radar-system.png?v=1" width="1280" height="720" alt="December 2, 2026 capture: DySPAN’s date-only deadline yields a December 7 all-day planning marker. ISIT’s January 10 23:59 Anywhere on Earth becomes January 11 11:59 UTC. SEC is unconfirmed and has no event." decoding="async"></picture>
+  <figcaption>Three submission records from the <a href="https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/data/cfp/latest.json">December 2, 2026 capture</a>.</figcaption>
+</figure>
+
 ## Overview
 
-**Call for Papers (CFP)** is an automated static-plus-data pipeline built in Rust that monitors official conference, workshop, and journal special issue calls across wireless communications, AI-RAN, networking, and ML systems.
+The radar tracks submission deadlines for conferences, workshops, and journal special issues in wireless communications, AI-RAN, networking, and ML systems.
 
 <figure class="project-action" data-project-action="cfp-radar-system">
   <figcaption><strong>From author deadline to calendar entry</strong></figcaption>
@@ -57,18 +62,16 @@ publish: true
 
 ## Architecture
 
-- **Daily Discovery & Verification**: `mud-blog cfp update` scrapes configured official venue pages and validates deadline evidence before updating `data/cfp/` and `static/cfp/`.
-- **Single-Snapshot Design**: Replaces one live dashboard without noisy archive clutter; unconfirmed or stale venues are flagged instead of silently injected into calendar feeds.
-- **Calendar & Data Feeds**: Emits both machine-readable `/cfp/data/latest.json` and subscribable `/cfp/radar.ics` (`webcal://`) feeds.
+Each day, `mud-blog cfp update` checks official venue pages and replaces the live snapshot in `data/cfp/` and `static/cfp/`. Unconfirmed or stale calls are flagged rather than added to the calendar.
 
 ## Deadline precision
 
-The radar keeps date-only calls as all-day planning markers. It publishes a timed event only when the submission record itself gives both a clock and a supported timezone. The [CoNEXT 2027 CFP](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) lists two paper-submission dates, **December 4, 2026** and **June 4, 2027**, without a time in either row. The radar does not apply the schedule-wide clock to those rows. By contrast, the ISIT submission row explicitly gives **23:59 AoE**, and the dashboard closes that call at the corresponding instant.
+A timed event requires both a clock and a supported timezone on the submission record itself. The [CoNEXT 2027 CFP](https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html) gives **December 4, 2026** and **June 4, 2027** without row-specific times: both rounds stay date-only, regardless of the schedule-wide clock. A timed call like ISIT closes at the stated instant.
 
-An extension keeps the same event ID in the subscribed feed, but an earlier date's cutoff is not assumed to apply to the new date. A Google Calendar add link creates a separate copy that does not receive later changes.
+An extension keeps the subscribed event ID but does not inherit the old cutoff time. A Google Calendar add link makes a separate copy that will not receive updates.
 
 ## Automated Endpoints
 
 - Page: [Call for Papers](/cfp/)
 - JSON feed: [/cfp/data/latest.json](/cfp/data/latest.json)
-- Calendar feed: [/cfp/radar.ics](/cfp/radar.ics)
+- Subscribable calendar: [/cfp/radar.ics](/cfp/radar.ics) (supports `webcal://`)
