@@ -1746,14 +1746,7 @@ pub fn render_sitemap_xml(posts: &[Post]) -> String {
         ("/news/", latest_news),
         ("/news/search/", latest_news),
         ("/cfp/", latest_cfp),
-    ]
-    .into_iter()
-    .chain(
-        posts
-            .iter()
-            .any(Post::owns_hwp_film)
-            .then_some((HWP_FILM_URL, None)),
-    ) {
+    ] {
         output.push_str("  <url>\n    <loc>");
         output.push_str(PUBLIC_SITE_URL);
         output.push_str(path);
@@ -2020,7 +2013,6 @@ pub async fn build_static_site(
     if posts.iter().any(Post::owns_hwp_film) {
         let path = HWP_FILM_URL.trim_matches('/');
         copy_dir_sync(Path::new("static/hwp-film"), &out_dir.join(path))?;
-        fs::copy("src/hwp-film.mjs", assets_dir.join("hwp-film.mjs")).await?;
         files.push(format!("{path}/index.html"));
     }
     for post in &posts {

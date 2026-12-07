@@ -10,7 +10,7 @@ featured: false
 themes: [systems, hybrid-llm]
 stack: [Python, WPF (.NET 10), WebView2, @rhwp/core, HWPX, oh-my-pi]
 repo: https://github.com/mud-the-developer/hwp-editor-public
-demo_url: /projects/hwp-editor/film/
+demo_url: /posts/hwp-editor-public/#edit-the-form
 demo_label: Watch the agent edit
 tags: [project, oss, hwpx, windows, desktop, agent]
 description: Ask an OMP agent to revise an existing HWPX form. Its document tool writes the working copy; the Windows preview follows the save and retains the original for comparison.
@@ -21,9 +21,16 @@ publish: true
 
 Give the embedded **oh-my-pi (OMP) agent** a change request in the context of an existing form. The Windows workspace puts the HWPX preview on the left and the agent terminal on the right. You can attach a paragraph reference, review the prompt and send it yourself. The agent’s **`hwpx_edit`** tool replaces one uniquely matching phrase in ordinary body text; it does not rebuild the document or ask you to retype it. The app watches the saved working file and retains its original and checkpoints.
 
-<figure id="edit-the-form" class="film-cover">
-  <a href="/projects/hwp-editor/film/"><img src="/projects/hwp-editor/film/proof-poster.svg" width="640" height="640" loading="lazy" decoding="async" alt="" />Watch the agent edit</a>
-  <figcaption>In nine seconds, the meeting point changes from North Gate to East Gate. The form and blue marks are illustrations; the file comparison uses the original and revised documents below.</figcaption>
+<figure id="edit-the-form" class="v3-demo-figure">
+  <noscript data-project-demo="hwp-form-comparison" data-cut="10">
+    <video controls playsinline muted loop preload="metadata">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/hwp-form-comparison-compact-dark.mp4?cut=10">
+      <source media="(max-width: 600px)" src="/assets/media/hwp-form-comparison-compact.mp4?cut=10">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/hwp-form-comparison-dark.mp4?cut=10">
+      <source src="/assets/media/hwp-form-comparison.mp4?cut=10">
+    </video>
+  </noscript>
+  <figcaption>The request in this illustration is to move the meeting point from North Gate to East Gate. The original stays visible beside the working copy. The margin mark is not saved formatting.</figcaption>
 </figure>
 
 **Inspect the files:** [Original HWPX](/assets/media/hwp-agent/original.hwpx) · [Revised HWPX](/assets/media/hwp-agent/revised.hwpx) · [Source revision, command and SHA-256 checksums](/assets/media/hwp-agent/checksums.json). The offline run uses the same command as the [OMP tool adapter](https://github.com/mud-the-developer/hwp-editor-public/blob/e7809d46bce5214f144c8c70cd53df401c3f02f8/native/HWPReview.Native/Bridge/omp-hwpx-edit.mjs#L52-L68). Only `North Gate` → `East Gate` in `Contents/section0.xml` changed. The original backup and the nine other package entries match byte for byte.

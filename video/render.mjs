@@ -6,7 +6,7 @@ const demos = new Map([
   ['mwc25', ['Mwc25DrlDemo', 'mwc25-drl-beamforming', 450]],
   ['mudplot', ['MudplotDemo', 'mudplot', 395]],
   ['fido2', ['LicheeRvFido2Demo', 'licheerv-nano-fido2', 495]],
-  ['hwp', ['HwpEditorDemo', 'hwp-editor-public', 430]],
+  ['hwp', ['HwpEditorDemo', 'hwp-form-comparison', 240]],
   ['niri', ['NiriDesktopSuiteDemo', 'niri-desktop-suite', 475]],
 ]);
 
