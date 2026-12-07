@@ -225,8 +225,9 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/news/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/news/search/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/cfp/</loc>"));
-    assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/projects/hwp-editor/film/</loc>"));
-    assert_eq!(sitemap.matches("<url>").count(), result.posts.len() + 8);
+    assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/posts/hwp-editor-public/</loc>"));
+    assert!(!sitemap.contains("<loc>https://mud-blog.pages.dev/projects/hwp-editor/film/</loc>"));
+    assert_eq!(sitemap.matches("<url>").count(), result.posts.len() + 7);
 
     assert!(index.contains("href=\"/projects/\""));
     assert!(index.contains("href=\"/cv/\""));
@@ -291,6 +292,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(projects_html.contains("data-directory-controls hidden"));
     assert!(projects_html.contains("/posts/mwc26-ai-ran-beamforming/#experimental-highlights"));
     assert!(projects_html.contains("/posts/mudplot/#inspect-the-print"));
+    let hwp_reader = "/posts/hwp-editor-public/#edit-the-form";
+    assert!(projects_html.contains(&format!("href=\"{hwp_reader}\">Watch the agent edit")));
     assert!(projects_html.contains("href=\"/assets/media/mwc26-kit/kit-v3.zip\""));
     for file in [
         "projects.css",
@@ -405,32 +408,46 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         assert!(!article.contains("<video"));
         assert!(out_dir.join(format!("assets/{slug}.mjs")).is_file());
     }
-    for slug in [
-        "hwp-editor-public",
-        "licheerv-nano-fido2",
-        "mudplot",
-        "mwc25-drl-beamforming",
-        "mwc26-ai-ran-beamforming",
-        "niri-desktop-suite",
+    for (slug, stem) in [
+        ("hwp-editor-public", "hwp-form-comparison"),
+        ("licheerv-nano-fido2", "licheerv-nano-fido2"),
+        ("mudplot", "mudplot"),
+        ("mwc25-drl-beamforming", "mwc25-drl-beamforming"),
+        ("mwc26-ai-ran-beamforming", "mwc26-ai-ran-beamforming"),
+        ("niri-desktop-suite", "niri-desktop-suite"),
     ] {
         let article = fs::read_to_string(out_dir.join(format!("posts/{slug}/index.html")))?;
+        assert!(article.contains("<video"));
         if slug == "hwp-editor-public" {
-            assert!(article.contains("href=\"/projects/hwp-editor/film/\""));
-            assert!(!article.contains("<video"));
-        } else {
-            assert!(article.contains("<video"));
+            assert_eq!(article.matches("<video ").count(), 1);
+            assert!(article.contains("id=\"edit-the-form\""));
+            assert!(article.contains("data-project-demo=\"hwp-form-comparison\" data-cut=\"10\""));
         }
         assert!(!article.contains("data-project-action="));
         for framing in ["", "-compact"] {
             for suffix in [".mp4", "-poster.png", "-dark.mp4", "-dark-poster.png"] {
-                let media = format!("assets/media/{slug}{framing}{suffix}");
+                let media = format!("assets/media/{stem}{framing}{suffix}");
                 assert!(out_dir.join(&media).is_file(), "missing {media}");
+                if slug == "hwp-editor-public" {
+                    let archive = format!("assets/media/{slug}{framing}{suffix}");
+                    assert!(out_dir.join(&archive).is_file(), "missing {archive}");
+                    if suffix.ends_with(".mp4") {
+                        assert!(article.contains(&format!("src=\"/{media}?cut=10\"")));
+                    }
+                }
             }
         }
     }
     let film_dir = out_dir.join("projects/hwp-editor/film");
     let film = fs::read_to_string(film_dir.join("index.html"))?;
-    assert_eq!(film.matches("<video ").count(), 1);
+    assert!(film.contains(&format!(
+        "http-equiv=\"refresh\" content=\"0; url={hwp_reader}\""
+    )));
+    assert!(film.contains(
+        "rel=\"canonical\" href=\"https://mud-blog.pages.dev/posts/hwp-editor-public/\""
+    ));
+    assert!(film.contains(&format!("href=\"{hwp_reader}\">Watch the agent edit")));
+    assert!(!film.contains("<video"));
     for asset in [
         "proof-light.mp4",
         "proof-dark.mp4",
@@ -438,12 +455,10 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         "proof-dark-cuts.mp4",
         "proof-poster.svg",
     ] {
-        assert!(
-            film.contains(asset) && film_dir.join(asset).is_file(),
-            "missing {asset}"
-        );
+        assert!(film_dir.join(asset).is_file(), "missing {asset}");
     }
-    assert!(out_dir.join("assets/hwp-film.mjs").is_file());
+    assert!(!out_dir.join("assets/hwp-film.mjs").exists());
+    assert!(!film_dir.join("study.css").exists());
 
     assert!(!out_dir.join("posts/jinhyuk-kim/index.html").exists());
     assert!(!out_dir.join("posts/home/index.html").exists());

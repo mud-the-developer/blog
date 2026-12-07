@@ -62,13 +62,13 @@ export function phase(frame: number, from: number, to: number): number {
   return t * t * (3 - 2 * t);
 }
 
-export function DemoStage({ children }: { children: React.ReactNode }) {
+export function DemoStage({ children, background = PALETTE.bg }: { children: React.ReactNode; background?: string }) {
   useWebFonts();
   const { props, width, height } = useVideoConfig();
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} fontFamily={FONT_SANS} fill={PALETTE.ink}
       style={{ display: 'block', colorScheme: props.theme === 'dark' ? 'dark' : 'light', color: PALETTE.ink, fontVariantNumeric: 'tabular-nums' }}>
-      <rect width={width} height={height} fill={PALETTE.bg} />
+      <rect width={width} height={height} fill={background} />
       {children}
     </svg>
   );
