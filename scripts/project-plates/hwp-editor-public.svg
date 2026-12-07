@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f5f5f5"/>
+  <defs>
+    <g id="identical-member">
+      <path d="M0 0h29l11 11v29H0Z" fill="#ffffff" stroke="#c6c8cd"/>
+      <path d="M29 0v11h11" fill="none" stroke="#c6c8cd"/>
+      <path d="M12 18h16m-16 7h16" fill="none" stroke="#505054" stroke-width="2"/>
+    </g>
+  </defs>
+  <g font-family="Instrument Sans, sans-serif" fill="#1c1c1e">
+    <rect x="32" y="28" width="576" height="118" fill="#ffffff"/>
+    <text x="48" y="64" font-size="30">Body text</text>
+    <path d="M48 77H592" stroke="#c6c8cd"/>
+    <rect x="383" y="85" width="209" height="47" fill="#d9eee7"/>
+    <text x="48" y="120" font-size="38" font-weight="700">North Gate</text>
+    <path d="M276 107h87m-9-8 9 8-9 8" fill="none" stroke="#125d4e" stroke-width="2.5"/>
+    <text x="398" y="120" font-size="38" font-weight="700" fill="#125d4e">East Gate</text>
+
+    <text x="32" y="201" font-family="DM Mono, monospace" font-size="46" fill="#125d4e">1</text>
+    <text x="67" y="200" font-size="30">changed</text>
+    <text x="216" y="201" font-family="DM Mono, monospace" font-size="46">9</text>
+    <text x="251" y="200" font-size="30">identical</text>
+
+    <g transform="translate(32 218)">
+      <path d="M0 0h29l11 11v29H0Z" fill="#d9eee7" stroke="#125d4e"/>
+      <path d="M29 0v11h11m-28 14 8-9 8 9Z" fill="none" stroke="#125d4e" stroke-width="2"/>
+    </g>
+    <use href="#identical-member" x="216" y="218"/>
+    <use href="#identical-member" x="260" y="218"/>
+    <use href="#identical-member" x="304" y="218"/>
+    <use href="#identical-member" x="348" y="218"/>
+    <use href="#identical-member" x="392" y="218"/>
+    <use href="#identical-member" x="436" y="218"/>
+    <use href="#identical-member" x="480" y="218"/>
+    <use href="#identical-member" x="524" y="218"/>
+    <g transform="translate(568 218)">
+      <path d="M0 0h29l11 11v29H0Z" fill="#e0e7f6" stroke="#24408a"/>
+      <path d="M29 0v11h11m-28 7h16m-16 7h16" fill="none" stroke="#24408a" stroke-width="2"/>
+    </g>
+    <path d="M588 258v25" stroke="#24408a" stroke-width="2"/>
+    <rect x="223" y="283" width="385" height="49" fill="#e0e7f6"/>
+    <text x="595" y="318" text-anchor="end" font-size="30" fill="#24408a">Stale preview: North Gate</text>
+  </g>
+</svg>

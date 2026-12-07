@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Milliseconds per decision</title>
+  <desc id="desc">Conventional control takes 34 milliseconds per decision; language-model inference takes 1,475 milliseconds. Both dials run from 0 to 1,500 milliseconds.</desc>
+  <rect width="640" height="360" fill="#f5f5f5"/>
+  <g font-family="Instrument Sans, sans-serif" text-anchor="middle" fill="#1c1c1e">
+    <text x="320" y="54" font-size="34" font-weight="700">Milliseconds per decision</text>
+    <!-- Each dial spans 270 degrees clockwise from zero at the lower left. -->
+    <g fill="none" stroke="#c6c8cd" stroke-width="2">
+      <path d="M111.775 228.225A88 88 0 1 1 236.225 228.225 M403.775 228.225A88 88 0 1 1 528.225 228.225"/>
+      <path d="M116.017 223.983 105.411 234.589 M116.017 108.017 105.411 97.411 M231.983 108.017 242.589 97.411 M231.983 223.983 242.589 234.589 M408.017 223.983 397.411 234.589 M408.017 108.017 397.411 97.411 M523.983 108.017 534.589 97.411 M523.983 223.983 534.589 234.589"/>
+    </g>
+    <g fill="none" stroke-width="14">
+      <path d="M111.775 228.225A88 88 0 0 1 105.495 221.237" stroke="#125d4e"/>
+      <path d="M403.775 228.225A88 88 0 1 1 532.916 223.151" stroke="#24408a"/>
+    </g>
+    <g font-size="55" font-weight="700">
+      <text x="174" y="185">34</text>
+      <text x="466" y="185">1,475</text>
+    </g>
+    <g font-size="32" font-weight="700">
+      <text x="174" y="286">Conventional</text>
+      <text x="466" y="286">Language model</text>
+    </g>
+    <text x="320" y="333" font-size="30" fill="#505054">Shared scale: 0–1,500 ms</text>
+  </g>
+</svg>

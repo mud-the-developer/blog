@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f5f5f5"/>
+  <defs>
+    <g id="user-press">
+      <rect x="-40" y="116" width="80" height="65" rx="5" fill="#ffffff" stroke="#c6c8cd"/>
+      <path d="M-31 126h5m52 0h5m-62 45h5m52 0h5" stroke="#505054" stroke-width="2"/>
+      <circle cy="148" r="21" fill="#d9eee7" stroke="#125d4e" stroke-width="2.5"/>
+      <circle cy="148" r="8" fill="#125d4e"/>
+      <path d="M0 84v30m-8-8 8 8 8-8" fill="none" stroke="#125d4e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <g font-family="Instrument Sans, sans-serif" fill="#1c1c1e">
+    <text x="32" y="60" font-size="34" font-weight="700">Physical USER presses</text>
+    <use href="#user-press" x="94"/>
+    <use href="#user-press" x="267"/>
+    <use href="#user-press" x="522"/>
+    <g font-size="30" text-anchor="middle">
+      <text x="94" y="219">Register</text>
+      <text x="267" y="219">Sign</text>
+      <text x="522" y="219">Sign again</text>
+      <text x="394" y="132" fill="#505054">Process</text>
+      <text x="394" y="164" fill="#505054">restart</text>
+    </g>
+    <path d="M32 234H326m135 0h147" stroke="#c6c8cd"/>
+    <path d="M309 276h170m-9-8 9 8-9 8" fill="none" stroke="#125d4e" stroke-width="2.5"/>
+    <g fill="#125d4e" font-family="DM Mono, monospace" font-size="56" text-anchor="middle">
+      <text x="267" y="294">1</text>
+      <text x="522" y="294">2</text>
+    </g>
+    <text x="394" y="329" font-size="30" text-anchor="middle">Verified assertion counter</text>
+  </g>
+</svg>

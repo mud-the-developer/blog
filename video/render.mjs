@@ -7,7 +7,7 @@ const demos = new Map([
   ['mudplot', ['MudplotDemo', 'mudplot', 395]],
   ['fido2', ['LicheeRvFido2Demo', 'licheerv-nano-fido2', 495]],
   ['hwp', ['HwpEditorDemo', 'hwp-form-comparison', 240]],
-  ['niri', ['NiriDesktopSuiteDemo', 'niri-desktop-suite', 475]],
+  ['niri', ['NiriDesktopSuiteDemo', 'rusty-island', 250]],
 ]);
 
 const [project = 'all', appearance = 'both', framing = 'both'] = process.argv.slice(2);

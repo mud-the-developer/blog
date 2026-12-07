@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f5f5f5"/>
+  <g font-family="Instrument Sans, sans-serif">
+    <text x="26" y="55" fill="#505054" font-size="30">Example · Dec 2, 2026</text>
+    <path d="M26 69H294M26 130H294M26 193H294M26 256H294M26 319H294" fill="none" stroke="#c6c8cd"/>
+    <g fill="#1c1c1e" font-size="30">
+      <text x="65" y="110" font-weight="700">Survey</text>
+      <text x="65" y="173">ProxyVerse-15K</text>
+      <text x="65" y="236" font-weight="700">DuoEdit</text>
+      <text x="65" y="299">DominoPlanner</text>
+    </g>
+    <g fill="none" stroke="#505054" stroke-width="2">
+      <circle cx="39" cy="162" r="9"/>
+      <circle cx="39" cy="288" r="9"/>
+    </g>
+    <g fill="#125d4e">
+      <circle cx="39" cy="99" r="11"/>
+      <circle cx="39" cy="225" r="11"/>
+    </g>
+    <path d="m34 99 3 3 7-7m-10 130 3 3 7-7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Only the selected rows reach the paper. -->
+    <path d="M294 99C330 99 332 166 376 166M294 225C330 225 332 229 376 229" fill="none" stroke="#125d4e" stroke-width="2.5"/>
+    <path d="M294 162H312M294 288H312" fill="none" stroke="#505054" stroke-dasharray="3 4" stroke-width="2"/>
+    <path d="M376 44H568L612 88V319H376Z" fill="#ffffff" stroke="#c6c8cd"/>
+    <path d="M568 44V88H612Z" fill="#e0e7f6"/>
+    <text x="398" y="115" fill="#1c1c1e" font-size="32" font-weight="700">Reading list</text>
+    <path d="M398 132H590" fill="none" stroke="#c6c8cd"/>
+    <g fill="#d9eee7" stroke="none">
+      <circle cx="376" cy="166" r="8"/>
+      <circle cx="376" cy="229" r="8"/>
+    </g>
+    <path d="M398 166h12m-12 63h12" fill="none" stroke="#125d4e" stroke-width="2"/>
+    <g fill="#125d4e" font-size="30">
+      <text x="421" y="176">Survey</text>
+      <text x="421" y="239">DuoEdit</text>
+    </g>
+    <text x="398" y="293" fill="#505054" font-size="30">Markdown</text>
+  </g>
+</svg>

@@ -17,9 +17,14 @@ description: Automated daily AI/research signal brief paired with an interactive
 publish: true
 ---
 
+<figure class="project-plate">
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/ai-news-digest-system-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/ai-news-digest-system.png?v=1" width="1280" height="720" alt="Four video research candidates from December 2, 2026: a survey, ProxyVerse-15K, DuoEdit and DominoPlanner. An illustrative selection of the survey and DuoEdit becomes a Markdown reading list, not a generated issue." decoding="async"></picture>
+  <figcaption>The survey and DuoEdit are example picks from the <a href="https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/static/news/data/snapshots/2ec85f8f4b1727ba14f277463a7eb8b89c921e2b111e95d6b3ae630ba6b6c1ed.json">December 2, 2026 candidate snapshot</a>.</figcaption>
+</figure>
+
 ## Overview
 
-An automated research signal desk that aggregates arXiv papers, GitHub repositories, and technical sources into daily structured digests while providing an interactive search-and-draft tool for custom topics.
+The daily digest gathers papers, repositories, and technical sources. The example below exports only the sources you select.
 
 <figure class="project-action" data-project-action="ai-news-digest-system">
   <figcaption><strong>Build a source packet: video research</strong></figcaption>
@@ -51,9 +56,9 @@ An automated research signal desk that aggregates arXiv papers, GitHub repositor
 
 ## Architecture
 
-- **Daily Digest Generator**: GitHub Actions runs `scripts/generate_news_digest.py` to publish daily briefs under `/news/`. An issue links its collection snapshot and capture time. The snapshot lists collected candidates, not necessarily every paper mentioned in the finished issue.
-- **Interactive Search Desk**: Cloudflare Pages Functions (`/api/news-search`, `/api/focused-issue`) let readers select sources, export a Markdown draft, or save it as PDF through the browser print dialog. The selected source cards appear separately from the generated copy; the list does not verify the draft's claims.
-- **Static + Edge Hybrid**: Core archives are statically compiled with Rust/Askama for fast loads while interactive queries execute on the edge.
+GitHub Actions runs `scripts/generate_news_digest.py` to publish a static Rust/Askama archive. Each issue links its candidate snapshot; the snapshot is not the issue's citation list.
+
+Separately, Cloudflare Pages Functions (`/api/news-search`, `/api/focused-issue`) run the interactive search and draft tools. Readers can export a draft as Markdown or print to PDF. The source cards are separate from the generated text and do not verify its claims.
 
 ## Automated Endpoints
 

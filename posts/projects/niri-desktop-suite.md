@@ -1,48 +1,54 @@
 ---
-title: Niri Wayland Companion Suite — Notch Daemon & Hermes Control Center
+title: Rusty Island — Desktop Notifications in a Notch
 slug: niri-desktop-suite
 date: 2026-09-08
 period: 2026
-role: Creator · Rust Wayland Daemon & Keyboard Control Center
+role: Creator · Desktop Software
 category: project
 status: active
 featured: false
-themes: [systems, hybrid-llm]
-stack: [Rust, GTK3, gtk-layer-shell, Niri, Wayland, Wofi, Bash, Hermes Agent]
-repo: https://github.com/mud-the-developer/niri-notch-rs
-demo_url: https://github.com/mud-the-developer/niri-hermes-control-center
-demo_label: Explore the control center
-tags: [project, oss, rust, wayland, niri, desktop, agent]
-description: Two separate Niri companions: a Rust layer-shell notch for workspace context and a Wofi command palette that can explicitly hand focused-window state to Hermes.
+themes: [systems]
+stack: [Rust, Win32, tiny-skia]
+repo: https://github.com/mud-the-developer/rusty-island
+demo_url: /posts/niri-desktop-suite/#notification-stack-film
+demo_label: Watch the notification stack
+tags: [project, oss, rust, windows, niri, wayland, desktop, notifications]
+description: Rusty Island folds notifications from the same app into a notch on Windows. Hover to see the latest message; expand the stack to read the rest. A native niri backend is planned.
 publish: true
 ---
 
-## Overview
-
-**`niri-notch-rs`** shows workspace and window context on the [Niri](https://github.com/YaLTeR/niri) desktop. **`niri-hermes-control-center`** is a separate Wofi and Bash command palette. They both read or act on the Niri session, but the notch does not send window data to Hermes.
-
-<figure class="v3-demo-figure">
-  <noscript data-project-demo="niri-desktop-suite" data-cut="6">
-    <video controls playsinline muted loop preload="metadata">
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-compact-dark.mp4?cut=6">
-      <source media="(max-width: 600px)" src="/assets/media/niri-desktop-suite-compact.mp4?cut=6">
-      <source media="(prefers-color-scheme: dark)" src="/assets/media/niri-desktop-suite-dark.mp4?cut=6">
-      <source src="/assets/media/niri-desktop-suite.mp4?cut=6">
-    </video>
-  </noscript>
-  <figcaption>Illustrated handoff: use the notch to reach the target workspace, then choose AI · Hermes Agent → Niri+AI · Explain focused window state in the separately installed Wofi palette. The film ends at the command handoff; no Hermes run or reply is shown.</figcaption>
+<figure class="project-plate">
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/niri-desktop-suite-dark.png?v=2" width="1280" height="720"><img src="/assets/media/project-plates/niri-desktop-suite.png?v=2" width="1280" height="720" alt="The same Rust notch renderer has two desktop targets. The solid branch leads to Windows, implemented; the dashed branch leads to niri on Linux, planned." decoding="async"></picture>
+  <figcaption>Rusty Island drew this notch. At <a href="https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/app/src/main.rs#L17-L44">revision <code>68d0af77</code></a>, Windows has a working desktop backend; niri on Linux is planned.</figcaption>
 </figure>
 
-## From workspace to command
+## Overview
 
-1. **Find the window.** The [notch daemon at `c85397bc`](https://github.com/mud-the-developer/niri-notch-rs/blob/c85397bc24d8ab9cc93b32e9e24f8f5589bcb73b/README.md#features) owns a standalone GTK3 layer-shell surface, not a compositor plugin. It shows the current workspace and focused-window title. [Scrolling over it](https://github.com/mud-the-developer/niri-notch-rs/blob/c85397bc24d8ab9cc93b32e9e24f8f5589bcb73b/src/core.rs#L164-L172) asks Niri to switch workspaces.
-2. **Choose what to send.** The control center’s [suggested Alt+Space binding](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/config/keybinds.kdl#L1-L6) opens Wofi. [AI · Hermes Agent](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/scripts/niri-control-center#L209-L215) opens a submenu. Only when you choose **Niri+AI · Explain focused window state** does the script [read the current window metadata](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/scripts/niri-hermes-menu#L226-L239) with `niri msg focused-window`. It adds that text to the prompt; it does not send a screenshot or read the window’s file.
+The notch at the top of the screen shows the foreground app. Hover over it to read notifications without leaving that app. Here, **Build** already has two messages: the stack shows the newer one, and a click reveals the earlier one beneath it.
 
-The [terminal runner](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/scripts/niri-hermes-menu#L181-L193) uses `niri-agent-run` to invoke `hermes chat -q "$prompt"` in a supported terminal. Opening Wofi alone sends nothing. The film uses the palette’s own keybinding rather than the notch’s build-specific right-click launcher. It stops at the handoff and does not run Hermes.
+<div id="workspace-handoff-film">
+<figure class="v3-demo-figure" id="notification-stack-film">
+  <noscript data-project-demo="rusty-island" data-cut="7">
+    <video controls playsinline muted loop preload="metadata">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" src="/assets/media/rusty-island-compact-dark.mp4?cut=7">
+      <source media="(max-width: 600px)" src="/assets/media/rusty-island-compact.mp4?cut=7">
+      <source media="(prefers-color-scheme: dark)" src="/assets/media/rusty-island-dark.mp4?cut=7">
+      <source src="/assets/media/rusty-island.mp4?cut=7">
+    </video>
+  </noscript>
+  <figcaption>“Build passed” and “Build started” are sample notifications. The frames come from the <a href="https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/crates/core/src/island.rs#L124-L146">grouping logic</a> and <a href="https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/crates/draw/src/island.rs#L352-L374">native renderer</a> at revision <code>68d0af77</code>, using Noto Sans on Linux. The pointer illustrates the gesture; this is not a desktop recording.</figcaption>
+</figure>
+</div>
 
-The [notch smoke-test screenshots](https://github.com/mud-the-developer/niri-notch-rs/tree/c85397bc24d8ab9cc93b32e9e24f8f5589bcb73b/video/public/assets) show real compact, expanded and notification states. The workspace, example window and handoff in the film are illustrations of the pinned code, not captured desktop activity.
+<div id="from-workspace-to-command"></div>
+
+## What changed for niri
+
+Rusty Island brings the old niri notch and control-center scripts into one Rust repository. The notch’s state transitions and spring animation live on; the Wofi menu and its Hermes handoff are [archived, not built](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/legacy/README.md). The [earlier walkthrough](https://github.com/mud-the-developer/blog/blob/966d29a5629143b1f65e079cfe238b8e017b77a7/posts/projects/niri-desktop-suite.md#from-workspace-to-command) describes those tools, not the current notch.
+
+On Windows the notch reads the foreground window, media session, virtual desktops and notifications. Notification access needs permission in Windows Settings. The [roadmap](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/README.md#roadmap) lists a new command palette and a niri desktop backend as future work.
 
 ## Links
 
-- [niri-notch-rs — GitHub Repository (Rust)](https://github.com/mud-the-developer/niri-notch-rs)
-- [niri-hermes-control-center · README at `4abc620f`](https://github.com/mud-the-developer/niri-hermes-control-center/blob/4abc620f21f6ec684b5eede12a71976a1fa3781b/README.md)
+- [Rusty Island source](https://github.com/mud-the-developer/rusty-island) · [revision used for the film](https://github.com/mud-the-developer/rusty-island/tree/68d0af775ceb84496913998b46b0150714e05765).
+- Also in the repository, but not shown here: the [opt-in Windows companion for Paseo agent sessions](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/crates/platform/src/win/companion.rs#L206-L225) and a [separate WinRust patch for a menu bar and dock](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/integrations/winrust/MAC-STYLE.md).

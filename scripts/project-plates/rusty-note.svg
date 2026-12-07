@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f5f5f5"/>
+  <path d="M18 26H622V334H18Z" fill="#ffffff"/>
+  <!-- Common context above and below the one edited byte range. -->
+  <g fill="none" stroke="#c6c8cd" stroke-width="3" stroke-linecap="round">
+    <path d="M47 53H251M47 69H347M47 292H151M47 308H111"/>
+  </g>
+  <path d="M46 93H594M46 270H594" fill="none" stroke="#c6c8cd"/>
+  <path d="M105 106H613V160H105Z" fill="#e0e7f6"/>
+  <path d="M105 203H512V257H105Z" fill="#d9eee7"/>
+  <path d="M105 106V160M613 106V160" fill="none" stroke="#24408a" stroke-width="2"/>
+  <path d="M105 203V257M512 203V257" fill="none" stroke="#125d4e" stroke-width="2"/>
+  <path d="M339 170V193m-7-7 7 7 7-7" fill="none" stroke="#505054" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M492 290v12h-17m6-6-6 6 6 6" fill="none" stroke="#505054" stroke-width="2.5"/>
+  <g font-family="DM Mono, monospace" font-size="24" fill="#505054">
+    <text x="26" y="143">- [ ]</text>
+    <text x="26" y="240">- [ ]</text>
+    <text x="587" y="310" text-anchor="end" font-size="30">CRLF</text>
+  </g>
+  <text x="174" y="310" fill="#505054" font-family="Instrument Sans, sans-serif" font-size="30">Unchanged bytes</text>
+  <g font-family="Instrument Sans, sans-serif" font-size="30">
+    <text x="114" y="143" fill="#24408a">Check the cable before the next run</text>
+    <text x="114" y="240" fill="#125d4e">Verify the cable at bench-02</text>
+  </g>
+</svg>
