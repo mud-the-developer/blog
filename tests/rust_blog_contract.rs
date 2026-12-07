@@ -146,6 +146,7 @@ async fn unpublishing_removes_the_page_and_its_aliases_from_public_outputs()
     let result = build_static_site(root.join("source"), &out).await?;
     assert_eq!(result.posts.len(), 1);
     assert!(!out.join("posts/hidden-draft").exists());
+    assert!(!out.join("projects/hwp-editor/film").exists());
     let reader = fs::read_to_string(out.join("posts/z-public/index.html"))?;
     assert!(reader.contains("href=\"/posts/z-public/\">the finding</a>"));
     for page in [
@@ -224,7 +225,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/news/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/news/search/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/cfp/</loc>"));
-    assert_eq!(sitemap.matches("<url>").count(), result.posts.len() + 7);
+    assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/projects/hwp-editor/film/</loc>"));
+    assert_eq!(sitemap.matches("<url>").count(), result.posts.len() + 8);
 
     assert!(index.contains("href=\"/projects/\""));
     assert!(index.contains("href=\"/cv/\""));
@@ -412,7 +414,12 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
         "niri-desktop-suite",
     ] {
         let article = fs::read_to_string(out_dir.join(format!("posts/{slug}/index.html")))?;
-        assert!(article.contains("<video"));
+        if slug == "hwp-editor-public" {
+            assert!(article.contains("href=\"/projects/hwp-editor/film/\""));
+            assert!(!article.contains("<video"));
+        } else {
+            assert!(article.contains("<video"));
+        }
         assert!(!article.contains("data-project-action="));
         for framing in ["", "-compact"] {
             for suffix in [".mp4", "-poster.png", "-dark.mp4", "-dark-poster.png"] {
@@ -421,6 +428,22 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
             }
         }
     }
+    let film_dir = out_dir.join("projects/hwp-editor/film");
+    let film = fs::read_to_string(film_dir.join("index.html"))?;
+    assert_eq!(film.matches("<video ").count(), 1);
+    for asset in [
+        "proof-light.mp4",
+        "proof-dark.mp4",
+        "proof-light-cuts.mp4",
+        "proof-dark-cuts.mp4",
+        "proof-poster.svg",
+    ] {
+        assert!(
+            film.contains(asset) && film_dir.join(asset).is_file(),
+            "missing {asset}"
+        );
+    }
+    assert!(out_dir.join("assets/hwp-film.mjs").is_file());
 
     assert!(!out_dir.join("posts/jinhyuk-kim/index.html").exists());
     assert!(!out_dir.join("posts/home/index.html").exists());

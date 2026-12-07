@@ -156,6 +156,9 @@ jobs:
           site_url="${SITE_URL:-https://${CF_PAGES_PROJECT}.pages.dev}"
           site_url="${site_url%/}"
           paths=(/ /projects/ /cv/ /writing/ /cfp/ /news/ /news/search/ /cv/jinhyuk-kim-cv.pdf /archive.json /news/data/latest.json /cfp/data/latest.json)
+          if [[ -f dist/projects/hwp-editor/film/index.html ]]; then
+            paths+=(/projects/hwp-editor/film/)
+          fi
           for attempt in {1..12}; do
             failed=0
             for path in "${paths[@]}"; do

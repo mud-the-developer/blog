@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test.use({ launchOptions: { args: ['--enable-blink-features=PrefersReducedData'] } });
 
 const cuts = {
-  'hwp-editor-public': 9, 'licheerv-nano-fido2': 5, mudplot: 7,
+  'licheerv-nano-fido2': 5, mudplot: 7,
   'mwc25-drl-beamforming': 8, 'mwc26-ai-ran-beamforming': 8, 'niri-desktop-suite': 6,
 };
 const asset = (slug, filename) => `/assets/media/${slug}${filename}?cut=${cuts[slug]}`;
@@ -400,7 +400,7 @@ test.describe('without JavaScript', () => {
     await expect.poll(() => video.evaluate((player) => player.currentTime)).toBeGreaterThan(0.1);
   });
 
-  for (const slug of ['hwp-editor-public', 'mwc25-drl-beamforming', 'niri-desktop-suite', 'licheerv-nano-fido2']) {
+  for (const slug of ['mwc25-drl-beamforming', 'niri-desktop-suite', 'licheerv-nano-fido2']) {
     test(`${slug} serves all four native versions`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 700 });
       await page.emulateMedia({ colorScheme: 'dark' });

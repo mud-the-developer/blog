@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Follow an agent revising the meeting point in a field visit form, then compare the two saved files.">
+  <link rel="canonical" href="https://mud-blog.pages.dev/projects/hwp-editor/film/">
+  <link rel="icon" href="data:,">
+  <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
+  <link rel="stylesheet" href="study.css?v=1">
+  <script type="module" src="/assets/hwp-film.mjs?v=1"></script>
+  <title>HWP Editor: Field visit request</title>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to the film</a>
+  <header class="mast wrap">
+    <a class="back" href="/projects/">Projects</a>
+    <label class="appearance" hidden>Appearance
+      <select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+  </header>
+  <main id="study" class="wrap">
+    <header class="intro"><h1>HWP Editor</h1><p>An agent changes the meeting point in an existing field visit form.</p></header>
+    <section class="viewer" aria-label="Field visit request film">
+      <div class="screen">
+        <video id="film" controls muted playsinline preload="none" poster="proof-poster.svg" width="640" height="640" aria-label="Illustrated nine-second agent edit: North Gate becomes East Gate; the embedded text preview stays unchanged">
+          <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" src="proof-dark-cuts.mp4" type="video/mp4">
+          <source media="(prefers-reduced-motion: reduce)" src="proof-light-cuts.mp4" type="video/mp4">
+          <source media="(prefers-color-scheme: dark)" src="proof-dark.mp4" type="video/mp4">
+          <source src="proof-light.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="tools" hidden>
+        <div class="transport">
+          <button id="play" type="button">Play film</button>
+          <input id="seek" aria-label="Film position" type="range" min="0" max="9" step="0.25" value="0">
+          <output id="clock" aria-hidden="true">0:00 / 0:09</output>
+        </div>
+        <nav class="moments" aria-label="Film moments">
+          <button type="button" data-at="0">Request</button>
+          <button type="button" data-at="3.2">Match</button>
+          <button type="button" data-at="6.5">Compare</button>
+        </nav>
+      </div>
+      <p role="status" class="error" hidden>Playback is unavailable. <a id="file-link" href="proof-light.mp4">Open the video file</a>.</p>
+    </section>
+    <aside class="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Compare the files</h2>
+      <p>The agent finds <strong>North Gate</strong> once in the body and replaces it with <strong>East Gate</strong>. The embedded preview still says <strong>North Gate</strong>.</p>
+      <div class="downloads"><a href="/assets/media/hwp-agent/original.hwpx" download>Original form</a><a href="/assets/media/hwp-agent/revised.hwpx" download>Revised form</a></div>
+      <details>
+        <summary>Inspect all 10 package entries</summary>
+        <p>Unzip both forms and compare each entry. Only <code>Contents/section0.xml</code> changed; its title and blank supervisor line keep their text.</p>
+        <table>
+          <caption>Uncompressed file contents</caption>
+          <thead><tr><th scope="col">Entry</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">mimetype</th><td>Identical</td></tr>
+            <tr><th scope="row">version.xml</th><td>Identical</td></tr>
+            <tr><th scope="row">META-INF/container.xml</th><td>Identical</td></tr>
+            <tr><th scope="row">META-INF/container.rdf</th><td>Identical</td></tr>
+            <tr><th scope="row">META-INF/manifest.xml</th><td>Identical</td></tr>
+            <tr><th scope="row">Contents/content.hpf</th><td>Identical</td></tr>
+            <tr><th scope="row">Contents/header.xml</th><td>Identical</td></tr>
+            <tr><th scope="row">Contents/section0.xml</th><td>Changed</td></tr>
+            <tr><th scope="row">settings.xml</th><td>Identical</td></tr>
+            <tr><th scope="row">Preview/PrvText.txt</th><td>Identical</td></tr>
+          </tbody>
+        </table>
+        <a href="/assets/media/hwp-agent/checksums.json">View file checksums</a>
+      </details>
+    </aside>
+  </main>
+  <footer class="wrap"><p>The request and blue marks are illustrations, not a recording or saved annotations. The two forms come from the <a href="https://github.com/mud-the-developer/hwp-editor-public/blob/e7809d46bce5214f144c8c70cd53df401c3f02f8/native/HWPReview.Native/Bridge/omp-hwpx-edit.mjs#L52-L68">source editing tool (e7809d4)</a>, not the <a href="https://github.com/mud-the-developer/hwp-editor-public/releases/tag/v1.0.0-rc.5-build.f83ffb94805d">earlier Windows kit (rc.5, f83ffb9)</a>. This film does not edit or upload files. <a href="/posts/hwp-editor-public/#edit-the-form">Read the case study</a>.</p></footer>
+</body>
+</html>

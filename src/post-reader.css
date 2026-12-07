@@ -1,4 +1,8 @@
 /* Post reader enhancements — loaded only on post pages to keep homepage CSS lean */
+.post-body .film-cover { max-width: 34rem; }
+.film-cover a { display: block; }
+.film-cover figcaption { margin-top: .5rem; color: var(--muted); }
+
 .post-toc {
   margin: 18px 0 26px;
   padding: 12px 16px;

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>HWP Editor: a marked proof</title>
+<link rel="stylesheet" href="proof.css"><script src="../vendor/gsap.min.js"></script><script defer src="../vendor/hyperframe.runtime.iife.js"></script></head><body>
+<main id="scene" data-composition-id="form-proof" data-width="640" data-height="640" data-start="0" data-duration="9">
+<header class="film-head"><strong>HWP Editor</strong><span>Illustration</span></header>
+<section class="sheet" aria-label="Illustrated field visit request">
+  <div class="file"><span>visit.hwpx</span><span class="over state"><span id="original">Original</span><span id="revised">Revised</span></span></div>
+  <h1 id="doc-title">FIELD VISIT REQUEST</h1>
+  <p class="meeting"><span>Meeting point:</span> <span class="over phrase"><span id="north">North Gate</span><span id="east">East Gate</span></span></p>
+  <p id="supervisor">Supervisor: ____________________</p>
+</section>
+<svg id="mark" viewBox="0 0 640 640" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <path id="leader" pathLength="1"/><path class="bracket" pathLength="1"/>
+</g></svg>
+<section class="margin" aria-label="Annotation outside the form">
+  <div class="beat" id="request"><p class="actor">oh-my-pi agent</p><p class="quote">“Move the meeting point<br>to East Gate.”</p></div>
+  <div class="beat" id="match"><p class="actor headpair"><code>hwpx_edit</code><span>1 match</span></p><div class="params"><p><span>Find</span>North Gate</p><p><span>Replace</span>East Gate</p></div><p class="caveat">Mark added for this film.</p></div>
+  <div class="beat" id="comparison"><p class="actor">File comparison</p><p class="count">9 of 10 entries unchanged.</p><p class="caveat">Title and supervisor text kept.</p><p class="caveat">Embedded preview: <strong>North Gate</strong></p></div>
+</section>
+</main>
+<script>
+{
+  const box=document.getElementById('north').getBoundingClientRect(), scene=document.getElementById('scene').getBoundingClientRect();
+  const gap=box.left-document.querySelector('.meeting > span').getBoundingClientRect().right;
+  const left=box.left-scene.left-gap/2,right=box.right-scene.left+6,top=box.top-scene.top+2,bottom=box.bottom-scene.top+1,mid=(top+bottom)/2;
+  document.getElementById('leader').setAttribute('d',`M 548 411 H 586 Q 602 411 602 395 V ${mid+15} Q 602 ${mid} 586 ${mid} H ${right+3}`);
+  document.querySelector('.bracket').setAttribute('d',`M ${right-9} ${top} H ${right} V ${bottom} H ${right-9} M ${left+9} ${bottom} H ${left} V ${top} H ${left+9}`);
+}
+const tl=gsap.timeline({paused:true});
+tl.to({}, {duration:9}, 0).set('#request',{autoAlpha:0},2).set('#match,#mark',{autoAlpha:1},2);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  tl.set('.bracket',{strokeDashoffset:1},2);
+  tl.fromTo('#leader',{strokeDashoffset:1},{strokeDashoffset:0,duration:.65,ease:'power1.inOut',immediateRender:false},2)
+    .fromTo('.bracket',{strokeDashoffset:1},{strokeDashoffset:0,duration:.4,ease:'power1.out',immediateRender:false},2.65);
+}
+tl.set('#mark,#original,#north',{autoAlpha:0},4.5).set('#revised,#east',{autoAlpha:1},4.5)
+  .set('#match',{autoAlpha:0},5.5).set('#comparison',{autoAlpha:1},5.5);
+(window.__timelines ||= {})['form-proof']=tl;
+</script></body></html>

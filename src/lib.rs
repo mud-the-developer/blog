@@ -33,6 +33,7 @@ mod project_study;
 
 pub type BlogResult<T> = Result<T, Box<dyn std::error::Error>>;
 const PUBLIC_SITE_URL: &str = "https://mud-blog.pages.dev";
+const HWP_FILM_URL: &str = "/projects/hwp-editor/film/";
 const ASSET_HASH_INPUTS: &[&str] = &[
     "src/style.css",
     "src/post-reader.css",
@@ -127,6 +128,10 @@ pub struct Post {
 }
 
 impl Post {
+    fn owns_hwp_film(&self) -> bool {
+        self.folder == "projects" && self.slug == "hwp-editor-public"
+    }
+
     fn directory_category(&self) -> &str {
         match self.category.as_str() {
             "demo" => "Research",
@@ -1741,7 +1746,14 @@ pub fn render_sitemap_xml(posts: &[Post]) -> String {
         ("/news/", latest_news),
         ("/news/search/", latest_news),
         ("/cfp/", latest_cfp),
-    ] {
+    ]
+    .into_iter()
+    .chain(
+        posts
+            .iter()
+            .any(Post::owns_hwp_film)
+            .then_some((HWP_FILM_URL, None)),
+    ) {
         output.push_str("  <url>\n    <loc>");
         output.push_str(PUBLIC_SITE_URL);
         output.push_str(path);
@@ -2005,6 +2017,12 @@ pub async fn build_static_site(
     if cv_dir.join("jinhyuk-kim-cv.pdf").exists() {
         files.push("cv/jinhyuk-kim-cv.pdf".to_string());
     }
+    if posts.iter().any(Post::owns_hwp_film) {
+        let path = HWP_FILM_URL.trim_matches('/');
+        copy_dir_sync(Path::new("static/hwp-film"), &out_dir.join(path))?;
+        fs::copy("src/hwp-film.mjs", assets_dir.join("hwp-film.mjs")).await?;
+        files.push(format!("{path}/index.html"));
+    }
     for post in &posts {
         let post_dir = out_dir.join("posts").join(&post.slug);
         fs::create_dir_all(&post_dir).await?;
@@ -2034,6 +2052,14 @@ pub fn router(posts: Vec<Post>, assets_root: impl Into<PathBuf>) -> BlogResult<R
         .route("/", get(index_handler))
         .route("/projects", get(projects_handler))
         .route("/projects/", get(projects_handler))
+        .route(
+            HWP_FILM_URL.trim_end_matches('/'),
+            get(|| async { axum::response::Redirect::permanent(HWP_FILM_URL) }),
+        )
+        .nest_service(
+            "/projects/hwp-editor",
+            ServeDir::new(assets_root.join("projects/hwp-editor")),
+        )
         .route("/cv", get(cv_handler))
         .route("/cv/", get(cv_handler))
         .route("/writing", get(writing_handler))
