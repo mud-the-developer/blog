@@ -547,11 +547,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-10</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Foundations of Large Language Models; community pick: OpenAI fires three safety researchers for “improper handling of research information”. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-09-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-09</span>
-        <strong>AI News Brief — 2026-10-09</strong>
-        <span>High-throughput LLM inference, advanced video event prediction research, and community discussion on OpenAI&#x27;s withdrawn math results define today&#x27;s AI development landscape.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

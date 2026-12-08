@@ -578,11 +578,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-10</strong>
         <span>Today&#x27;s AI landscape sees significant activity in agentic GitHub projects, a renewed focus on foundational LLM research, and community discussion centered on OpenAI&#x27;s recent personnel changes.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-09-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-09</span>
-        <strong>AI News Brief — 2026-10-09</strong>
-        <span>High-throughput LLM inference, advanced video event prediction research, and community discussion on OpenAI&#x27;s withdrawn math results define today&#x27;s AI development landscape.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
