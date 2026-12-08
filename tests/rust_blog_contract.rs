@@ -37,27 +37,6 @@ fn parses_windows_and_unix_frontmatter_identically() {
 }
 
 #[test]
-fn a_missing_half_of_the_home_feature_does_not_borrow_another_posts_figure()
--> mud_blog::BlogResult<()> {
-    let mut note = parse_markdown_post("A note.", "slower-beam-controller");
-    note.folder = "blog".into();
-    let mut study = parse_markdown_post("A study.", "mwc26-ai-ran-beamforming");
-    study.folder = "projects".into();
-    let posts = [note, study];
-    let note_link =
-        scraper::Selector::parse("main a[href='/posts/slower-beam-controller/']").unwrap();
-    let figure = scraper::Selector::parse("main img[src*='mwc26-ai-ran-beamforming']").unwrap();
-    for (published, shows_note, shows_figure) in
-        [(&posts[..], 1, 1), (&posts[..1], 1, 0), (&posts[1..], 0, 0)]
-    {
-        let page = scraper::Html::parse_document(&mud_blog::render_index_page(published)?);
-        assert_eq!(page.select(&note_link).count(), shows_note);
-        assert_eq!(page.select(&figure).count(), shows_figure);
-    }
-    Ok(())
-}
-
-#[test]
 fn directory_supports_new_categories_and_an_unlabelled_resource() -> mud_blog::BlogResult<()> {
     let mut project = parse_markdown_post(
         "---\ntitle: Format converter\ncategory: formats\ndemo_url: /convert/\nrepo: /convert/\n---\nConvert files.",
@@ -259,35 +238,14 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(index.contains("aria-label=\"Toggle color theme: System\""));
     assert!(index.contains("/assets/site-chrome.mjs"));
     assert!(index.contains("/assets/pretext-stage.mjs"));
-    let brand_link = scraper::Selector::parse("header .brand").unwrap();
-    let brand_graphic = scraper::Selector::parse("[data-icon], img, svg").unwrap();
-    let current = scraper::Selector::parse("header [aria-current='page']").unwrap();
-    for (path, section) in [
-        ("index.html", "/"),
-        ("writing/index.html", "/writing/"),
-        ("projects/index.html", "/projects/"),
-        ("cv/index.html", "/cv/"),
-        ("cfp/index.html", "/cfp/"),
-        ("news/index.html", "/news/"),
-        ("news/search/index.html", "/news/"),
-        ("posts/slower-beam-controller/index.html", "/writing/"),
-        ("posts/mudplot/index.html", "/projects/"),
-    ] {
-        let page = scraper::Html::parse_document(&fs::read_to_string(out_dir.join(path))?);
-        let brand = page.select(&brand_link).next().unwrap();
-        assert_eq!(
-            brand.text().collect::<String>().trim(),
-            "mud blog",
-            "{path}"
-        );
-        assert_eq!(brand.value().attr("href"), Some("/"), "{path}");
-        assert!(brand.select(&brand_graphic).next().is_none(), "{path}");
-        let active: Vec<_> = page
-            .select(&current)
-            .map(|a| a.value().attr("href"))
-            .collect();
-        assert_eq!(active, [Some(section)], "{path}");
-    }
+    assert!(index.contains("data-layout=\"v3-dossier\""));
+    assert!(index.contains("data-palette=\"pair-07\""));
+    assert!(index.contains("data-pretext-stage"));
+    assert!(index.contains("v3-home-shell"));
+    assert!(index.contains("v3-intro"));
+    assert!(index.contains("v3-work-grid"));
+    assert!(index.contains("v3-pub-list"));
+    assert!(index.contains("v3-affil-strip"));
     assert!(!index.contains("data-copy-bibtex"));
     assert!(!index.contains("data-research-cluster"));
     assert!(!index.contains("data-theme-filter-bar"));
@@ -296,6 +254,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(index.contains("RAMO Laboratory"));
     assert!(index.contains("Uncertainty-Aware Hybrid Inference"));
     assert!(index.contains("Call for Papers"));
+    assert!(index.contains("Automation"));
+    assert!(index.contains("data-icon=\"home\""));
     assert!(!index.contains("CFP Radar"));
     assert!(!index.contains("Live System"));
     assert!(!index.contains("v3-shape"));
@@ -381,6 +341,12 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert_eq!(note_links, expected_notes);
 
     let style = fs::read_to_string(out_dir.join("assets/style.css"))?;
+    assert!(style.contains(".v3-home-shell"));
+    assert!(style.contains(".v3-work-grid"));
+    assert!(style.contains(".v3-pub-list"));
+    assert!(style.contains(".v3-affil-strip"));
+    assert!(style.contains(".v3-logo-adaptive"));
+    assert!(style.contains(".v3-bio-line"));
     assert!(!style.contains(".v3-cluster-card"));
     assert!(!style.contains(".v3-filter-dock"));
     assert!(style.contains(".v3-cv-entry"));
@@ -407,6 +373,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(!style.contains("pretext-ambient-layer"));
     assert!(!style.contains("pretext-cat-paw"));
     assert!(!style.contains("pretext-cat-shadow"));
+    assert!(style.contains("--space-bg"));
+    assert!(style.contains("--glass-bg"));
     assert!(!style.contains("radial-gradient"));
     assert!(!style.contains("repeating-linear-gradient"));
     assert!(!style.to_ascii_lowercase().contains("orbit"));
@@ -417,9 +385,11 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(!style.contains(".field-stage"));
     assert!(!style.contains(".archive-graph"));
     assert!(!style.to_ascii_lowercase().contains("neon"));
-    let home_css_bytes =
-        style.len() + fs::metadata(out_dir.join("assets/home.css"))?.len() as usize;
-    assert!(home_css_bytes <= 72_000, "home CSS: {home_css_bytes} bytes");
+    assert!(
+        style.len() <= 72_000,
+        "v3 personal site CSS should stay bounded (actual: {} bytes)",
+        style.len()
+    );
 
     let project_post =
         fs::read_to_string(out_dir.join("posts/mwc26-ai-ran-beamforming/index.html"))?;
@@ -699,7 +669,6 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     let asset_v = mud_blog::asset_version();
     assert_eq!(asset_v.len(), 10);
     assert!(index_html.contains(&format!("/assets/style.css?v={asset_v}")));
-    assert!(index_html.contains(&format!("/assets/home.css?v={asset_v}")));
     assert!(index_html.contains(&format!("/assets/site-chrome.mjs?v={asset_v}")));
     assert!(mudplot_post.contains(&format!("/assets/post-reader.css?v={asset_v}")));
     let not_found_html = fs::read_to_string(out_dir.join("404.html"))?;

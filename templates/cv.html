@@ -20,17 +20,42 @@
   <title>CV — {{ cv.profile.full_name }}</title>
   <script type="application/ld+json">{{ person_json_ld|safe }}</script>
   <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
-  {% include "font-links.html" %}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
 </head>
 <body data-layout="v3-cv" data-palette="pair-07">
-  {% let nav_section = "cv" %}
-  {% include "site-header.html" %}
+  <header class="site-header v3-glass-bar">
+    <a class="brand" href="/" aria-label="mud blog home">
+      <span class="brand-mark ui-icon" data-icon="radio-tower" aria-hidden="true"></span>
+      <span>mud blog</span>
+    </a>
+    <div class="site-header-actions">
+      <nav aria-label="Primary">
+        <a href="/" data-nav-key="h"><span class="ui-icon nav-icon" data-icon="home" aria-hidden="true"></span><kbd>h</kbd><span>home</span></a>
+        <a href="/projects/" data-nav-key="p"><span class="ui-icon nav-icon" data-icon="layers" aria-hidden="true"></span><kbd>p</kbd><span>projects</span></a>
+        <a href="/cv/" aria-current="page" data-nav-key="c"><span class="ui-icon nav-icon" data-icon="file-text" aria-hidden="true"></span><kbd>c</kbd><span>cv</span></a>
+        <a href="/writing/" data-nav-key="w"><span class="ui-icon nav-icon" data-icon="pen-line" aria-hidden="true"></span><kbd>w</kbd><span>writing</span></a>
+        <a href="/cfp/" data-nav-key="r"><span class="ui-icon nav-icon" data-icon="calendar-days" aria-hidden="true"></span><kbd>r</kbd><span>cfp</span></a>
+        <a href="/news/" data-nav-key="n"><span class="ui-icon nav-icon" data-icon="newspaper" aria-hidden="true"></span><kbd>n</kbd><span>news</span></a>
+      </nav>
+      <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command palette (Command K)">
+        <span class="ui-icon" data-icon="search" aria-hidden="true"></span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme: System" aria-pressed="false">
+        <span class="ui-icon theme-icon theme-icon-sun" data-icon="sun" aria-hidden="true"></span>
+        <span class="ui-icon theme-icon theme-icon-moon" data-icon="moon" aria-hidden="true"></span>
+        <span class="theme-toggle-label">System</span>
+      </button>
+    </div>
+  </header>
 
   <main class="v3-shell v3-cv-shell">
     <section class="v3-cv-header">
       <div>
-        <p class="v3-kicker">Curriculum Vitae</p>
+        <p class="v3-kicker">Curriculum Vitae · Synced from cv/resume/*.tex</p>
         <h1 class="v3-display-title">{{ cv.profile.full_name }}</h1>
         <p class="v3-role-line">{{ cv.profile.position }}</p>
         {% if !cv.profile.address.is_empty() %}
@@ -60,12 +85,12 @@
     </section>
 
     <section class="v3-cv-section" id="summary" aria-labelledby="cv-summary-heading">
-      <h2 id="cv-summary-heading">Summary</h2>
+      <h2 id="cv-summary-heading"><span class="ui-icon v3-section-icon" data-icon="user" aria-hidden="true"></span><span>summary</span></h2>
       <p class="v3-cv-summary">{{ cv.profile.summary }}</p>
     </section>
 
     <section class="v3-cv-section" id="education" aria-labelledby="cv-education-heading">
-      <h2 id="cv-education-heading">Education</h2>
+      <h2 id="cv-education-heading"><span class="ui-icon v3-section-icon" data-icon="graduation-cap" aria-hidden="true"></span><span>education</span></h2>
       <div class="v3-cv-entries">
         {% for entry in cv.education %}
         <article class="v3-cv-entry">
@@ -92,7 +117,7 @@
     </section>
 
     <section class="v3-cv-section" id="experience" aria-labelledby="cv-experience-heading">
-      <h2 id="cv-experience-heading">Experience</h2>
+      <h2 id="cv-experience-heading"><span class="ui-icon v3-section-icon" data-icon="briefcase" aria-hidden="true"></span><span>experience</span></h2>
       <div class="v3-cv-entries">
         {% for entry in cv.experience %}
         <article class="v3-cv-entry">
@@ -120,7 +145,7 @@
 
     <section class="v3-cv-section" id="publications" aria-labelledby="cv-publications-heading">
       <div class="v3-section-head">
-        <h2 id="cv-publications-heading">Publications</h2>
+        <h2 id="cv-publications-heading"><span class="ui-icon v3-section-icon" data-icon="book-open" aria-hidden="true"></span><span>publications</span></h2>
         {% if cv.scholar_metrics.total_citations > 0 %}
         <span class="v3-venue-tag" data-scholar-summary>{{ cv.scholar_metrics.total_citations }} citations · h-index {{ cv.scholar_metrics.h_index }} · i10 {{ cv.scholar_metrics.i10_index }}{% if !cv.scholar_metrics.updated_at.is_empty() %} · {{ cv.scholar_metrics.updated_at }}{% endif %}</span>
         {% endif %}
@@ -129,6 +154,7 @@
         {% for pub in cv.publications %}
         <article class="v3-work-card v3-kind-paper" id="{{ pub.anchor_id }}" tabindex="-1" aria-labelledby="{{ pub.anchor_id }}-title">
           <div class="v3-work-meta">
+            <span class="v3-kind-badge v3-badge-paper"><span class="ui-icon v3-tag-icon" data-icon="book-open" aria-hidden="true"></span>Paper</span>
             <span class="v3-venue-tag">{{ pub.venue_short }} · {{ pub.year }}</span>
             {% if pub.citations > 0 %}
             <span class="v3-status-chip" data-paper-citations>{{ pub.citations }} cites</span>
@@ -163,7 +189,7 @@
     </section>
 
     <section class="v3-cv-section" id="programs" aria-labelledby="cv-programs-heading">
-      <h2 id="cv-programs-heading">Programs &amp; demonstrations</h2>
+      <h2 id="cv-programs-heading"><span class="ui-icon v3-section-icon" data-icon="radio-tower" aria-hidden="true"></span><span>programs &amp; demonstrations</span></h2>
       <div class="v3-cv-entries">
         {% for entry in cv.programs %}
         <article class="v3-cv-entry">
@@ -196,7 +222,7 @@
       <a href="/">Home</a>
       <a href="/projects/">Projects</a>
       <a href="/writing/">Writing</a>
-      <a href="/cfp/">Deadlines</a>
+      <a href="/cfp/">CFP</a>
       <a href="/news/">News</a>
       <a href="/rss.xml">RSS</a>
     </span>

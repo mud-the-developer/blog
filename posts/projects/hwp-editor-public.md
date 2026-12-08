@@ -6,7 +6,7 @@ period: 2026
 role: Creator · Windows Document Automation
 category: project
 status: active
-featured: true
+featured: false
 themes: [systems, hybrid-llm]
 stack: [Python, WPF (.NET 10), WebView2, @rhwp/core, HWPX, oh-my-pi]
 repo: https://github.com/mud-the-developer/hwp-editor-public

@@ -6,7 +6,7 @@ period: 2025 – Present
 role: Creator · Python + Rust Editor
 category: project
 status: active
-featured: true
+featured: false
 themes: [systems]
 stack: [Python, Matplotlib, Rust, Axum, Askama, LCH Color Engine]
 repo: https://github.com/mud-the-developer/mudplot

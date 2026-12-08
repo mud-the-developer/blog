@@ -14,8 +14,10 @@ async function runtimeAudit(page) {
     return {
       archiveCount: Array.isArray(archive) ? archive.length : 0,
       nodes: document.getElementsByTagName('*').length,
+      workCards: document.querySelectorAll('.v3-work-card').length,
       pretextMode: bioWrap?.dataset.pretextMode || '',
       pretextEngine: bioWrap?.dataset.pretextEngine || '',
+      pretextLines: Number(bioWrap?.dataset.pretextLines || 0),
       pretextCatSprites: document.querySelectorAll('.pretext-cat-sprite').length,
       pretextRainStages: document.querySelectorAll('.pretext-rain-stage').length,
       pretextRainColumns: JSON.parse(document.querySelector('[data-pretext-rain-columns]')?.textContent || '[]').length,
@@ -45,9 +47,11 @@ test('desktop and mobile v3 homepage stay fast, readable, and free of decorative
     const audit = await runtimeAudit(page);
 
     expect(audit.archiveCount, name).toBeGreaterThan(0);
+    expect(audit.workCards, name).toBeGreaterThanOrEqual(7);
     if (name === 'desktop') {
       expect(audit.pretextMode, name).toBe('active');
       expect(audit.pretextEngine, name).toBe('chenglou-pretext');
+      expect(audit.pretextLines, name).toBeGreaterThanOrEqual(2);
     } else {
       expect(audit.pretextMode, name).toBe('native');
     }
@@ -79,6 +83,7 @@ test('reduced-motion v3 homepage stays readable without decorative background mo
   const audit = await runtimeAudit(page);
 
   expect(audit.archiveCount).toBeGreaterThan(0);
+  expect(audit.workCards).toBeGreaterThanOrEqual(7);
   expect(audit.pretextMode).toBe('active');
   expect(audit.graphCount).toBe(0);
   expect(audit.fieldStages).toBe(0);

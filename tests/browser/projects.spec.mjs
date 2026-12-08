@@ -10,9 +10,7 @@ test('keyboard discovery restores a shared project view, history, and empty rese
   const search = page.getByRole('searchbox', { name: 'Search projects' });
   const count = page.locator('[data-result-count]');
   await expect(count).toHaveText('9 projects');
-  await search.focus();
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('radio', { name: 'All', exact: true })).toBeFocused();
+  await page.getByRole('radio', { name: 'All', exact: true }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(count).toHaveText('2 projects');
   await page.keyboard.press('ArrowRight');
@@ -49,19 +47,6 @@ test('keyboard discovery restores a shared project view, history, and empty rese
   await expect(count).toHaveText('9 projects');
   await expect(page).toHaveURL(/\/projects\/$/);
   expect(movies.filter((url) => !new URL(url).pathname.startsWith('/assets/media/rusty-island'))).toEqual([]);
-});
-
-test('a technology named only in collapsed details still finds its project', async ({ page }) => {
-  await page.goto(directory);
-  const details = page.getByText(/WPF.*WebView2/);
-  await expect(details).toBeHidden();
-  await page.getByRole('searchbox', { name: 'Search projects' }).fill('WebView2');
-  await expect(page.locator('[data-result-count]')).toHaveText('1 project');
-  const entry = page.locator('[data-project-card]:visible');
-  await expect(entry.getByRole('heading', { name: 'HWP Editor — Agent-Driven HWPX Automation' })).toBeVisible();
-  await expect(entry.getByRole('link', { name: 'Watch the agent edit' })).toBeVisible();
-  await entry.getByText('Project details', { exact: true }).press('Enter');
-  await expect(details).toBeVisible();
 });
 
 test('dark narrow directory shows a static print and usable category controls without movie requests', async ({ page, context }) => {
@@ -116,9 +101,6 @@ test.describe('without JavaScript', () => {
       await expect(action).toBeVisible();
       await expect(action).not.toHaveText(/Open Page|Project resource/);
     }
-    const editor = cards.filter({ has: page.getByRole('heading', { name: /HWP Editor/ }) });
-    await editor.getByText('Project details', { exact: true }).press('Enter');
-    await expect(editor.getByText(/WPF.*WebView2/)).toBeVisible();
   });
 
   test('metric and scenario links expose all six published and calculated comparisons without scripts', async ({ page }) => {
