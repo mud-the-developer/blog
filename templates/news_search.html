@@ -19,37 +19,12 @@
   <meta name="twitter:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
   <title>News Search — Jinhyuk Kim</title>
   <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  {% include "font-links.html" %}
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
 </head>
 <body data-layout="news-search" data-palette="pair-07">
-  <header class="site-header v3-glass-bar">
-    <a class="brand" href="/" aria-label="mud blog home">
-      <span class="brand-mark ui-icon" data-icon="radio-tower" aria-hidden="true"></span>
-      <span>mud blog</span>
-    </a>
-    <div class="site-header-actions">
-      <nav aria-label="Primary">
-        <a href="/" data-nav-key="h"><span class="ui-icon nav-icon" data-icon="home" aria-hidden="true"></span><kbd>h</kbd><span>home</span></a>
-        <a href="/projects/" data-nav-key="p"><span class="ui-icon nav-icon" data-icon="layers" aria-hidden="true"></span><kbd>p</kbd><span>projects</span></a>
-        <a href="/cv/" data-nav-key="c"><span class="ui-icon nav-icon" data-icon="file-text" aria-hidden="true"></span><kbd>c</kbd><span>cv</span></a>
-        <a href="/writing/" data-nav-key="w"><span class="ui-icon nav-icon" data-icon="pen-line" aria-hidden="true"></span><kbd>w</kbd><span>writing</span></a>
-        <a href="/cfp/" data-nav-key="r"><span class="ui-icon nav-icon" data-icon="calendar-days" aria-hidden="true"></span><kbd>r</kbd><span>cfp</span></a>
-        <a href="/news/" aria-current="page" data-nav-key="n"><span class="ui-icon nav-icon" data-icon="newspaper" aria-hidden="true"></span><kbd>n</kbd><span>news</span></a>
-      </nav>
-      <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command palette (Command K)">
-        <span class="ui-icon" data-icon="search" aria-hidden="true"></span>
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme: System" aria-pressed="false">
-        <span class="ui-icon theme-icon theme-icon-sun" data-icon="sun" aria-hidden="true"></span>
-        <span class="ui-icon theme-icon theme-icon-moon" data-icon="moon" aria-hidden="true"></span>
-        <span class="theme-toggle-label">System</span>
-      </button>
-    </div>
-  </header>
+  {% let nav_section = "news" %}
+  {% include "site-header.html" %}
 
   <main class="news-shell news-search-shell">
     <section class="news-hero" aria-labelledby="news-search-title">
@@ -73,13 +48,13 @@
         </div>
         <div class="news-signal-stack" data-news-signal-stack aria-hidden="true">
           <div class="signal-stack-title"><span class="ui-icon" data-icon="sparkles" aria-hidden="true"></span><span>source map</span></div>
-          <span class="signal-row" style="--level: 92%; --delay: -0.2s"><span class="ui-icon" data-icon="rss" aria-hidden="true"></span><strong>GDELT · Google News</strong><em>live web</em></span>
-          <span class="signal-row" style="--level: 80%; --delay: -0.7s"><span class="ui-icon" data-icon="github" aria-hidden="true"></span><strong>GitHub · Hacker News</strong><em>live</em></span>
-          <span class="signal-row" style="--level: 74%; --delay: -1.15s"><span class="ui-icon" data-icon="book-open" aria-hidden="true"></span><strong>arXiv · OpenAlex · Crossref</strong><em>live</em></span>
-          <span class="signal-row" style="--level: 68%; --delay: -1.55s"><span class="ui-icon" data-icon="book-open" aria-hidden="true"></span><strong>HF Papers</strong><em>live / snapshot</em></span>
-          <span class="signal-row" style="--level: 62%; --delay: -1.95s"><span class="ui-icon" data-icon="book-open" aria-hidden="true"></span><strong>Semantic Scholar · Google Scholar</strong><em>live / Scholar link</em></span>
-          <span class="signal-row" style="--level: 56%; --delay: -2.45s"><span class="ui-icon" data-icon="radio" aria-hidden="true"></span><strong>X · LinkedIn</strong><em>snapshot only</em></span>
-          <span class="signal-row" style="--level: 49%; --delay: -3.1s"><span class="ui-icon" data-icon="zap" aria-hidden="true"></span><strong>GeekNews · Endigest</strong><em>snapshot only</em></span>
+          <span class="signal-row" style="--level: 92%"><span class="ui-icon" data-icon="rss" aria-hidden="true"></span><strong>GDELT · Google News</strong><em>live web</em></span>
+          <span class="signal-row" style="--level: 80%"><span class="ui-icon" data-icon="github" aria-hidden="true"></span><strong>GitHub · Hacker News</strong><em>live</em></span>
+          <span class="signal-row" style="--level: 74%"><span class="ui-icon" data-icon="book-open" aria-hidden="true"></span><strong>arXiv · OpenAlex · Crossref</strong><em>live</em></span>
+          <span class="signal-row" style="--level: 68%"><span class="ui-icon" data-icon="book-open" aria-hidden="true"></span><strong>HF Papers</strong><em>live / snapshot</em></span>
+          <span class="signal-row" style="--level: 62%"><span class="ui-icon" data-icon="book-open" aria-hidden="true"></span><strong>Semantic Scholar · Google Scholar</strong><em>live / Scholar link</em></span>
+          <span class="signal-row" style="--level: 56%"><span class="ui-icon" data-icon="radio" aria-hidden="true"></span><strong>X · LinkedIn</strong><em>snapshot only</em></span>
+          <span class="signal-row" style="--level: 49%"><span class="ui-icon" data-icon="zap" aria-hidden="true"></span><strong>GeekNews · Endigest</strong><em>snapshot only</em></span>
         </div>
         <p id="news-snapshot-description"><a href="/news/data/latest.json">Latest source snapshot</a> · <span data-news-snapshot-status role="status">Capture time unknown.</span></p>
         <form class="lab-form news-search-form" data-news-search-form>

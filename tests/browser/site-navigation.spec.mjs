@@ -3,6 +3,23 @@ import { expect, test } from '@playwright/test';
 const paletteTrigger = (page) => page.getByRole('button', { name: 'Open command palette (Command K)' });
 const closeButton = (dialog) => dialog.getByRole('button', { name: 'Close command palette' });
 
+test('the built navigation frosts the backdrop unless the reader requests reduced transparency', async ({ page, context }) => {
+  await page.goto('/');
+  const header = page.getByRole('banner');
+  await expect(header).not.toHaveCSS('backdrop-filter', 'none');
+
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+  });
+  await expect(header).toHaveCSS('backdrop-filter', 'none');
+  await expect(header).toHaveCSS('background-image', 'none');
+  await expect(page.locator('.cover-figure picture')).toHaveCSS('box-shadow', 'none');
+  const writing = header.getByRole('link', { name: 'Writing', exact: true });
+  await writing.press('Enter');
+  await expect(page).toHaveURL(/\/writing\/$/);
+});
+
 test('Tab and Shift+Tab stay in the palette as results change', async ({ page }) => {
   await page.goto('/');
   const home = page.url();

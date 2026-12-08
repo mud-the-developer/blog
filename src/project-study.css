@@ -1,6 +1,6 @@
 /* Consecutive fragment jumps must land before the reader can choose the next result. */
 html:has(.study-results) { scroll-behavior:auto }
-.study-jumps,.study-downloads { padding:clamp(.9rem,2vw,1.6rem); border:1px solid var(--glass-line); border-radius:12px; background:var(--paper) }
+.study-jumps,.study-downloads { padding:clamp(.9rem,2vw,1.6rem); border:1px solid var(--line); border-radius:12px; background:var(--paper) }
 .post-body .study-label { margin:0 0 .6rem; color:var(--muted); font:600 .8rem/1.45 var(--font-mono); letter-spacing:.045em }
 .study-jumps>div { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1.4rem; padding:.5rem 0; border-top:1px solid var(--line) }
 .study-jumps .scenario-jump { font-weight:650; min-width:11rem }
@@ -28,7 +28,7 @@ html:has(.study-results) { scroll-behavior:auto }
 .study-downloads p { overflow-wrap:anywhere }
 .study-downloads p:last-child { margin-bottom:0 }
 .edition-links { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.4rem }
-.edition-links a { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:.35rem .65rem; border:1px solid var(--glass-line); border-radius:6px; font-weight:600 }
+.edition-links a { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:.35rem .65rem; border:1px solid var(--line); border-radius:6px; font-weight:600 }
 .edition-links small { color:var(--muted); font:500 .75rem var(--font-mono) }
 .ink-sample { display:inline-block; width:1.15em; height:.85em; background:#bcbcbc; border:1px solid #242424 }
 .ink-sample.hatched { background:repeating-linear-gradient(125deg,#bcbcbc 0 3px,#242424 3px 4px) }
