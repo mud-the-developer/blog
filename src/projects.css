@@ -1,77 +1,62 @@
 .project-directory [hidden] { display:none !important }
-.project-heading { padding-block:clamp(1.5rem,4vw,3.75rem) clamp(1.25rem,3vw,2.75rem) }
-.project-heading .v3-page-lead { margin:.4rem 0 .35rem }
-.directory-jump { display:inline-flex; align-items:center; gap:.45em; min-block-size:44px; color:var(--accent); font-weight:600 }
-.proof-feature {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,2fr);
-  align-items:center;
-  gap:clamp(1.25rem,4vw,4rem);
-  border-block:1px solid var(--line);
-  padding-block:clamp(1.25rem,3vw,2.75rem);
-}
-.proof-print figcaption,.directory-heading p,.directory-controls legend,.directory-search { margin:0; color:var(--muted); font:500 .9rem/1.5 var(--font-body) }
-.proof-copy h2 { margin:0 0 .85rem; font:650 clamp(1.85rem,3.4vw,3.5rem)/1.06 var(--font-display); letter-spacing:-.045em; text-wrap:balance }
-.proof-copy>p { margin:0; max-width:45ch; color:var(--muted); line-height:1.58 }
+.project-directory .v3-page-head { padding-bottom:clamp(1.1rem,2.5vw,2.2rem) }
+.project-directory .v3-page-lead { margin-top:.25rem }
+.directory-jump { display:inline-flex; align-items:center; gap:.35em; min-height:44px; color:var(--accent); font-weight:600; font-size:.92rem }
+.proof-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:center; gap:clamp(1.3rem,4vw,4.5rem); padding:clamp(1.25rem,3vw,3rem); border:1px solid var(--glass-line); border-radius:20px; background:var(--paper); box-shadow:var(--cs) }
+.project-label,.proof-print figcaption,.directory-heading p,.directory-controls legend,.directory-search { margin:0; color:var(--muted); font:500 .8rem/1.5 var(--font-mono) }
+.project-label { letter-spacing:.04em }
+.project-label span { padding:0 .3em; color:var(--edge) }
+.proof-copy h2 { margin:.55rem 0 .65rem; font-size:clamp(1.85rem,3.4vw,3.5rem); line-height:1.06; letter-spacing:-.055em }
+.proof-copy>p:not(.project-label) { margin:0; max-width:45ch; color:var(--muted); line-height:1.58 }
 .proof-copy strong { color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap }
-.proof-links { display:flex; flex-direction:column; align-items:flex-start; margin-top:.85rem }
-.proof-links a,.directory-empty button { display:inline-flex; align-items:center; gap:.4em; min-block-size:44px; font-weight:600 }
+.proof-links { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem 1.2rem; margin-top:1.25rem }
+.proof-links a,.directory-empty button { display:inline-flex; align-items:center; gap:.4em; min-height:44px; font-weight:650; font-size:.93rem }
+.proof-links .proof-primary,.directory-empty button { padding:.5em .85em; border:1px solid var(--accent); border-radius:8px; color:var(--accent); text-decoration:none; background:var(--paper) }
+.proof-links .proof-primary:hover,.directory-empty button:hover { background:var(--paper-2); text-decoration:underline }
 .proof-links small { font:500 .72rem var(--font-mono); color:var(--muted) }
-.proof-print { margin:0; min-width:0 }
-.proof-print figcaption { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.15rem .8rem; margin-top:.55rem }
-.proof-print a { display:inline-flex; align-items:center; gap:.4em; min-block-size:44px }
-.directory-index { margin-top:clamp(2.5rem,6vw,5rem) }
+.proof-print { margin:0; min-width:0; padding:.5rem .5rem 0; border:1px solid var(--line); border-radius:9px; background:var(--paper-2) }
+.proof-print img { display:block; width:100%; height:auto; border-radius:4px; background:var(--paper-2) }
+.proof-print figcaption { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 .8rem; padding:.4rem .25rem }
+.proof-print a { color:var(--ink); padding:.3rem 0 }
+.directory-index { margin-top:clamp(2rem,4.5vw,4.3rem) }
 .directory-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.2rem .8rem; padding-bottom:.65rem; border-bottom:2px solid var(--ink) }
 .directory-heading h2 { margin:0; font-size:clamp(1.4rem,2.2vw,2.1rem); letter-spacing:-.04em; line-height:1.2 }
-.directory-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem 2rem; padding-block:1rem }
-.directory-search { display:grid; gap:.3rem; flex:1 1 16rem; max-width:30rem; min-width:0 }
-.directory-search input { width:100%; min-width:0; min-block-size:44px; padding:.5rem .7rem; border:1px solid var(--edge); border-radius:0; background:var(--paper); color:var(--ink); font:400 1rem var(--font-body) }
-.directory-controls fieldset { min-width:0; margin:0; padding:0; border:0; display:flex; flex-wrap:wrap; column-gap:1rem }
-.directory-controls legend { padding:0 }
-.directory-controls fieldset label { display:inline-flex; align-items:center; gap:.32em; min-block-size:44px; cursor:pointer; font-size:.92rem }
-.directory-controls fieldset input { margin:0; accent-color:var(--accent) }
-.directory-controls input:checked + span { font-weight:650 }
+.directory-controls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.8rem 2rem; padding:1rem 0 1.2rem }
+.directory-search { display:grid; gap:.25rem; flex:1 1 16rem; max-width:30rem; min-width:0 }
+.directory-search input { width:100%; min-width:0; min-height:44px; padding:.5rem .75rem; border:1px solid var(--edge); border-radius:8px; background:var(--paper); color:var(--ink); font:400 1rem var(--font-body) }
+.directory-controls fieldset { min-width:0; margin:0; padding:0; border:0; display:flex; flex-wrap:wrap; gap:.25rem }
+.directory-controls legend { padding:0 0 .25rem }
+.directory-controls fieldset label { position:relative; display:inline-flex; cursor:pointer }
+.directory-controls fieldset input { position:absolute; width:1px; height:1px; opacity:0 }
+.directory-controls fieldset span { display:inline-flex; align-items:center; min-height:44px; padding:.4rem .7rem; border:1px solid var(--line); border-radius:8px; font-weight:600; background:var(--paper) }
+.directory-controls input:checked + span { border-color:var(--ink); box-shadow:inset 0 -3px var(--ink); color:var(--ink); background:var(--paper-2) }
+.directory-controls input:focus-visible + span { outline:3px solid var(--focus); outline-offset:2px }
 .directory-controls label:hover span { text-decoration:underline }
 .directory-view-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem 1rem }
 .directory-view-actions :is(button,a) { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); font:550 .88rem var(--font-body); text-decoration:underline; text-underline-offset:.2em }
 .directory-view-actions button { padding:0; background:none; border:0; cursor:pointer }
-.project-index { border-bottom:1px solid var(--line) }
-.project-index:has(+ .directory-empty:not([hidden])) { border-bottom:0 }
-.project-entry {
-  display:grid;
-  grid-template-columns:minmax(5.75rem,1fr) minmax(0,5fr) minmax(9.75rem,1.5fr);
-  align-items:start;
-  gap:0 clamp(1.25rem,3.5vw,3.5rem);
-  border-top:1px solid var(--line);
-  padding-block:clamp(1.2rem,2.5vw,2rem);
-  overflow-wrap:anywhere;
-}
-.project-entry-label { display:grid; gap:.22em; margin:.3em 0 .6rem; color:var(--muted); font:500 .78rem/1.45 var(--font-mono) }
-.project-entry-label span:first-child { color:var(--ink); font:500 .94rem/1.5 var(--font-body) }
-.project-entry-copy h3 { margin:0; font:650 clamp(1.18rem,2vw,1.65rem)/1.19 var(--font-display); letter-spacing:-.026em }
-.project-entry-copy h3 a { text-decoration:none }
-.project-entry-copy h3 a:hover { text-decoration:underline; text-underline-offset:.15em }
-.project-entry-copy p { max-width:65ch; margin:.45rem 0 0; color:var(--muted); line-height:1.56 }
-.project-details { color:var(--muted); font-size:.88rem }
-.project-details summary { inline-size:fit-content; padding-block:.7rem; cursor:pointer }
-.project-details summary:hover { color:var(--ink); text-decoration:underline }
-.project-details dl { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.3rem .7rem; margin:0 0 .6rem }
-.project-details dt { color:var(--ink) }
-.project-details dd { margin:0 }
-.project-entry-links { display:flex; flex-direction:column; align-items:flex-start; gap:0 .9rem }
-.project-entry-links a { display:inline-flex; align-items:center; gap:.35em; min-block-size:44px; font-size:.93rem; line-height:1.3 }
-.directory-empty { padding:1.5rem 0; border-top:1px solid var(--line) }
-.directory-empty h3,.directory-empty p { margin:0 0 .35rem }
-.directory-empty button { padding:0; border:0; background:none; color:var(--accent); cursor:pointer; text-decoration:underline }
-@media (max-width:800px) {
-  .project-entry { grid-template-columns:minmax(5.75rem,1fr) minmax(0,5fr) }
-  .project-entry-links { grid-column:2; flex-flow:row wrap }
-}
-@media (max-width:650px) {
-  .proof-feature,.project-entry { grid-template-columns:minmax(0,1fr) }
-  .proof-feature { gap:1rem }
-  .project-entry-label { display:flex; flex-wrap:wrap; gap:.1rem .8rem; margin:0 0 .5rem }
-  .project-entry-links { grid-column:auto }
+.project-directory .v3-projects-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); margin-top:1rem; gap:clamp(.8rem,1.7vw,1.4rem) }
+.project-directory .v3-project-card { min-width:0; border:1px solid var(--glass-line); border-radius:12px; background:var(--paper); box-shadow:none; padding:clamp(1rem,1.7vw,1.65rem); backdrop-filter:none; overflow-wrap:anywhere }
+.project-directory .v3-project-card .v3-bento-top { margin-bottom:.85rem; padding-bottom:.75rem }
+.project-directory .v3-work-title { font-size:1.17rem; line-height:1.34 }
+.project-directory .v3-work-title a { text-decoration:underline; text-decoration-color:var(--line) }
+.project-directory .v3-work-title a:hover { text-decoration-color:currentColor }
+.project-directory .v3-bento-kind { color:var(--accent); font-weight:650 }
+.project-directory .v3-mini-action { white-space:normal; min-height:42px }
+.project-directory .v3-stack-chip { white-space:normal }
+.project-directory .project-action { color:var(--accent); border-color:var(--glass-line) }
+.directory-empty { padding:2rem 1rem; text-align:center; background:var(--paper); border:1px dashed var(--edge); border-radius:10px; margin-bottom:2rem }
+.directory-empty h3,.directory-empty p { margin:0 0 .5rem }
+.directory-empty button { cursor:pointer }
+@media (max-width:700px) {
+  .proof-feature { grid-template-columns:minmax(0,1fr); gap:1rem }
+  .proof-links { margin-top:.85rem }
   .directory-controls { display:grid }
   .directory-search { max-width:none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .project-directory * { transition:none !important; animation:none !important }
+}
+@media (forced-colors:active) {
+  .directory-controls input:checked + span { border:3px double Highlight }
 }
