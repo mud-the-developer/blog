@@ -8,11 +8,11 @@ Static-first personal site, research showcase, CV, CFP radar, and daily AI news 
 - **`@chenglou/pretext`** browser text layout & typographic field engine.
 - **Markdown content** under `posts/` (`projects/`, `cfp/`, `news/`), plus LaTeX CV assets in `cv/`.
 - **Cloudflare Pages + Functions** deployment with edge news search / focused brief APIs.
-- Restrained editorial glass UI: full-width `1240px` layouts, light/dark themes, zero neon/aurora blobs.
+- Paper-like reading pages with a frosted navigation bar and silver frames around the featured figures. The figures have light and dark editions.
 
 ## Routes
 
-- `/` — Personal overview, research clusters, selected work, and recent writing.
+- `/` — A research note and its source figure, selected projects, publications and daily tools.
 - `/projects/` — Interactive systems & research projects index.
 - `/cv/` — Structured CV page and printable PDF (`/cv/jinhyuk-kim-cv.pdf`).
 - `/writing/` — Engineering and paper notes in publication order; project case studies and automated feeds have separate directories.

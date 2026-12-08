@@ -19,60 +19,30 @@
   <meta name="twitter:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
   <title>Writing — Jinhyuk Kim</title>
   <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  {% include "font-links.html" %}
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
+  <link rel="stylesheet" href="/assets/post-reader.css?v={{ asset_v }}" />
 </head>
 <body data-layout="v3-writing" data-palette="pair-07">
-  <header class="site-header v3-glass-bar">
-    <a class="brand" href="/" aria-label="mud blog home">
-      <span class="brand-mark ui-icon" data-icon="radio-tower" aria-hidden="true"></span>
-      <span>mud blog</span>
-    </a>
-    <div class="site-header-actions">
-      <nav aria-label="Primary">
-        <a href="/" data-nav-key="h"><span class="ui-icon nav-icon" data-icon="home" aria-hidden="true"></span><kbd>h</kbd><span>home</span></a>
-        <a href="/projects/" data-nav-key="p"><span class="ui-icon nav-icon" data-icon="layers" aria-hidden="true"></span><kbd>p</kbd><span>projects</span></a>
-        <a href="/cv/" data-nav-key="c"><span class="ui-icon nav-icon" data-icon="file-text" aria-hidden="true"></span><kbd>c</kbd><span>cv</span></a>
-        <a href="/writing/" aria-current="page" data-nav-key="w"><span class="ui-icon nav-icon" data-icon="pen-line" aria-hidden="true"></span><kbd>w</kbd><span>writing</span></a>
-        <a href="/cfp/" data-nav-key="r"><span class="ui-icon nav-icon" data-icon="calendar-days" aria-hidden="true"></span><kbd>r</kbd><span>cfp</span></a>
-        <a href="/news/" data-nav-key="n"><span class="ui-icon nav-icon" data-icon="newspaper" aria-hidden="true"></span><kbd>n</kbd><span>news</span></a>
-      </nav>
-      <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command palette (Command K)">
-        <span class="ui-icon" data-icon="search" aria-hidden="true"></span>
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme: System" aria-pressed="false">
-        <span class="ui-icon theme-icon theme-icon-sun" data-icon="sun" aria-hidden="true"></span>
-        <span class="ui-icon theme-icon theme-icon-moon" data-icon="moon" aria-hidden="true"></span>
-        <span class="theme-toggle-label">System</span>
-      </button>
-    </div>
-  </header>
+  {% let nav_section = "writing" %}
+  {% include "site-header.html" %}
 
-  <main class="v3-shell">
-    <section class="v3-page-head">
-      <p class="v3-kicker">{{ posts.len() }} published {% if posts.len() == 1 %}note{% else %}notes{% endif %}</p>
-      <h1 class="v3-display-title">Writing &amp; Notes</h1>
-      <p class="v3-page-lead">Engineering decisions and the measurements behind them. Browse the <a href="/projects/">projects</a>, <a href="/cfp/">submission calendar</a> or <a href="/news/">daily AI brief</a> separately.</p>
-    </section>
+  <main class="writing-shell">
+    <h1 class="writing-title">Writing</h1>
 
     <section id="posts" aria-label="Published notes">
       {% if posts.is_empty() %}
       <p>No notes have been published yet.</p>
       {% else %}
-      <ol class="post-list">
+      <ol class="writing-list" role="list">
         {% for post in posts %}
-        <li>
-          <a class="post-card" href="{{ post.url }}">
-            <span class="post-card-meta">
-              <span class="post-card-folder">{% if post.folder == "papers" %}Paper note{% else %}Engineering note{% endif %}</span>
-              <time class="post-card-date" datetime="{{ post.date }}">{{ post.date }}</time>
-            </span>
-            <strong>{{ post.title }}</strong>
-            <span>{{ post.excerpt }}</span>
-          </a>
+        <li class="writing-entry">
+          <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+          <p class="writing-meta">
+            <time datetime="{{ post.date }}">{{ post.date }}</time>
+            <span>{% if post.folder == "papers" %}Paper note{% else %}Engineering note{% endif %}</span>
+          </p>
+          <p class="writing-excerpt">{{ post.excerpt }}</p>
         </li>
         {% endfor %}
       </ol>

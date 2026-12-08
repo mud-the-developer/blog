@@ -19,7 +19,7 @@ async function archivePostCount(page) {
   });
 }
 
-test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio, command palette, and dedicated routes', async ({ page }) => {
+test('the personal notebook leads into a research note and its source, projects, papers and daily tools', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/', { waitUntil: 'networkidle' });
   const archiveCount = await archivePostCount(page);
@@ -27,8 +27,6 @@ test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio,
 
   await expect(page.locator('html')).toHaveAttribute('data-runtime', 'tokio');
   await expect(page.locator('html')).toHaveAttribute('data-askama-template', 'index');
-  await expect(page.locator('body')).toHaveAttribute('data-layout', 'v3-dossier');
-  await expect(page.locator('body')).toHaveAttribute('data-palette', 'pair-07');
   await expect(page.locator('html')).not.toHaveAttribute('hx-boost', 'true');
   await expect(page.getByLabel('mud blog home')).toContainText('mud blog');
   await expect(page.locator('[data-theme-toggle]')).toBeVisible();
@@ -44,22 +42,18 @@ test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio,
   const bioWrap = page.locator('[data-pretext-bio-wrap]');
   await expect(bioWrap).toHaveAttribute('data-pretext-mode', 'active');
   await expect(bioWrap).toHaveAttribute('data-pretext-engine', 'chenglou-pretext');
-  const initialLines = await page.locator('.v3-bio-line').count();
-  expect(initialLines).toBeGreaterThanOrEqual(2);
+  const visibleBio = await bioWrap.locator('.v3-bio-line').allTextContents();
+  expect(visibleBio.join(' ').replace(/\s+/g, ' ').trim()).toBe(await bioWrap.locator('p').textContent());
 
-  // Home links to the latest independent writing, separately from projects.
-  await expect(page.locator('[data-research-cluster]')).toHaveCount(0);
-  await expect(page.locator('[data-theme-filter-bar]')).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Writing', exact: true }).getByRole('link', { name: /slower beam controller/i })).toHaveAttribute('href', '/posts/slower-beam-controller/');
-
-  // Calm personal-site sections: 2x2 Selected Work, minimal Publications (no Copy BibTeX on home), Affiliations strip
-  await expect(page.locator('.v3-work-tile')).toHaveCount(4);
+  const cover = page.getByRole('article', { name: 'When a slower beam controller can help' });
+  await expect(cover.getByRole('link', { name: 'When a slower beam controller can help' })).toHaveAttribute('href', '/posts/slower-beam-controller/');
+  await expect(cover.getByRole('link', { name: /beamforming experiment/ })).toHaveAttribute('href', '/posts/mwc26-ai-ran-beamforming/#technical-scope');
+  const tools = page.getByRole('region', { name: 'Daily tools' });
   const snapshot = await (await page.request.get('/cfp/data/latest.json')).json();
-  const calendarCard = page.locator('.v3-work-tile').filter({ has: page.getByRole('heading', { name: 'Call for Papers', exact: true }) });
+  const calendarCard = tools.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Call for Papers', exact: true }) });
   await expect(calendarCard.locator('time')).toHaveAttribute('datetime', snapshot.issueDate);
   await expect(calendarCard).toContainText(`${snapshot.activeCount} calls were open at collection`);
-  await expect(page.locator('.v3-pub-row')).toHaveCount(3);
-  await expect(page.locator('.v3-affil-item')).toHaveCount(3);
+  await expect(page.getByRole('region', { name: 'Publications' }).getByRole('link', { name: /Uncertainty-Aware Hybrid Inference/ })).toBeVisible();
   await expect(page.locator('[data-copy-bibtex]')).toHaveCount(0);
   await expect(page.locator('a[href="/cv/jinhyuk-kim-cv.pdf"]')).toHaveCount(0);
   await page.locator('[data-cmd-open]').click();
@@ -106,7 +100,7 @@ test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio,
   ]);
   await expect(page.locator('html')).toHaveAttribute('data-askama-template', 'projects');
   await expect(page.locator('[data-theme-filter-bar]')).toHaveCount(0);
-  await expect(page.locator('.v3-project-card')).toHaveCount(9);
+  await expect(page.locator('[data-project-card]')).toHaveCount(9);
   await expect(page.locator('a[href="/posts/mudplot/"]').first()).toBeVisible();
   await expect(page.locator('a[href="/posts/rusty-note/"]').first()).toBeVisible();
   await expect(page.locator('a[href="/posts/licheerv-nano-fido2/"]').first()).toBeVisible();
@@ -322,77 +316,31 @@ test('theme follows the system default and persists toggled override across navi
   await darkContext.close();
 });
 
-test('global blog chrome is glass over space black with an inverted light mode and no decorative patterns', async ({ browser }) => {
-  const context = await browser.newContext({ colorScheme: 'dark', viewport: { width: 1280, height: 900 } });
+test('on a phone the complete cover title opens the note and the figure follows a manual theme choice', async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: 'light', viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
-  await page.goto('/news/search/');
-
-  const auditTheme = async (
-    selectors = ['.site-header nav a', '.focused-issue-lab', '.news-desk-grid', '.source-picker', '.news-command-strip span'],
-  ) =>
-    page.evaluate((selectorsToAudit) => {
-      const css = [...document.styleSheets]
-        .flatMap((sheet) => {
-          try {
-            return [...sheet.cssRules].map((rule) => rule.cssText);
-          } catch (_error) {
-            return [];
-          }
-        })
-        .join('\n');
-      const parseRgb = (value) =>
-        (value.match(/rgba?\(([^)]+)\)/)?.[1] || '')
-          .split(',')
-          .slice(0, 3)
-          .map((part) => Number.parseFloat(part));
-      const bodyRgb = parseRgb(getComputedStyle(document.body).backgroundColor);
-      const glass = selectorsToAudit.map((selector) => {
-        const node = document.querySelector(selector);
-        const style = node ? getComputedStyle(node) : null;
-        return {
-          selector,
-          present: Boolean(node),
-          background: style?.backgroundColor || '',
-          backdrop: style ? style.backdropFilter || style.webkitBackdropFilter || '' : '',
-          border: style?.borderColor || '',
-        };
-      });
-      return {
-        bodyRgb,
-        hasPatterns: /radial-gradient|repeating-linear-gradient|skewY|orbit|bubble|stripe/i.test(css),
-        hasSpaceTokens: css.includes('--space-bg') && css.includes('--glass-bg') && css.includes('--glass-blur'),
-        glass,
-        scrollWidth: document.documentElement.scrollWidth,
-        clientWidth: document.documentElement.clientWidth,
-      };
-    }, selectors);
-
-  const dark = await auditTheme();
-  expect(dark.bodyRgb.every((channel) => channel <= 22)).toBe(true);
-  expect(dark.hasPatterns).toBe(false);
-  expect(dark.hasSpaceTokens).toBe(true);
-  expect(dark.glass.every((item) => item.present && item.backdrop.includes('blur'))).toBe(true);
-  expect(dark.scrollWidth).toBeLessThanOrEqual(dark.clientWidth + 1);
-
   await page.goto('/');
-  const homeDark = await auditTheme(['.site-header', '.v3-work-tile-live']);
-  expect(homeDark.glass.every((item) => item.present && item.backdrop.includes('blur'))).toBe(true);
-  expect(homeDark.hasPatterns).toBe(false);
-  expect(homeDark.scrollWidth).toBeLessThanOrEqual(homeDark.clientWidth + 1);
-
-  await page.goto('/writing/');
-  const writingDark = await auditTheme(['.post-card']);
-  expect(writingDark.glass.every((item) => item.present && item.backdrop.includes('blur'))).toBe(true);
-  expect(writingDark.scrollWidth).toBeLessThanOrEqual(writingDark.clientWidth + 1);
-  await page.goto('/news/search/');
-  await page.locator('[data-theme-toggle]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  const light = await auditTheme();
-  expect(light.bodyRgb.every((channel) => channel >= 232)).toBe(true);
-  expect(light.hasPatterns).toBe(false);
-  expect(light.glass.every((item) => item.present && item.backdrop.includes('blur'))).toBe(true);
-  expect(light.scrollWidth).toBeLessThanOrEqual(light.clientWidth + 1);
-
+  const note = page.getByRole('link', { name: 'When a slower beam controller can help', exact: true });
+  const figure = page.getByRole('img', { name: /Time per beam decision/ });
+  const imagePath = () => figure.evaluate((image) => image.complete && image.naturalWidth > 0 && new URL(image.currentSrc).pathname);
+  await expect.poll(imagePath).toBe('/assets/media/project-plates/mwc26-ai-ran-beamforming.png');
+  await page.getByRole('button', { name: /Toggle color theme/ }).click();
+  await expect.poll(imagePath).toBe('/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png');
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    await expect(note).toBeInViewport({ ratio: 1 });
+    expect(await note.evaluate((a) => {
+      const range = document.createRange();
+      range.selectNodeContents(a);
+      const column = a.closest('h2').getBoundingClientRect();
+      return [...range.getClientRects()].every((r) => r.left >= column.left - 1 && r.right <= column.right + 1 && r.bottom <= innerHeight);
+    })).toBe(true);
+    for (const link of await page.getByRole('navigation', { name: 'Primary', exact: true }).getByRole('link').all()) {
+      await expect(link).toBeInViewport({ ratio: 1 });
+    }
+  }
+  await note.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('When a slower beam controller can help');
   await context.close();
 });
 
@@ -737,11 +685,6 @@ test('news page searches candidates before drafting an issue and does not expose
   await expect(page.locator('[data-news-signal-stack] .signal-row')).toHaveCount(7);
   await expect(page.locator('[data-news-pretext-board]')).toHaveCount(0);
   await expect(page.getByText('RANKING LANES')).toHaveCount(0);
-  const stackMotion = await page
-    .locator('[data-news-signal-stack] .signal-row')
-    .first()
-    .evaluate((node) => getComputedStyle(node).animationName);
-  expect(stackMotion).toContain('signal-row-drift');
 
   await page.getByRole('searchbox', { name: 'Search query' }).fill('open RAN AI');
   await page.getByLabel('AI-assisted expansion').check();
@@ -775,11 +718,6 @@ test('news page searches candidates before drafting an issue and does not expose
   await expect(page.locator('.news-candidate-rank')).toHaveCount(0);
   await expect(page.locator('[data-news-search-results]')).not.toContainText(/score \d/i);
   await expect(page.locator('.news-candidate-meter')).toHaveCount(2);
-  const candidateAnimation = await page
-    .locator('.news-candidate-card')
-    .first()
-    .evaluate((node) => getComputedStyle(node).animationName);
-  expect(candidateAnimation).toContain('candidate-rise');
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileNewsLayout = await page.evaluate(() => {
     const card = document.querySelector('.news-candidate-card');
@@ -814,10 +752,6 @@ test('news page searches candidates before drafting an issue and does not expose
   await expect(page.locator('[data-focused-issue-output] .generated-news-cover')).toBeVisible();
   await expect(page.locator('[data-focused-issue-output] .generated-news-metrics')).toContainText('sources');
   await expect(page.locator('[data-focused-issue-output] .generated-news-tape')).toContainText(/Example News/i);
-  const draftAnimation = await page
-    .locator('[data-focused-issue-output] .generated-news-card')
-    .evaluate((node) => getComputedStyle(node).animationName);
-  expect(draftAnimation).toContain('generated-card-enter');
   await expect(page.locator('[data-focused-issue-output] strong').filter({ hasText: 'source context' })).toBeVisible();
   await expect(page.locator('[data-news-search-results]')).not.toContainText(/score \d/i);
   await expect(page.locator('[data-focused-issue-output] .generated-news-thumbnail')).toHaveCount(1);

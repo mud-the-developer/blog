@@ -1,7 +1,6 @@
 import { layoutNextLine, measureLineStats, prepareWithSegments } from './pretext/layout.js';
 import { safeUrl } from './safe-url.mjs';
 import { createV3State, filterCommandItems, findShortcutItem, v3Reducer } from './v3-interactive-state.mjs';
-const REDUCED_MOTION = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function isEditableTarget(target) {
   if (!(target instanceof Element)) return false;
@@ -23,7 +22,7 @@ function readFontShorthand(element) {
   const style = cs.fontStyle || 'normal';
   const weight = cs.fontWeight || '400';
   const size = cs.fontSize || '16px';
-  const family = cs.fontFamily || 'Inter, system-ui, sans-serif';
+  const family = cs.fontFamily || 'system-ui, sans-serif';
   return {
     font: `${style} ${weight} ${size} ${family}`,
     lineHeight: Number.parseFloat(cs.lineHeight) || Number.parseFloat(size) * 1.65,
@@ -86,7 +85,7 @@ function createBioPretextEngine() {
     }
   };
 
-  const reflow = ({ pulse = false } = {}) => {
+  const reflow = () => {
     ensurePrepared();
     const wrapWidth = Math.floor(wrapEl.clientWidth);
     const desktopRail = window.innerWidth >= 900;
@@ -118,39 +117,33 @@ function createBioPretextEngine() {
       targetWidth = Math.min(wrapWidth, targetWidth + 4);
     }
 
-    const lines = [];
+    const fragment = document.createDocumentFragment();
     let cursor = { segmentIndex: 0, graphemeIndex: 0 };
     let y = 0;
 
     for (let guard = 0; guard < 40; guard += 1) {
       const line = layoutNextLine(prepared, targetWidth, cursor);
       if (!line) break;
-      lines.push({ text: line.text, y });
+      const row = document.createElement('span');
+      row.className = 'v3-bio-line';
+      row.textContent = line.text;
+      row.style.top = `${Math.round(y)}px`;
+      fragment.append(row);
       cursor = line.end;
       y += cachedLineHeight;
     }
-
-    const fragment = document.createDocumentFragment();
-    lines.forEach((line, index) => {
-      const row = document.createElement('span');
-      row.className = pulse && !REDUCED_MOTION() ? 'v3-bio-line v3-bio-line-pulse' : 'v3-bio-line';
-      row.textContent = line.text;
-      row.style.setProperty('--line-index', String(index));
-      row.style.top = `${Math.round(line.y)}px`;
-      fragment.append(row);
-    });
 
     canvasEl.replaceChildren(fragment);
     canvasEl.style.minHeight = `${Math.ceil(y)}px`;
     sourceEl.classList.add('v3-bio-sr-only');
     wrapEl.dataset.pretextMode = 'active';
     wrapEl.dataset.pretextEngine = 'chenglou-pretext';
-    wrapEl.dataset.pretextLines = String(lines.length);
+    wrapEl.dataset.pretextLines = String(canvasEl.childElementCount);
   };
 
   const ro = new ResizeObserver(() => {
     balanceHeadlines();
-    reflow({ pulse: false });
+    reflow();
   });
   ro.observe(wrapEl);
 
@@ -158,11 +151,11 @@ function createBioPretextEngine() {
     document.fonts.ready.then(() => {
       cachedFont = '';
       balanceHeadlines();
-      reflow({ pulse: true });
+      reflow();
     });
   } else {
     balanceHeadlines();
-    reflow({ pulse: true });
+    reflow();
   }
 
   return { reflow };
@@ -387,7 +380,7 @@ function setupInteractiveV3() {
   });
   window.addEventListener('pageshow', (evt) => {
     if (evt.persisted) {
-      bioEngine.reflow({ pulse: false });
+      bioEngine.reflow();
     }
   });
 

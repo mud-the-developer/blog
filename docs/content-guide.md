@@ -35,7 +35,7 @@ Write the project overview, architecture, experiments, code blocks, or math here
 
 Then run `npm run build` (or push to `main` when ready) — the project automatically appears on:
 - `/projects/` full project directory
-- `/` homepage Selected Work grid (when `featured: true`)
+- `/` selected projects list for featured research and tools. The slower-beam-controller note and its source project instead share the cover while both are published; without the source, the note remains eligible for recent writing.
 - `/posts/<slug>/` full case-study page with TOC, syntax highlighting, code copy buttons, MathML equations, and prev/next navigation
 - Command palette (`Cmd/Ctrl+K`), `/rss.xml`, and `/sitemap.xml` (with `<lastmod>`)
 

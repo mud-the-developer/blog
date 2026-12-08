@@ -20,9 +20,7 @@
   <title>{{ post.title }} — Jinhyuk Kim</title>
   <script type="application/ld+json">{{ article_json_ld|safe }}</script>
   <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  {% include "font-links.html" %}
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
   <link rel="stylesheet" href="/assets/post-reader.css?v={{ asset_v }}" />
   {% if post.folder == "projects" && (post.slug == "mudplot" || post.slug == "mwc26-ai-ran-beamforming") %}
@@ -34,34 +32,12 @@
   {% endif %}
 </head>
 <body data-layout="reader-post" data-folder="{{ post.folder }}" data-palette="pair-07">
-  <header class="site-header v3-glass-bar">
-    <a class="brand" href="/" aria-label="mud blog home">
-      <span class="brand-mark ui-icon" data-icon="radio-tower" aria-hidden="true"></span>
-      <span>mud blog</span>
-    </a>
-    <div class="site-header-actions">
-      <nav aria-label="Primary">
-        <a href="/" data-nav-key="h"><span class="ui-icon nav-icon" data-icon="home" aria-hidden="true"></span><kbd>h</kbd><span>home</span></a>
-        <a href="/projects/"{% if post.folder == "projects" %} aria-current="page"{% endif %} data-nav-key="p"><span class="ui-icon nav-icon" data-icon="layers" aria-hidden="true"></span><kbd>p</kbd><span>projects</span></a>
-        <a href="/cv/" data-nav-key="c"><span class="ui-icon nav-icon" data-icon="file-text" aria-hidden="true"></span><kbd>c</kbd><span>cv</span></a>
-        <a href="/writing/"{% if post.folder == "blog" || post.folder == "papers" %} aria-current="page"{% endif %} data-nav-key="w"><span class="ui-icon nav-icon" data-icon="pen-line" aria-hidden="true"></span><kbd>w</kbd><span>writing</span></a>
-        <a href="/cfp/"{% if post.folder == "cfp" %} aria-current="page"{% endif %} data-nav-key="r"><span class="ui-icon nav-icon" data-icon="calendar-days" aria-hidden="true"></span><kbd>r</kbd><span>cfp</span></a>
-        <a href="/news/"{% if post.folder == "news" %} aria-current="page"{% endif %} data-nav-key="n"><span class="ui-icon nav-icon" data-icon="newspaper" aria-hidden="true"></span><kbd>n</kbd><span>news</span></a>
-      </nav>
-      <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command palette (Command K)">
-        <span class="ui-icon" data-icon="search" aria-hidden="true"></span>
-        <kbd>⌘K</kbd>
-      </button>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme: System" aria-pressed="false">
-        <span class="ui-icon theme-icon theme-icon-sun" data-icon="sun" aria-hidden="true"></span>
-        <span class="ui-icon theme-icon theme-icon-moon" data-icon="moon" aria-hidden="true"></span>
-        <span class="theme-toggle-label">System</span>
-      </button>
-    </div>
-  </header>
+  {% let nav_section = post.folder.as_str() %}
+  {% include "site-header.html" %}
 
   <main class="post-shell" data-folder="{{ post.folder }}">
-    <article class="post-reader" data-folder="{{ post.folder }}">
+    {% let authored_note = post.folder == "blog" || post.folder == "papers" %}
+    <article class="post-reader" data-folder="{{ post.folder }}"{% if authored_note || post.folder == "projects" %} data-reading="editorial"{% endif %}>
       {% if post.folder == "projects" %}
       <a class="back-link" href="/projects/"><span class="ui-icon" data-icon="arrow-left" aria-hidden="true"></span><span>Projects</span></a>
       {% else if post.folder == "news" %}
@@ -71,13 +47,18 @@
       {% else %}
       <a class="back-link" href="/writing/"><span class="ui-icon" data-icon="arrow-left" aria-hidden="true"></span><span>Writing</span></a>
       {% endif %}
+      {% if !authored_note %}
       <p class="eyebrow">{% if !post.period.is_empty() %}{{ post.period }}{% else %}{{ post.date }}{% endif %}{% if post.folder != "projects" %} · {{ post.folder }} · {{ post.tags_label }}{% endif %}{% if post.folder != "cfp" %} · {{ post.reading_time_minutes }} min read{% endif %}</p>
+      {% endif %}
       {% if post.folder == "cfp" %}
       <h1>{{ post.title }}</h1>
       {% else %}
       <h1 id="{{ title_id }}">{{ post.title }}</h1>
       {% endif %}
-      {% if post.folder != "cfp" && post.toc.len() >= 2 %}
+      {% if authored_note %}
+      <p class="eyebrow"><time datetime="{{ post.date }}">{{ post.date }}</time> · {{ post.reading_time_minutes }} min read</p>
+      {% endif %}
+      {% if post.folder != "cfp" && post.toc.len() >= 2 && (!authored_note || post.toc.len() >= 3) %}
       <details class="post-toc"{% if post.folder != "projects" %} open{% endif %}>
         <summary><span>Contents</span><span>{{ post.toc.len() }} sections</span></summary>
         <ol class="post-toc-list">

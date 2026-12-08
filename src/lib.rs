@@ -36,6 +36,7 @@ const PUBLIC_SITE_URL: &str = "https://mud-blog.pages.dev";
 const HWP_FILM_URL: &str = "/projects/hwp-editor/film/";
 const ASSET_HASH_INPUTS: &[&str] = &[
     "src/style.css",
+    "src/home.css",
     "src/post-reader.css",
     "src/projects.css",
     "src/projects.mjs",
@@ -227,16 +228,21 @@ struct CfpSnapshotSummary {
     active_count: usize,
 }
 
+struct CoverStory<'a> {
+    note: &'a Post,
+    study: &'a Post,
+}
+
 #[derive(Template)]
 #[template(path = "index.html")]
 struct IndexTemplate<'a> {
     cv: &'a cv::CvData,
+    cover: Option<CoverStory<'a>>,
     featured_projects: Vec<&'a Post>,
     recent_writing: Vec<&'a Post>,
     command_index_json: String,
     cfp_snapshot: Option<CfpSnapshotSummary>,
-    news_latest_title: String,
-    news_latest_date: String,
+    latest_news: Option<&'a Post>,
     project_count: usize,
     archive_json: &'a str,
     person_json_ld: String,
@@ -1091,7 +1097,8 @@ fn minify_css(source: &str) -> String {
             pending_space = true;
             continue;
         }
-        if matches!(ch, '{' | '}' | ';' | ',' | '>' | '+' | '~' | '(' | ')') {
+        // Keep the space before a group: `or (` is a keyword, `or(` a CSS function.
+        if matches!(ch, '{' | '}' | ';' | ',' | '>' | '+' | '~' | ')') {
             while output.ends_with(' ') {
                 output.pop();
             }
@@ -1294,19 +1301,33 @@ pub fn render_index_page(posts: &[Post]) -> BlogResult<String> {
     let cv = cv::load_cv_data("cv");
     let home_posts = home_index_posts(posts);
     let archive_json = archive_json(&home_posts)?;
-    let all_projects = posts
-        .iter()
-        .filter(|post| post.folder == "projects")
-        .collect::<Vec<_>>();
-    let mut featured_projects = all_projects
-        .iter()
-        .copied()
-        .filter(|post| post.featured)
-        .collect::<Vec<_>>();
+    let projects = posts.iter().filter(|post| post.folder == "projects");
+    let cover = writing_notes(posts)
+        .find(|post| post.slug == "slower-beam-controller")
+        .zip(
+            projects
+                .clone()
+                .find(|post| post.slug == "mwc26-ai-ran-beamforming"),
+        )
+        .map(|(note, study)| CoverStory { note, study });
+    let selected = projects.clone().filter(|post| {
+        post.category != "system"
+            && cover
+                .as_ref()
+                .is_none_or(|story| post.slug != story.study.slug)
+    });
+    let mut featured_projects: Vec<_> = selected.clone().filter(|post| post.featured).collect();
     if featured_projects.is_empty() {
-        featured_projects = all_projects.iter().copied().take(4).collect();
+        featured_projects.extend(selected.take(4));
     }
-    let recent_writing = writing_notes(posts).take(5).collect();
+    let recent_writing = writing_notes(posts)
+        .filter(|post| {
+            cover
+                .as_ref()
+                .is_none_or(|story| post.slug != story.note.slug)
+        })
+        .take(5)
+        .collect();
     let latest_news = posts
         .iter()
         .find(|post| post.folder == "news" && post.title != "Daily AI News Archive");
@@ -1315,17 +1336,13 @@ pub fn render_index_page(posts: &[Post]) -> BlogResult<String> {
 
     Ok(IndexTemplate {
         cv: &cv,
-        project_count: all_projects.len(),
+        project_count: projects.count(),
+        cover,
         featured_projects,
         recent_writing,
         command_index_json,
         cfp_snapshot: load_cfp_snapshot_summary(),
-        news_latest_title: latest_news
-            .map(|post| post.title.clone())
-            .unwrap_or_else(|| "Daily AI signal brief".to_string()),
-        news_latest_date: latest_news
-            .map(|post| post.date.clone())
-            .unwrap_or_else(|| "daily".to_string()),
+        latest_news,
         archive_json: &archive_json,
         person_json_ld,
         asset_v: asset_version(),
@@ -1908,7 +1925,12 @@ pub async fn build_static_site(
         let reader_css = fs::read_to_string("src/post-reader.css").await?;
         fs::write(assets_dir.join("post-reader.css"), minify_css(&reader_css)).await?;
     }
-    for name in ["projects.css", "project-study.css", "project-actions.css"] {
+    for name in [
+        "home.css",
+        "projects.css",
+        "project-study.css",
+        "project-actions.css",
+    ] {
         let css = fs::read_to_string(Path::new("src").join(name)).await?;
         fs::write(assets_dir.join(name), minify_css(&css)).await?;
     }
