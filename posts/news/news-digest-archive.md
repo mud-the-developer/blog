@@ -1,7 +1,7 @@
 ---
 title: "Daily AI News Archive"
 description: "Monthly archive of every daily AI news issue."
-date: 2026-12-08
+date: 2026-12-09
 tags: [news, news-digest, ai, archive]
 publish: true
 content-classes: [news-digest-note, news-digest-archive-note]
@@ -13,14 +13,14 @@ content-classes: [news-digest-note, news-digest-archive-note]
       <h1>Daily AI News Archive</h1>
       <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>
       <div class="news-digest-actions" role="group" aria-label="Archive actions">
-        <a class="post-cta-link" href="/posts/2026-12-08-ai-news-digest/">Latest issue</a>
+        <a class="post-cta-link" href="/posts/2026-12-09-ai-news-digest/">Latest issue</a>
         <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>
       </div>
     </div>
     <div class="news-digest-meta-grid">
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Updated</span>
-        <strong><time datetime="2026-12-08T13:27:02.981633+09:00">Dec 8, 2026 · 1:27 PM KST</time></strong>
+        <strong><time datetime="2026-12-09T10:19:49.453540+09:00">Dec 9, 2026 · 10:19 AM KST</time></strong>
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Issues</span>
@@ -28,7 +28,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Latest issue</span>
-        <strong><time datetime="2026-12-08">Dec 8, 2026</time></strong>
+        <strong><time datetime="2026-12-09">Dec 9, 2026</time></strong>
       </div>
     </div>
   </section>
@@ -36,12 +36,17 @@ content-classes: [news-digest-note, news-digest-archive-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Monthly View</p>
       <h2>Digest archive</h2>
-      <p class="news-digest-section-description">Repository pick: infiniflow/ragflow; paper pick: Fragile Parameters; community pick: 21년 된 Linux 커널 결함, 조작된 IPv6 패킷으로 방화벽 우회 가능. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
+      <p class="news-digest-section-description">Repository pick: earendil-works/pi; paper pick: Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning; community pick: Senators at Jensen Huang Hearing Receive $1.2 Million in Anthropic-related Donations. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
     </header>
     <div class="news-digest-month-groups">
       <details class="news-digest-month-group" open>
-        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">7 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">8 digests</span></summary>
         <div class="news-digest-month-list">
+          <a class="news-digest-archive-item" href="/posts/2026-12-09-ai-news-digest/">
+            <span class="news-digest-archive-date">2026-12-09</span>
+            <strong>AI News Brief — 2026-12-09</strong>
+            <span>Recent releases highlight a shift toward specialized agent infrastructure, advanced latent reasoning architectures, and verifiable hardware acceleration.</span>
+          </a>
           <a class="news-digest-archive-item" href="/posts/2026-12-08-ai-news-digest/">
             <span class="news-digest-archive-date">2026-12-08</span>
             <strong>AI News Brief — 2026-12-08</strong>
@@ -230,7 +235,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
         </div>
       </details>
       <details class="news-digest-month-group">
-        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">17 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">16 digests</span></summary>
         <div class="news-digest-month-list">
           <a class="news-digest-archive-item" href="/posts/2026-10-26-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-26</span>
@@ -311,11 +316,6 @@ content-classes: [news-digest-note, news-digest-archive-note]
             <span class="news-digest-archive-date">2026-10-11</span>
             <strong>AI News Brief — 2026-10-11</strong>
             <span>Today&#x27;s AI brief highlights strong velocity in agent-focused GitHub projects, new research in spatial reasoning for vision-language models, and community discussion on theorem provers and AI reliability.</span>
-          </a>
-          <a class="news-digest-archive-item" href="/posts/2026-10-10-ai-news-digest/">
-            <span class="news-digest-archive-date">2026-10-10</span>
-            <strong>AI News Brief — 2026-10-10</strong>
-            <span>Today&#x27;s AI landscape sees significant activity in agentic GitHub projects, a renewed focus on foundational LLM research, and community discussion centered on OpenAI&#x27;s recent personnel changes.</span>
           </a>
         </div>
       </details>
