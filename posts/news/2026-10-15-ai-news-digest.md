@@ -574,11 +574,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-11</strong>
         <span>Today&#x27;s AI brief highlights strong velocity in agent-focused GitHub projects, new research in spatial reasoning for vision-language models, and community discussion on theorem provers and AI reliability.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-10-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-10</span>
-        <strong>AI News Brief — 2026-10-10</strong>
-        <span>Today&#x27;s AI landscape sees significant activity in agentic GitHub projects, a renewed focus on foundational LLM research, and community discussion centered on OpenAI&#x27;s recent personnel changes.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

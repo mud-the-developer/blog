@@ -541,11 +541,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-11</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Distilling Routed 3D Privilege for Spatial Reasoning in Vision-Language Models; community pick: What Mathematicians Need to Know About Lean Theorem Provers: Reliability and AI. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-10-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-10</span>
-        <strong>AI News Brief — 2026-10-10</strong>
-        <span>Today&#x27;s AI landscape sees significant activity in agentic GitHub projects, a renewed focus on foundational LLM research, and community discussion centered on OpenAI&#x27;s recent personnel changes.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
