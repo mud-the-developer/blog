@@ -554,11 +554,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-12</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Foundations of Large Language Models; community pick: 5,000억 토큰을 쓰고 나서: AI 에이전트에게 1인칭 슈팅 게임 디컴파일 맡기기. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-11-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-11</span>
-        <strong>AI News Brief — 2026-10-11</strong>
-        <span>Today&#x27;s AI brief highlights strong velocity in agent-focused GitHub projects, new research in spatial reasoning for vision-language models, and community discussion on theorem provers and AI reliability.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

@@ -572,11 +572,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-12</strong>
         <span>Today&#x27;s AI beta brief highlights strong momentum in agentic AI development on GitHub, alongside foundational research in large language models and community discussions on practical agent applications.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-11-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-11</span>
-        <strong>AI News Brief — 2026-10-11</strong>
-        <span>Today&#x27;s AI brief highlights strong velocity in agent-focused GitHub projects, new research in spatial reasoning for vision-language models, and community discussion on theorem provers and AI reliability.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
