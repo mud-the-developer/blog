@@ -555,11 +555,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-13</strong>
         <span>Repository pick: BerriAI/litellm; paper pick: ThinkDrag: Semantic Drag-Based Image Editing with Visual Reasoning; community pick: Why aren&#x27;t AI companies prosecuted for hacking? 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-12-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-12</span>
-        <strong>AI News Brief — 2026-10-12</strong>
-        <span>Today&#x27;s AI beta brief highlights strong momentum in agentic AI development on GitHub, alongside foundational research in large language models and community discussions on practical agent applications.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
