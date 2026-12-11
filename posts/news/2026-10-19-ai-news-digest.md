@@ -578,11 +578,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-13</strong>
         <span>Today&#x27;s AI landscape highlights significant activity in LLM gateway development, novel image editing research, and community discussions on AI ethics and regulation.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-12-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-12</span>
-        <strong>AI News Brief — 2026-10-12</strong>
-        <span>Today&#x27;s AI beta brief highlights strong momentum in agentic AI development on GitHub, alongside foundational research in large language models and community discussions on practical agent applications.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
