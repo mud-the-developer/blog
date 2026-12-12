@@ -8,23 +8,25 @@ category: project
 status: active
 featured: false
 themes: [systems]
-stack: [Rust, Win32, tiny-skia]
+stack: [Rust, Win32, Wayland, niri, D-Bus, tiny-skia]
 repo: https://github.com/mud-the-developer/rusty-island
 demo_url: /posts/niri-desktop-suite/#notification-stack-film
 demo_label: Watch the notification stack
-tags: [project, oss, rust, windows, niri, wayland, desktop, notifications]
-description: Rusty Island folds notifications from the same app into a notch on Windows. Hover to see the latest message; expand the stack to read the rest. A native niri backend is planned.
+tags: [project, oss, rust, windows, niri, linux, wayland, desktop, notifications, dock, launcher, modem, 5g, media]
+description: Read notifications and control music from a Windows notch. The Linux development branch adds a notification server, app drawer and live cellular signal view for niri.
 publish: true
 ---
 
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/niri-desktop-suite-dark.png?v=2" width="1280" height="720"><img src="/assets/media/project-plates/niri-desktop-suite.png?v=2" width="1280" height="720" alt="The same Rust notch renderer has two desktop targets. The solid branch leads to Windows, implemented; the dashed branch leads to niri on Linux, planned." decoding="async"></picture>
-  <figcaption>Rusty Island drew this notch. At <a href="https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/app/src/main.rs#L17-L44">revision <code>68d0af77</code></a>, Windows has a working desktop backend; niri on Linux is planned.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/niri-desktop-suite-dark.png?v=3" width="1280" height="720"><img src="/assets/media/project-plates/niri-desktop-suite.png?v=3" width="1280" height="720" alt="Windows runs on the main branch. The niri implementation for Linux is on a separate development branch named linux-backend." decoding="async"></picture>
+  <figcaption>One Rust renderer, two desktop integrations. Compare the <a href="https://github.com/mud-the-developer/rusty-island/blob/d13c8eb862b31bee06a5af682b6b844591585082/app/src/main.rs">Windows entry point</a> with the <a href="https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/app/src/main.rs#L47-L67">Linux branch</a> on December 12, 2026. The notch image is from the earlier film below.</figcaption>
 </figure>
 
 ## Overview
 
 The notch at the top of the screen shows the foreground app. Hover over it to read notifications without leaving that app. Here, **Build** already has two messages: the stack shows the newer one, and a click reveals the earlier one beneath it.
+
+On Windows, the notch listens for new notifications with permission and leaves them in Windows history by default. On niri, a Wayland desktop for Linux, the development build **is** the notification server.
 
 <div id="workspace-handoff-film">
 <figure class="v3-demo-figure" id="notification-stack-film">
@@ -44,9 +46,19 @@ The notch at the top of the screen shows the foreground app. Hover over it to re
 
 ## What changed for niri
 
-Rusty Island brings the old niri notch and control-center scripts into one Rust repository. The notch’s state transitions and spring animation live on; the Wofi menu and its Hermes handoff are [archived, not built](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/legacy/README.md). The [earlier walkthrough](https://github.com/mud-the-developer/blog/blob/966d29a5629143b1f65e079cfe238b8e017b77a7/posts/projects/niri-desktop-suite.md#from-workspace-to-command) describes those tools, not the current notch.
+The [December 12 `linux-backend` branch](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/README.md#linux-niri) replaces mako as the desktop notification service. It handles banners, replacements and expiry. Click a card to invoke the sending app’s default action. Click the transparent space beside the notch and the window underneath gets the click. This work is separate from the Windows `main` branch.
 
-On Windows the notch reads the foreground window, media session, virtual desktops and notifications. Notification access needs permission in Windows Settings. The [roadmap](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/README.md#roadmap) lists a new command palette and a niri desktop backend as future work.
+The top bar and dock follow the workspaces on one display. Open the [app drawer](https://github.com/mud-the-developer/rusty-island/commit/12fa49c49fb3d9a387b0b8414181bbbbdd59d745) to pin an app before its first launch. Click a running app again to cycle through its windows. The [control center](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/control.rs#L1-L13) handles volume, brightness and Do Not Disturb, while the [launcher](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/launcher/providers.rs) searches apps and commands.
+
+## A signal trace between notifications
+
+While a 5G test device logs measurements, the notch can show a [live trace of received reference signal power](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/activity.rs#L1-L41). A notification takes priority over the trace. A separate [ModemManager view](https://github.com/mud-the-developer/rusty-island/commit/7a7d5291a99791c131f83ece01c215b8b223a546) reads registration and serving-cell information from a local modem without managing its connection.
+
+## On Windows
+
+The [music player](https://github.com/mud-the-developer/rusty-island/commit/6912e23ab1db24beca866640623bd84b99ea3943) shows cover art and the track title in the compact notch. Open it to see elapsed and remaining time, skip a track or pause. A track change can open the player briefly, but never over a notification banner.
+
+The [earlier niri walkthrough](https://github.com/mud-the-developer/blog/blob/966d29a5629143b1f65e079cfe238b8e017b77a7/posts/projects/niri-desktop-suite.md#from-workspace-to-command) describes the [archived Wofi menu and Hermes handoff](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/legacy/README.md), not the new launcher.
 
 ## Links
 

@@ -66,7 +66,8 @@ function mountProjectDemo(fallback, getPreferences) {
   // Fetch the poster and movie from the same published cut.
   const revision = `?cut=${encodeURIComponent(fallback.dataset.cut ?? '3')}`;
   const video = document.createElement('video');
-  video.controls = video.playsInline = video.loop = true;
+  // Native play ignores the first Space press if the movie has no source yet.
+  video.playsInline = video.loop = true;
   video.defaultMuted = video.muted = true;
   const play = document.createElement('button');
   play.type = 'button';

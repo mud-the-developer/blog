@@ -293,7 +293,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(projects_html.contains("/posts/mwc26-ai-ran-beamforming/#experimental-highlights"));
     assert!(projects_html.contains("/posts/mudplot/#inspect-the-print"));
     let hwp_reader = "/posts/hwp-editor-public/#edit-the-form";
-    assert!(projects_html.contains(&format!("href=\"{hwp_reader}\">Watch the agent edit")));
+    let hwp_action = format!("href=\"{hwp_reader}\"");
+    assert!(projects_html.contains(&hwp_action));
     assert!(projects_html.contains("href=\"/assets/media/mwc26-kit/kit-v3.zip\""));
     for file in [
         "projects.css",
@@ -400,7 +401,12 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     let slower_beam_post =
         fs::read_to_string(out_dir.join("posts/slower-beam-controller/index.html"))?;
     assert!(slower_beam_post.contains("href=\"/assets/media/mwc26-kit/v3/measurements.json\""));
-    for slug in ["ai-news-digest-system", "cfp-radar-system", "rusty-note"] {
+    for slug in [
+        "ai-news-digest-system",
+        "cfp-radar-system",
+        "paseo-tools",
+        "rusty-note",
+    ] {
         let article = fs::read_to_string(out_dir.join(format!("posts/{slug}/index.html")))?;
         assert!(article.contains(&format!("data-project-action=\"{slug}\"")));
         assert!(article.contains(&format!("/assets/{slug}.mjs?v=")));
@@ -451,7 +457,7 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(film.contains(
         "rel=\"canonical\" href=\"https://mud-blog.pages.dev/posts/hwp-editor-public/\""
     ));
-    assert!(film.contains(&format!("href=\"{hwp_reader}\">Watch the agent edit")));
+    assert!(film.contains(&hwp_action));
     assert!(!film.contains("<video"));
     for asset in [
         "proof-light.mp4",

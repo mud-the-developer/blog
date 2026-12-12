@@ -28,7 +28,7 @@
   {% if post.folder == "projects" && (post.slug == "mudplot" || post.slug == "mwc26-ai-ran-beamforming") %}
   <link rel="stylesheet" href="/assets/project-study.css?v={{ asset_v }}" />
   {% endif %}
-  {% if post.folder == "projects" && (post.slug == "ai-news-digest-system" || post.slug == "cfp-radar-system" || post.slug == "rusty-note") %}
+  {% if post.folder == "projects" && (post.slug == "ai-news-digest-system" || post.slug == "cfp-radar-system" || post.slug == "paseo-tools" || post.slug == "rusty-note") %}
   <link rel="stylesheet" href="/assets/project-actions.css?v={{ asset_v }}" />
   <script type="module" src="/assets/{{ post.slug }}.mjs?v={{ asset_v }}"></script>
   {% endif %}
@@ -52,7 +52,7 @@
         <span class="ui-icon" data-icon="search" aria-hidden="true"></span>
         <kbd>⌘K</kbd>
       </button>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme: System" aria-pressed="false">
+      <button id="site-theme" class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme: System" aria-pressed="false">
         <span class="ui-icon theme-icon theme-icon-sun" data-icon="sun" aria-hidden="true"></span>
         <span class="ui-icon theme-icon theme-icon-moon" data-icon="moon" aria-hidden="true"></span>
         <span class="theme-toggle-label">System</span>

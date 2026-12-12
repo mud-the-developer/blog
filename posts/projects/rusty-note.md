@@ -10,10 +10,11 @@ featured: false
 themes: [systems]
 stack: [Rust, Win32, AppKit, TextKit, Markdown]
 repo: https://github.com/mud-the-developer/rusty-note
-demo_url: https://github.com/mud-the-developer/rusty-note/releases/tag/v1.1.0
-demo_label: Windows x64 kit · v1.1.0
-tags: [project, oss, rust, desktop, markdown]
-description: Native Markdown sticky notes for Windows and macOS. Edit one block in place, keep the surrounding source intact, and explicitly save with conflict checks and a backup.
+demo_url: /posts/rusty-note/#downloads
+demo_label: Get v1.2.1 for Windows or Mac
+tags: [project, oss, rust, desktop, markdown, windows, macos, korean, quick open, recovery]
+lang: en
+description: Pin a Markdown note, find it by Korean initials and edit one block at a time. On Windows and Mac, a recovery draft can become a new file if the original goes missing.
 publish: true
 ---
 
@@ -24,9 +25,13 @@ publish: true
 
 ## Overview
 
-Rusty Note pins Markdown notes on Windows and Apple Silicon Macs. This example refers to v1.1.0; the later [Windows v1.2.1](https://github.com/mud-the-developer/rusty-note/releases/tag/v1.2.1) and [macOS v1.2.1](https://github.com/mud-the-developer/rusty-note/releases/tag/macos-v1.2.1) releases are separate.
+Type `ㅎㅇㄹ` in Quick Open and Rusty Note finds `회의록.md` (meeting minutes), even inside a collapsed folder. When two files have that name, the folder path tells them apart. Use **Ctrl+P** on Windows or **Command+P** on a Mac.
+
+The [Windows 1.2 update](https://github.com/mud-the-developer/rusty-note/releases/tag/v1.2.0) and [Mac 1.2.1 release](https://github.com/mud-the-developer/rusty-note/releases/tag/macos-v1.2.1) also handle a missing original. Keep editing the verified recovery draft, then export it as a new Markdown file. Export won’t overwrite another file or detach the draft. On Mac, **Command+Return** previews the block without saving, and a save leaves out Korean characters still being composed.
 
 ## Quick usage
+
+The browser exercise below reproduces one task edit from **v1.1.0**. Quick Open and draft recovery belong to the native apps.
 
 <figure class="project-action" data-project-action="rusty-note">
   <figcaption>Edit one Markdown task</figcaption>
@@ -69,8 +74,14 @@ The [native save](https://github.com/mud-the-developer/rusty-note/blob/v1.1.0/sr
 
 The [macOS v1.1.0 validation](https://github.com/mud-the-developer/rusty-note/blob/macos-v1.1.0/docs/macos-validation.md#local-apple-silicon-check) checked a BOM/CRLF fixture, its backup and a blocked save after an external edit. The [Windows Korean IME check](https://github.com/mud-the-developer/rusty-note/blob/v1.1.0/docs/v1-validation.md#installed-microsoft-korean-ime-dubeolsik-and-hanja) used a local executable (SHA-256 starts `9db4dc96`), not the published v1.1.0 executable.
 
-## Links
+<div id="links">
 
-- [Windows v1.1.0 portable ZIP and checksum](https://github.com/mud-the-developer/rusty-note/releases/tag/v1.1.0) — unsigned.
-- [macOS v1.1.0 Apple Silicon DMG and checksum](https://github.com/mud-the-developer/rusty-note/releases/tag/macos-v1.1.0) — ad hoc signed, not notarized.
+## Downloads
+
+- [Windows 10/11 x64 · v1.2.1](https://github.com/mud-the-developer/rusty-note/releases/tag/v1.2.1) — portable ZIP and checksum. The executable is unsigned. This patch restores the original pixel-art app and tray icons.
+- [macOS 12 or later · v1.2.1](https://github.com/mud-the-developer/rusty-note/releases/tag/macos-v1.2.1) — Apple Silicon disk image, checksum and portable ZIP. Ad hoc signed, not notarized.
 - [GitHub Repository](https://github.com/mud-the-developer/rusty-note)
+
+For the version used in the exercise above, see the archived v1.1.0 releases for [Windows](https://github.com/mud-the-developer/rusty-note/releases/tag/v1.1.0) and [macOS](https://github.com/mud-the-developer/rusty-note/releases/tag/macos-v1.1.0).
+
+</div>

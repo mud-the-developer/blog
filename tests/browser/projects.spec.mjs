@@ -9,12 +9,17 @@ test('keyboard discovery restores a shared project view, history, and empty rese
   await page.goto(directory);
   const search = page.getByRole('searchbox', { name: 'Search projects' });
   const count = page.locator('[data-result-count]');
-  await expect(count).toHaveText('9 projects');
+  const cards = page.locator('[data-project-card]');
+  const total = await cards.count();
+  const tools = await page.locator('[data-project-card][data-category="Tools"]').count();
+  await expect(count).toHaveText(`${total} projects`);
   await page.getByRole('radio', { name: 'All', exact: true }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(count).toHaveText('2 projects');
   await page.keyboard.press('ArrowRight');
-  await expect(count).toHaveText('5 projects');
+  await expect(count).toHaveText(`${tools} projects`);
+  await expect(page.getByRole('link', { name: /^Matter Design/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Paseo Tools/ })).toBeVisible();
   await search.focus();
   await search.pressSequentially('Rusty Island');
   await expect(count).toHaveText('1 project');
@@ -28,7 +33,7 @@ test('keyboard discovery restores a shared project view, history, and empty rese
   await expect(shared.locator('[data-project-card]:visible')).toHaveCount(1);
   await shared.close();
   await page.goBack();
-  await expect(count).toHaveText('5 projects');
+  await expect(count).toHaveText(`${tools} projects`);
   await expect(search).toHaveValue('');
   await page.goForward();
   await expect(count).toHaveText('1 project');
@@ -44,7 +49,8 @@ test('keyboard discovery restores a shared project view, history, and empty rese
   await expect(count).toHaveText('0 projects');
   await page.getByRole('button', { name: 'Clear search and filters' }).press('Enter');
   await expect(search).toBeFocused();
-  await expect(count).toHaveText('9 projects');
+  await expect(count).toHaveText(`${total} projects`);
+  await expect(page.locator('[data-project-card]:visible')).toHaveCount(total);
   await expect(page).toHaveURL(/\/projects\/$/);
   expect(movies.filter((url) => !new URL(url).pathname.startsWith('/assets/media/rusty-island'))).toEqual([]);
 });
@@ -87,14 +93,17 @@ test.describe('without JavaScript', () => {
 
   test('every project and its distinct primary resource remain available', async ({ page }) => {
     await page.goto(`${directory}?category=tools&q=wayland`);
-    await expect(page.locator('[data-project-card]:visible')).toHaveCount(9);
+    const cards = page.locator('[data-project-card]');
+    await expect(page.getByRole('link', { name: /^Matter Design/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Paseo Tools/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Rusty Island/ })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Download figure kit ZIP' })).toHaveAttribute('href', '/assets/media/mwc26-kit/kit-v3.zip');
     await expect(page.getByRole('searchbox')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Browse 9 projects' }).press('Enter');
+    await page.getByRole('link', { name: `Browse ${await cards.count()} projects` }).press('Enter');
     await expect(page).toHaveURL(/#project-directory$/);
     await expect(page.getByRole('heading', { name: 'Project directory' })).toBeInViewport();
-    const cards = page.locator('[data-project-card]');
     for (const card of await cards.all()) {
+      await expect(card).toBeVisible();
       const hrefs = await card.locator('a').evaluateAll((links) => links.map((a) => a.href));
       expect(new Set(hrefs).size).toBe(hrefs.length);
       const action = card.locator('.project-action');
