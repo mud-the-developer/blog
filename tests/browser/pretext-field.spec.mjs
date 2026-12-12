@@ -328,7 +328,7 @@ test('global blog chrome is glass over space black with an inverted light mode a
   await page.goto('/news/search/');
 
   const auditTheme = async (
-    selectors = ['.site-header nav a', '.focused-issue-lab', '.news-desk-grid', '.source-picker', '.news-command-strip span'],
+    selectors = ['.site-header', '.focused-issue-lab', '.news-desk-grid', '.source-picker', '.news-command-strip span'],
   ) =>
     page.evaluate((selectorsToAudit) => {
       const css = [...document.styleSheets]
@@ -394,6 +394,25 @@ test('global blog chrome is glass over space black with an inverted light mode a
   expect(light.scrollWidth).toBeLessThanOrEqual(light.clientWidth + 1);
 
   await context.close();
+});
+
+test('reduced transparency keeps navigation opaque while scrolling and changing pages', async ({ page, context }) => {
+  const session = await context.newCDPSession(page);
+  await session.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+  });
+  await page.goto('/');
+  await page.mouse.wheel(0, 480);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+
+  const header = page.getByRole('banner');
+  const writing = header.getByRole('link', { name: 'writing', exact: true });
+  await expect(header).toBeInViewport();
+  await expect(header).toHaveCSS('backdrop-filter', 'none');
+  await expect(header).toHaveCSS('background-color', /^rgb\(/);
+  await writing.press('Enter');
+  await expect(writing).toHaveAttribute('aria-current', 'page');
+  await expect(header).toHaveCSS('background-color', /^rgb\(/);
 });
 
 test('dark mode keeps news desk buttons and chips readable', async ({ page }) => {
