@@ -1,9 +1,26 @@
 /* Post reader enhancements — loaded only on post pages to keep homepage CSS lean */
 
-.project-plate { margin-inline: 0; }
+.project-opening { display: grid; gap: 1.5rem; align-items: start; }
+.project-opening > * { min-width: 0; margin: 0; }
+.post-body .project-opening h2 { margin-top: 0; }
+.project-opening p:last-child { margin-bottom: 0; }
+@media (min-width: 940px) {
+  .project-opening { grid-template-columns: 1.12fr 1fr; gap: clamp(2rem, 4vw, 4rem); }
+}
+.post-reader[data-folder="projects"] .post-body > :is(p,ul,ol,h2,h3,blockquote,.project-notes) {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.post-body .project-exhibit { max-width: 54rem; margin: 1.75rem auto; }
+.project-exhibit a { display: block; }
+.project-exhibit .exhibit-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem; }
+.project-exhibit .exhibit-pair img { width: auto; margin-inline: auto; }
+@media (max-width: 560px) {
+  .project-exhibit .exhibit-pair { grid-template-columns: 1fr; }
+}
 .project-plate picture { display: block; }
 .project-plate img { display: block; width: 100%; height: auto; }
-.project-plate figcaption {
+.project-plate figcaption, .project-exhibit figcaption {
   max-inline-size: 75ch;
   margin-block-start: .5rem;
   color: var(--muted);

@@ -404,6 +404,7 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     for slug in [
         "ai-news-digest-system",
         "cfp-radar-system",
+        "matter-design",
         "paseo-tools",
         "rusty-note",
     ] {

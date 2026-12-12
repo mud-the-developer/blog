@@ -13,3 +13,11 @@ The field takes the reader’s light or dark paper. One blue or green mark carri
 The editable canvases are the SVG files here. The blog serves only the exported PNGs under `static/media/project-plates/`; no drawing library or font is sent to readers. These plates explain a result or its boundary. Each article still has just one film or interactive demonstration.
 
 For local authoring install the [Anthropic Canvas Design skill](https://skills.sh/anthropics/skills/canvas-design) at the revision in `skills-lock.json`: `skills add https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design --skill canvas-design --agent claude-code --yes`. With Python 3, Fontconfig and `rsvg-convert` installed, run `python scripts/project-plates/render.py` for both editions, or pass a single project slug. The render uses the skill's bundled fonts without installing them system-wide. If an exported plate changes, bump its two `?v=` URLs in the post together.
+
+## Artwork sources
+
+The Matter Design plate uses the three housings from [objects.svg](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/objects.svg). For `matter-cameras.png`, retain `defs`, `surface-2-0` through `surface-2-2` and `objects-ink`. Export the `38 736 558 136` view box at twice its size on transparent paper. The reader’s theme supplies the background.
+
+For the page’s colour comparison, cut 186-pixel squares centred at x = 137, 525, 913 (monochrome) or 1337, 1725, 2113 (tinted) and y = 210, 414, 619 on the [original sheet](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/materials-tints.png). Keep the same grid order in both lossless WebP files.
+
+The Paseo plate transcribes the four fictional logins in the [plugin screenshot](https://github.com/mud-the-developer/paseo-omp-usage/blob/685849fb7b0a82bafa73212bfdd7db1332486baf/assets/saved-resets.png), not the three-login arithmetic example.

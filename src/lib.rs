@@ -43,6 +43,7 @@ const ASSET_HASH_INPUTS: &[&str] = &[
     "src/project-actions.css",
     "src/ai-news-digest-system.mjs",
     "src/cfp-radar-system.mjs",
+    "src/matter-design.mjs",
     "src/paseo-tools.mjs",
     "src/rusty-note.mjs",
     "src/site-chrome.mjs",
@@ -1917,6 +1918,7 @@ pub async fn build_static_site(
         "projects.mjs",
         "ai-news-digest-system.mjs",
         "cfp-radar-system.mjs",
+        "matter-design.mjs",
         "paseo-tools.mjs",
         "rusty-note.mjs",
     ] {

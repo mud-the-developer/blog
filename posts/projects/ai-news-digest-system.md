@@ -12,19 +12,40 @@ stack: [Python, Rust, Cloudflare Functions, Askama]
 demo_url: /news/search/
 demo_label: Search news sources
 repo: https://github.com/mud-the-developer/blog
-tags: [project, system, llm, news, cloudflare]
-description: Automated daily AI/research signal brief paired with an interactive multi-source candidate search and draft exporter running on Cloudflare Pages Functions.
+tags: [project, system, llm, news, cloudflare, search, trend radar, arxiv, papers, github, digest, sources]
+description: Read a daily research briefing or follow a question across papers, code and discussion. Pick sources, check the originals and export a draft without publishing it.
 publish: true
 ---
 
+<div class="project-opening">
 <figure class="project-plate">
   <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/ai-news-digest-system-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/ai-news-digest-system.png?v=1" width="1280" height="720" alt="Four video research candidates from December 2, 2026: a survey, ProxyVerse-15K, DuoEdit and DominoPlanner. An illustrative selection of the survey and DuoEdit becomes a Markdown reading list, not a generated issue." decoding="async"></picture>
   <figcaption>The survey and DuoEdit are example picks from the <a href="https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/static/news/data/snapshots/2ec85f8f4b1727ba14f277463a7eb8b89c921e2b111e95d6b3ae630ba6b6c1ed.json">December 2, 2026 candidate snapshot</a>.</figcaption>
 </figure>
+<div>
 
 ## Overview
 
-The daily digest gathers papers, repositories, and technical sources. The example below exports only the sources you select.
+Some mornings I want to know what researchers and engineers are talking about. Other days I have one question: who has released code for a paper I just read?
+
+I built the [daily digest](/news/) for the first kind of reading and [News Search](/news/search/) for the second. Both keep links to the original work. A paper can turn up in the day’s collection without making it into the published briefing.
+
+</div>
+</div>
+
+## Reading a daily issue
+
+The **Trend Radar** counts topics in the available collection. A paper about video editing can count toward two topics. A larger share means a larger slice of the collection, not more engagement. **Not seen** means no match in the available issues from the previous seven days. An older paper can qualify.
+
+The [selection rules](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/docs/news-automation.md#L31-L51) balance relevance, variety and prior appearances. An issue links the exact snapshot used for that edition. It’s a trimmed collection of candidates, not the entire upstream feed or a list of citations.
+
+## Following one question
+
+For a question about open radio networks, I search `open RAN` across arXiv and GitHub. I start with the exact keywords, then try the optional expanded query if authors use different terms. I open the paper and repository before choosing which cards to keep.
+
+On the live desk, **Draft from selected news** uses those cards. The issue date labels the draft. It doesn’t turn the search into a historical lookup. I compare the claims with the originals, then download Markdown or use the browser’s print dialog to save a PDF. Neither action publishes an issue.
+
+The example below stops one step earlier. It collects the links for a reading list, using a fixed set of video papers so the selection stays reproducible.
 
 <figure class="project-action" data-project-action="ai-news-digest-system">
   <figcaption><strong>Build a source packet: video research</strong></figcaption>
@@ -56,11 +77,11 @@ The daily digest gathers papers, repositories, and technical sources. The exampl
 
 ## Architecture
 
-GitHub Actions runs `scripts/generate_news_digest.py` to publish a static Rust/Askama archive. Each issue links its candidate snapshot; the snapshot is not the issue's citation list.
+GitHub Actions runs `scripts/generate_news_digest.py` for the published edition. Rust and Askama build the static archive. The [search service](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/functions/api/news-search.js#L648-L740) and draft writer run separately as Cloudflare Pages Functions, so reading an existing issue doesn’t depend on a live search.
 
-Separately, Cloudflare Pages Functions (`/api/news-search`, `/api/focused-issue`) run the interactive search and draft tools. Readers can export a draft as Markdown or print to PDF. The source cards are separate from the generated text and do not verify its claims.
+**Unavailable** is different from **no matches**. X, LinkedIn, GeekNews and Endigest use the latest snapshot. Hugging Face Papers can fall back to it. Google Scholar may give me a search link instead of a selectable result. The [draft desk](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/src/blog-lab-machine.mjs#L174-L208) keeps source cards separate from the generated text so I can review it. It does not verify the claims for me.
 
 ## Automated Endpoints
 
-- Daily Desk: [AI News Digest](/news/)
-- Interactive Search: [News Search](/news/search/)
+- [Read the digest and Trend Radar](/news/) · [Search and draft a new issue](/news/search/)
+- [Daily collection, retention and publishing](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/docs/news-automation.md)

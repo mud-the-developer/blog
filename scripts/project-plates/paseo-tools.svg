@@ -1,30 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
   <rect width="640" height="360" fill="#f5f5f5"/>
   <g font-family="Instrument Sans, sans-serif" fill="#1c1c1e">
-    <text x="32" y="55" font-size="38" font-weight="700">Two limits, both at 50%</text>
-    <g font-size="28" fill="#505054" text-anchor="middle">
-      <text x="199" y="124">A</text>
-      <text x="301" y="124">B</text>
-      <text x="403" y="124">C</text>
-      <text x="538" y="124">Mean</text>
+    <text x="32" y="54" font-size="38" font-weight="700">Which login can reset?</text>
+    <g font-size="27" fill="#505054" text-anchor="middle">
+      <text x="85" y="108">Login</text><text x="226" y="108">7-day use</text>
+      <text x="393" y="108">Resets</text><text x="547" y="108">Expires</text>
     </g>
-    <path d="M32 144H608M32 235H460" stroke="#c6c8cd" stroke-width="2"/>
-    <path d="M467 145H608V326H467Z" fill="#e0e7f6"/>
-    <path d="M467 235H608" stroke="#24408a" stroke-width="1.5"/>
-    <g font-size="31" font-weight="700">
-      <text x="32" y="201">7 days</text>
-      <text x="32" y="292">5 hours</text>
-    </g>
+    <path d="M24 124H616V179H24Z" fill="#e0e7f6"/>
+    <path d="M24 124V179" stroke="#24408a" stroke-width="6"/>
+    <path d="M24 230H616M24 281H616" stroke="#c6c8cd" stroke-width="1.5"/>
   </g>
-  <g font-family="DM Mono, monospace" font-size="32" fill="#1c1c1e" text-anchor="middle">
-    <text x="199" y="201">45%</text>
-    <text x="301" y="201">93%</text>
-    <text x="403" y="201">12%</text>
-    <path d="M186 281h26M288 281h26" fill="none" stroke="#505054" stroke-width="3"/>
-    <text x="403" y="292">50%</text>
-    <g fill="#24408a" font-size="38">
-      <text x="538" y="203">50%</text>
-      <text x="538" y="294">50%</text>
+  <g font-family="DM Mono, monospace" font-size="30" fill="#1c1c1e" text-anchor="middle">
+    <g fill="#24408a">
+      <text x="85" y="162">#1</text><text x="226" y="162">40%</text>
+      <text x="393" y="162">1</text><text x="547" y="162">Jan 10</text>
     </g>
+    <text x="85" y="215">#2</text><text x="226" y="215">65%</text>
+    <text x="393" y="215">1</text><text x="547" y="215">Jan 12</text>
+    <text x="85" y="266">#3</text><text x="226" y="266">10%</text>
+    <text x="393" y="266">0</text>
+    <text x="85" y="317">#4</text><text x="226" y="317">90%</text>
+    <text x="393" y="317">0</text>
+    <path d="M535 256h24M535 307h24" stroke="#505054" stroke-width="3"/>
   </g>
 </svg>

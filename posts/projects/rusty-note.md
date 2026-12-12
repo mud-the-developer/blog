@@ -14,24 +14,33 @@ demo_url: /posts/rusty-note/#downloads
 demo_label: Get v1.2.1 for Windows or Mac
 tags: [project, oss, rust, desktop, markdown, windows, macos, korean, quick open, recovery]
 lang: en
-description: Pin a Markdown note, find it by Korean initials and edit one block at a time. On Windows and Mac, a recovery draft can become a new file if the original goes missing.
+description: Pin a checklist beside your work, find a note by Korean initials and edit the rendered Markdown. Changes stay in a draft until you save on Windows or Mac.
 publish: true
 ---
 
+<div class="project-opening">
 <figure class="project-plate">
   <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/rusty-note-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/rusty-note.png?v=1" width="1280" height="720" alt="Only the task text changes from Check the cable before the next run to Verify the cable at bench-02. The Markdown task marker, surrounding bytes and CRLF line endings stay unchanged." decoding="async"></picture>
   <figcaption>One task edit, shown against the <a href="/assets/media/rusty-note-example/saved.md">saved v1.1.0 Rust core reference</a>.</figcaption>
 </figure>
+<div>
 
 ## Overview
 
-Type `ㅎㅇㄹ` in Quick Open and Rusty Note finds `회의록.md` (meeting minutes), even inside a collapsed folder. When two files have that name, the folder path tells them apart. Use **Ctrl+P** on Windows or **Command+P** on a Mac.
+I wanted my checklist to stay above the terminal without keeping a whole editor open. Rusty Note is a small native window on Windows and macOS. I can pin it, hide the sidebar and tick a box without switching to Markdown source.
 
-The [Windows 1.2 update](https://github.com/mud-the-developer/rusty-note/releases/tag/v1.2.0) and [Mac 1.2.1 release](https://github.com/mud-the-developer/rusty-note/releases/tag/macos-v1.2.1) also handle a missing original. Keep editing the verified recovery draft, then export it as a new Markdown file. Export won’t overwrite another file or detach the draft. On Mac, **Command+Return** previews the block without saving, and a save leaves out Korean characters still being composed.
+The checkbox and the sentence I just corrected share a draft. I can undo either change, preview the result and decide when to write the file. The rest of the note keeps its original spelling, even the spaces and line endings.
+
+</div>
+</div>
 
 ## Quick usage
 
-The browser exercise below reproduces one task edit from **v1.1.0**. Quick Open and draft recovery belong to the native apps.
+Choosing a notes folder doesn’t replace the open note. In [Quick Open](https://github.com/mud-the-developer/rusty-note/blob/v1.2.1/README.md#L125-L154), **Ctrl+P** on Windows or **Command+P** on a Mac, type `ㅎㅇㄹ` to find `회의록.md` (meeting minutes). The path distinguishes two files with the same name, even in collapsed folders. To search the text inside a note, use **Find** instead.
+
+I can [edit bold and italic text in place](https://github.com/mud-the-developer/rusty-note/blob/v1.2.1/README.md#L156-L189) and use **Alt/Option + arrow** to move past a code block to the next editable paragraph. Complex formatting may need source mode. On Mac, **Command+Return** previews the block without saving.
+
+The browser example isolates one part of that workflow: editing a task in place. It uses a saved **v1.1.0** file as a reference. Quick Open, formatting and recovery are in the native apps.
 
 <figure class="project-action" data-project-action="rusty-note">
   <figcaption>Edit one Markdown task</figcaption>
@@ -62,7 +71,17 @@ The browser exercise below reproduces one task edit from **v1.1.0**. Quick Open 
 
 Try `Verify the cable at bench-02`, then **Save Markdown copy**. The download matches the [reference Markdown file](/assets/media/rusty-note-example/saved.md) byte for byte, including CRLF line endings. The v1.1.0 Rust core [edited the task](https://github.com/mud-the-developer/rusty-note/blob/386c3b246e0f90ce6cfe135abc633df38f74ffd0/src/inline_session.rs#L461-L520) and [saved that reference](https://github.com/mud-the-developer/rusty-note/blob/386c3b246e0f90ce6cfe135abc633df38f74ffd0/src/inline_session.rs#L656-L671). The browser example has no draft recovery and does not test a released executable.
 
-The [native save](https://github.com/mud-the-developer/rusty-note/blob/v1.1.0/src/edit.rs#L49-L85) checks disk bytes, writes a `.md.bak`, then checks again. A conflict keeps the draft instead of replacing the original. This does not protect against programs that ignore the save lock.
+In the [native save path](https://github.com/mud-the-developer/rusty-note/blob/v1.1.0/src/edit.rs#L49-L85), the editor checks the file, writes a `.md.bak` backup and checks again. If another editor changed the file, the draft stays open. This does not protect against a program that ignores the save lock.
+
+## When the original goes missing
+
+In 1.2.1 on either platform, a verified recovery draft can become a new Markdown file. Export refuses to overwrite another file and keeps the draft attached. [Windows checkpoints](https://github.com/mud-the-developer/rusty-note/blob/v1.2.1/README.md#your-source-stays-yours) are local plaintext. Detaching a draft doesn’t erase those files.
+
+Korean input has a second boundary: a syllable may still be forming. In the [Mac 1.2.1 check](https://github.com/mud-the-developer/rusty-note/blob/macos-v1.2.1/docs/macos-validation.md#local-121-apple-silicon-check), committing `새` inside bold text kept the emphasis. Cancelling the composition created no draft. The check exercised the system text framework, not a physical Korean keyboard.
+
+## What each platform draws
+
+[Windows](https://github.com/mud-the-developer/rusty-note/blob/v1.2.1/docs/mermaid-validation.md#native-mermaid-validation) draws small Mermaid flowcharts and lets me zoom and pan local pictures. Unsupported diagrams remain searchable code. The [Mac app](https://github.com/mud-the-developer/rusty-note/blob/macos-v1.2.1/README.md#macos-121-controls) shows raster images inline, Mermaid as code and tables as text.
 
 <details class="project-notes"><summary>Native editing on Windows and macOS</summary>
 

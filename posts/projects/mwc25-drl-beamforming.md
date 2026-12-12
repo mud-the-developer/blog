@@ -13,17 +13,24 @@ featured: true
 themes: [ai-ran]
 stack: [Deep RL, Massive MIMO, VIAVI TeraVM AI RSG, AI-RAN]
 tags: [project, demo, ai-ran, drl, mwc]
-description: Two-step hierarchical DRL mobility-aware AI-RIC beam control for 5G FR1 64x64 massive MIMO interference mitigation and energy saving, demonstrated at MWC'25 Barcelona.
+description: Three moving phones, two base stations and one redundant beam. The Barcelona simulation cut average power from 37.7 to 21.3 kW while downlink throughput rose.
 publish: true
 ---
+<div class="project-opening">
 <figure class="project-plate">
   <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=1" width="1280" height="720" alt="On a shared scale starting at zero, simulated average power is 37.7 kW with AI off and 21.3 kW with AI on." decoding="async"></picture>
   <figcaption>The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI AVE console at 04:09</a> compares two simulations, not readings from physical base stations.</figcaption>
 </figure>
+<div>
 
 ## Overview
 
-At MWC'25 Barcelona, Yonsei University (RAMO Lab), SUTD, and VIAVI showed how a learned controller can reduce overlapping 5G beams as users move. The demo ran in VIAVI TeraVM AI RAN Scenario Generator (FR1 3.6 GHz, 64×64 massive MIMO, 37 dBm transmit power).
+Three phones move between two base stations. If both stations keep aiming in the same direction as before, their beams can overlap. After one phone changes stations, the old site may still be transmitting a beam nobody needs.
+
+For Mobile World Congress 2025 in Barcelona, I helped develop the controller that decides **which station serves each phone**, then **where to aim each beam**. In the film, follow phone 2. Site A can stop serving that phone without switching off the whole cell.
+
+</div>
+</div>
 
 <figure class="v3-demo-figure" id="association-film">
   <noscript data-project-demo="mwc25-drl-beamforming" data-cut="8">
@@ -39,13 +46,17 @@ At MWC'25 Barcelona, Yonsei University (RAMO Lab), SUTD, and VIAVI showed how a 
 
 ## Technical Scope
 
-The [scenario walkthrough](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=135s) follows three moving devices (UEs) across `BS_A` and `BS_B`. In the [controller walkthrough](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=175s), the learned policy first uses signal strength (RSRP) and location to choose each UE’s serving site. Then it uses those features and updated associations to set azimuth and tilt at both sites and switch off redundant beams.
+We modelled neighbouring urban sites in VIAVI’s TeraVM AI RAN Scenario Generator at 3.6 GHz, with 64×64 antenna arrays and a 37 dBm transmit-power setting. In the [three-device scenario](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=135s), each phone, labelled UE for user equipment, connects to one site at a time. As it moves, both the serving choice and the estimate of the radio channel can go stale.
 
-Training freezes modules in stages for stable, cost-effective learning, using cell reports on downlink throughput and average transmit power as feedback.
+The [controller](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=175s) learns the two decisions through deep reinforcement learning. It uses location and received reference signal power to pick a site. A changed assignment triggers a handover **before** beam commands go out. With the updated assignments, both sites choose horizontal angles and vertical tilt and can turn off redundant beams.
+
+Cell reports feed back downlink throughput and average transmit power. During training we updated beam optimisation every step, but feature extraction and site assignment only every several steps. That’s a training schedule, not a measured interval between handovers.
 
 ## Experimental Highlights (VIAVI AVE Console)
 
-The [VIAVI AVE console at 04:09](https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249) shows aggregate results, not per-device readings. The last column uses only the values visible on screen.
+In the [original walkthrough](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=175s), the upper view runs without the learned controller and the lower one with it. The left side tracks movement and serving sites. The right side tracks power over time.
+
+The [console at 04:09](https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249) pairs **lower average power** (37.7 to 21.3 kW) with **higher downlink throughput** (0.00290 to 0.00356 Gb/s). These are simulation aggregates. They don’t tell us how much power the single handover in the film saved.
 
 | Metric | AI off → AI on | Console report | From displayed values |
 | --- | --- | --- | --- |
@@ -54,7 +65,9 @@ The [VIAVI AVE console at 04:09](https://video.wixstatic.com/video/7fa153_c143b3
 | Average energy efficiency | 0.161 → 0.243 kbit/J | +50.62% | +50.93% |
 | Average cell QoS score | 102 → 121 | +19.14% | +18.63% |
 
-For QoS, `(121 − 102) / 102 × 100 = 18.63%` to two decimal places. The console displays **19.14%**; the recording does not show the underlying precision or calculation.
+The last column uses the rounded numbers on screen. For the quality-of-service score (QoS), `(121 − 102) / 102 × 100 = 18.63%`. The console reports **19.14%**. The recording doesn’t show enough precision or calculation detail to reconcile them.
+
+In the [2026 demonstration](/posts/mwc26-ai-ran-beamforming/), we changed the question: what if the controller has to aim before the next position report arrives?
 
 ## Collaboration
 

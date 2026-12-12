@@ -12,21 +12,26 @@ stack: [Rust, Win32, Wayland, niri, D-Bus, tiny-skia]
 repo: https://github.com/mud-the-developer/rusty-island
 demo_url: /posts/niri-desktop-suite/#notification-stack-film
 demo_label: Watch the notification stack
-tags: [project, oss, rust, windows, niri, linux, wayland, desktop, notifications, dock, launcher, modem, 5g, media]
-description: Read notifications and control music from a Windows notch. The Linux development branch adds a notification server, app drawer and live cellular signal view for niri.
+tags: [project, oss, rust, windows, niri, linux, wayland, desktop, notifications, dock, launcher, modem, 5g, media, paseo, approvals, signal]
+description: A desktop notch for notifications, music and Paseo requests on Windows. On the niri development branch, start a 5G log and watch a minute of signal readings.
 publish: true
 ---
 
+<div class="project-opening">
 <figure class="project-plate">
   <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/niri-desktop-suite-dark.png?v=3" width="1280" height="720"><img src="/assets/media/project-plates/niri-desktop-suite.png?v=3" width="1280" height="720" alt="Windows runs on the main branch. The niri implementation for Linux is on a separate development branch named linux-backend." decoding="async"></picture>
   <figcaption>One Rust renderer, two desktop integrations. Compare the <a href="https://github.com/mud-the-developer/rusty-island/blob/d13c8eb862b31bee06a5af682b6b844591585082/app/src/main.rs">Windows entry point</a> with the <a href="https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/app/src/main.rs#L47-L67">Linux branch</a> on December 12, 2026. The notch image is from the earlier film below.</figcaption>
 </figure>
+<div>
 
 ## Overview
 
-The notch at the top of the screen shows the foreground app. Hover over it to read notifications without leaving that app. Here, **Build** already has two messages: the stack shows the newer one, and a click reveals the earlier one beneath it.
+During a 5G test I want to know whether the signal just dropped, without keeping a dashboard over the terminal. In Rusty Island’s Linux build, a minute of measurements fits in the notch at the top of the screen. An incoming notification takes its place.
 
-On Windows, the notch listens for new notifications with permission and leaves them in Windows history by default. On niri, a Wayland desktop for Linux, the development build **is** the notification server.
+The Windows build uses the same Rust renderer for notifications, music and the foreground app. In the film, hovering shows the newest **Build** message. Opening the stack reveals the earlier one without taking me away from my work.
+
+</div>
+</div>
 
 <div id="workspace-handoff-film">
 <figure class="v3-demo-figure" id="notification-stack-film">
@@ -46,15 +51,23 @@ On Windows, the notch listens for new notifications with permission and leaves t
 
 ## What changed for niri
 
-The [December 12 `linux-backend` branch](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/README.md#linux-niri) replaces mako as the desktop notification service. It handles banners, replacements and expiry. Click a card to invoke the sending app’s default action. Click the transparent space beside the notch and the window underneath gets the click. This work is separate from the Windows `main` branch.
+On niri, a Wayland desktop for Linux, the [development branch](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/README.md#linux-niri) replaces mako as the notification server. It handles banners, replacements and expiry. A card can invoke the sending app’s default action. A click in the transparent space beside it reaches the window underneath.
 
-The top bar and dock follow the workspaces on one display. Open the [app drawer](https://github.com/mud-the-developer/rusty-island/commit/12fa49c49fb3d9a387b0b8414181bbbbdd59d745) to pin an app before its first launch. Click a running app again to cycle through its windows. The [control center](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/control.rs#L1-L13) handles volume, brightness and Do Not Disturb, while the [launcher](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/launcher/providers.rs) searches apps and commands.
+The bar and dock follow the workspaces on one display. In the [app drawer](https://github.com/mud-the-developer/rusty-island/commit/12fa49c49fb3d9a387b0b8414181bbbbdd59d745), I can pin an app before its first launch, then cycle through its windows from the dock. The [launcher](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/platform/src/linux/launcher.rs#L1-L9) can also copy a calculation or restore a clipboard entry with the local clipboard tools.
+
+I use the [control center](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/platform/src/linux/control.rs#L1-L14) for brightness, sound, Wi-Fi, Bluetooth and power profiles. Its device listeners run only while it’s open.
 
 ## A signal trace between notifications
 
-While a 5G test device logs measurements, the notch can show a [live trace of received reference signal power](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/activity.rs#L1-L41). A notification takes priority over the trace. A separate [ModemManager view](https://github.com/mud-the-developer/rusty-island/commit/7a7d5291a99791c131f83ece01c215b8b223a546) reads registration and serving-cell information from a local modem without managing its connection.
+With the test device’s dashboard configured, I open `rusty-island launcher`, search `5g` and choose **Start UE Logs**. Here “UE” is the phone or modem under test. The [launcher commands](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/launcher/providers.rs#L74-L106) also let me **Open UE Dashboard** for the full record or **Stop UE Logs**. A failed request produces a notification.
+
+The [trace](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/activity.rs#L63-L72) covers 60 seconds of logged reference signal power. A momentary burst of errors won’t trigger the [block-error alert](https://github.com/mud-the-developer/rusty-island/blob/5b6b58876da65efad7c7d3bb699e8c79707b3ca6/crates/core/src/activity.rs#L435-L453). The rate has to meet or exceed the threshold for five consecutive seconds, and the warning repeats at most once a minute.
+
+The [local modem view](https://github.com/mud-the-developer/rusty-island/commit/7a7d5291a99791c131f83ece01c215b8b223a546) is separate. It reads registration and serving-cell information through ModemManager without starting a log or managing the connection.
 
 ## On Windows
+
+Here the notch listens for new notifications with permission. Windows keeps them in its history by default. An [optional Paseo companion](https://github.com/mud-the-developer/rusty-island/blob/d13c8eb862b31bee06a5af682b6b844591585082/crates/platform/src/win/companion.rs#L452-L486) connects to a configured Paseo service. It can open the session dashboard, cycle through requests and send **Allow** or **Deny** for the selected request. The [standalone Companion](/posts/paseo-tools/#when-an-agent-needs-an-answer) runs without the rest of the notch.
 
 The [music player](https://github.com/mud-the-developer/rusty-island/commit/6912e23ab1db24beca866640623bd84b99ea3943) shows cover art and the track title in the compact notch. Open it to see elapsed and remaining time, skip a track or pause. A track change can open the player briefly, but never over a notification banner.
 
@@ -62,5 +75,5 @@ The [earlier niri walkthrough](https://github.com/mud-the-developer/blog/blob/96
 
 ## Links
 
-- [Rusty Island source](https://github.com/mud-the-developer/rusty-island) · [revision used for the film](https://github.com/mud-the-developer/rusty-island/tree/68d0af775ceb84496913998b46b0150714e05765).
-- Also in the repository, but not shown here: the [opt-in Windows companion for Paseo agent sessions](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/crates/platform/src/win/companion.rs#L206-L225) and a [separate WinRust patch for a menu bar and dock](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/integrations/winrust/MAC-STYLE.md).
+- [Rusty Island source](https://github.com/mud-the-developer/rusty-island) · [film revision](https://github.com/mud-the-developer/rusty-island/tree/68d0af775ceb84496913998b46b0150714e05765). Both desktop builds are source projects, with [no packaged release](https://github.com/mud-the-developer/rusty-island/releases) as of December 12, 2026.
+- [Separate WinRust patch for a menu bar and dock](https://github.com/mud-the-developer/rusty-island/blob/68d0af775ceb84496913998b46b0150714e05765/integrations/winrust/MAC-STYLE.md).

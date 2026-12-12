@@ -17,6 +17,26 @@ async function downloadWithKeyboard(page, button) {
   return { name: file.suggestedFilename(), text: await readFile(await file.path(), 'utf8') };
 }
 
+test('tint changes the material samples, not the labels or the layout', async ({ page }) => {
+  const action = await openAction(page, 'matter-design');
+  const tint = action.getByRole('slider', { name: 'Tint strength' });
+  const board = action.locator('.tint-board');
+  await expect(board.locator('span')).toHaveCount(9);
+  await expect(action.getByRole('status')).toHaveText('100%');
+  const samples = await board.screenshot();
+  await tint.press('Home');
+  await expect(action.getByRole('status')).toHaveText('0%');
+  const mono = await board.screenshot();
+  expect(mono.equals(samples)).toBe(false);
+  await tint.press('PageUp');
+  await expect(action.getByRole('status')).toHaveText('10%');
+  const partial = await board.screenshot();
+  expect(partial.equals(mono) || partial.equals(samples)).toBe(false);
+  await tint.press('End');
+  await expect(action.getByRole('status')).toHaveText('100%');
+  expect((await board.screenshot()).equals(samples)).toBe(true);
+});
+
 test('usage averages include only logins reporting each window, including after Back', async ({ page }) => {
   const action = await openAction(page, 'paseo-tools');
   const result = action.getByRole('status');
@@ -215,6 +235,13 @@ test('a calendar outage is not displayed as an unconfirmed or missing event', as
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('the tinted finishes and their original source stay available', async ({ page }) => {
+    const action = await openAction(page, 'matter-design');
+    await expect(action.getByRole('slider')).toHaveCount(0);
+    await expect(action.getByText('Liquid Glass', { exact: true })).toBeVisible();
+    await expect(action.getByRole('link', { name: 'original sample sheet' })).toBeVisible();
+  });
+
   test('the original usage example stays readable without interactive controls', async ({ page }) => {
     const action = await openAction(page, 'paseo-tools');
     await expect(action.getByRole('checkbox')).toHaveCount(0);
