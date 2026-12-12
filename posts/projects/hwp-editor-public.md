@@ -13,20 +13,47 @@ repo: https://github.com/mud-the-developer/hwp-editor-public
 demo_url: /posts/hwp-editor-public/#edit-the-form
 demo_label: Watch the earlier phrase edit
 tags: [project, oss, hwp, hwpx, windows, linux, macos, desktop, agent, reports, tables]
-description: Fill a Korean report form from meeting notes and a CSV file. The source tools write editable table rows to a new HWPX file and leave the original alone.
+description: Turn notes and a spreadsheet into an editable Korean report. Review each claim against the source, check the arithmetic and save a new HWPX in the original form.
 publish: true
 ---
 
+<div class="project-opening">
 <figure class="project-plate">
   <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/hwp-editor-public-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/hwp-editor-public.png?v=1" width="1280" height="720" alt="The HWPX body changed from North Gate to East Gate in one package member. Nine members were byte-identical, including the embedded preview, which still says North Gate." decoding="async"></picture>
   <figcaption>Compare the members of the <a href="/assets/media/hwp-agent/original.hwpx">original HWPX</a> and <a href="/assets/media/hwp-agent/revised.hwpx">revised HWPX</a>. The <a href="/assets/media/hwp-agent/checksums.json">offline command and whole-file hashes</a> identify the pair.</figcaption>
 </figure>
+<div>
 
 ## Overview
 
-The form has three blank rows. The meeting log has five entries. In the [December 3 source version](https://github.com/mud-the-developer/hwp-editor-public/tree/600c2776e4f0ecec489d9b07ee93eeadf0b84241), HWP Editor adds two rows in the same style. The header and column widths stay put, and the reviewer can still edit each cell in Hancom Office.
+The report says **20% of the records were incomplete**. Before I sign off, I want to see the two counts behind that percentage. I also want the final table to open as editable cells in Hancom Office, in the form I was given.
 
-The earlier example below shows a smaller change: an **Oh My Pi (OMP)** agent replaces one phrase. Look at the preview inside the file as well as the text on the page.
+I built HWP Editor to do both. The [December 3 source version](https://github.com/mud-the-developer/hwp-editor-public/tree/600c2776e4f0ecec489d9b07ee93eeadf0b84241) prepares a report and a map back to its sources. The Windows download predates this workflow. The two files in the opening illustration show an earlier, smaller edit.
+
+</div>
+</div>
+
+## From a form to a review copy
+
+In Oh My Pi (OMP) or Codex, I give the [report writer](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/.agents/skills/hwpx-edit/SKILL.md#author-a-report) a single-section HWP5 or HWPX form, my meeting notes, a spreadsheet exported as CSV, the purpose and a new filename. I ask to see the proposal first. The agent locates the writable parts of the form. I don’t have to find paragraph numbers.
+
+1. **Check the claim.** In the [worked proposal](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/.agents/skills/hwpx-edit/references/report-proposal.md#worked-proposal), the reviewer gets the two column headers, the values and `4 ÷ 20 × 100 = 20%`. The [checker](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/docs/report-harness.md#L7-L13) can verify a quotation and the calculation. I still have to decide whether the conclusion follows.
+2. **Check the rows.** Five records in a three-row form need two more rows. The writer copies the style and keeps the header and column widths. A missing value can stay blank instead of silently becoming zero.
+3. **Check the copy.** The proposal shows changes and evidence, not rendered pages. After review the agent writes a separate `.hwpx` file. I reopen it alongside the source map and check page breaks, figures and captions in Hancom Office.
+
+With only two records, the table can shrink by one designated blank row. If a merged cell or formula makes that unsafe, the writer leaves the table alone and explains why. A source PDF needs a text layer: the [report workflow](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/docs/user-guide.md) does not read scans as text.
+
+The tool checks the original and proposed copy against their file hashes. A supported digital signature stays with the original. A visible seal on the copy does not mean someone approved it.
+
+## Core Workflow & Guardrails
+
+[HWP Studio](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/docs/desktop-app.md#L19-L27) opens in a local browser on Windows, Linux and macOS. Double-click a paragraph to draft a quotation with its page and paragraph number. Sending that request and applying the proposed edit are separate decisions.
+
+Preview and direct editing need no model login. Direct replacement can update the working file. A chat request can share excerpts with a model provider, and the agent’s shell is not confined to that folder.
+
+## Why the file preview still says North Gate
+
+An OMP agent changes **North Gate** to **East Gate**. The older `hwpx_edit` command needs a unique match within one ordinary run of text. It cannot resize a table.
 
 <figure id="edit-the-form" class="v3-demo-figure">
   <noscript data-project-demo="hwp-form-comparison" data-cut="10">
@@ -41,20 +68,6 @@ The earlier example below shows a smaller change: an **Oh My Pi (OMP)** agent re
 </figure>
 
 The offline example ran the same command as the [agent adapter](https://github.com/mud-the-developer/hwp-editor-public/blob/e7809d46bce5214f144c8c70cd53df401c3f02f8/native/HWPReview.Native/Bridge/omp-hwpx-edit.mjs#L52-L68). Only `Contents/section0.xml` changed. The backup is separate. A file manager can still show `North Gate` from `Preview/PrvText.txt`; this edit is not redaction.
-
-## From a form to a review copy
-
-The [report workflow](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/docs/user-guide.md) starts with a binary HWP5 form or an HWPX package and the sources the author names. The agent links each claim or table record to a page, line or cell in those sources. It can also insert a figure with a caption.
-
-With only two records, the same three-row example removes one unused row. Only the designated blank rows can shrink. If a merged cell or formula makes that unsafe, the tool leaves the table alone and explains why.
-
-The author reviews the proposal before saving a new `.hwpx` file. The tool checks the original and the proposed copy against their file hashes. A supported digital signature stays with the original; the copy carries no approval, even if a seal is still visible. Check page breaks and figures in Hancom Office.
-
-## Core Workflow & Guardrails
-
-The single-phrase command and the report writer have different limits. `hwpx_edit` needs a unique match in one ordinary text run. For a table, use the report writer from the source checkout, not a search and replace.
-
-[HWP Studio](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/docs/desktop-app.md) opens in a local browser on Windows, Linux and macOS. Preview and direct editing need no model login. Direct replacement can update the working file; the agent writes a separate copy. Sending a chat request can share excerpts with the model provider, and the agent’s shell is not confined to that folder.
 
 <details class="project-notes"><summary>Checkpoints in the earlier Windows workspace</summary>
 

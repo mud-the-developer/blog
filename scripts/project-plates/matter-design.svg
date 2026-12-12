@@ -1,43 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
-  <defs>
-    <linearGradient id="lip">
-      <stop stop-color="#819eb5"/><stop offset=".055" stop-color="#cce2f3" stop-opacity=".42"/>
-      <stop offset=".15" stop-color="#eef7fa" stop-opacity="0"/><stop offset=".85" stop-color="#eef7fa" stop-opacity="0"/>
-      <stop offset=".96" stop-color="#b5d2e9" stop-opacity=".58"/><stop offset="1" stop-color="#69869f"/>
-    </linearGradient>
-    <linearGradient id="ceramic" x2=".65" y2="1">
-      <stop stop-color="#fffefb"/><stop offset=".65" stop-color="#f0f0ed"/><stop offset="1" stop-color="#d9dadd"/>
-    </linearGradient>
-    <linearGradient id="enamel" x2="0" y2="1">
-      <stop stop-color="#edf4ff"/><stop offset=".08" stop-color="#c1d5ff"/><stop offset=".62" stop-color="#95b1f6"/><stop offset=".95" stop-color="#c7cce6"/><stop offset="1" stop-color="#f5e9d7"/>
-    </linearGradient>
-    <linearGradient id="gleam" x2=".82" y2=".56">
-      <stop stop-color="#fffdf5"/><stop offset="1" stop-color="#fffdf5" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="frost" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
-    <clipPath id="pane"><rect x="48" y="98" width="144" height="124" rx="27"/></clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="360" viewBox="0 0 640 360">
   <rect width="640" height="360" fill="#f5f5f5"/>
-  <path d="M22 160H618" stroke="#24408a" stroke-width="13"/>
-  <g clip-path="url(#pane)">
-    <rect x="48" y="98" width="144" height="124" fill="#ebf0f6"/>
-    <rect x="25" y="148" width="190" height="24" fill="#7992c1" opacity=".66" filter="url(#frost)"/>
-    <rect x="48" y="98" width="144" height="124" fill="url(#lip)"/>
-    <path d="M53 119Q56 101 77 101H164Q180 101 186 113M55 207Q61 219 76 219H164Q181 219 186 206" fill="none" stroke="#feffff" stroke-width="5"/>
-  </g>
-  <g stroke-width="2.5">
-    <rect x="48" y="98" width="144" height="124" rx="27" fill="none" stroke="#647d92"/>
-    <rect x="248" y="98" width="144" height="124" rx="27" fill="url(#ceramic)" stroke="#747579"/>
-    <rect x="448" y="98" width="144" height="124" rx="27" fill="url(#enamel)" stroke="#385494"/>
-    <path d="M455 167V126Q455 105 476 105H567" fill="none" stroke="url(#gleam)" stroke-width="7"/>
-  </g>
+  <image x="20" y="88" width="600" height="146" xlink:href="matter-cameras.png"/>
   <g font-family="Instrument Sans, sans-serif" fill="#1c1c1e">
-    <text x="32" y="55" font-size="38" font-weight="700">One line, three surfaces</text>
-    <g font-size="34" font-weight="700" text-anchor="middle">
-      <text x="120" y="278">Frosted</text><text x="320" y="278">Ceramic</text><text x="520" y="278">Enamel</text>
+    <text x="30" y="58" font-size="39" font-weight="700">One camera, three finishes</text>
+    <g font-size="33" font-weight="700" text-anchor="middle">
+      <text x="125" y="277">Matte</text><text x="324" y="277">Polished</text><text x="525" y="277">Glassy</text>
     </g>
     <g font-size="27" fill="#505054" text-anchor="middle">
-      <text x="120" y="317">Bar</text><text x="320" y="317">Controls</text><text x="520" y="317">Current page</text>
+      <text x="125" y="316">Body</text><text x="324" y="316">Reflection</text><text x="525" y="316">Edges</text>
     </g>
   </g>
 </svg>

@@ -63,8 +63,8 @@ Open a case study with a static plate that shows its result or a limit of its ev
 
 | Project | Medium | What the reader gets |
 | --- | --- | --- |
-| [Matter Design](../posts/projects/matter-design.md) | Interactive | Use the actual header’s theme button to compare the same material roles on light and dark backgrounds. |
-| [Paseo Tools](../posts/projects/paseo-tools.md) | Interactive | Recalculate two usage windows from three public test logins. Missing reports are not zero usage. No live accounts or approvals. |
+| [Matter Design](../posts/projects/matter-design.md) | Interactive | Vary the tint of nine finishes between two published sample sheets. The labels and line behind the samples stay in place. |
+| [Paseo Tools](../posts/projects/paseo-tools.md) | Interactive | Recalculate two usage windows from three public test logins. Explain manual Codex resets with the published four-login screenshot and the actual confirmation wording. Never connect to an account, spend a reset or grant an approval here. |
 | [Rusty Note](../posts/projects/rusty-note.md) | Interactive | Edit one rendered task and download a Markdown copy. Unedited blocks and CRLF bytes survive; this does not simulate native conflict detection. |
 | [AI News Digest](../posts/projects/ai-news-digest-system.md) | Interactive | Select papers from a dated candidate snapshot, not necessarily from the finished issue. The download includes the selected titles, links and provenance. Going back must keep its count and button in sync with the restored checkboxes. |
 | [CFP Radar](../posts/projects/cfp-radar-system.md) | Interactive | Compare an official submission record with the current published JSON and iCalendar. Distinguish an all-day marker, an exact cutoff and no event. Keep historical evidence dated. |
