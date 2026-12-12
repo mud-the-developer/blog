@@ -106,7 +106,8 @@ test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio,
   ]);
   await expect(page.locator('html')).toHaveAttribute('data-askama-template', 'projects');
   await expect(page.locator('[data-theme-filter-bar]')).toHaveCount(0);
-  await expect(page.locator('.v3-project-card')).toHaveCount(9);
+  await expect(page.locator('a[href="/posts/matter-design/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/posts/paseo-tools/"]').first()).toBeVisible();
   await expect(page.locator('a[href="/posts/mudplot/"]').first()).toBeVisible();
   await expect(page.locator('a[href="/posts/rusty-note/"]').first()).toBeVisible();
   await expect(page.locator('a[href="/posts/licheerv-nano-fido2/"]').first()).toBeVisible();

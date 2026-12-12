@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const posts = [
   'ai-news-digest-system', 'cfp-radar-system', 'hwp-editor-public', 'licheerv-nano-fido2',
+  'matter-design', 'paseo-tools',
   'mudplot', 'mwc25-drl-beamforming', 'mwc26-ai-ran-beamforming', 'niri-desktop-suite', 'rusty-note',
 ];
 
@@ -47,8 +48,10 @@ test.describe('without JavaScript', () => {
   for (const theme of ['light', 'dark']) {
     test(`the ${theme} system setting selects readable artwork without the film player`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });
-      await page.goto('/posts/mudplot/');
-      await expectPlate(page, 'mudplot', theme);
+      for (const slug of ['mudplot', 'matter-design']) {
+        await page.goto(`/posts/${slug}/`);
+        await expectPlate(page, slug, theme);
+      }
     });
   }
 });

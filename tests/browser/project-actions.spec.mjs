@@ -17,6 +17,25 @@ async function downloadWithKeyboard(page, button) {
   return { name: file.suggestedFilename(), text: await readFile(await file.path(), 'utf8') };
 }
 
+test('usage averages include only logins reporting each window, including after Back', async ({ page }) => {
+  const action = await openAction(page, 'paseo-tools');
+  const result = action.getByRole('status');
+  const third = action.getByRole('checkbox', { name: /Login C/ });
+  await third.press('Space');
+  await expect(result).toContainText('7 days: 69% used across 2 logins');
+  await expect(result).toContainText('5 hours: no reports');
+  await page.getByRole('article').getByRole('link', { name: 'Projects', exact: true }).click();
+  await page.goBack();
+  await expect(third).not.toBeChecked();
+  await expect(result).toContainText('7 days: 69% used across 2 logins');
+  await action.getByRole('checkbox', { name: /Login A/ }).uncheck();
+  await action.getByRole('checkbox', { name: /Login B/ }).uncheck();
+  await expect(result).toContainText('7 days: no reports');
+  await third.check();
+  await expect(result).toContainText('7 days: 12% used by 1 login');
+  await expect(result).toContainText('5 hours: 50% used by 1 login');
+});
+
 test('the source packet exports only the selected real papers and their snapshot provenance', async ({ page }) => {
   const action = await openAction(page, 'ai-news-digest-system');
   const button = action.getByRole('button', { name: 'Download Markdown packet' });
@@ -196,6 +215,13 @@ test('a calendar outage is not displayed as an unconfirmed or missing event', as
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('the original usage example stays readable without interactive controls', async ({ page }) => {
+    const action = await openAction(page, 'paseo-tools');
+    await expect(action.getByRole('checkbox')).toHaveCount(0);
+    await expect(action).toContainText('7 days: 50% used across 3 logins');
+    await expect(action).toContainText('5 hours: 50% used by 1 login');
+  });
+
   test('readers can still inspect sources, the original note, and an unconfirmed official deadline', async ({ page }) => {
     const news = await openAction(page, 'ai-news-digest-system');
     await expect(news.getByRole('link', { name: /^DuoEdit:/ })).toBeVisible();

@@ -10,6 +10,6 @@ The field takes the reader’s light or dark paper. One blue or green mark carri
 
 ## Rebuild the plates
 
-The editable canvases are the nine SVG files here. The blog serves only the exported PNGs under `static/media/project-plates/`; no drawing library or font is sent to readers. These plates explain a result or its boundary. Each article still has just one film or interactive demonstration.
+The editable canvases are the SVG files here. The blog serves only the exported PNGs under `static/media/project-plates/`; no drawing library or font is sent to readers. These plates explain a result or its boundary. Each article still has just one film or interactive demonstration.
 
 For local authoring install the [Anthropic Canvas Design skill](https://skills.sh/anthropics/skills/canvas-design) at the revision in `skills-lock.json`: `skills add https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design --skill canvas-design --agent claude-code --yes`. With Python 3, Fontconfig and `rsvg-convert` installed, run `python scripts/project-plates/render.py` for both editions, or pass a single project slug. The render uses the skill's bundled fonts without installing them system-wide. If an exported plate changes, bump its two `?v=` URLs in the post together.

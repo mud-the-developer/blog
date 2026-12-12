@@ -72,7 +72,7 @@ async function expectResultPoster(video, compact) {
 test('the project directory and old film URL open the same inline movie', async ({ page }) => {
   await page.goto('/projects/');
   const project = page.getByRole('article').filter({ has: page.getByRole('heading', { name: /^HWP Editor/ }) });
-  const link = project.getByRole('link', { name: 'Watch the agent edit', exact: true });
+  const link = project.getByRole('link', { name: /earlier phrase edit/i });
   await expect(link).toHaveAttribute('href', readerPath);
   await link.click();
   await expectInlineMovie(page);

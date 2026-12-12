@@ -43,6 +43,7 @@ const ASSET_HASH_INPUTS: &[&str] = &[
     "src/project-actions.css",
     "src/ai-news-digest-system.mjs",
     "src/cfp-radar-system.mjs",
+    "src/paseo-tools.mjs",
     "src/rusty-note.mjs",
     "src/site-chrome.mjs",
     "src/site-chrome-state.mjs",
@@ -1916,6 +1917,7 @@ pub async fn build_static_site(
         "projects.mjs",
         "ai-news-digest-system.mjs",
         "cfp-radar-system.mjs",
+        "paseo-tools.mjs",
         "rusty-note.mjs",
     ] {
         fs::copy(Path::new("src").join(name), assets_dir.join(name)).await?;

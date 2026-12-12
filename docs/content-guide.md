@@ -63,6 +63,8 @@ Open a case study with a static plate that shows its result or a limit of its ev
 
 | Project | Medium | What the reader gets |
 | --- | --- | --- |
+| [Matter Design](../posts/projects/matter-design.md) | Interactive | Use the actual header’s theme button to compare the same material roles on light and dark backgrounds. |
+| [Paseo Tools](../posts/projects/paseo-tools.md) | Interactive | Recalculate two usage windows from three public test logins. Missing reports are not zero usage. No live accounts or approvals. |
 | [Rusty Note](../posts/projects/rusty-note.md) | Interactive | Edit one rendered task and download a Markdown copy. Unedited blocks and CRLF bytes survive; this does not simulate native conflict detection. |
 | [AI News Digest](../posts/projects/ai-news-digest-system.md) | Interactive | Select papers from a dated candidate snapshot, not necessarily from the finished issue. The download includes the selected titles, links and provenance. Going back must keep its count and button in sync with the restored checkboxes. |
 | [CFP Radar](../posts/projects/cfp-radar-system.md) | Interactive | Compare an official submission record with the current published JSON and iCalendar. Distinguish an all-day marker, an exact cutoff and no event. Keep historical evidence dated. |
@@ -70,7 +72,7 @@ Open a case study with a static plate that shows its result or a limit of its ev
 | [mudplot](../posts/projects/mudplot.md) | Film | Compare two exports from the same data and scale: plain gray versus stripes and dots. Keep both visible. Narrow screens get the same crop from each plate. |
 | [MWC’25](../posts/projects/mwc25-drl-beamforming.md) | Film | A learned association hands off one UE; both sites adjust beams. Attribute simulated average power to the recorded VIAVI console, not physical base stations or the animated handover. |
 | [MWC’26](../posts/projects/mwc26-ai-ran-beamforming.md) | Film | Contrast steering at the last report with steering at a one-step forecast. Label the schematic separately from the case study’s VIAVI simulation aggregates. |
-| [Rusty Island](../posts/projects/niri-desktop-suite.md) | Film | Hover over the notch, then expand two sample Build notifications. The pixels come from the Rust renderer, not a desktop recording. Windows has a backend; niri is on the roadmap. |
+| [Rusty Island](../posts/projects/niri-desktop-suite.md) | Film | Hover over the notch, then expand two sample Build notifications. The pixels come from the Rust renderer, not a desktop recording. The plate distinguishes the Windows main branch from the Linux development branch. |
 | [LicheeRV Nano FIDO2](../posts/projects/licheerv-nano-fido2.md) | Film | Follow registration, assertion, and another assertion after service restart on a physical USB key. Show the reported counter change, not a simulated WebAuthn login. |
 
 In an interactive article, keep reference content and usable source links in the HTML. Load only its own module. A failed fetch must not be presented as evidence of a missing record. A browser download creates a new file; it does not save changes to a visitor’s open document.
@@ -94,7 +96,7 @@ For Rusty Island, regenerate the three native frames on Linux with Noto Sans ins
 
 The player downloads the selected MP4 into a browser Blob so it remains seekable even if the host ignores byte ranges. When the browser signals a data-saving preference, the matching poster appears first; selecting **Play video** starts the download. Without JavaScript the native player remains available. Keep `blob:` in the site’s `media-src` policy.
 
-The HWP Editor directory action opens the inline film at `/posts/hwp-editor-public/#edit-the-form`. Render the nine-second comparison with `npm --prefix video run render:hwp`. Its four `hwp-form-comparison` movies and posters use the shared player and match the reader’s theme and screen size. The poster at frame 240 shows the original beside the working copy.
+The HWP Editor directory action opens the inline film at `/posts/hwp-editor-public/#edit-the-form`. Label it as the earlier single-phrase edit, not the new report writer. Render the nine-second comparison with `npm --prefix video run render:hwp`. Its four `hwp-form-comparison` movies and posters use the shared player and match the reader’s theme and screen size. The poster at frame 240 shows the original beside the working copy.
 
 The old `/projects/hwp-editor/film/` page forwards to the article. Its direct `proof-*` URLs and the older flat `hwp-editor-public` media URLs remain available for published links. The [standalone film’s source](../video/hwp-proof/composition/index.html) is kept as an archive.
 
