@@ -20,16 +20,16 @@ publish: true
 
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/matter-design-dark.png?v=3" width="1280" height="720"><img src="/assets/media/project-plates/matter-design.png?v=3" width="1280" height="720" alt="The same camera has a warm white ceramic body, a silver body with a champagne reflection, or a glass body with blue edges." decoding="async"></picture>
-  <figcaption>Three housings from my <a href="https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/objects.svg">object study</a>. The camera keeps the same shape and lens as the finish changes.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/matter-design-dark.png?v=4" width="1280" height="720"><img src="/assets/media/project-plates/matter-design.png?v=4" width="1280" height="720" alt="Three interlocking rings. Warm white covers the ceramic, champagne catches only the highlights on grey silver, and three blue lines bend at the icy blue edge of the glass." decoding="async"></picture>
+  <figcaption>Three links under one light. Full size: <a href="/assets/media/project-plates/matter-design.png?v=4">light paper</a> · <a href="/assets/media/project-plates/matter-design-dark.png?v=4">dark paper</a>.</figcaption>
 </figure>
 <div>
 
 ## Overview
 
-What makes a camera look metallic? In the middle drawing, most of the silver is grey. The warmth comes from the light reflected across the top. Paint the whole case champagne and it starts to look like gold.
+Follow the three blue lines. They disappear behind the porcelain and the silver. Through the glass you can still count all three, but they bend at the rim.
 
-I expanded Glass Design into [Matter Design](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/SKILL.md) to make choices like this repeatable across an interface, a research diagram and a slide. The skill starts with what the object does. Sometimes the right finish is no finish at all.
+I drew this chain to show why I expanded Glass Design into [Matter Design](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/SKILL.md). Take the colour away and you can still tell the first two links apart. Light spreads softly across the porcelain. On the silver it cuts a sharp line.
 
 </div>
 </div>
@@ -63,14 +63,14 @@ The [palette](https://github.com/mud-the-developer/matter-design/blob/e130855e5f
 
 ## What changed beyond glass
 
-In the camera diagram below, the question is no longer what the case looks like. It’s **where the light goes**. The aperture stops the outer rays. The lens bends the remaining rays toward the sensor. A filter softens fine detail on the way. The arrow after the sensor carries frames, not light.
+The bright stripe on the silver link works just as well on the processor in this slide. Put that same reflection on a bar and it gets harder to see where the bar ends. So the chip gets **Soft Polished Metal** and the chart stays **Flat**.
 
 <figure class="project-exhibit">
-  <a href="https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/optics.svg"><img src="/assets/media/project-studies/matter-optics.webp" width="1460" height="560" loading="lazy" decoding="async" alt="Five rays enter the aperture. The outer two stop, three pass through the lens and filter, and the sensor sends frames to the image processor."></a>
-  <figcaption>Open the editable optics drawing. The timing is illustrative. Labels sit below the glass so a reflection can’t obscure a value.</figcaption>
+  <a href="/assets/media/project-studies/matter-slide.webp"><img src="/assets/media/project-studies/matter-slide.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Only the processor has a metallic reflection. Flat bars show illustrative latency per frame: 42 milliseconds for a cloud round trip, 21 for the edge CPU and 8 for the edge NPU."></a>
+  <figcaption>Example values, not a benchmark. <a href="https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/slide.svg">Open the editable slide</a></figcaption>
 </figure>
 
-I start with **Flat**: plain connectors, type, tables and charts. A small icon stays planar. A control can take a shallow edge and shadow. I reserve a spatial view for a drawing where depth explains the order of the parts. In the [architecture study](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/architecture.svg), the processor catches the light and the connections stay plain.
+I start with plain type, tables and connectors. A small icon stays planar. A control can take a shallow edge and shadow. In the [architecture study](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/architecture.svg), the processor catches the light and the connections stay plain. I use depth when the order of the parts matters, as it does where the links cross.
 
 <div id="try-the-header"></div>
 
@@ -80,7 +80,7 @@ The blue **Projects** tab in this site’s menu means “you are here”. That b
 
 The [header styles](https://github.com/mud-the-developer/blog/blob/96c2485e62e33bbed036c87fecad8a9662599aca/src/style.css#L91-L210) leave the type and icons flat. With reduced transparency, the bar becomes opaque. In high contrast, an underline also marks the current page.
 
-On a [slide](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/slide.svg), I keep the chart flat. If two series need colour, one of the ten accent pairs gives me blue and amber. A solid line with circles and a dashed line with diamonds still identify them on a black-and-white printout.
+For a chart with two series, I can pick blue and amber from the ten accent pairs. A solid line with circles and a dashed line with diamonds still identify the series on a black-and-white printout.
 
 ## Making an editable version
 
