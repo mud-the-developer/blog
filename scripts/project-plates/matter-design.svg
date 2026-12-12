@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="360" viewBox="0 0 640 360">
+  <title>Porcelain, silver and glass</title>
+  <desc>Three interlocking rings hide, reflect or transmit the light. Blue lines bend through the glass.</desc>
   <rect width="640" height="360" fill="#f5f5f5"/>
-  <image x="20" y="88" width="600" height="146" xlink:href="matter-cameras.png"/>
-  <g font-family="Instrument Sans, sans-serif" fill="#1c1c1e">
-    <text x="30" y="58" font-size="39" font-weight="700">One camera, three finishes</text>
-    <g font-size="33" font-weight="700" text-anchor="middle">
-      <text x="125" y="277">Matte</text><text x="324" y="277">Polished</text><text x="525" y="277">Glassy</text>
-    </g>
-    <g font-size="27" fill="#505054" text-anchor="middle">
-      <text x="125" y="316">Body</text><text x="324" y="316">Reflection</text><text x="525" y="316">Edges</text>
-    </g>
-  </g>
+  <image width="640" height="360" xlink:href="matter-links.png"/>
 </svg>
