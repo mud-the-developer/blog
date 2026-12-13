@@ -457,6 +457,42 @@
     ],
     "title": "Daily AI Beta Brief: October 25, 2026"
   },
+  "5a3b18e6cc27b9329d177eb6ffbbdf1bc634bea996f23eb93af12eb551e8d568": {
+    "article_body": [
+      "Open-source repositories continue to focus on agentic workflows and local execution. Projects like rohitg00/ai-engineering-from-scratch and addyosmani/agent-skills provide practical references for engineering AI coding agents. Meanwhile, tools like unslothai/unsloth offer local user interfaces to run and train large language models and diffusion models directly on consumer hardware.",
+      "In research, video generation and streaming architectures stand out. Papers such as Causal Self Forcing introduce autoregressive video world model distillation techniques that improve long-form video generation by scoring on-policy student rollouts against diffusion-forcing teachers. Other contributions, like EfficientStream, address the computational demands of streaming video understanding on mobile devices through context caching and timing correction.",
+      "Specialized foundation models also see active exploration. Initiatives like JoyAI-Retail-VL target e-commerce multimodal tasks across various model sizes, while arXiv papers like FM-Pochi-32B explore emergent mathematical reasoning using fully open weights.",
+      "Community channels have turned attention toward formal verification and infrastructure updates. Notable discussions feature Lean verification milestones alongside routine operational releases like the Home Assistant emergency security update."
+    ],
+    "closing": "Review the full digest sections below for complete repository breakdowns, paper abstracts, and community links.",
+    "dek": "A daily look at new open-source tooling, video model research, and community discussions.",
+    "lead": "Today's briefing covers developments across open-source repositories, recent research papers, and practitioner discussions. Highlights include foundational engineering guides, video model distillation advances, and community-verified mathematical proofs.",
+    "section_bodies": {},
+    "section_titles": {},
+    "takeaways": [
+      "Open-source engineering repositories offer production-grade skills and hands-on guidance for AI coding agents.",
+      "Video generation research focuses on autoregressive distillation and efficient streaming architectures for edge devices.",
+      "Community discussions highlight formal verification milestones and ongoing infrastructure maintenance."
+    ],
+    "title": "AI Engineering, Video Distillation, and Formal Verification Highlights"
+  },
+  "5a3b18e6cc27b9329d177eb6ffbbdf1bc634bea996f23eb93af12eb551e8d568::overview": {
+    "article_body": [
+      "Open-source repositories continue to focus on agentic workflows and local execution. Projects like rohitg00/ai-engineering-from-scratch and addyosmani/agent-skills provide practical references for engineering AI coding agents. Meanwhile, tools like unslothai/unsloth offer local user interfaces to run and train large language models and diffusion models directly on consumer hardware.",
+      "In research, video generation and streaming architectures stand out. Papers such as Causal Self Forcing introduce autoregressive video world model distillation techniques that improve long-form video generation by scoring on-policy student rollouts against diffusion-forcing teachers. Other contributions, like EfficientStream, address the computational demands of streaming video understanding on mobile devices through context caching and timing correction.",
+      "Specialized foundation models also see active exploration. Initiatives like JoyAI-Retail-VL target e-commerce multimodal tasks across various model sizes, while arXiv papers like FM-Pochi-32B explore emergent mathematical reasoning using fully open weights.",
+      "Community channels have turned attention toward formal verification and infrastructure updates. Notable discussions feature Lean verification milestones alongside routine operational releases like the Home Assistant emergency security update."
+    ],
+    "closing": "Review the full digest sections below for complete repository breakdowns, paper abstracts, and community links.",
+    "dek": "A daily look at new open-source tooling, video model research, and community discussions.",
+    "lead": "Today's briefing covers developments across open-source repositories, recent research papers, and practitioner discussions. Highlights include foundational engineering guides, video model distillation advances, and community-verified mathematical proofs.",
+    "takeaways": [
+      "Open-source engineering repositories offer production-grade skills and hands-on guidance for AI coding agents.",
+      "Video generation research focuses on autoregressive distillation and efficient streaming architectures for edge devices.",
+      "Community discussions highlight formal verification milestones and ongoing infrastructure maintenance."
+    ],
+    "title": "AI Engineering, Video Distillation, and Formal Verification Highlights"
+  },
   "5c45b4f488a59e69937eb197f7dfc4b8030712abd37e81c8c4f2bf0a9a58db94": {
     "article_body": [
       "Leading GitHub activity, `NousResearch/hermes-agent` continued to demonstrate strong velocity, underscoring ongoing developer interest in adaptable AI agent frameworks. This trend was echoed by other high-ranking repositories such as `headroomlabs-ai/headroom`, which focuses on token compression for coding agents, and `nexu-io/open-design`, introducing a collaborative AI design agent workspace. The consistent emergence of agent-centric tools suggests a maturing ecosystem around autonomous and semi-autonomous AI applications in development workflows.",

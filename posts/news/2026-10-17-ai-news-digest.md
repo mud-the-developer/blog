@@ -557,11 +557,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-15</strong>
         <span>Today&#x27;s AI brief highlights GitHub projects for AI gateways, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-14-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-14</span>
-        <strong>AI News Brief — 2026-10-14</strong>
-        <span>Today&#x27;s AI landscape is marked by significant activity in agentic GitHub projects, new research on attention mechanisms, and community discussion around OpenAI&#x27;s Fourier transform claims.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
