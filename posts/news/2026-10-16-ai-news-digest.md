@@ -548,11 +548,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-16</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: VASPO: Self-Distillation with Privileged Value Estimation; community pick: Show HN: Petal, finally a free and open source CoScreen/ScreenHero alternative. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-15-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-15</span>
-        <strong>AI News Brief — 2026-10-15</strong>
-        <span>Today&#x27;s AI brief highlights GitHub projects for AI gateways, continued academic focus on reflective language agents, and growing community interest in front-end AI efficiency.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
