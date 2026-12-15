@@ -552,11 +552,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-17</strong>
         <span>Today&#x27;s AI beta landscape highlights advancements in LLM token compression, new research in policy shift distillation, and community interest in novel programming paradigms.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-16-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-16</span>
-        <strong>AI News Brief — 2026-10-16</strong>
-        <span>Today&#x27;s AI landscape is marked by significant advancements in agentic frameworks, a novel self-distillation technique for policy optimization, and community interest in open-source collaboration tools.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

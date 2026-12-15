@@ -547,11 +547,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-17</strong>
         <span>Repository pick: headroomlabs-ai/headroom; paper pick: Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; community pick: Folders - a programming language that expresses code in terms of the containing relationships a… 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-16-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-16</span>
-        <strong>AI News Brief — 2026-10-16</strong>
-        <span>Today&#x27;s AI landscape is marked by significant advancements in agentic frameworks, a novel self-distillation technique for policy optimization, and community interest in open-source collaboration tools.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
