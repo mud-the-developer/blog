@@ -547,11 +547,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-18</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; community pick: The incoherence trap: When low-quality AI content buries the signal in endless noise. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-17</span>
-        <strong>AI News Brief — 2026-10-17</strong>
-        <span>Today&#x27;s AI beta landscape highlights advancements in LLM token compression, new research in policy shift distillation, and community interest in novel programming paradigms.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

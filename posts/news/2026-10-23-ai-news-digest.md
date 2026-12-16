@@ -579,11 +579,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-18</strong>
         <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-17-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-17</span>
-        <strong>AI News Brief — 2026-10-17</strong>
-        <span>Today&#x27;s AI beta landscape highlights advancements in LLM token compression, new research in policy shift distillation, and community interest in novel programming paradigms.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
