@@ -548,11 +548,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-19</strong>
         <span>Repository pick: headroomlabs-ai/headroom; paper pick: Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation; community pick: We are software engineers - worrying about AI is ultimately something we have always done. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-18</span>
-        <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

@@ -558,11 +558,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-19</strong>
         <span>Today&#x27;s AI developments highlight advancements in token compression for large language models, novel approaches to reinforcement learning policy transfer, and ongoing community discourse on the role of software engineers in the AI era.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-18-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-18</span>
-        <strong>AI News Brief — 2026-10-18</strong>
-        <span>Today&#x27;s AI brief notes GitHub projects for agent development, emerging research in RL policy transfer, and community discussions on the impact of low-quality AI content.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
