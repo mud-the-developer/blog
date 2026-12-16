@@ -13,7 +13,7 @@ const commonRules = {
 
 export default [
   {
-    ignores: ['dist/**', 'dist-test/**', 'target/**', 'node_modules/**', 'fuzz/**', 'playwright-report/**', 'test-results/**', 'video/**'],
+    ignores: ['dist/**', 'dist-test/**', 'target/**', 'node_modules/**', 'fuzz/**', 'playwright-report/**', 'test-results/**', 'video/**', '.agents/skills/**'],
   },
   js.configs.recommended,
   {

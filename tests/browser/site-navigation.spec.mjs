@@ -51,6 +51,20 @@ test('Tab and Shift+Tab stay in the palette as results change', async ({ page })
   await expect(trigger.and(page.locator(':focus-visible'))).toBeFocused();
 });
 
+test('a keyboard reader can skip the toolbar and continue in the page content', async ({ page }) => {
+  for (const path of ['/', '/projects/', '/writing/', '/posts/slower-beam-controller/', '/cv/', '/news/', '/news/search/', '/cfp/']) {
+    await page.goto(path);
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('main :focus')).toBeVisible();
+  }
+});
+
 test('all dismissal methods restore the toolbar trigger or the actual shortcut opener', async ({ page }) => {
   await page.goto('/writing/');
   const trigger = paletteTrigger(page);
@@ -58,7 +72,7 @@ test('all dismissal methods restore the toolbar trigger or the actual shortcut o
   const input = dialog.getByRole('searchbox');
   const brand = page.getByRole('link', { name: 'mud blog home' });
 
-  await page.keyboard.press('Tab');
+  await brand.focus();
   await expect(brand).toBeFocused();
   await page.keyboard.press('Control+k');
   await expect(input).toBeFocused();

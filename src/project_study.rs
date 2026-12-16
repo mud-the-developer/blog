@@ -135,7 +135,10 @@ pub(super) fn featured_measurement(projects: &[&Post]) -> BlogResult<Option<&'st
         .iter()
         .all(|slug| projects.iter().any(|p| p.slug == *slug))
         || ![
-            "mudplot-poster.png",
+            "project-plates/mudplot-print.webp",
+            "project-plates/mudplot-dark-print.webp",
+            "project-plates/mudplot-compact-print.webp",
+            "project-plates/mudplot-compact-dark-print.webp",
             "mudplot-print-plain.pdf",
             "mudplot-print-hatched.pdf",
             "mwc26-kit/kit-v3.zip",

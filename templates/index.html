@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
 </head>
 <body data-layout="v3-dossier" data-palette="pair-07">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header v3-glass-bar">
     <a class="brand" href="/" aria-label="mud blog home">
       {% include "brand-mark.html" %}
@@ -52,7 +53,7 @@
     </div>
   </header>
 
-  <main class="v3-home-shell" data-pretext-stage>
+  <main id="main" tabindex="-1" class="v3-home-shell" data-pretext-stage>
     <section class="v3-intro" aria-labelledby="profile-name">
       <div class="v3-intro-copy">
         <p class="v3-intro-eyebrow">RAMO Laboratory · Yonsei University</p>
@@ -132,6 +133,7 @@
         {% for project in featured_projects %}
         {% if project.category != "system" %}
         <article class="v3-work-tile v3-work-card" data-work-item>
+          {% include "project-preview.html" %}
           <div class="v3-tile-meta">
             <span class="v3-tile-tag">{% if project.category == "demo" %}MWC demo{% else %}Open source{% endif %}</span>
             <span class="v3-tile-stat">{% if !project.period.is_empty() %}{{ project.period }}{% else %}{{ project.date }}{% endif %}</span>

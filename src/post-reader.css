@@ -11,6 +11,31 @@
 .post-reader:is([data-folder="blog"], [data-folder="papers"]) > .back-link {
   margin-inline-start: max(0px, (100% - var(--prose-width)) / 2);
 }
+.post-reader[data-folder="blog"] .post-body { font-size:1.125rem; line-height:1.75; }
+.post-reader[data-folder="blog"] .post-body > p:first-child { font-size:1.25rem; line-height:1.6; text-wrap:balance; }
+.post-reader[data-folder="blog"] .source-note {
+  max-width:var(--prose-width);
+  margin-inline:auto;
+  color:var(--muted);
+  font-size:1rem;
+  line-height:1.55;
+  text-wrap:pretty;
+}
+.source-note a { color:var(--accent); text-decoration-color:currentColor; }
+.post-shell[data-folder="blog"] { container-type:inline-size; }
+@container (min-width:60rem) {
+  .post-reader[data-folder="blog"]:has(.source-note) { max-width:60rem; }
+  .post-reader[data-folder="blog"]:has(.source-note) > :is(h1,.eyebrow,.back-link,.post-toc,.post-pager) { margin-inline-start:0; }
+  .post-reader[data-folder="blog"] .post-body:has(> .source-note) {
+    display:grid;
+    grid-template-columns:minmax(0,var(--prose-width)) minmax(0,1fr);
+    column-gap:3rem;
+    align-items:start;
+  }
+  .post-reader[data-folder="blog"] .post-body:has(> .source-note) > * { grid-column:1; }
+  .post-reader[data-folder="blog"] .post-body:has(> .source-note) > .source-note { grid-column:2; border-top:1px solid var(--edge); padding-top:.5rem; }
+  .post-reader[data-folder="blog"] .post-body:has(> .source-note) > h2 { margin-top:1em; }
+}
 .post-body :is(p, li, figcaption) a:not([class]) {
   color: var(--accent);
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);

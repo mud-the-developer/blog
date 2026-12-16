@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
 </head>
 <body data-layout="v3-cv" data-palette="pair-07">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header v3-glass-bar">
     <a class="brand" href="/" aria-label="mud blog home">
       {% include "brand-mark.html" %}
@@ -52,7 +53,7 @@
     </div>
   </header>
 
-  <main class="v3-shell v3-cv-shell">
+  <main id="main" tabindex="-1" class="v3-shell v3-cv-shell">
     <section class="v3-cv-header">
       <div>
         <p class="v3-kicker">Curriculum Vitae</p>

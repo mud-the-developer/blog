@@ -163,6 +163,30 @@ test('personal homepage, writing, project and CV links work with the command pal
   await expect(page.locator('a.back-link')).toHaveAttribute('href', '/writing/');
 });
 
+test('research sources sit beside their own measurements and follow them inline on phones', async ({ page }) => {
+  await page.goto('/posts/slower-beam-controller/');
+  for (const [width, largeText] of [[1440, false], [320, false], [1280, true]]) {
+    await page.setViewportSize({ width, height: 900 });
+    if (largeText) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    for (const [name, value, url] of [
+      ['Timing source', '1,475 ms', '/posts/mwc26-ai-ran-beamforming/#technical-scope'],
+      ['Throughput source', '16.45 Mbps', '/assets/media/mwc26-kit/v3/measurements.json'],
+    ]) {
+      const note = page.getByRole('complementary', { name });
+      await expect(note.getByRole('link')).toHaveAttribute('href', url);
+      const prose = await page.locator('.post-body > p').filter({ hasText: value }).boundingBox();
+      const source = await note.boundingBox();
+      if (width === 320 || largeText) {
+        expect(source.y).toBeGreaterThanOrEqual(prose.y + prose.height);
+        expect(source.x + source.width).toBeLessThanOrEqual(width);
+      } else {
+        expect(source.x).toBeGreaterThan(prose.x + prose.width);
+        expect(source.y).toBeCloseTo(prose.y, 0);
+      }
+    }
+  }
+});
+
 test('local preview serves focused issue API and a dedicated news page', async ({ page, request }) => {
   const api = await request.post('/api/focused-issue', {
     data: { date: '2026-04-14', keywords: 'open RAN, Gemma', limit: 4 },

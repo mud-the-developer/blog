@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
+from PIL import Image
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / 'static/media/project-plates'
@@ -35,11 +37,37 @@ def prepare(source):
     return ET.tostring(root, encoding='unicode')
 
 
+def make_previews(slug):
+    for suffix in ('', '-dark'):
+        stem = slug + suffix
+        target = OUT / (stem + '-preview.webp')
+        with Image.open(OUT / (stem + '.png')) as image:
+            preview = image.resize((576, 324), Image.Resampling.LANCZOS)
+            preview.save(target, quality=86, method=6)
+        print(target.relative_to(ROOT))
+
+        if slug == 'mudplot':
+            for layout in ('', '-compact'):
+                poster = slug + layout + suffix
+                target = OUT / (poster + '-print.webp')
+                with Image.open(OUT.parent / (poster + '-poster.png')) as image:
+                    image.thumbnail((960, 960), Image.Resampling.LANCZOS)
+                    image.save(target, lossless=True)
+                print(target.relative_to(ROOT))
+
+
 def main():
     sources = {p.stem: p for p in sorted(HERE.glob('*.svg'))}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('slug', nargs='?', choices=sources, help='default: render every plate')
+    parser.add_argument('--previews-only', action='store_true',
+                        help='resize the existing light and dark PNGs without redrawing them')
     args = parser.parse_args()
+    selected = [sources[args.slug]] if args.slug else sources.values()
+    if args.previews_only:
+        for src in selected:
+            make_previews(src.stem)
+        return
     if not (FONTS / 'InstrumentSans-Regular.ttf').is_file():
         parser.exit(1, 'Install the project-local canvas-design skill first (see README.md).\n')
     OUT.mkdir(parents=True, exist_ok=True)
@@ -47,7 +75,7 @@ def main():
         config = Path(scratch) / 'fonts.conf'
         config.write_text(f'<fontconfig><dir>{escape(str(FONTS))}</dir><cachedir>{escape(scratch)}</cachedir></fontconfig>')
         env = {**os.environ, 'FONTCONFIG_FILE': str(config)}
-        for src in ([sources[args.slug]] if args.slug else sources.values()):
+        for src in selected:
             light = prepare(src)
             dark = COLOUR.sub(lambda m: DARK.get(m[0].lower(), m[0]), light)
             for suffix, drawing in [('', light), ('-dark', dark)]:
@@ -55,6 +83,7 @@ def main():
                 subprocess.run(['rsvg-convert', '--width', '1280', '--output', target],
                                input=drawing.encode(), env=env, check=True)
                 print(target.relative_to(ROOT))
+            make_previews(src.stem)
 
 
 if __name__ == '__main__':

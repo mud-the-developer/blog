@@ -10,9 +10,11 @@ The field takes the reader’s light or dark paper. One blue or green mark carri
 
 ## Rebuild the plates
 
-The editable canvases are the SVG files here. The blog serves only the exported PNGs under `static/media/project-plates/`; no drawing library or font is sent to readers. These plates explain a result or its boundary. Each article still has just one film or interactive demonstration.
+The editable canvases are the SVG files here. Articles use the full-size PNGs under `static/media/project-plates/`. The project directory and selected work use smaller WebP previews from the same drawings. No drawing library or plate font is sent to readers.
 
-For local authoring install the [Anthropic Canvas Design skill](https://skills.sh/anthropics/skills/canvas-design) at the revision in `skills-lock.json`: `skills add https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design --skill canvas-design --agent claude-code --yes`. With Python 3, Fontconfig and `rsvg-convert` installed, run `python scripts/project-plates/render.py` for both editions, or pass a single project slug. The render uses the skill's bundled fonts without installing them system-wide. If an exported plate changes, bump its two `?v=` URLs in the post together.
+For local authoring install the [Anthropic Canvas Design skill](https://skills.sh/anthropics/skills/canvas-design) at the revision in `skills-lock.json`: `skills add https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design --skill canvas-design --agent claude-code --yes`. With Python 3, Pillow, Fontconfig and `rsvg-convert` installed, run `python scripts/project-plates/render.py` for both editions, or pass a single project slug. The render uses the skill's bundled fonts without installing them system-wide. If an exported plate changes, bump its two `?v=` URLs in the post together.
+
+To rebuild just the previews from existing PNGs, run `python scripts/project-plates/render.py --previews-only`. This needs only Python and Pillow with WebP support. When the previews change, bump both `?v=` values in `templates/project-preview.html`.
 
 ## Artwork sources
 

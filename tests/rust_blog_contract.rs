@@ -56,6 +56,40 @@ fn directory_supports_new_categories_and_an_unlabelled_resource() -> mud_blog::B
 }
 
 #[tokio::test]
+async fn directory_only_illustrates_projects_with_both_editions() -> mud_blog::BlogResult<()> {
+    let root = test_output_dir("paired-previews");
+    let dir = root.join("projects");
+    fs::create_dir_all(&dir)?;
+    // The second slug's light path matches the first slug's dark file, but it has no dark pair.
+    for slug in ["matter-design", "matter-design-dark", "unillustrated"] {
+        let source = format!("---\ntitle: {slug}\nslug: {slug}\n---\nProject description.");
+        fs::write(dir.join(format!("{slug}.md")), source)?;
+    }
+    let posts = mud_blog::load_posts(&root).await?;
+    let page = mud_blog::render_projects_page(&posts)?;
+    let document = scraper::Html::parse_document(&page);
+    let entries = scraper::Selector::parse("article[data-project-card]").unwrap();
+    let preview = scraper::Selector::parse(".project-preview").unwrap();
+    let title = scraper::Selector::parse("h3 a").unwrap();
+    let mut rows = Vec::new();
+    for entry in document.select(&entries) {
+        let slug = entry.select(&title).next().unwrap().text().next().unwrap();
+        rows.push((slug, entry.select(&preview).next().is_some()));
+    }
+    rows.sort_unstable();
+    assert_eq!(
+        rows,
+        [
+            ("matter-design", true),
+            ("matter-design-dark", false),
+            ("unillustrated", false),
+        ]
+    );
+    fs::remove_dir_all(root)?;
+    Ok(())
+}
+
+#[tokio::test]
 async fn project_readers_and_directory_publish_the_same_primary_resources()
 -> mud_blog::BlogResult<()> {
     let root = test_output_dir("project-actions");

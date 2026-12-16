@@ -34,6 +34,7 @@
   {% endif %}
 </head>
 <body data-layout="reader-post" data-folder="{{ post.folder }}" data-palette="pair-07">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header v3-glass-bar">
     <a class="brand" href="/" aria-label="mud blog home">
       {% include "brand-mark.html" %}
@@ -60,7 +61,7 @@
     </div>
   </header>
 
-  <main class="post-shell" data-folder="{{ post.folder }}">
+  <main id="main" tabindex="-1" class="post-shell" data-folder="{{ post.folder }}">
     <article class="post-reader" data-folder="{{ post.folder }}">
       {% if post.folder == "projects" %}
       <a class="back-link" href="/projects/"><span class="ui-icon" data-icon="arrow-left" aria-hidden="true"></span><span>Projects</span></a>

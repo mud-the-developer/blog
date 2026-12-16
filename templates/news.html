@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
 </head>
 <body data-layout="news-index" data-palette="pair-07">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header v3-glass-bar">
     <a class="brand" href="/" aria-label="mud blog home">
       {% include "brand-mark.html" %}
@@ -52,7 +53,7 @@
     </div>
   </header>
 
-  <main class="news-shell">
+  <main id="main" tabindex="-1" class="news-shell">
     <section class="news-hero v3-desk-hero" aria-labelledby="news-title">
       <div class="v3-desk-hero-copy">
         <h1 id="news-title">News</h1>

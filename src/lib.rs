@@ -116,6 +116,8 @@ pub struct Post {
     pub category: String,
     pub status: String,
     pub featured: bool,
+    #[serde(skip)]
+    pub has_project_preview: bool,
     pub themes: Vec<String>,
     pub themes_csv: String,
     pub stack: Vec<String>,
@@ -917,6 +919,7 @@ fn post_from_parts(frontmatter: Vec<(String, String)>, body: String, fallback_sl
         category,
         status,
         featured,
+        has_project_preview: false,
         themes,
         themes_csv,
         stack,
@@ -957,6 +960,18 @@ fn folder_for_relative_path(relative_path: &Path) -> String {
         .to_string()
 }
 
+fn project_preview_exists(slug: &str) -> bool {
+    !slug.is_empty()
+        && slug
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
+        && ["", "-dark"].iter().all(|suffix| {
+            Path::new("static/media/project-plates")
+                .join(format!("{slug}{suffix}-preview.webp"))
+                .is_file()
+        })
+}
+
 pub async fn load_posts(posts_dir: impl AsRef<Path>) -> BlogResult<Vec<Post>> {
     let posts_dir = posts_dir.as_ref().to_path_buf();
     let mut files = Vec::new();
@@ -988,6 +1003,7 @@ pub async fn load_posts(posts_dir: impl AsRef<Path>) -> BlogResult<Vec<Post>> {
         let aliases = frontmatter_list(&frontmatter, "aliases");
         let mut post = post_from_parts(frontmatter, body, fallback);
         post.folder = folder_for_relative_path(&relative_path);
+        post.has_project_preview = post.folder == "projects" && project_preview_exists(&post.slug);
         add_post_link_aliases(&mut link_index, aliases, fallback, &post);
         posts.push(post);
     }

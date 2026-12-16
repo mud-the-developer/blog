@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
 </head>
 <body data-layout="news-search" data-palette="pair-07">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header v3-glass-bar">
     <a class="brand" href="/" aria-label="mud blog home">
       {% include "brand-mark.html" %}
@@ -51,7 +52,7 @@
     </div>
   </header>
 
-  <main class="news-shell news-search-shell">
+  <main id="main" tabindex="-1" class="news-shell news-search-shell">
     <section class="news-hero" aria-labelledby="news-search-title">
       <h1 id="news-search-title">News Search</h1>
       <p>Search papers, code and news. Select results to draft a reading list or export a brief.</p>

@@ -64,7 +64,7 @@ test('dark narrow directory shows a static print and usable category controls wi
   await expect(page.locator('[data-project-card]:visible')).toHaveCount(2);
   await expect(page.locator('.proof-print img')).toBeVisible();
   const thumbnail = page.locator('.proof-print img');
-  const poster = (suffix) => new URL(`/assets/media/mudplot-compact${suffix}-poster.png?cut=7`, page.url()).href;
+  const poster = (suffix) => new URL(`/assets/media/project-plates/mudplot-compact${suffix}-print.webp?cut=7`, page.url()).href;
   await expect(thumbnail).toHaveJSProperty('currentSrc', poster('-dark'));
   await page.locator('[data-theme-toggle]').click();
   await expect(thumbnail).toHaveJSProperty('currentSrc', poster(''));

@@ -28,6 +28,23 @@ async function expectPlate(page, slug, theme) {
   return image;
 }
 
+test('directory requests only the saved edition of a preview until the reader switches themes', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/writing/');
+  await page.locator('[data-theme-toggle]').click();
+  const requests = [];
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith('-preview.webp')) requests.push(path);
+  });
+  await page.goto('/projects/#project-directory');
+  await page.getByRole('link', { name: /^Matter Design/ }).scrollIntoViewIfNeeded();
+  await expect.poll(() => requests).toContain('/assets/media/project-plates/matter-design-dark-preview.webp');
+  expect(requests.every((path) => path.endsWith('-dark-preview.webp'))).toBe(true);
+  await page.locator('[data-theme-toggle]').click();
+  await expect.poll(() => requests).toContain('/assets/media/project-plates/matter-design-preview.webp');
+});
+
 test('each case study opens on its illustrated result at phone width and follows the saved site theme', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.emulateMedia({ colorScheme: 'light' });

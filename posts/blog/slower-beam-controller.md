@@ -7,7 +7,9 @@ description: With irregular position reports, the slower controller delivered 16
 publish: true
 ---
 
-In our MWC’26 beamforming demo, the conventional controller took **34 ms** to choose a beam. The language model took **1,475 ms**. With irregular position reports, the slower controller delivered more than twice the downlink throughput.
+In our MWC’26 beamforming demo, the conventional controller took **34&nbsp;ms** to choose a beam. The language model took **1,475&nbsp;ms**. With irregular position reports, the slower controller delivered more than twice the downlink throughput.
+
+<aside class="source-note" aria-label="Timing source">Inference times come from the <a href="/posts/mwc26-ai-ran-beamforming/#technical-scope">controller description</a>.</aside>
 
 ## A fast answer can still be late
 
@@ -17,10 +19,10 @@ The other controller uses earlier reports to predict the phone’s position one 
 
 ## What the measurements settle
 
-In the VIAVI simulation with irregular reports, downlink throughput went from **7.03 Mbps** with conventional steering to **16.45 Mbps** with prediction. The gap was smaller with regional interference: **8.04 Mbps** versus **10.12 Mbps**.
+In the VIAVI simulation with irregular reports, downlink throughput went from **7.03&nbsp;Mbps** with conventional steering to **16.45&nbsp;Mbps** with prediction. The gap was smaller with regional interference: **8.04&nbsp;Mbps** versus **10.12&nbsp;Mbps**.
+
+<aside class="source-note" aria-label="Throughput source">The <a href="/assets/media/mwc26-kit/v3/measurements.json">published simulation results</a> give the throughput values and units.</aside>
 
 The [aggregate results](/posts/mwc26-ai-ran-beamforming/#experimental-highlights) don’t isolate the effect of forecasting. They also leave out the number I’d want before choosing a controller for another network: how old does the last report have to be for prediction to pay off?
 
 I’d replay the same paths through both controllers and log when each beam actually takes effect. Then I’d compare throughput for reports of the same age.
-
-The [controller description](/posts/mwc26-ai-ran-beamforming/#technical-scope) gives the inference timings; the [published simulation results](/assets/media/mwc26-kit/v3/measurements.json) provide the throughput values and units.
