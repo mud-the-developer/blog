@@ -35,6 +35,7 @@ pub type BlogResult<T> = Result<T, Box<dyn std::error::Error>>;
 const PUBLIC_SITE_URL: &str = "https://mud-blog.pages.dev";
 const HWP_FILM_URL: &str = "/projects/hwp-editor/film/";
 const ASSET_HASH_INPUTS: &[&str] = &[
+    "static/media/mudskipper.svg",
     "src/style.css",
     "src/post-reader.css",
     "src/projects.css",
