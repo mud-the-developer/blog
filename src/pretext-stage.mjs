@@ -190,8 +190,47 @@ function setupCommandPalette() {
   });
 }
 
+// Prefer separators in long repository names and inline paths. A wbr leaves
+// copied text intact, unlike inserting spaces or zero-width characters.
+function addIdentifierBreaks(body = document.querySelector('.post-body')) {
+  if (!body) return;
+  let deferred;
+  const targets = '[data-pretext-target], .news-digest-section-description, :is(p, li) > :is(code, a[href])';
+  for (const el of body.querySelectorAll(targets)) {
+    if (el.childElementCount) continue;
+    const closed = el.closest('details:not([open])');
+    if (closed) {
+      deferred ??= new Set();
+      deferred.add(closed);
+      continue;
+    }
+    const text = el.textContent;
+    const separators = el.localName === 'code'
+      ? /[\p{L}\p{N}\]][/_](?=[\p{L}\p{N}])|[\w\]](?=\.[a-z])/giu
+      : /[\p{L}\p{N}][/_](?=[\p{L}\p{N}])|\S(?=&)/gu;
+    let fragment;
+    let start = 0;
+    for (const word of text.matchAll(/\S{14,}/g)) {
+      for (const separator of word[0].matchAll(separators)) {
+        const end = word.index + separator.index + separator[0].length;
+        fragment ??= document.createDocumentFragment();
+        fragment.append(text.slice(start, end), document.createElement('wbr'));
+        start = end;
+      }
+    }
+    if (fragment) {
+      fragment.append(text.slice(start));
+      el.replaceChildren(fragment);
+    }
+  }
+  deferred?.forEach((details) => {
+    details.addEventListener('toggle', () => addIdentifierBreaks(details), { once: true });
+  });
+}
+
 function setupInteractiveV3() {
   setupCommandPalette();
+  addIdentifierBreaks();
 
   document.querySelectorAll('[data-copy-bibtex]').forEach((btn) => {
     btn.addEventListener('click', async () => {

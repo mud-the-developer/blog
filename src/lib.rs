@@ -1110,7 +1110,8 @@ fn minify_css(source: &str) -> String {
             pending_space = true;
             continue;
         }
-        if matches!(ch, '{' | '}' | ';' | ',' | '>' | '+' | '~' | '(' | ')') {
+        // CSS math requires whitespace around binary + and -.
+        if matches!(ch, '{' | '}' | ';' | ',' | '>' | '~' | '(' | ')') {
             while output.ends_with(' ') {
                 output.pop();
             }

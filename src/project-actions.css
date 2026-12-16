@@ -1,8 +1,9 @@
 .post-body figure.project-action {
   display: grid;
+  container-type: inline-size;
   gap: .9rem;
   margin: 1.5rem 0 2rem;
-  padding: clamp(.85rem, 3vw, 1.6rem);
+  padding: clamp(min(.85rem, 14px), 3vw, 1.6rem);
   border: 1px solid var(--edge);
   border-radius: var(--radius-panel);
   background: var(--paper);
@@ -13,7 +14,10 @@
 .project-action > figcaption { font: 650 clamp(1.2rem, 3vw, 1.65rem)/1.2 var(--font-display); color: var(--ink) }
 .project-action .action-note { margin: 0; font-size: .94rem; color: var(--muted) }
 .project-action .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: .65rem }
-.project-action .action-panel { min-width: 0; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--paper-2) }
+.project-action .action-panel { min-width: 0; padding: .75rem min(1rem, 16px); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--paper-2) }
+@container (max-width: 13rem) {
+  .project-action .action-panel { padding-inline: 6px; }
+}
 .project-action .action-panel :is(p,h3) { margin: .25em 0 .6em }
 .project-action .action-panel > :last-child { margin-bottom: 0 }
 .project-action .action-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .8rem }
@@ -21,7 +25,7 @@
 .project-action summary { padding: .5rem 0; min-height: 44px; font-weight: 650; box-sizing: border-box }
 .project-action label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .95rem }
 .project-action input { accent-color: var(--accent) }
-.project-action input[type=text], .project-action button { max-width: 100%; box-sizing: border-box; min-height: 44px; border: 1px solid var(--edge); border-radius: var(--radius-control); background: var(--paper); padding: .4rem .75rem; font: 550 .95rem/1.4 var(--font-body); color: var(--ink) }
+.project-action input[type=text], .project-action button { max-width: 100%; box-sizing: border-box; min-height: 44px; border: 1px solid var(--edge); border-radius: var(--radius-control); background: var(--paper); padding: .4rem min(.75rem, 12px); font: 550 .95rem/1.4 var(--font-body); color: var(--ink) }
 .project-action input[type=text] { font-size: max(1rem, 16px) }
 .project-action button:not(:disabled):hover { border-color: var(--ink); text-decoration: underline }
 .project-action button:disabled { color: var(--muted); cursor: not-allowed }
@@ -32,7 +36,7 @@
 .project-action [data-rusty-open], .project-action [data-rusty-editor] { min-width: 0; max-width: 100% }
 
 /* The two registered sheets keep the light, shapes and trace fixed as tint changes. */
-.tint-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem clamp(.3rem, 1.2vw, 1rem); text-align: center; }
+.tint-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.75rem), 1fr)); gap: .8rem clamp(.3rem, 1.2vw, 1rem); text-align: center; }
 .tint-board > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
 .tint-board > div:nth-child(2) { --sample-x: 50%; }
 .tint-board > div:last-child { --sample-x: 100%; }
@@ -56,7 +60,7 @@
   opacity: var(--tint-strength, 1);
 }
 .project-action .tint-guide { align-self: start; }
-.tint-guide [data-tint-controls] { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-block: .75rem; }
+.tint-guide [data-tint-controls] { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; margin-block: .75rem; }
 .tint-guide output { font: 500 1rem var(--font-mono); }
 .tint-guide input { grid-column: 1/-1; margin: 0; width: 100%; min-width: 0; min-height: 44px; cursor: pointer; }
 .tint-guide small { font-size: .875rem; color: var(--muted); }

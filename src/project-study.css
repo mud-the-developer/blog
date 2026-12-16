@@ -3,7 +3,7 @@ html:has(.study-results) { scroll-behavior:auto }
 .study-jumps,.study-downloads { padding:clamp(.9rem,2vw,1.6rem); border:1px solid var(--glass-line); border-radius:var(--radius-panel); background:var(--paper) }
 .post-body .study-label { margin:0 0 .6rem; color:var(--muted); font:600 .8rem/1.45 var(--font-mono); letter-spacing:.045em }
 .study-jumps>div { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1.4rem; padding:.5rem 0; border-top:1px solid var(--line) }
-.study-jumps .scenario-jump { font-weight:650; min-width:11rem }
+.study-jumps .scenario-jump { font-weight:650; min-width:min(100%,11rem) }
 .post-body .study-jumps ul { display:flex; flex-wrap:wrap; gap:.1rem .85rem; margin:0; padding:0; list-style:none; font-size:.92rem }
 .study-jumps a { display:inline-block; padding:.25em 0 }
 .post-body .study-scenario { margin:1.8rem 0 }
@@ -12,7 +12,7 @@ html:has(.study-results) { scroll-behavior:auto }
 .scenario-heading>a { display:inline-block; padding:.25rem 0; font-size:.88rem; color:var(--accent) }
 .study-scenario h3 a,.comparison-table caption a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--line) }
 .study-scenario h3 a:hover,.comparison-table caption a:hover { text-decoration-color:currentColor }
-.comparison-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.7rem; align-items:start }
+.comparison-grid { position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.7rem; align-items:start; overflow-x:auto }
 .post-body .comparison-table { display:table; width:100%; margin:0; overflow:visible; background:var(--paper); border-radius:0 0 var(--radius-card) var(--radius-card); box-shadow:none; font-variant-numeric:tabular-nums }
 .comparison-table caption { padding:.6rem .7rem; background:var(--paper-2); border:1px solid var(--line); border-bottom:0; border-radius:var(--radius-card) var(--radius-card) 0 0; text-align:left; font-weight:680; font-size:1rem }
 .study-unit { display:block; font:500 .78rem/1.4 var(--font-mono); color:var(--muted) }
@@ -22,13 +22,14 @@ html:has(.study-results) { scroll-behavior:auto }
 .post-body .comparison-table td { font-family:var(--font-mono); font-weight:600 }
 .post-body .comparison-table .gain-start>* { border-top:1px solid var(--line) }
 .study-results :target { outline:2px solid var(--focus); outline-offset:2px }
+.comparison-grid .comparison-table:target { outline-offset:-2px }
 .study-note { margin:1.25rem 0; padding:.7rem 1rem; border-left:3px solid var(--accent); background:var(--paper-2) }
 .post-body .study-note p { margin:.2rem 0 }
 .post-body .study-source { font-size:.96rem }
 .study-downloads p { overflow-wrap:anywhere }
 .study-downloads p:last-child { margin-bottom:0 }
 .edition-links { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.4rem }
-.edition-links a { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:.35rem .65rem; border:1px solid var(--glass-line); border-radius:var(--radius-control); font-weight:600 }
+.post-body .edition-links a { display:inline-flex; flex-wrap:wrap; overflow-wrap:normal; align-items:center; gap:.45rem; min-height:44px; padding:.35rem .65rem; border:1px solid var(--glass-line); border-radius:var(--radius-control); font-weight:600 }
 .edition-links small { color:var(--muted); font:500 .75rem var(--font-mono) }
 .ink-sample { display:inline-block; width:1.15em; height:.85em; background:#bcbcbc; border:1px solid #242424 }
 .ink-sample.hatched { background:repeating-linear-gradient(125deg,#bcbcbc 0 3px,#242424 3px 4px) }

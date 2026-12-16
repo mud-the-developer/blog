@@ -297,6 +297,75 @@ test('mobile news digest shows complete titles for all visible stories', async (
   expect(audit.visiblePaperLeadTitles.some((title) => title.endsWith('…'))).toBe(false);
   expect(audit.clippedTitles).toEqual([]);
   expect(audit.scrollWidth).toBeLessThanOrEqual(audit.clientWidth + 1);
+
+  for (const width of [320, 561, 901, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    if (width === 1280) await page.addStyleTag({ content: 'html { font-size: 200% }' });
+    if (width > 560) await expect(page.locator('.news-digest-compact-row--paper .news-digest-row-visual em').first()).toBeVisible();
+    const broken = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const labels = document.querySelectorAll('.news-digest-row-visual > *, .news-digest-lead-index');
+      return [...labels].filter((el) => {
+        if (!el.offsetWidth) return false;
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const box = el.closest('.news-digest-row-visual, .news-digest-lead-index').getBoundingClientRect();
+        const lines = [...range.getClientRects()];
+        return lines.length > 1 || lines.some((line) => line.left < box.left - 1 || line.right > box.right + 1);
+      }).map((el) => el.textContent);
+    });
+    expect(broken, `source and category labels at ${width}px`).toEqual([]);
+  }
+});
+
+test('narrow inline paths preserve the filename, link and copyable text at double size', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/posts/cfp-radar-system/');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  const path = '/cfp/data/latest.json';
+  const link = page.getByRole('link', { name: path, exact: true });
+  await expect(link).toHaveAttribute('href', path);
+  const result = await link.evaluate(async (el) => {
+    await document.fonts.ready;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.toString();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let offset = text.lastIndexOf('/') + 1;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (offset < node.length) {
+        range.setStart(node, offset);
+        break;
+      }
+      offset -= node.length;
+    }
+    return { text, lines: new Set([...range.getClientRects()].map((rect) => rect.top)).size };
+  });
+  expect(result).toEqual({ text: path, lines: 1 });
+});
+
+test('narrow project tables and enlarged headings wrap between words', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/posts/mwc25-drl-beamforming/');
+  const splitWords = (locator) => locator.evaluate(async (el) => {
+    await document.fonts.ready;
+    const text = el.firstChild;
+    const range = document.createRange();
+    return [...text.data.matchAll(/[A-Za-z]+/g)].filter(({ index, 0: word }) => {
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      return range.getClientRects().length > 1;
+    }).map(([word]) => word);
+  });
+  expect(await splitWords(page.getByRole('cell', { name: 'Downlink throughput' }))).toEqual([]);
+
+  await page.setViewportSize({ width: 320, height: 844 });
+  const title = page.locator('.post-reader > h1');
+  const titleSize = () => title.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  const original = await titleSize();
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  expect(await titleSize()).toBeGreaterThan(original);
+  expect(await splitWords(title)).toEqual([]);
 });
 
 test('theme follows the system default and persists toggled override across navigation, reload, and back', async ({ browser }) => {

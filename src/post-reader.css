@@ -58,7 +58,7 @@
 .project-exhibit .exhibit-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem; }
 .project-exhibit .exhibit-pair img { width: auto; margin-inline: auto; }
 @media (max-width: 560px) {
-  .post-reader[data-folder="projects"] > h1 { font-size: clamp(1.875rem, 8.2vw, 2.35rem); }
+  .post-reader[data-folder="projects"] > h1 { font-size: clamp(min(1.875rem, .875rem + 5vw), 8.2vw, 2.35rem); }
   .project-exhibit .exhibit-pair { grid-template-columns: 1fr; }
 }
 .project-plate picture { display: block; }

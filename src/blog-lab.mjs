@@ -381,7 +381,19 @@ function renderSearchResults(container, { candidates, sourceStatus, queryPlan })
     meta.textContent = displayMeta([origin, candidate.source, candidate.type, candidate.publishedAt]);
     if (candidate.score) meta.title = `Internal match signal ${candidate.score}`;
     const summary = document.createElement('span');
-    summary.textContent = candidate.summary || candidate.url || '';
+    const description = String(candidate.summary || candidate.url || '');
+    if (/^https?:\/\/\S+$/i.test(description)) {
+      // Snapshot cards may only have a URL. Keep the address copyable.
+      let start = 0;
+      for (const separator of description.matchAll(/[\w.-]\/|[?&#=]/g)) {
+        const end = separator.index + separator[0].length;
+        summary.append(description.slice(start, end), document.createElement('wbr'));
+        start = end;
+      }
+      summary.append(description.slice(start));
+    } else {
+      summary.textContent = description;
+    }
     const meter = document.createElement('span');
     meter.className = 'news-candidate-meter';
     meter.setAttribute('aria-hidden', 'true');
