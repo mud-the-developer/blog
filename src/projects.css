@@ -10,11 +10,11 @@
 .proof-links { display:flex; align-items:center; flex-wrap:wrap; gap:.15rem 1.2rem; margin-top:.65rem }
 .proof-links a,.directory-empty button { display:inline-flex; align-items:center; gap:.4em; min-height:44px; font-weight:650; font-size:.93rem }
 .proof-links .proof-primary { color:var(--accent) }
-.directory-empty button { padding:.5em .85em; border:1px solid var(--accent); border-radius:8px; color:var(--accent); background:var(--paper) }
+.directory-empty button { padding:.5em .85em; border:1px solid var(--accent); border-radius:var(--radius-control); color:var(--accent); background:var(--paper) }
 .directory-empty button:is(:hover,:active) { background:var(--paper-2); text-decoration:underline }
 .proof-links small { font:500 .72rem var(--font-mono); color:var(--muted) }
 .proof-print { width:min(100%,29rem); justify-self:end; margin:0; min-width:0 }
-.proof-print img { display:block; width:100%; height:auto; border-radius:8px; outline:1px solid var(--line); outline-offset:-1px }
+.proof-print img { display:block; width:100%; height:auto; border-radius:var(--radius-card); outline:1px solid var(--line); outline-offset:-1px }
 .proof-print figcaption { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 .8rem; padding-top:.25rem }
 .proof-print a { padding:.5rem 0 }
 .directory-index { margin-top:1rem }
@@ -22,7 +22,7 @@
 .directory-heading h2 { margin:0; font-size:clamp(1.4rem,2.2vw,2.1rem); letter-spacing:-.04em; line-height:1.2 }
 .directory-controls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.8rem 2rem; padding:1rem 0 1.2rem }
 .directory-search { display:grid; gap:.25rem; flex:1 1 16rem; max-width:30rem; min-width:0 }
-.directory-search input { width:100%; min-width:0; min-height:44px; padding:.5rem .75rem; border:1px solid var(--edge); border-radius:8px; background:var(--paper); color:var(--ink); font:400 1rem var(--font-body) }
+.directory-search input { width:100%; min-width:0; min-height:44px; padding:.5rem .75rem; border:1px solid var(--edge); border-radius:var(--radius-control); background:var(--paper); color:var(--ink); font:400 1rem var(--font-body) }
 .directory-controls fieldset { min-width:0; margin:0; padding:0; border:0; display:flex; flex-wrap:wrap; gap:.25rem }
 .directory-controls legend { padding:0 0 .25rem }
 .directory-controls fieldset label { position:relative; display:inline-flex; cursor:pointer }
@@ -64,7 +64,7 @@
   .project-details { display:flex; flex-wrap:wrap; gap:.35rem 1rem; align-items:baseline }
   .project-details .v3-work-role,.project-details .v3-stack-row { flex-basis:100%; margin:0 }
 }
-.directory-empty { padding:2rem 1rem; text-align:center; background:var(--paper); border:1px dashed var(--edge); border-radius:10px; margin-bottom:2rem }
+.directory-empty { padding:2rem 1rem; text-align:center; background:var(--paper); border:1px dashed var(--edge); border-radius:var(--radius-card); margin-bottom:2rem }
 .directory-empty h3,.directory-empty p { margin:0 0 .5rem }
 .directory-empty button { cursor:pointer }
 @media (max-width:44rem) {

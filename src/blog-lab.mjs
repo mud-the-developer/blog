@@ -477,7 +477,7 @@ function buildPrintIssueHtml(draft) {
     .generated-news-print .news-digest-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
     .generated-news-print .news-digest-meta-card,
     .generated-news-print .news-digest-signal-brief,
-    .generated-news-print .news-digest-card { border: 1px solid rgba(62,86,124,.22); border-radius: 18px; background: rgba(255,255,255,.78); box-shadow: 0 12px 34px rgba(63,89,132,.12); }
+    .generated-news-print .news-digest-card { border: 1px solid rgba(62,86,124,.22); background: rgba(255,255,255,.78); box-shadow: 0 12px 34px rgba(63,89,132,.12); }
     .generated-news-print .news-digest-meta-card { padding: 12px; }
     .generated-news-print .news-digest-signal-brief { padding: 20px; margin-top: 18px; }
     .generated-news-print .news-digest-signal-brief h2,
