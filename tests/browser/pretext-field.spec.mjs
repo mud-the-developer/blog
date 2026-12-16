@@ -41,10 +41,7 @@ test('personal homepage, writing, project and CV links work with the command pal
   await expect(page.locator('script[src="/assets/pretext-editorial.mjs"]')).toHaveCount(0);
   await expect(page.locator('script[src="/assets/pretext-field.mjs"]')).toHaveCount(0);
 
-  // Functional @chenglou/pretext bio typography layout
-  const bioWrap = page.locator('[data-pretext-bio-wrap]');
-  await expect(bioWrap).toHaveAttribute('data-pretext-mode', 'active');
-  await expect(bioWrap).toHaveAttribute('data-pretext-engine', 'chenglou-pretext');
+  const bioWrap = page.locator('.v3-bio-wrap');
   const lines = await bioWrap.locator('p').evaluate((bio) => {
     const range = document.createRange();
     range.selectNodeContents(bio);
@@ -52,6 +49,7 @@ test('personal homepage, writing, project and CV links work with the command pal
   });
   expect(lines.length).toBeGreaterThanOrEqual(2);
   expect(Math.max(...lines)).toBeLessThanOrEqual((await bioWrap.boundingBox()).width + 1);
+  expect(Math.min(...lines)).toBeGreaterThan(Math.max(...lines) / 2);
 
   // Home links to the latest independent writing, separately from projects.
   await expect(page.locator('[data-research-cluster]')).toHaveCount(0);
@@ -261,7 +259,7 @@ test('preview searches only the selected snapshot source and rejects an empty se
   expect((await request.post('/api/news-search', { data: { ...query, sources: [] } })).status()).toBe(400);
 });
 
-test('mobile news digest keeps every paper title visible without overflow', async ({ page }) => {
+test('mobile news digest shows complete titles for all visible stories', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/news/');
   const latestHref = await page.locator('[data-news-featured] a.news-feature-card').first().getAttribute('href');
@@ -284,17 +282,9 @@ test('mobile news digest keeps every paper title visible without overflow', asyn
       visibleRepoRows: repoRows.filter(isVisible).length,
       paperTitles,
       visiblePaperLeadTitles: paperLeadTitles.filter(isVisible).map((title) => title.textContent.trim()),
-      clampedPaperLeadTitles: paperLeadTitles.filter((title) => {
-        if (!isVisible(title)) return false;
-        const style = getComputedStyle(title);
-        return style.webkitLineClamp && style.webkitLineClamp !== 'none' && style.webkitLineClamp !== 'unset';
-      }).length,
-      clampedPaperTitles: paperRows.filter((row) => {
-        const title = row.querySelector('.news-digest-compact-copy > strong');
-        if (!title || !isVisible(title)) return false;
-        const style = getComputedStyle(title);
-        return style.webkitLineClamp && style.webkitLineClamp !== 'none' && style.webkitLineClamp !== 'unset';
-      }).length,
+      clippedTitles: [...document.querySelectorAll('.news-digest-lead-card strong, .news-digest-compact-copy > strong')]
+        .filter((title) => isVisible(title) && (title.scrollHeight > title.clientHeight + 1 || title.scrollWidth > title.clientWidth + 1))
+        .map((title) => title.textContent),
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth,
     };
@@ -305,8 +295,7 @@ test('mobile news digest keeps every paper title visible without overflow', asyn
   expect(audit.paperTitles.every((title) => title.length > 0)).toBe(true);
   expect(audit.paperTitles.some((title) => title.endsWith('…'))).toBe(false);
   expect(audit.visiblePaperLeadTitles.some((title) => title.endsWith('…'))).toBe(false);
-  expect(audit.clampedPaperTitles).toBe(0);
-  expect(audit.clampedPaperLeadTitles).toBe(0);
+  expect(audit.clippedTitles).toEqual([]);
   expect(audit.scrollWidth).toBeLessThanOrEqual(audit.clientWidth + 1);
 });
 
@@ -359,7 +348,7 @@ test('theme follows the system default and persists toggled override across navi
   await darkPage.goBack();
   await expect(darkPage.locator('html')).toHaveAttribute('data-askama-template', 'index');
   await expect(darkPage.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(darkPage.locator('[data-pretext-bio-wrap]')).toHaveAttribute('data-pretext-mode', 'active');
+  await expect(darkPage.locator('.v3-bio-source')).toBeVisible();
 
   // Browser goBack / goForward preserves persisted theme
   await darkPage.goForward();

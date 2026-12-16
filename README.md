@@ -5,7 +5,7 @@ Static-first personal site, research showcase, CV, CFP radar, and daily AI news 
 ## Stack
 
 - **Rust + Tokio + Axum + Askama** static site generator and local preview server (`mud-blog`).
-- **`@chenglou/pretext`** browser text layout & typographic field engine.
+- **Text layout:** the browser balances short titles and summaries. Long news search and draft headlines load `@chenglou/pretext` only for short final lines, keeping the original text and line count.
 - **Markdown content** under `posts/` (`projects/`, `cfp/`, `news/`), plus LaTeX CV assets in `cv/`.
 - **Cloudflare Pages + Functions** deployment with edge news search / focused brief APIs.
 - Restrained editorial glass UI: full-width `1240px` layouts, light/dark themes, zero neon/aurora blobs.

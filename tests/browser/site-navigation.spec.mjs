@@ -51,6 +51,25 @@ test('Tab and Shift+Tab stay in the palette as results change', async ({ page })
   await expect(trigger.and(page.locator(':focus-visible'))).toBeFocused();
 });
 
+test('quick navigation fits narrow and short screens without cutting off results', async ({ page }) => {
+  await page.goto('/projects/');
+  await paletteTrigger(page).click();
+  const dialog = page.getByRole('dialog');
+  const input = dialog.getByRole('searchbox');
+  await input.fill('project');
+  await expect(dialog.getByRole('link').first()).toBeVisible();
+  for (const [width, height] of [[320, 568], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    await input.press('ArrowDown');
+    await expect(dialog.locator('[data-cmd-active]')).toBeInViewport();
+    const bounds = await dialog.boundingBox();
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(height);
+    const clipped = await dialog.locator('.v3-cmd-results, .v3-cmd-label, .v3-cmd-meta')
+      .evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.className));
+    expect(clipped).toEqual([]);
+  }
+});
+
 test('a keyboard reader can skip the toolbar and continue in the page content', async ({ page }) => {
   for (const path of ['/', '/projects/', '/writing/', '/posts/slower-beam-controller/', '/cv/', '/news/', '/news/search/', '/cfp/']) {
     await page.goto(path);

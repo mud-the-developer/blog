@@ -16,73 +16,6 @@ function parseJsonScript(id, fallback) {
   }
 }
 
-function setupBio() {
-  const wrap = document.querySelector('[data-pretext-bio-wrap]');
-  const bio = wrap?.querySelector('[data-pretext-bio-source]');
-  if (!bio) return;
-
-  const desktop = matchMedia('(min-width: 900px)');
-  let requested = false;
-  let layout;
-  let prepared;
-  let cachedFont;
-
-  function reflow() {
-    const width = wrap.clientWidth;
-    if (!desktop.matches || width < 240) {
-      bio.style.removeProperty('max-width');
-      wrap.dataset.pretextMode = 'native';
-      delete wrap.dataset.pretextEngine;
-      return;
-    }
-    if (!layout) {
-      if (!requested) {
-        requested = true;
-        // Keep the original paragraph readable while both resources load.
-        Promise.all([import('./pretext/layout.js'), document.fonts.ready]).then(
-          ([engine]) => {
-            layout = engine;
-            reflow();
-          },
-          () => { wrap.dataset.pretextMode = 'native'; },
-        );
-      }
-      return;
-    }
-
-    const cs = getComputedStyle(bio);
-    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    if (font !== cachedFont) {
-      prepared = layout.prepareWithSegments(bio.textContent.trim(), font);
-      cachedFont = font;
-    }
-    // Shorten ragged lines without adding a line or splitting selectable text.
-    const { lineCount } = layout.measureLineStats(prepared, width);
-    let high = width;
-    if (lineCount >= 3) {
-      let low = Math.floor(width * 0.86);
-      while (low < high) {
-        const mid = Math.floor((low + high) / 2);
-        if (layout.measureLineStats(prepared, mid).lineCount <= lineCount) high = mid;
-        else low = mid + 1;
-      }
-    }
-    bio.style.maxWidth = `${Math.min(width, high + 4)}px`;
-    wrap.dataset.pretextMode = 'active';
-    wrap.dataset.pretextEngine = 'chenglou-pretext';
-  }
-
-  let lastWidth;
-  new ResizeObserver(([entry]) => {
-    if (entry.contentRect.width === lastWidth) return;
-    lastWidth = entry.contentRect.width;
-    reflow();
-  }).observe(wrap);
-  desktop.addEventListener('change', reflow);
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) reflow();
-  });
-}
 function setupCommandPalette() {
   const commandItems = [];
   for (const item of parseJsonScript('command-index-data', [])) {
@@ -258,7 +191,6 @@ function setupCommandPalette() {
 }
 
 function setupInteractiveV3() {
-  setupBio();
   setupCommandPalette();
 
   document.querySelectorAll('[data-copy-bibtex]').forEach((btn) => {

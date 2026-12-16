@@ -96,6 +96,14 @@ function appendMarkdownBlocks(container, markdown = '') {
   }
 }
 
+function newsHeadline(tag, text) {
+  const title = document.createElement(tag);
+  title.textContent = text;
+  // Keep Korean words together without suppressing Chinese or Japanese breaks.
+  if (/\p{Script=Hangul}/u.test(text)) title.className = 'news-title-hangul';
+  return title;
+}
+
 function renderFocusedIssue(output, data) {
   if (!output) return null;
   output.replaceChildren();
@@ -110,8 +118,7 @@ function renderFocusedIssue(output, data) {
   const eyebrow = document.createElement('p');
   eyebrow.className = 'eyebrow';
   eyebrow.textContent = 'Generated card news draft';
-  const title = document.createElement('h3');
-  title.textContent = data.issue?.title || 'Generated news draft';
+  const title = newsHeadline('h3', data.issue?.title || 'Generated news draft');
   const summary = document.createElement('p');
   summary.className = 'generated-news-summary';
   summary.textContent = data.issue?.summary || '';
@@ -169,8 +176,7 @@ function renderFocusedIssue(output, data) {
     thumb.loading = 'lazy';
     const sourceBody = document.createElement('span');
     sourceBody.className = 'generated-news-source-body';
-    const name = document.createElement('strong');
-    name.textContent = source.title || 'Untitled source';
+    const name = newsHeadline('strong', source.title || 'Untitled source');
     const meta = document.createElement('em');
     meta.textContent = displayMeta([source.source, source.publishedAt]);
     const deck = document.createElement('span');
@@ -369,8 +375,7 @@ function renderSearchResults(container, { candidates, sourceStatus, queryPlan })
     thumb.loading = 'lazy';
     const body = document.createElement('span');
     body.className = 'news-candidate-body';
-    const title = document.createElement('strong');
-    title.textContent = candidate.title || 'Untitled candidate';
+    const title = newsHeadline('strong', candidate.title || 'Untitled candidate');
     const meta = document.createElement('em');
     const origin = { 'live-search': 'Live', 'digest-snapshot': 'Snapshot' }[candidate.origin];
     meta.textContent = displayMeta([origin, candidate.source, candidate.type, candidate.publishedAt]);
@@ -551,6 +556,109 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 500);
 }
 
+// Plain-text headlines only. Keep browser wrapping unless the last line is
+// short and the headline exceeds the browser's usual six-line balance limit.
+let pretext;
+const preparedTitles = new WeakMap();
+
+function titleLines(title) {
+  const range = document.createRange();
+  range.selectNodeContents(title);
+  return range.getClientRects();
+}
+
+function resetTitle(title) {
+  title.classList.remove('news-title-fit');
+  title.style.removeProperty('max-width');
+}
+
+function fittedWidth(layout, { title, font, spacing, wordBreak, width, lines }) {
+  let cached = preparedTitles.get(title);
+  if (!cached || cached.font !== font || cached.spacing !== spacing || cached.wordBreak !== wordBreak) {
+    const prepared = layout.prepare(title.textContent, font, { letterSpacing: spacing, wordBreak });
+    cached = { prepared, font, spacing, wordBreak };
+    preparedTitles.set(title, cached);
+  }
+  const count = (w) => layout.measureLineStats(cached.prepared, w).lineCount;
+  if (count(width) !== lines.length) return width;
+  let low = Math.ceil(width * 0.85);
+  let high = Math.floor(width);
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (count(mid) <= lines.length) high = mid;
+    else low = mid + 1;
+  }
+  return high + 2;
+}
+
+async function fitNewsTitles(changed, current) {
+  const candidates = [];
+  for (const entry of changed) {
+    if (!current(entry)) continue;
+    const { title, width } = entry;
+    const style = getComputedStyle(title);
+    const lineCount = Math.round(title.offsetHeight / parseFloat(style.lineHeight));
+    if (lineCount <= 6 || parseFloat(style.wordSpacing)) continue;
+    const lines = titleLines(title);
+    if (lines.length !== lineCount || lines[lines.length - 1].width >= width * 0.45) continue;
+    const font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const wordBreak = style.wordBreak === 'keep-all' ? 'keep-all' : 'normal';
+    candidates.push({ entry, title, width, lines, font, wordBreak, spacing: parseFloat(style.letterSpacing) || 0 });
+  }
+  if (!candidates.length) return;
+
+  pretext ??= import('./pretext/layout.js').catch(() => null);
+  const fonts = candidates.map(({ font, title }) => document.fonts.load(font, title.textContent));
+  const [layout, loaded] = await Promise.all([pretext, Promise.allSettled(fonts)]);
+  if (!layout) return;
+  const applied = [];
+  for (const [i, item] of candidates.entries()) {
+    if (!current(item.entry) || loaded[i].status === 'rejected') continue;
+    const width = fittedWidth(layout, item);
+    if (width >= item.width) continue;
+    item.title.classList.add('news-title-fit');
+    item.title.style.maxWidth = `${width}px`;
+    applied.push(item);
+  }
+  // Browser shaping (optical sizing, alternate glyphs) can differ from canvas.
+  // Read all final lines before restoring any that did not actually improve.
+  const rejected = applied.filter(({ title, lines }) => {
+    const actual = titleLines(title);
+    const last = lines.length - 1;
+    return actual.length !== lines.length || actual[last].width <= lines[last].width;
+  });
+  for (const { title } of rejected) resetTitle(title);
+}
+
+function watchNewsTitles(root) {
+  const latest = new WeakMap();
+  const current = (entry) => entry.title.isConnected && latest.get(entry.title) === entry;
+  const observer = new ResizeObserver((entries) => {
+    const changed = [];
+    for (const { target, contentRect: { width } } of entries) {
+      const title = target.querySelector(':scope > :is(strong, h3)');
+      // Text zoom or user spacing can change the height without changing width.
+      const entry = { title, width };
+      latest.set(title, entry);
+      if (width) changed.push(entry);
+    }
+    if (!changed.length) return;
+    requestAnimationFrame(() => {
+      for (const entry of changed) {
+        if (current(entry) && entry.title.classList.contains('news-title-fit')) resetTitle(entry.title);
+      }
+      fitNewsTitles(changed, current);
+    });
+  });
+  return () => {
+    observer.disconnect();
+    // Observe the unmodified column, not the narrower headline inside it.
+    for (const column of root.querySelectorAll('.news-candidate-body, .generated-news-cover, .generated-news-source-body')) {
+      observer.observe(column);
+    }
+  };
+}
+
 function setupFocusedIssueLab() {
   const lab = document.querySelector('[data-focused-issue-lab]');
   if (!lab) return;
@@ -561,6 +669,8 @@ function setupFocusedIssueLab() {
   const draftButton = lab.querySelector('[data-draft-selected-news]');
   const downloadButtons = [...lab.querySelectorAll('[data-download-draft]')];
   const dateInput = lab.querySelector('[name="date"]');
+  const watchResults = watchNewsTitles(results);
+  const watchDraft = watchNewsTitles(output);
   if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
 
   let currentDraft = null;
@@ -603,6 +713,7 @@ function setupFocusedIssueLab() {
       setStatus(status, effect.message, effect.kind);
     } else if (effect.type === 'clear-output') {
       output.textContent = '';
+      watchDraft();
       currentDraft = null;
     } else if (effect.type === 'set-download-enabled') {
       setDownloadEnabled(effect.enabled);
@@ -610,8 +721,10 @@ function setupFocusedIssueLab() {
       setDraftEnabled(effect.enabled);
     } else if (effect.type === 'render-candidates') {
       renderSearchResults(results, effect);
+      watchResults();
     } else if (effect.type === 'render-draft') {
       currentDraft = renderFocusedIssue(output, effect.data);
+      watchDraft();
     } else if (effect.type === 'cancel-request') {
       pendingRequest?.abort();
       pendingRequest = null;
