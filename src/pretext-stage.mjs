@@ -1,7 +1,5 @@
-import { layoutNextLine, measureLineStats, prepareWithSegments } from './pretext/layout.js';
 import { safeUrl } from './safe-url.mjs';
 import { createV3State, filterCommandItems, findShortcutItem, v3Reducer } from './v3-interactive-state.mjs';
-const REDUCED_MOTION = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function isEditableTarget(target) {
   if (!(target instanceof Element)) return false;
@@ -18,154 +16,72 @@ function parseJsonScript(id, fallback) {
   }
 }
 
-function readFontShorthand(element) {
-  const cs = getComputedStyle(element);
-  const style = cs.fontStyle || 'normal';
-  const weight = cs.fontWeight || '400';
-  const size = cs.fontSize || '16px';
-  const family = cs.fontFamily || 'Inter, system-ui, sans-serif';
-  return {
-    font: `${style} ${weight} ${size} ${family}`,
-    lineHeight: Number.parseFloat(cs.lineHeight) || Number.parseFloat(size) * 1.65,
-  };
-}
+function setupBio() {
+  const wrap = document.querySelector('[data-pretext-bio-wrap]');
+  const bio = wrap?.querySelector('[data-pretext-bio-source]');
+  if (!bio) return;
 
-function balanceHeadlines() {
-  document.querySelectorAll('[data-pretext-balance]').forEach((heading) => {
-    const text = (heading.textContent || '').trim();
-    if (!text) return;
-    const containerWidth = heading.parentElement?.clientWidth || heading.clientWidth;
-    if (containerWidth < 200) return;
-    const { font } = readFontShorthand(heading);
-    try {
-      const prepared = prepareWithSegments(text, font);
-      const base = measureLineStats(prepared, containerWidth);
-      if (base.lineCount <= 1) {
-        heading.style.removeProperty('max-width');
-        return;
-      }
-      let low = Math.floor(containerWidth * 0.56);
-      let high = containerWidth;
-      let best = containerWidth;
-      for (let step = 0; step < 10; step += 1) {
-        const mid = Math.floor((low + high) / 2);
-        const stats = measureLineStats(prepared, mid);
-        if (stats.lineCount <= base.lineCount) {
-          best = mid;
-          high = mid - 1;
-        } else {
-          low = mid + 1;
-        }
-      }
-      heading.style.maxWidth = `${Math.ceil(best + 4)}px`;
-    } catch {
-      heading.style.removeProperty('max-width');
+  const desktop = matchMedia('(min-width: 900px)');
+  let requested = false;
+  let layout;
+  let prepared;
+  let cachedFont;
+
+  function reflow() {
+    const width = wrap.clientWidth;
+    if (!desktop.matches || width < 240) {
+      bio.style.removeProperty('max-width');
+      wrap.dataset.pretextMode = 'native';
+      delete wrap.dataset.pretextEngine;
+      return;
     }
-  });
-}
-
-function createBioPretextEngine() {
-  const wrapEl = document.querySelector('[data-pretext-bio-wrap]');
-  const sourceEl = document.querySelector('[data-pretext-bio-source]');
-  const canvasEl = document.querySelector('[data-pretext-bio-lines]');
-  if (!wrapEl || !sourceEl || !canvasEl) {
-    return { reflow: () => {} };
-  }
-
-  const rawText = (sourceEl.textContent || '').replace(/\s+/g, ' ').trim();
-  let prepared = null;
-  let cachedFont = '';
-  let cachedLineHeight = 25;
-
-  const ensurePrepared = () => {
-    const { font, lineHeight } = readFontShorthand(sourceEl);
-    if (!prepared || cachedFont !== font) {
-      prepared = prepareWithSegments(rawText, font);
-      cachedFont = font;
-      cachedLineHeight = lineHeight;
-    }
-  };
-
-  const reflow = ({ pulse = false } = {}) => {
-    ensurePrepared();
-    const wrapWidth = Math.floor(wrapEl.clientWidth);
-    const desktopRail = window.innerWidth >= 900;
-    if (!desktopRail || wrapWidth < 240 || !prepared) {
-      wrapEl.dataset.pretextMode = 'native';
-      wrapEl.dataset.pretextEngine = 'chenglou-pretext';
-      sourceEl.classList.remove('v3-bio-sr-only');
-      canvasEl.replaceChildren();
-      canvasEl.style.removeProperty('min-height');
+    if (!layout) {
+      if (!requested) {
+        requested = true;
+        // Keep the original paragraph readable while both resources load.
+        Promise.all([import('./pretext/layout.js'), document.fonts.ready]).then(
+          ([engine]) => {
+            layout = engine;
+            reflow();
+          },
+          () => { wrap.dataset.pretextMode = 'native'; },
+        );
+      }
       return;
     }
 
-    // Use Pretext binary-search shrinkwrap to avoid ragged last-line orphans while preserving exact line count
-    const baseStats = measureLineStats(prepared, wrapWidth);
-    let targetWidth = wrapWidth;
-    if (baseStats.lineCount >= 3) {
-      let low = Math.floor(wrapWidth * 0.86);
-      let high = wrapWidth;
-      for (let step = 0; step < 8; step += 1) {
+    const cs = getComputedStyle(bio);
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    if (font !== cachedFont) {
+      prepared = layout.prepareWithSegments(bio.textContent.trim(), font);
+      cachedFont = font;
+    }
+    // Shorten ragged lines without adding a line or splitting selectable text.
+    const { lineCount } = layout.measureLineStats(prepared, width);
+    let high = width;
+    if (lineCount >= 3) {
+      let low = Math.floor(width * 0.86);
+      while (low < high) {
         const mid = Math.floor((low + high) / 2);
-        const stats = measureLineStats(prepared, mid);
-        if (stats.lineCount <= baseStats.lineCount) {
-          targetWidth = mid;
-          high = mid - 1;
-        } else {
-          low = mid + 1;
-        }
+        if (layout.measureLineStats(prepared, mid).lineCount <= lineCount) high = mid;
+        else low = mid + 1;
       }
-      targetWidth = Math.min(wrapWidth, targetWidth + 4);
     }
-
-    const lines = [];
-    let cursor = { segmentIndex: 0, graphemeIndex: 0 };
-    let y = 0;
-
-    for (let guard = 0; guard < 40; guard += 1) {
-      const line = layoutNextLine(prepared, targetWidth, cursor);
-      if (!line) break;
-      lines.push({ text: line.text, y });
-      cursor = line.end;
-      y += cachedLineHeight;
-    }
-
-    const fragment = document.createDocumentFragment();
-    lines.forEach((line, index) => {
-      const row = document.createElement('span');
-      row.className = pulse && !REDUCED_MOTION() ? 'v3-bio-line v3-bio-line-pulse' : 'v3-bio-line';
-      row.textContent = line.text;
-      row.style.setProperty('--line-index', String(index));
-      row.style.top = `${Math.round(line.y)}px`;
-      fragment.append(row);
-    });
-
-    canvasEl.replaceChildren(fragment);
-    canvasEl.style.minHeight = `${Math.ceil(y)}px`;
-    sourceEl.classList.add('v3-bio-sr-only');
-    wrapEl.dataset.pretextMode = 'active';
-    wrapEl.dataset.pretextEngine = 'chenglou-pretext';
-    wrapEl.dataset.pretextLines = String(lines.length);
-  };
-
-  const ro = new ResizeObserver(() => {
-    balanceHeadlines();
-    reflow({ pulse: false });
-  });
-  ro.observe(wrapEl);
-
-  if (document.fonts?.ready) {
-    document.fonts.ready.then(() => {
-      cachedFont = '';
-      balanceHeadlines();
-      reflow({ pulse: true });
-    });
-  } else {
-    balanceHeadlines();
-    reflow({ pulse: true });
+    bio.style.maxWidth = `${Math.min(width, high + 4)}px`;
+    wrap.dataset.pretextMode = 'active';
+    wrap.dataset.pretextEngine = 'chenglou-pretext';
   }
 
-  return { reflow };
+  let lastWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastWidth) return;
+    lastWidth = entry.contentRect.width;
+    reflow();
+  }).observe(wrap);
+  desktop.addEventListener('change', reflow);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) reflow();
+  });
 }
 function setupCommandPalette() {
   const commandItems = [];
@@ -342,8 +258,7 @@ function setupCommandPalette() {
 }
 
 function setupInteractiveV3() {
-  const bioEngine = createBioPretextEngine();
-  balanceHeadlines();
+  setupBio();
   setupCommandPalette();
 
   document.querySelectorAll('[data-copy-bibtex]').forEach((btn) => {
@@ -384,11 +299,6 @@ function setupInteractiveV3() {
 
   document.querySelector('[data-cv-print]')?.addEventListener('click', () => {
     window.print();
-  });
-  window.addEventListener('pageshow', (evt) => {
-    if (evt.persisted) {
-      bioEngine.reflow({ pulse: false });
-    }
   });
 
   document.body.dataset.v3StageReady = 'true';

@@ -14,7 +14,7 @@ demo_url: /posts/paseo-tools/#codex-saved-resets
 demo_label: See how manual resets work
 tags: [project, oss, paseo, omp, usage, quotas, companion, codex, saved resets, manual reset, claude, antigravity, windows, plugin, agent, approvals, harness]
 lang: en
-description: See usage across logins, spend a saved reset on one Codex login, and answer permission requests on Windows. A separate harness assigns work and review.
+description: I track usage across logins, apply saved Codex resets manually and answer permission requests on Windows. A separate harness assigns work and review.
 publish: true
 ---
 
@@ -27,16 +27,16 @@ publish: true
 
 ## Overview
 
-Login #4 has used 90% of its weekly allowance. Login #1 still has a reset that expires on January 10. Can I spend it on #4? **No.** I can see the logins together, but a saved reset belongs to one of them.
+In this example, login #4 has used 90% of its weekly allowance and has no saved reset. The reset that expires on January 10 belongs to **login #1**. I can see both logins together, but I can’t transfer a reset between them.
 
-I built three tools around Paseo, where I manage coding agents. The **usage plugin** tracks limits and lets me reset Codex manually. The **Windows companion** brings requests to my desktop. The **harness** decides who does the work and who reviews it.
+I built three tools around Paseo, where I manage coding agents. The **usage plugin** tracks limits and lets me reset Codex manually. The **Windows companion** brings permission requests to my desktop. The **harness** assigns the work and the review.
 
 </div>
 </div>
 
 ## Codex saved resets
 
-The standalone [Oh My Pi (OMP) usage plugin](https://github.com/mud-the-developer/paseo-omp-usage/blob/685849fb7b0a82bafa73212bfdd7db1332486baf/README.md) lets me restart a login’s usage limits now instead of waiting for the scheduled refill. Oh My Pi manages the logins. Paseo shows me the choice.
+The standalone [Oh My Pi (OMP) usage plugin](https://github.com/mud-the-developer/paseo-omp-usage/blob/685849fb7b0a82bafa73212bfdd7db1332486baf/README.md) lets me reset a login’s usage limits before its scheduled refill. Oh My Pi manages the logins. I choose which one to reset in Paseo.
 
 <figure class="project-exhibit">
   <a href="/assets/media/project-studies/codex-saved-resets.png"><img src="/assets/media/project-studies/codex-saved-resets.png" width="1077" height="640" loading="lazy" decoding="async" alt="OMP usage in Paseo. Expiring soonest shows login 1. All Codex logins lists each address, login number, reset count, expiry and usage. Use is available for 1 and 2 only."></a>
@@ -53,7 +53,7 @@ The [service checks again](https://github.com/mud-the-developer/paseo-omp-usage/
 
 With two or more logins from one provider, **All N logins** gives me a combined card alongside the individual readings. Codex and Claude get separate cards. A weekly Fable limit stays separate from a general weekly limit. Several Antigravity models sharing one quota show it once.
 
-In this [three-login test](https://github.com/mud-the-developer/paseo-omp-usage/blob/685849fb7b0a82bafa73212bfdd7db1332486baf/tests/omp-usage.test.mjs#L105-L125), the weekly and five-hour windows both read 50%. Only one login reports the shorter window. Counting silence as zero would turn that 50% into 16.7%.
+In this [three-login test](https://github.com/mud-the-developer/paseo-omp-usage/blob/685849fb7b0a82bafa73212bfdd7db1332486baf/tests/omp-usage.test.mjs#L105-L125), the weekly and five-hour windows both read 50%. Only one login reports the shorter window. Treating the two missing readings as zeros would turn that 50% into 16.7%.
 
 <figure class="project-action" data-project-action="paseo-tools" id="compare-windows">
   <figcaption>Which logins report each limit?</figcaption>

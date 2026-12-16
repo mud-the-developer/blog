@@ -54,15 +54,14 @@
   <main class="news-shell cfp-shell">
     <section class="news-hero v3-desk-hero" aria-labelledby="cfp-title">
       <div class="v3-desk-hero-copy">
-        <p class="eyebrow">Blog Automation · Deadlines</p>
         <h1 id="cfp-title">Call for Papers</h1>
-        <p>Official submission deadlines for wireless, 6G/RAN, AI systems, and networking. Confirmed dates sync directly to the calendar feed.</p>
+        <p>Paper deadlines for wireless communications, AI systems and networking. Subscribe to get date changes. A downloaded copy won’t update.</p>
       </div>
 
       <div class="cfp-actions">
         <a class="cfp-sync-link cfp-sync-link-primary" href="webcal://mud-blog.pages.dev/cfp/radar.ics">
           <span class="ui-icon" data-icon="calendar" aria-hidden="true"></span>
-          <span>Subscribe calendar</span>
+          <span>Subscribe to calendar</span>
         </a>
         <a class="cfp-sync-link" href="/cfp/radar.ics" download>
           <span class="ui-icon" data-icon="download" aria-hidden="true"></span>
@@ -96,11 +95,9 @@
     </section>
 
     <section class="news-utility" data-cfp-utility aria-labelledby="cfp-utility-title">
-      <p class="eyebrow">pipeline utility & feeds</p>
-      <h2 id="cfp-utility-title">CFP Data & Calendar Feeds</h2>
-      <p><a href="/cfp/data/latest.json">latest.json</a> and <a href="/cfp/radar.ics">radar.ics</a> are generated together by the daily Rust CFP pipeline.</p>
-      <p>When the official call gives a verified cutoff time, the tracker shows it in the source timezone and in Korea Standard Time (KST). Other deadlines appear as all-day calendar entries.</p>
-      <p><code>mud-blog cfp update</code> refreshes official sources and replaces the daily note. <code>mud-blog cfp validate</code> checks dates, evidence, and feed consistency without rewriting any files. Blocked sources retain their last confirmed date and are marked for rechecking.</p>
+      <h2 id="cfp-utility-title">How to read the dates</h2>
+      <p>Timed deadlines show both Anywhere on Earth (AoE, UTC−12) and Korea Standard Time (KST). Dates without a cutoff appear as all-day events.</p>
+      <p>If a venue’s site is unavailable, the <a href="/cfp/data/latest.json">deadline data</a> may retain its last confirmed date. Check the official call before submitting.</p>
     </section>
   </main>
 

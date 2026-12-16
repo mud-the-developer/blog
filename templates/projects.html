@@ -54,8 +54,7 @@
 
   <main class="v3-shell project-directory">
     <section class="v3-page-head">
-      <h1 class="v3-display-title" data-pretext-balance>Projects</h1>
-      <p class="v3-page-lead">Wireless research, open-source tools and the automations behind this site.</p>
+      <h1 class="v3-display-title">Projects</h1>
       <a class="directory-jump" href="#project-directory">Browse {{ projects.len() }} projects <span aria-hidden="true">↓</span></a>
     </section>
 
@@ -63,9 +62,9 @@
     {% when Some with (row) %}
     <section class="proof-feature" aria-labelledby="proof-title">
       <div class="proof-copy">
-        <p class="project-label">Featured artifact <span>/</span> MWC’26 × mudplot</p>
+        <p class="project-label">MWC 2026 · mudplot</p>
         <h2 id="proof-title">Beamforming in print</h2>
-        <p>In a VIAVI simulation with irregular UE reports, downlink throughput was <strong>{{ row.conventional }} {{ row.unit }}</strong> with conventional steering and <strong>{{ row.predictive }} {{ row.unit }}</strong> with predictive steering. The two prints show the same values with different fills.</p>
+        <p>When phones reported their positions at irregular intervals in a VIAVI simulation, downlink throughput rose from <strong>{{ row.conventional }} {{ row.unit }}</strong> with conventional steering to <strong>{{ row.predictive }} {{ row.unit }}</strong> with prediction. Both prints use the same scale.</p>
         <div class="proof-links">
           <a class="proof-primary" href="/posts/mwc26-ai-ran-beamforming/#experimental-highlights">Compare the results <span aria-hidden="true">→</span></a>
           <a href="/assets/media/mwc26-kit/kit-v3.zip" download>Download figure kit <small>ZIP</small></a>
@@ -78,7 +77,7 @@
           <source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/mudplot-dark-poster.png?cut=7" width="1920" height="1080" />
           <img src="/assets/media/mudplot-poster.png?cut=7" alt="The same VIAVI downlink bars with plain gray and with stripes and dots; both editions use the same scale." width="1920" height="1080" fetchpriority="high" />
         </picture>
-        <figcaption><span>Print comparison</span><a href="/posts/mudplot/#inspect-the-print">Watch the print comparison <span aria-hidden="true">↗</span></a></figcaption>
+        <figcaption><a href="/posts/mudplot/#inspect-the-print">Watch the print comparison <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
     </section>
     {% when None %}

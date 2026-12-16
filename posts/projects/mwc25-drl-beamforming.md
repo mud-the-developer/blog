@@ -13,7 +13,7 @@ featured: true
 themes: [ai-ran]
 stack: [Deep RL, Massive MIMO, VIAVI TeraVM AI RSG, AI-RAN]
 tags: [project, demo, ai-ran, drl, mwc]
-description: Three moving phones, two base stations and one redundant beam. The Barcelona simulation cut average power from 37.7 to 21.3 kW while downlink throughput rose.
+description: In our Barcelona simulation with three moving phones and two base stations, average power fell from 37.7 to 21.3 kW while downlink throughput rose.
 publish: true
 ---
 <div class="project-opening">
@@ -25,9 +25,9 @@ publish: true
 
 ## Overview
 
-Three phones move between two base stations. If both stations keep aiming in the same direction as before, their beams can overlap. After one phone changes stations, the old site may still be transmitting a beam nobody needs.
+In our simulation, three phones move between two base stations. If the stations keep aiming their beams in the same directions, the beams can overlap. Even after a phone switches stations, the old site can keep transmitting a beam nobody needs.
 
-For Mobile World Congress 2025 in Barcelona, I helped develop the controller that decides **which station serves each phone**, then **where to aim each beam**. In the film, follow phone 2. Site A can stop serving that phone without switching off the whole cell.
+For Mobile World Congress 2025 in Barcelona, I helped develop the controller that decides **which station serves each phone**, then **where to aim each beam**. In the film, phone 2 moves to site B. Site A can turn off its old beam to that phone without switching off the whole cell.
 
 </div>
 </div>
@@ -67,7 +67,7 @@ The [console at 04:09](https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30
 
 The last column uses the rounded numbers on screen. For the quality-of-service score (QoS), `(121 − 102) / 102 × 100 = 18.63%`. The console reports **19.14%**. The recording doesn’t show enough precision or calculation detail to reconcile them.
 
-In the [2026 demonstration](/posts/mwc26-ai-ran-beamforming/), we changed the question: what if the controller has to aim before the next position report arrives?
+In the [2026 demonstration](/posts/mwc26-ai-ran-beamforming/), we tested a controller that aims before the next position report arrives.
 
 ## Collaboration
 

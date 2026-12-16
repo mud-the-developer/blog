@@ -1,6 +1,16 @@
 /* Post reader enhancements — loaded only on post pages to keep homepage CSS lean */
 
 .post-reader > h1 { text-wrap: balance; overflow-wrap: anywhere; }
+.post-reader > .eyebrow { font: 450 .84rem/1.5 var(--font-mono); letter-spacing: normal; text-transform: none; }
+.post-reader:is([data-folder="blog"], [data-folder="papers"]) { --prose-width: 43rem; }
+.post-reader:is([data-folder="blog"], [data-folder="papers"]) > :is(h1, .eyebrow, .post-toc, .post-pager),
+.post-reader:is([data-folder="blog"], [data-folder="papers"]) .post-body > :is(p, ul, ol, h2, h3, blockquote) {
+  max-width: var(--prose-width);
+  margin-inline: auto;
+}
+.post-reader:is([data-folder="blog"], [data-folder="papers"]) > .back-link {
+  margin-inline-start: max(0px, (100% - var(--prose-width)) / 2);
+}
 .post-body :is(p, li, figcaption) a:not([class]) {
   color: var(--accent);
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
@@ -39,44 +49,28 @@
 .project-notes { border-block-start: 1px solid var(--line); }
 .project-notes > summary { min-height: 44px; align-content: center; font-weight: 600; cursor: pointer; }
 .project-notes > :last-child { margin-block-end: 0; }
-.post-reader[data-folder="projects"] .post-toc {
+.post-toc {
   margin: 0 0 1rem;
-  padding: 0;
-  border: 0;
   border-block-end: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
 }
-.post-reader[data-folder="projects"] .post-toc summary {
-  min-height: 44px;
-  justify-content: flex-start;
-  gap: .625rem;
-}
-.post-reader[data-folder="projects"] .post-toc summary::before {
+.post-toc summary::before {
   content: "";
   border-block: .3em solid transparent;
   border-inline-start: .45em solid currentColor;
 }
-.post-reader[data-folder="projects"] .post-toc[open] summary::before { transform: rotate(90deg); }
-
-.post-toc {
-  margin: 18px 0 26px;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--paper-2) 68%, transparent);
-}
+.post-toc[open] summary::before { transform: rotate(90deg); }
 .post-toc summary {
+  min-height: 44px;
+  justify-content: flex-start;
+  gap: .625rem;
   cursor: pointer;
   list-style: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: .015em;
   color: var(--muted);
 }
 .post-toc summary::-webkit-details-marker { display: none; }

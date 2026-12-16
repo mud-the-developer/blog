@@ -13,7 +13,7 @@ repo: https://github.com/mud-the-developer/rusty-island
 demo_url: /posts/niri-desktop-suite/#notification-stack-film
 demo_label: Watch the notification stack
 tags: [project, oss, rust, windows, niri, linux, wayland, desktop, notifications, dock, launcher, modem, 5g, media, paseo, approvals, signal]
-description: A desktop notch for notifications, music and Paseo requests on Windows. On the niri development branch, start a 5G log and watch a minute of signal readings.
+description: Rusty Island shows notifications, music and optional Paseo requests in a Windows desktop notch. The niri development branch can log 5G signal power and display the last minute.
 publish: true
 ---
 
@@ -26,9 +26,9 @@ publish: true
 
 ## Overview
 
-During a 5G test I want to know whether the signal just dropped, without keeping a dashboard over the terminal. In Rusty Island’s Linux build, a minute of measurements fits in the notch at the top of the screen. An incoming notification takes its place.
+During a 5G test, I want to see a drop in signal power without covering my terminal with a dashboard. On the Linux development branch, Rusty Island fits a minute of measurements in a notch at the top of the screen. An incoming notification takes its place.
 
-The Windows build uses the same Rust renderer for notifications, music and the foreground app. In the film, hovering shows the newest **Build** message. Opening the stack reveals the earlier one without taking me away from my work.
+The Windows build uses the same Rust renderer for notifications, music and the foreground app. In the film, hovering shows the latest **Build** message, “Build passed”. Opening the stack reveals the earlier “Build started” notification.
 
 </div>
 </div>

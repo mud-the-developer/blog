@@ -14,7 +14,7 @@ demo_url: /posts/matter-design/#compare-tints
 demo_label: Compare nine finishes
 tags: [project, design, glass-design, matter-design, matte, polished, glassy, tint, tinted, monochrome, colour, diagrams, slides, onlyoffice, skill]
 lang: en
-description: A design skill for diagrams, slides and interfaces. See where porcelain, champagne and ice blue belong on nine materials, then take the colour away.
+description: A design skill for diagrams, slides and interfaces. Nine finishes show how porcelain white, champagne silver and ice blue change a surface from monochrome to full tint.
 publish: true
 ---
 
@@ -27,9 +27,9 @@ publish: true
 
 ## Overview
 
-Follow the three blue lines. They disappear behind the porcelain and the silver. Through the glass you can still count all three, but they bend at the rim.
+Three blue lines run behind the interlocking rings. The porcelain and silver hide them. All three lines show through the glass and bend at the rim.
 
-I drew this chain to show why I expanded Glass Design into [Matter Design](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/SKILL.md). Take the colour away and you can still tell the first two links apart. Light spreads softly across the porcelain. On the silver it cuts a sharp line.
+That difference is why I expanded Glass Design into [Matter Design](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/SKILL.md). Even in monochrome, the light spreads softly across the porcelain and cuts a sharp line on the silver.
 
 </div>
 </div>
@@ -57,13 +57,13 @@ I drew this chain to show why I expanded Glass Design into [Matter Design](https
   </div>
 </figure>
 
-The diagonal line is the giveaway, even in monochrome. Silver Glass hides it, Frosted Glass diffuses it and Liquid Glass bends it at the lip. The polished surfaces hide the line too, but the crisp edge of a reflection gives them away.
+In the monochrome samples, Silver Glass hides the diagonal line, Frosted Glass diffuses it and Liquid Glass bends it at the lip. The polished surfaces also hide the line, but their reflections have crisp edges.
 
 The [palette](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/references/palettes.md) puts porcelain `#F7F7F5` in the body, champagne `#EDE3CF` in the reflection and ice `#B6CEDF` at the edge. At strength **0**, the renderer substitutes greys of the same luminance. At **1**, it uses the full family colours. Neither setting changes a brand colour, a data series or a selected state.
 
 ## What changed beyond glass
 
-The bright stripe on the silver link works just as well on the processor in this slide. Put that same reflection on a bar and it gets harder to see where the bar ends. So the chip gets **Soft Polished Metal** and the chart stays **Flat**.
+I used the silver ring’s bright reflection on the processor in this slide. On a bar, that stripe makes the endpoint harder to read. I chose **Soft Polished Metal** for the chip and kept the chart **Flat**.
 
 <figure class="project-exhibit">
   <a href="/assets/media/project-studies/matter-slide.webp"><img src="/assets/media/project-studies/matter-slide.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Only the processor has a metallic reflection. Flat bars show illustrative latency per frame: 42 milliseconds for a cloud round trip, 21 for the edge CPU and 8 for the edge NPU."></a>

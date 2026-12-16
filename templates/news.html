@@ -55,7 +55,6 @@
   <main class="news-shell">
     <section class="news-hero v3-desk-hero" aria-labelledby="news-title">
       <div class="v3-desk-hero-copy">
-        <p class="eyebrow">AI signal radar · {{ issue_count }} issues{% if !visual.issue_date.is_empty() %} · {{ visual.issue_date }}{% endif %}</p>
         <h1 id="news-title">News</h1>
       </div>
       <div class="cfp-actions">
@@ -70,12 +69,26 @@
       </div>
     </section>
 
+    {% if !latest_issue.is_empty() %}
+    <section class="news-featured" data-news-featured aria-labelledby="news-featured-title">
+      <h2 id="news-featured-title" class="sr-only">Latest issue</h2>
+      {% for post in latest_issue %}
+      <a class="news-feature-card" href="{{ post.url }}">
+        <span class="news-feature-date">Latest issue · <time datetime="{{ post.date }}">{{ post.date }}</time></span>
+        <strong>{{ post.title }}</strong>
+        <em>{{ post.excerpt }}</em>
+        <span class="news-feature-cta">Read latest issue →</span>
+      </a>
+      {% endfor %}
+    </section>
+    {% endif %}
+
     {% if visual.has_charts() %}
-    <section class="news-visual-deck" data-news-visual-summary aria-label="Daily signal charts and pipeline">
+    <section class="news-visual-deck" data-news-visual-summary aria-label="Topics and sources{% if !visual.issue_date.is_empty() %} for {{ visual.issue_date }}{% endif %}">
       {% if !visual.bars.is_empty() %}
       <article class="news-visual-card">
         <div class="news-visual-head">
-          <span>Topic radar</span>
+          <span>Topics</span>
           <strong>{{ visual.total_signals }} topic memberships · {{ visual.total_fresh }} not seen in prior issues</strong>
         </div>
         <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic memberships and prior-issue comparison" aria-describedby="news-topic-chart-caption">
@@ -107,23 +120,29 @@
             <text x="532" y="205" text-anchor="end">Share ratio</text>
           </g>
         </svg>
-        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. Solid bars show memberships not seen in issues from the previous seven days. Share ratios compare the current candidate pool with a reference share.</small></p>
+        <dl class="news-values sr-only">
+          {% for bar in visual.bars %}
+          <dt>{{ bar.label }}</dt>
+          <dd>{{ bar.count }} total · {{ bar.fresh }} new · {{ bar.meta }}</dd>
+          {% endfor %}
+        </dl>
+        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. New items<span class="chart-key"> (solid bars)</span> did not appear in the previous seven days of issues. The multiplier compares each topic’s share with its reference share.</small></p>
       </article>
       {% endif %}
 
       {% if !visual.slices.is_empty() %}
       <article class="news-visual-card">
         <div class="news-visual-head">
-          <span>Source mix &amp; pipeline</span>
+          <span>Sources</span>
           <strong>{{ visual.curated_count }} curated · {{ visual.source_feed_count }} feeds</strong>
         </div>
-        <svg class="news-visual-svg" viewBox="0 0 380 220" role="img" aria-label="Curated source mix donut chart and daily news pipeline illustration">
+        <svg class="news-visual-svg" viewBox="0 0 380 152" role="img" aria-label="Number and share of selected items by source">
           <circle cx="68" cy="74" r="44" fill="none" stroke="var(--line)" stroke-width="15" />
           {% for slice in visual.slices %}
           <circle cx="68" cy="74" r="44" fill="none" stroke="{{ slice.color_var }}" stroke-opacity="{{ slice.opacity }}" stroke-width="15" stroke-dasharray="{{ slice.dash }}" stroke-dashoffset="{{ slice.offset }}" transform="rotate(-90 68 74)" />
           {% endfor %}
           <text x="68" y="72" text-anchor="middle" font-family="var(--font-mono)" font-size="22" font-weight="700" fill="var(--ink)">{{ visual.curated_count }}</text>
-          <text x="68" y="88" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--muted)">SIGNALS</text>
+          <text x="68" y="88" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--muted)">ITEMS</text>
           {% for slice in visual.slices %}
           <g>
             {% if slice.shape == "circle" %}
@@ -143,23 +162,13 @@
             <text x="370" y="{{ slice.legend_y }}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)"><tspan fill="var(--ink)" font-weight="700">{{ slice.value }}</tspan> · {{ slice.pct }}%</text>
           </g>
           {% endfor %}
-          <line x1="8" y1="146" x2="372" y2="146" stroke="var(--line)" stroke-width="1" />
-          <g>
-            <rect x="8" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
-            <text x="60" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">{{ visual.source_feed_count }} FEEDS</text>
-            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Across sources</text>
-            <line x1="115" y1="183" x2="131" y2="183" stroke="var(--muted)" stroke-width="1.2" />
-            <polygon points="135,183 129,179.5 129,186.5" fill="var(--muted)" />
-            <rect x="138" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
-            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">CURATION</text>
-            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Prior-issue checks</text>
-            <line x1="245" y1="183" x2="261" y2="183" stroke="var(--muted)" stroke-width="1.2" />
-            <polygon points="265,183 259,179.5 259,186.5" fill="var(--muted)" />
-            <rect x="268" y="160" width="104" height="46" rx="9" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4" />
-            <text x="320" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent)">DAILY BRIEF</text>
-            <text x="320" y="195" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">{% if !visual.issue_date.is_empty() %}{{ visual.issue_date }}{% else %}Daily{% endif %}</text>
-          </g>
         </svg>
+        <dl class="news-values sr-only">
+          {% for slice in visual.slices %}
+          <dt>{{ slice.label }}</dt>
+          <dd>{{ slice.value }} · {{ slice.pct }}%</dd>
+          {% endfor %}
+        </dl>
       </article>
       {% endif %}
     </section>
@@ -168,8 +177,7 @@
     {% if !trends.is_empty() %}
     <section class="news-trends" data-news-trends aria-labelledby="news-trends-title">
       <div class="news-section-heading">
-        <p class="eyebrow">Cross-source radar</p>
-        <h2 id="news-trends-title">Latest Issue’s Trend Radar</h2>
+        <h2 id="news-trends-title">Topics across sources</h2>
       </div>
       <div class="news-trend-grid">
         {% for trend in trends %}
@@ -194,26 +202,9 @@
     </section>
     {% endif %}
 
-    <section class="news-featured" data-news-featured aria-labelledby="news-featured-title">
-      <div class="news-section-heading news-section-heading-row">
-        <div>
-          <h2 id="news-featured-title">Latest issue</h2>
-        </div>
-      </div>
-      {% for post in latest_issue %}
-      <a class="news-feature-card" href="{{ post.url }}">
-        <span class="news-feature-thumb" aria-hidden="true"><span>AI</span><em>daily</em></span>
-        <span class="news-feature-date">{{ post.date }}</span>
-        <strong>{{ post.title }}</strong>
-        <em>{{ post.excerpt }}</em>
-        <span class="news-feature-cta">Read latest issue →</span>
-      </a>
-      {% endfor %}
-    </section>
     <div class="news-split-grid">
       <section class="news-list" data-news-recent data-news-archive aria-labelledby="news-recent-title">
         <div class="news-section-heading">
-          <p class="eyebrow">Recent</p>
           <h2 id="news-recent-title">Recent 7 issues</h2>
         </div>
         {% for post in recent_issues %}
@@ -227,8 +218,11 @@
 
       <section class="news-monthly-archive" data-news-monthly-archive aria-labelledby="news-monthly-title">
         <div class="news-section-heading">
-          <p class="eyebrow">Archive</p>
           <h2 id="news-monthly-title">Monthly archive</h2>
+          <span>{{ issue_count }} issues</span>
+          {% for post in archive_post %}
+          <a href="{{ post.url }}">Daily AI News Archive</a>
+          {% endfor %}
         </div>
         <div class="news-month-groups">
           {% for group in month_groups %}
@@ -247,18 +241,6 @@
         </div>
       </section>
     </div>
-
-    <section class="news-utility" data-news-utility aria-labelledby="news-utility-title">
-      <p class="eyebrow">pipeline utility</p>
-      <h2 id="news-utility-title">Pipeline utility</h2>
-      <div class="news-utility-links">
-        <a href="/news/data/latest.json">Latest source snapshot</a>
-        <a href="/news/search/">Open News Search</a>
-        {% for post in archive_post %}
-        <a href="{{ post.url }}">Daily AI News Archive</a>
-        {% endfor %}
-      </div>
-    </section>
   </main>
 
   <footer class="v3-footer">

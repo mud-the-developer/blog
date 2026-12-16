@@ -13,7 +13,7 @@ demo_url: /news/search/
 demo_label: Search news sources
 repo: https://github.com/mud-the-developer/blog
 tags: [project, system, llm, news, cloudflare, search, trend radar, arxiv, papers, github, digest, sources]
-description: Read a daily research briefing or follow a question across papers, code and discussion. Pick sources, check the originals and export a draft without publishing it.
+description: The daily briefing covers a selection of papers, code and discussion. News Search lets me check the originals and export an unpublished draft from sources I choose.
 publish: true
 ---
 
@@ -26,16 +26,16 @@ publish: true
 
 ## Overview
 
-Some mornings I want to know what researchers and engineers are talking about. Other days I have one question: who has released code for a paper I just read?
+The [daily digest](/news/) gives me a sense of what researchers and engineers are discussing. When I’m looking for code that goes with a paper, I use [News Search](/news/search/).
 
-I built the [daily digest](/news/) for the first kind of reading and [News Search](/news/search/) for the second. Both keep links to the original work. A paper can turn up in the day’s collection without making it into the published briefing.
+Both link to the original work. A paper can appear in the day’s collection without being selected for the published briefing.
 
 </div>
 </div>
 
 ## Reading a daily issue
 
-The **Trend Radar** counts topics in the available collection. A paper about video editing can count toward two topics. A larger share means a larger slice of the collection, not more engagement. **Not seen** means no match in the available issues from the previous seven days. An older paper can qualify.
+The topic chart counts how many items in the collection match each topic. A paper about video editing can count twice, once under each of two topics. A topic’s share says nothing about reader engagement. **Not seen** means no match in the available issues from the previous seven days. Even an older paper can qualify.
 
 The [selection rules](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/docs/news-automation.md#L31-L51) balance relevance, variety and prior appearances. An issue links the exact snapshot used for that edition. It’s a trimmed collection of candidates, not the entire upstream feed or a list of citations.
 
@@ -43,9 +43,9 @@ The [selection rules](https://github.com/mud-the-developer/blog/blob/748b86384a8
 
 For a question about open radio networks, I search `open RAN` across arXiv and GitHub. I start with the exact keywords, then try the optional expanded query if authors use different terms. I open the paper and repository before choosing which cards to keep.
 
-On the live desk, **Draft from selected news** uses those cards. The issue date labels the draft. It doesn’t turn the search into a historical lookup. I compare the claims with the originals, then download Markdown or use the browser’s print dialog to save a PDF. Neither action publishes an issue.
+In News Search, **Draft from selected news** uses just the cards I’ve picked. The issue date labels the draft. Choosing an earlier date won’t retrieve that day’s results. I compare the claims with the originals, then download Markdown or save a PDF through the browser’s print dialog. Neither action publishes an issue.
 
-The example below stops one step earlier. It collects the links for a reading list, using a fixed set of video papers so the selection stays reproducible.
+The example below uses a fixed set of video papers and stops at a reading list.
 
 <figure class="project-action" data-project-action="ai-news-digest-system">
   <figcaption><strong>Build a source packet: video research</strong></figcaption>
@@ -83,5 +83,5 @@ GitHub Actions runs `scripts/generate_news_digest.py` for the published edition.
 
 ## Automated Endpoints
 
-- [Read the digest and Trend Radar](/news/) · [Search and draft a new issue](/news/search/)
+- [Read the digest and topic chart](/news/) · [Search and draft a new issue](/news/search/)
 - [Daily collection, retention and publishing](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/docs/news-automation.md)

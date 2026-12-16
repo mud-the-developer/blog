@@ -14,7 +14,6 @@ const iconPaths = {
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-  workflow: '<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>',
   'radio-tower': '<path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/>',
   radio: '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
   'book-open': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
@@ -32,9 +31,7 @@ const iconPaths = {
   'folder-root': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
   folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
   'list-tree': '<path d="M21 12h-8"/><path d="M21 6H8"/><path d="M21 18h-8"/><path d="M3 6v4c0 1.1.9 2 2 2h3"/><path d="M3 10v6c0 1.1.9 2 2 2h3"/>',
-  sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
   rss: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
-  zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
   clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
   filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
   'check-circle': '<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>',
@@ -43,12 +40,13 @@ const iconPaths = {
 function hydrateIcons() {
   document.querySelectorAll('.ui-icon[data-icon]').forEach((slot) => {
     if (slot.querySelector('svg')) return;
-    const name = slot.getAttribute('data-icon') || '';
+    const paths = iconPaths[slot.dataset.icon];
+    if (!paths) return;
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
-    svg.innerHTML = iconPaths[name] || iconPaths.sparkles;
+    svg.innerHTML = paths;
     slot.append(svg);
   });
 }
@@ -66,23 +64,20 @@ function mountProjectDemo(fallback, getPreferences) {
   // Fetch the poster and movie from the same published cut.
   const revision = `?cut=${encodeURIComponent(fallback.dataset.cut ?? '3')}`;
   const video = document.createElement('video');
-  // Native play ignores the first Space press if the movie has no source yet.
   video.playsInline = video.loop = true;
   video.defaultMuted = video.muted = true;
   const play = document.createElement('button');
   play.type = 'button';
   play.className = 'v3-demo-play';
+  play.setAttribute('aria-live', 'polite');
   play.textContent = 'Play video';
-  play.hidden = true;
   const download = document.createElement('a');
   download.hidden = true;
   fallback.replaceWith(video, play, download);
 
   let selected = '';
-  let canFetch = false;
   let installed = '';
   let loading;
-  let activated = false;
   let startPlayback = false;
 
   // A second switch before metadata arrives must not replace the saved time with zero.
@@ -94,15 +89,26 @@ function mountProjectDemo(fallback, getPreferences) {
     }
   });
 
-  const handOffPlay = (target) => {
-    const focused = document.activeElement === play;
-    play.hidden = true;
-    if (focused) target.focus({ preventScroll: true });
+  const showFailure = (src, theme) => {
+    startPlayback = false;
+    play.hidden = false;
+    play.removeAttribute('aria-disabled');
+    play.textContent = 'Retry video';
+    download.href = src;
+    download.textContent = `Could not load the ${theme} video. Open the MP4 directly.`;
+    download.hidden = false;
+    if (document.activeElement === play || document.activeElement === video) {
+      download.focus({ preventScroll: true });
+    }
   };
 
-  const cancelLoad = () => {
-    loading?.controller.abort();
-    loading = undefined;
+  const activate = () => {
+    if (play.hasAttribute('aria-disabled')) return;
+    startPlayback = !installed;
+    download.hidden = true;
+    play.setAttribute('aria-disabled', 'true');
+    play.textContent = 'Loading video…';
+    render();
   };
 
   const load = async (src, theme) => {
@@ -116,13 +122,7 @@ function mountProjectDemo(fallback, getPreferences) {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       file = await response.blob();
     } catch {
-      if (!controller.signal.aborted && src === selected) {
-        download.href = src;
-        download.textContent = `Could not load the ${theme} video. Open the MP4 directly.`;
-        download.hidden = false;
-        handOffPlay(download);
-        startPlayback = false;
-      }
+      if (!controller.signal.aborted && src === selected) showFailure(src, theme);
       return;
     } finally {
       if (loading?.controller === controller) loading = undefined;
@@ -137,7 +137,20 @@ function mountProjectDemo(fallback, getPreferences) {
     if (previous) URL.revokeObjectURL(previous);
     video.playbackRate = playbackRate;
     video.controls = true;
-    handOffPlay(video);
+    video.onerror = () => {
+      if (src !== selected || !video.error) return;
+      showFailure(src, theme);
+      installed = '';
+      URL.revokeObjectURL(video.src);
+      video.removeAttribute('src');
+      video.load();
+      video.controls = false;
+      video.addEventListener('click', activate);
+    };
+    video.removeEventListener('click', activate);
+    const focused = document.activeElement === play;
+    play.hidden = true;
+    if (focused) video.focus({ preventScroll: true });
     if (startPlayback || !paused) {
       startPlayback = false;
       // A later swap can abort play(); if the browser blocks it, native play remains available.
@@ -146,53 +159,35 @@ function mountProjectDemo(fallback, getPreferences) {
   };
 
   const render = () => {
-    const { theme, compact, saveData } = getPreferences();
+    const { theme, compact } = getPreferences();
     const variant = `${base}${compact ? '-compact' : ''}${theme === 'dark' ? '-dark' : ''}`;
     const src = `${variant}.mp4${revision}`;
-    const allowed = !saveData || activated;
-    if (selected === src && canFetch === allowed) return;
-    selected = src;
-    canFetch = allowed;
-    download.hidden = true;
-    video.poster = `${variant}-poster.png${revision}`;
-    video.preload = allowed ? 'metadata' : 'none';
-
-    if (!allowed) {
-      cancelLoad();
-      if (installed === src) return; // No new transfer is needed for this player.
-      if (installed) {
-        // A preference enabled mid-page can leave a previously preloaded frame.
-        // Clear that frame so the newly selected poster is shown without a movie.
-        const previous = video.getAttribute('src');
-        const { playbackRate } = video;
-        pendingTime ||= video.currentTime;
-        video.removeAttribute('src');
-        video.load();
-        video.playbackRate = playbackRate;
-        URL.revokeObjectURL(previous);
-        installed = '';
+    if (selected !== src) {
+      selected = src;
+      video.poster = `${variant}-poster.png${revision}`;
+      if (installed || !download.hidden) {
+        const target = installed ? video : play;
+        if (document.activeElement === download || document.activeElement === play) {
+          target.focus({ preventScroll: true });
+        }
+        download.hidden = true;
+        play.hidden = Boolean(installed);
+        play.textContent = 'Play video';
       }
-      video.controls = false;
-      play.hidden = false;
-      return;
     }
+    if (!download.hidden || (!startPlayback && !installed)) return;
 
     // Resolve synchronous theme/size changes before replacing a pending request.
     queueMicrotask(() => {
-      if (!canFetch || src !== selected || loading?.src === src) return;
-      cancelLoad();
+      if (src !== selected || loading?.src === src) return;
+      loading?.controller.abort();
+      loading = undefined;
       if (installed !== src) load(src, theme);
     });
   };
 
-  play.addEventListener('click', () => {
-    if (startPlayback) return;
-    activated = startPlayback = true;
-    play.setAttribute('aria-disabled', 'true');
-    play.textContent = 'Loading video…';
-    render();
-  });
-  video.addEventListener('play', () => { activated = true; }, { once: true });
+  play.addEventListener('click', activate);
+  video.addEventListener('click', activate);
   return render;
 }
 
@@ -204,8 +199,6 @@ function setupThemeToggle() {
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   const systemTheme = () => (media.matches ? 'dark' : 'light');
   const compact = window.matchMedia('(max-width: 600px)');
-  const reducedData = window.matchMedia('(prefers-reduced-data: reduce)');
-  const connection = navigator.connection;
   let state = createThemeState({
     systemTheme: systemTheme(),
     overrideTheme: readStoredTheme(storage),
@@ -213,7 +206,6 @@ function setupThemeToggle() {
   const demoPreferences = () => ({
     theme: state.overrideTheme ?? systemTheme(),
     compact: compact.matches,
-    saveData: reducedData.matches || connection?.saveData === true,
   });
   const demos = Array.from(document.querySelectorAll('noscript[data-project-demo]'), (fallback) => (
     mountProjectDemo(fallback, demoPreferences)
@@ -236,11 +228,7 @@ function setupThemeToggle() {
 
   button.addEventListener('click', () => dispatch({ type: 'theme.toggle' }));
   media.addEventListener?.('change', () => dispatch({ type: 'system-theme.changed', theme: systemTheme() }));
-  if (demos.length) {
-    compact.addEventListener('change', renderDemos);
-    reducedData.addEventListener?.('change', renderDemos);
-    connection?.addEventListener?.('change', renderDemos);
-  }
+  if (demos.length) compact.addEventListener('change', renderDemos);
   window.addEventListener('pageshow', () => {
     dispatch({ type: 'theme.sync', systemTheme: systemTheme(), overrideTheme: readStoredTheme(storage) });
   });

@@ -13,7 +13,7 @@ repo: https://github.com/mud-the-developer/mudplot
 demo_url: https://github.com/mud-the-developer/mudplot/tree/v3.0.0/examples/paper_handoff
 demo_label: Inspect the two-figure paper
 tags: [project, oss, visualization, python, rust, figurespec, publication, terminal, accessibility]
-description: Take an editable Python figure from a terminal preview to a print proof. Check its legend and citations, then send a coauthor the figures and a verifiable archive.
+description: I use mudplot to preview Python figures in a terminal, check legends and citations, and send coauthors print proofs in an archive they can verify.
 publish: true
 ---
 
@@ -26,9 +26,9 @@ publish: true
 
 ## Overview
 
-The two bars have different heights. But if I cover the labels on the grey print, I can’t tell which method either bar represents. On the second print I can: stripes mean conventional steering and dots mean prediction.
+On the grey print, I can tell which bar is taller. If I cover the labels, I can’t tell which one represents conventional steering. On the second print, stripes mark conventional steering and dots mark prediction.
 
-I built mudplot so I could fix a figure like this without rebuilding the analysis. The same editable figure travels from Python to a terminal preview, through a local editor and into a coauthor’s submission archive.
+I built mudplot so I could fix the figure without rebuilding the analysis. I can preview the same editable Python figure in a terminal, revise it in a local editor and include it in a coauthor’s submission archive.
 
 </div>
 </div>
@@ -40,7 +40,7 @@ The six default colours in [mudplot 3.0](https://github.com/mud-the-developer/mu
 <figure class="project-exhibit">
   <a href="/assets/media/project-studies/mudplot-colour.png"><img src="/assets/media/project-studies/mudplot-colour.png" width="1400" height="530" loading="lazy" decoding="async" alt="Equal lightness: six coloured trajectories use different markers and line styles. The matching bars repeat the series letters and add patterns."></a>
   <a href="/assets/media/project-studies/mudplot-print.png"><img src="/assets/media/project-studies/mudplot-print.png" width="1400" height="530" loading="lazy" decoding="async" alt="The same six series in mono-lightstep. Different greys, markers and hatches preserve the identity of each line and bar."></a>
-  <figcaption>Version 3 palette examples. Follow B, the square markers, to the striped bar in both prints. These are example values, not radio measurements.</figcaption>
+  <figcaption>Version 3 palette examples. In both prints, series B has square markers and a striped bar. These are example values, not radio measurements.</figcaption>
 </figure>
 
 The first image uses **equal-lightness**. In the second, **mono-lightstep** adds a lightness scale to the markers and patterns. The [other palettes](https://github.com/mud-the-developer/mudplot/tree/v3.0.0/docs/images/categorical-palettes) include **mono-tones**, which leaves out automatic cues, and **mono-pattern** for distinctions carried by pattern.
@@ -49,7 +49,7 @@ The first image uses **equal-lightness**. In the second, **mono-lightstep** adds
 
 I open a saved figure in a [local editor](https://github.com/mud-the-developer/mudplot/blob/v3.0.0/dashboard/README.md), change **Categorical palette**, then position a label with the keyboard or pointer. I can undo the move, save a copy and reopen it at publication size. The editors are separate from the Python distribution.
 
-The next check catches something a clean print can hide. In the [preflight example](https://github.com/mud-the-developer/mudplot/blob/v3.0.0/examples/preflight_sources.py), two legend entries both read “Model”. The file is valid, but one entry cites `stduyB`. With the bibliography supplied, **Run preflight** locates panel 1, layer 1, legend slot 1. Correcting it to `studyB` fixes the reference without touching an observation. A visual check that didn’t run is not a pass.
+In the [preflight example](https://github.com/mud-the-developer/mudplot/blob/v3.0.0/examples/preflight_sources.py), two legend entries both read “Model”. The file is valid, but one entry cites `stduyB`. With the bibliography supplied, **Run preflight** locates the typo in panel 1, layer 1, legend slot 1. Correcting it to `studyB` fixes the reference without changing the observations. A visual check that didn’t run is not a pass.
 
 ## Sending a figure to a coauthor
 
@@ -88,7 +88,7 @@ $$
 \Delta E_{\min}(P) = \min_{i \neq j} \min_{v \in \{\text{normal},\,\text{protan},\,\text{deutan}\}} \Delta E_{00}\!\left(c_i^{(v)}, c_j^{(v)}\right)
 $$
 
-At fixed lightness ($L^*$), colour alone cannot carry the distinction into grayscale. Grouped bar, box and violin fills can also encode series by hatch.
+At fixed lightness ($L^*$), colour alone cannot carry the distinction into greyscale. Grouped bar, box and violin fills can also encode series by hatch.
 
 ## Spec-Centric Architecture
 

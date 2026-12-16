@@ -17,7 +17,7 @@ async function runtimeAudit(page) {
       workCards: document.querySelectorAll('.v3-work-card').length,
       pretextMode: bioWrap?.dataset.pretextMode || '',
       pretextEngine: bioWrap?.dataset.pretextEngine || '',
-      pretextLines: Number(bioWrap?.dataset.pretextLines || 0),
+      pretextLoaded: resources.some(({ name }) => name.includes('/assets/pretext/')),
       pretextCatSprites: document.querySelectorAll('.pretext-cat-sprite').length,
       pretextRainStages: document.querySelectorAll('.pretext-rain-stage').length,
       pretextRainColumns: JSON.parse(document.querySelector('[data-pretext-rain-columns]')?.textContent || '[]').length,
@@ -51,9 +51,10 @@ test('desktop and mobile v3 homepage stay fast, readable, and free of decorative
     if (name === 'desktop') {
       expect(audit.pretextMode, name).toBe('active');
       expect(audit.pretextEngine, name).toBe('chenglou-pretext');
-      expect(audit.pretextLines, name).toBeGreaterThanOrEqual(2);
+      expect(audit.pretextLoaded, name).toBe(true);
     } else {
       expect(audit.pretextMode, name).toBe('native');
+      expect(audit.pretextLoaded, name).toBe(false);
     }
     expect(audit.graphCount, name).toBe(0);
     expect(audit.fieldStages, name).toBe(0);
@@ -72,6 +73,40 @@ test('desktop and mobile v3 homepage stay fast, readable, and free of decorative
     expect(resourceBudget, name).toBeLessThanOrEqual(450_000);
     await context.close();
   }
+});
+
+test('readers skip bio layout; resizing home loads it once without replacing the text', async ({ page }) => {
+  const layouts = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/assets/pretext/layout.js') layouts.push(request.url());
+  });
+  await page.goto('/posts/slower-beam-controller/');
+  await page.locator('[data-cmd-open]').click();
+  await expect(page.locator('[data-cmd-input]')).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const bio = page.locator('[data-pretext-bio-source]');
+  const wrap = page.locator('[data-pretext-bio-wrap]');
+  const original = await bio.textContent();
+  expect(layouts).toEqual([]);
+  await page.setViewportSize(desktopViewport);
+  await expect(wrap).toHaveAttribute('data-pretext-mode', 'active');
+  await expect(bio).toHaveText(original);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(wrap).toHaveAttribute('data-pretext-mode', 'native');
+  await expect(bio).toHaveText(original);
+  expect(await bio.evaluate((p) => p.scrollWidth <= p.clientWidth)).toBe(true);
+  expect(layouts).toHaveLength(1);
+});
+
+test('the bio and command menu work when optional layout cannot load', async ({ page }) => {
+  await page.setViewportSize(desktopViewport);
+  await page.route('**/assets/pretext/layout.js', (route) => route.abort());
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('[data-pretext-bio-wrap]')).toHaveAttribute('data-pretext-mode', 'native');
+  await expect(page.locator('[data-pretext-bio-source]')).toBeInViewport();
+  await page.locator('[data-cmd-open]').click();
+  await expect(page.locator('[data-cmd-input]')).toBeFocused();
 });
 
 test('reduced-motion v3 homepage stays readable without decorative background motion', async ({ browser }) => {

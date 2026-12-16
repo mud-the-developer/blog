@@ -7,9 +7,6 @@ const mediaStem = '/assets/media/hwp-form-comparison';
 const asset = (variant, suffix) => `${mediaStem}${variant}${suffix}?cut=10`;
 const inlineMovie = (page) => page.locator('article #edit-the-form video');
 
-// The CSS reduced-data signal is available behind this flag in Chromium.
-test.use({ launchOptions: { args: ['--enable-blink-features=PrefersReducedData'] } });
-
 function trackMedia(page) {
   const files = new Set();
   page.on('request', (request) => {
@@ -24,12 +21,12 @@ async function expectInlineMovie(page) {
   await expect(page.locator('video')).toHaveCount(1);
   const video = inlineMovie(page);
   await expect(video).toBeVisible();
-  await expect(video).toHaveJSProperty('controls', true);
   return video;
 }
 
-async function playWithKeyboard(video) {
-  await video.press('Space');
+async function playWithKeyboard(video, control = video) {
+  await control.press('Space');
+  await expect(video).toHaveJSProperty('controls', true);
   await expect.poll(() => video.evaluate((v) => !v.paused && v.currentTime > 0.1)).toBe(true);
 }
 
@@ -76,10 +73,11 @@ test('the project directory and old film URL open the same inline movie', async 
   await expect(link).toHaveAttribute('href', readerPath);
   await link.click();
   await expectInlineMovie(page);
+  await expect(page.getByRole('button', { name: 'Play video' })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://mud-blog.pages.dev${postPath}`);
 
   await page.goto(oldFilmPath);
-  await playWithKeyboard(await expectInlineMovie(page));
+  await playWithKeyboard(await expectInlineMovie(page), page.getByRole('button', { name: 'Play video' }));
 });
 
 test('archived direct film links still serve MP4s', async ({ request }) => {
@@ -107,12 +105,19 @@ for (const width of [320, 1280]) {
       await expect(video).toHaveJSProperty('autoplay', false);
       await expect(video).toHaveJSProperty('paused', true);
       await expect(video).toHaveJSProperty('currentTime', 0);
+      await expect(video).toHaveJSProperty('currentSrc', '');
+      await expect(video).toHaveJSProperty('controls', false);
+      await expect.poll(() => [...files]).toEqual([poster]);
+      await playWithKeyboard(video, page.getByRole('button', { name: 'Play video' }));
+      await expect(video).toBeFocused();
       await expect(video).toHaveJSProperty('duration', 9);
       await expect.poll(() => video.evaluate((v) => v.videoWidth / v.videoHeight)).toBeCloseTo(compact ? 1 : 16 / 9, 3);
       await expect.poll(() => [...files].sort()).toEqual([poster, movie].sort());
 
-      // Seeking dismisses the poster; draw the actual pause frame, not the PNG.
-      await video.evaluate((v) => { v.currentTime = 0.25; });
+      await video.evaluate((v) => {
+        v.pause();
+        v.currentTime = 0.25;
+      });
       await expect.poll(() => video.evaluate((v) => !v.seeking && v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA)).toBe(true);
       const colours = await video.evaluate((v, square) => {
         const canvas = document.createElement('canvas');
@@ -138,30 +143,6 @@ for (const width of [320, 1280]) {
     });
   }
 }
-
-test('HWP respects reduced data until the reader starts the compact film', async ({ page, context }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
-  const session = await context.newCDPSession(page);
-  await session.send('Emulation.setEmulatedMedia', {
-    features: [
-      { name: 'prefers-reduced-data', value: 'reduce' },
-      { name: 'prefers-color-scheme', value: 'dark' },
-    ],
-  });
-  const files = trackMedia(page);
-  await page.goto(readerPath);
-  expect(await page.evaluate(() => matchMedia('(prefers-reduced-data: reduce)').matches)).toBe(true);
-  const play = page.getByRole('button', { name: 'Play video', exact: true });
-  const video = inlineMovie(page);
-  const poster = asset('-compact-dark', '-poster.png');
-  await expect(play).toBeVisible();
-  await expect(video).toHaveAttribute('poster', poster);
-  await expect(video).toHaveJSProperty('currentSrc', '');
-  await expect.poll(() => [...files]).toEqual([poster]);
-  await play.click();
-  await expect.poll(() => video.evaluate((v) => !v.paused && v.currentTime > 0.1)).toBe(true);
-  await expect.poll(() => [...files].sort()).toEqual([poster, asset('-compact-dark', '.mp4')].sort());
-});
 
 test.describe('HWP without JavaScript', () => {
   test.use({ javaScriptEnabled: false });

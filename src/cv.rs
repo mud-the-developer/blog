@@ -405,7 +405,12 @@ fn find_last_logo(before_entry: &str) -> (String, String) {
         return (String::new(), String::new());
     }
     let alt = match filename {
-        "yonsei_logo.png" => "Yonsei University emblem",
+        "yonsei_logo.png" => {
+            return (
+                "/assets/media/yonsei-336.webp".to_string(),
+                "Yonsei University emblem".to_string(),
+            );
+        }
         "sutd_logo.png" => "SUTD emblem",
         "logo_isct.png" => "Institute of Science Tokyo emblem",
         "mwc26_logo.jpg" => "MWC 2026 emblem",

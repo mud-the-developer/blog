@@ -71,14 +71,14 @@
       {% else %}
       <a class="back-link" href="/writing/"><span class="ui-icon" data-icon="arrow-left" aria-hidden="true"></span><span>Writing</span></a>
       {% endif %}
-      <p class="eyebrow">{% if !post.period.is_empty() %}{{ post.period }}{% else %}{{ post.date }}{% endif %}{% if post.folder != "projects" %} · {{ post.folder }} · {{ post.tags_label }}{% endif %}{% if post.folder != "cfp" %} · {{ post.reading_time_minutes }} min read{% endif %}</p>
+      <p class="eyebrow">{% if !post.period.is_empty() %}{{ post.period }}{% else %}{{ post.date }}{% endif %}{% if post.folder != "cfp" %} · {{ post.reading_time_minutes }} min read{% endif %}</p>
       {% if post.folder == "cfp" %}
       <h1>{{ post.title }}</h1>
       {% else %}
       <h1 id="{{ title_id }}">{{ post.title }}</h1>
       {% endif %}
-      {% if post.folder != "cfp" && post.toc.len() >= 2 %}
-      <details class="post-toc"{% if post.folder != "projects" %} open{% endif %}>
+      {% if post.folder != "cfp" && post.toc.len() >= 2 && (post.folder != "blog" || post.toc.len() > 2) %}
+      <details class="post-toc"{% if post.folder == "news" %} open{% endif %}>
         <summary><span>Contents</span><span>{{ post.toc.len() }} sections</span></summary>
         <ol class="post-toc-list">
           {% for item in post.toc %}
@@ -137,7 +137,7 @@
   </main>
 
   <footer class="v3-footer">
-    <span>Jinhyuk Kim · {{ post.folder }}</span>
+    <span>Jinhyuk Kim</span>
     <span class="v3-footer-links">
       <a href="/">Home</a>
       <a href="/projects/">Projects</a>

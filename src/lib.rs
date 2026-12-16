@@ -327,6 +327,7 @@ struct NewsSourceCountRow {
 struct NewsTrendBar {
     label: String,
     count: usize,
+    fresh: usize,
     meta: String,
     row_y: usize,
     bar_y: usize,
@@ -1536,6 +1537,7 @@ fn load_news_radar() -> (Vec<NewsTrendCluster>, NewsVisualSummary) {
         bars.push(NewsTrendBar {
             label: cluster.label.clone(),
             count: cluster.count,
+            fresh,
             meta,
             row_y,
             bar_y: row_y - 10,

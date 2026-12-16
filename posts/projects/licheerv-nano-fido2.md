@@ -13,7 +13,7 @@ repo: https://github.com/mud-the-developer/licheerv-nano-fido2
 demo_url: https://github.com/mud-the-developer/licheerv-nano-fido2/blob/3c7d659edfd724f9bb6ad72ad309226e4ea6edce/docs/TEST-STATUS.md
 demo_label: Read USB test evidence
 tags: [project, oss, go, embedded, security, fido2]
-description: A Linux board acts as the USB security key. Follow three physical approvals and see what a Windows verifier could establish after the service restarted.
+description: A Windows verifier accepted two signed responses from my Linux USB authenticator, one before and one after a service restart. Each needed a physical button press.
 publish: true
 ---
 
@@ -26,9 +26,9 @@ publish: true
 
 ## Overview
 
-I turned a small [LicheeRV Nano](https://wiki.sipeed.com/hardware/en/lichee/RV_Nano/1_intro.html) into the USB security key itself. The computer sends a sign-in request to the board. A press on its built-in **USER** button confirms that someone is there. There’s no second key or extra switch.
+I used a [LicheeRV Nano](https://wiki.sipeed.com/hardware/en/lichee/RV_Nano/1_intro.html) as a USB security key. The computer sends sign-in requests directly to the board. Its built-in **USER** button lets me confirm physical presence without a second key or an extra switch.
 
-My question was whether the same test credential would still work after the program restarted. The computer had to verify the new response independently. A success message on the board wouldn’t be enough.
+I registered a test credential and used it twice, restarting the authenticator process between attempts. A Windows verifier checked both signed responses independently of the board.
 
 </div>
 </div>

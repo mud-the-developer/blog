@@ -55,7 +55,7 @@
   <main class="v3-shell v3-cv-shell">
     <section class="v3-cv-header">
       <div>
-        <p class="v3-kicker">Curriculum Vitae · Synced from cv/resume/*.tex</p>
+        <p class="v3-kicker">Curriculum Vitae</p>
         <h1 class="v3-display-title">{{ cv.profile.full_name }}</h1>
         <p class="v3-role-line">{{ cv.profile.position }}</p>
         {% if !cv.profile.address.is_empty() %}
@@ -74,7 +74,7 @@
         {% if cv.profile.has_pdf %}
         <a class="v3-link-pill v3-link-pill-accent" href="{{ cv.profile.pdf_url }}" download>
           <span class="ui-icon" data-icon="download" aria-hidden="true"></span>
-          <span>Download LaTeX PDF</span>
+          <span>Download CV (PDF)</span>
         </a>
         {% endif %}
         <button class="v3-link-pill" type="button" data-cv-print>

@@ -53,9 +53,7 @@
 
   <main class="v3-shell">
     <section class="v3-page-head">
-      <p class="v3-kicker">{{ posts.len() }} published {% if posts.len() == 1 %}note{% else %}notes{% endif %}</p>
-      <h1 class="v3-display-title">Writing &amp; Notes</h1>
-      <p class="v3-page-lead">Engineering decisions and the measurements behind them. Browse the <a href="/projects/">projects</a>, <a href="/cfp/">submission calendar</a> or <a href="/news/">daily AI brief</a> separately.</p>
+      <h1 class="v3-display-title">Writing</h1>
     </section>
 
     <section id="posts" aria-label="Published notes">
@@ -67,7 +65,6 @@
         <li>
           <a class="post-card" href="{{ post.url }}">
             <span class="post-card-meta">
-              <span class="post-card-folder">{% if post.folder == "papers" %}Paper note{% else %}Engineering note{% endif %}</span>
               <time class="post-card-date" datetime="{{ post.date }}">{{ post.date }}</time>
             </span>
             <strong>{{ post.title }}</strong>

@@ -1,11 +1,9 @@
 .project-directory [hidden] { display:none !important }
 .project-directory .v3-page-head { padding-bottom:clamp(1.1rem,2.5vw,2.2rem) }
-.project-directory .v3-page-lead { margin-top:.25rem }
 .directory-jump { display:inline-flex; align-items:center; gap:.35em; min-height:44px; color:var(--accent); font-weight:600; font-size:.92rem }
 .proof-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:center; gap:clamp(1.3rem,4vw,4.5rem); padding:clamp(1.25rem,3vw,3rem); border:1px solid var(--glass-line); border-radius:20px; background:var(--paper); box-shadow:var(--cs) }
 .project-label,.proof-print figcaption,.directory-heading p,.directory-controls legend,.directory-search { margin:0; color:var(--muted); font:500 .8rem/1.5 var(--font-mono) }
 .project-label { letter-spacing:.04em }
-.project-label span { padding:0 .3em; color:var(--edge) }
 .proof-copy h2 { margin:.55rem 0 .65rem; font-size:clamp(1.85rem,3.4vw,3.5rem); line-height:1.06; letter-spacing:-.055em }
 .proof-copy>p:not(.project-label) { margin:0; max-width:45ch; color:var(--muted); line-height:1.58 }
 .proof-copy strong { color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap }
@@ -35,16 +33,16 @@
 .directory-view-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem 1rem }
 .directory-view-actions :is(button,a) { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); font:550 .88rem var(--font-body); text-decoration:underline; text-underline-offset:.2em }
 .directory-view-actions button { padding:0; background:none; border:0; cursor:pointer }
-.project-directory .v3-projects-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); margin-top:1rem; gap:clamp(.8rem,1.7vw,1.4rem) }
-.project-directory .v3-project-card { min-width:0; border:1px solid var(--glass-line); border-radius:12px; background:var(--paper); box-shadow:none; padding:clamp(1rem,1.7vw,1.65rem); backdrop-filter:none; overflow-wrap:anywhere }
-.project-directory .v3-project-card .v3-bento-top { margin-bottom:.85rem; padding-bottom:.75rem }
+.project-directory .v3-projects-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:1.75rem clamp(1.25rem,3vw,2.5rem) }
+.project-directory .v3-project-card { min-width:0; border-top:1px solid var(--edge); padding:1.1rem 0 0; overflow-wrap:anywhere }
+.project-directory .v3-project-card .v3-bento-top { margin-bottom:.75rem; padding:0; border:0 }
 .project-directory .v3-work-title { font-size:1.17rem; line-height:1.34 }
 .project-directory .v3-work-title a { text-decoration:underline; text-decoration-color:var(--line) }
 .project-directory .v3-work-title a:hover { text-decoration-color:currentColor }
 .project-directory .v3-bento-kind { color:var(--accent); font-weight:650 }
-.project-directory .v3-mini-action { white-space:normal; min-height:42px }
-.project-directory .v3-stack-chip { white-space:normal }
-.project-directory .project-action { color:var(--accent); border-color:var(--glass-line) }
+.project-directory .v3-work-actions { margin-top:auto; padding-top:.75rem }
+.project-directory .v3-mini-action { white-space:normal; min-height:44px }
+.project-directory .project-action { color:var(--accent) }
 .directory-empty { padding:2rem 1rem; text-align:center; background:var(--paper); border:1px dashed var(--edge); border-radius:10px; margin-bottom:2rem }
 .directory-empty h3,.directory-empty p { margin:0 0 .5rem }
 .directory-empty button { cursor:pointer }

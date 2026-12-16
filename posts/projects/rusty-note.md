@@ -14,7 +14,7 @@ demo_url: /posts/rusty-note/#downloads
 demo_label: Get v1.2.1 for Windows or Mac
 tags: [project, oss, rust, desktop, markdown, windows, macos, korean, quick open, recovery]
 lang: en
-description: Pin a checklist beside your work, find a note by Korean initials and edit the rendered Markdown. Changes stay in a draft until you save on Windows or Mac.
+description: Rusty Note keeps a Markdown checklist pinned above my work on Windows or Mac. I can search by Korean initials and edit rendered text in a draft before saving.
 publish: true
 ---
 
@@ -27,16 +27,16 @@ publish: true
 
 ## Overview
 
-I wanted my checklist to stay above the terminal without keeping a whole editor open. Rusty Note is a small native window on Windows and macOS. I can pin it, hide the sidebar and tick a box without switching to Markdown source.
+I wanted a checklist above my terminal without a full editor behind it. On Windows and macOS, I can pin Rusty Note’s small native window, hide the sidebar and tick a box without switching to Markdown source.
 
-The checkbox and the sentence I just corrected share a draft. I can undo either change, preview the result and decide when to write the file. The rest of the note keeps its original spelling, even the spaces and line endings.
+Ticking a box and correcting a sentence both change the same draft. I can undo either edit and preview the result before saving. Outside the edited block, even the spaces and line endings stay as they were.
 
 </div>
 </div>
 
 ## Quick usage
 
-Choosing a notes folder doesn’t replace the open note. In [Quick Open](https://github.com/mud-the-developer/rusty-note/blob/v1.2.1/README.md#L125-L154), **Ctrl+P** on Windows or **Command+P** on a Mac, type `ㅎㅇㄹ` to find `회의록.md` (meeting minutes). The path distinguishes two files with the same name, even in collapsed folders. To search the text inside a note, use **Find** instead.
+Choosing a notes folder leaves the current note open. I use **Ctrl+P** on Windows or **Command+P** on a Mac for [Quick Open](https://github.com/mud-the-developer/rusty-note/blob/v1.2.1/README.md#L125-L154). Typing `ㅎㅇㄹ` finds `회의록.md` (meeting minutes). The path distinguishes two files with the same name, even in collapsed folders. **Find** searches inside a note.
 
 I can [edit bold and italic text in place](https://github.com/mud-the-developer/rusty-note/blob/v1.2.1/README.md#L156-L189) and use **Alt/Option + arrow** to move past a code block to the next editable paragraph. Complex formatting may need source mode. On Mac, **Command+Return** previews the block without saving.
 
@@ -69,7 +69,7 @@ The browser example isolates one part of that workflow: editing a task in place.
 
 ## Core design
 
-Try `Verify the cable at bench-02`, then **Save Markdown copy**. The download matches the [reference Markdown file](/assets/media/rusty-note-example/saved.md) byte for byte, including CRLF line endings. The v1.1.0 Rust core [edited the task](https://github.com/mud-the-developer/rusty-note/blob/386c3b246e0f90ce6cfe135abc633df38f74ffd0/src/inline_session.rs#L461-L520) and [saved that reference](https://github.com/mud-the-developer/rusty-note/blob/386c3b246e0f90ce6cfe135abc633df38f74ffd0/src/inline_session.rs#L656-L671). The browser example has no draft recovery and does not test a released executable.
+With the task text `Verify the cable at bench-02`, **Save Markdown copy** produces a file that matches the [reference Markdown file](/assets/media/rusty-note-example/saved.md) byte for byte, including CRLF line endings. The v1.1.0 Rust core [edited the task](https://github.com/mud-the-developer/rusty-note/blob/386c3b246e0f90ce6cfe135abc633df38f74ffd0/src/inline_session.rs#L461-L520) and [saved that reference](https://github.com/mud-the-developer/rusty-note/blob/386c3b246e0f90ce6cfe135abc633df38f74ffd0/src/inline_session.rs#L656-L671). The browser example has no draft recovery and does not test a released executable.
 
 In the [native save path](https://github.com/mud-the-developer/rusty-note/blob/v1.1.0/src/edit.rs#L49-L85), the editor checks the file, writes a `.md.bak` backup and checks again. If another editor changed the file, the draft stays open. This does not protect against a program that ignores the save lock.
 
@@ -77,7 +77,7 @@ In the [native save path](https://github.com/mud-the-developer/rusty-note/blob/v
 
 In 1.2.1 on either platform, a verified recovery draft can become a new Markdown file. Export refuses to overwrite another file and keeps the draft attached. [Windows checkpoints](https://github.com/mud-the-developer/rusty-note/blob/v1.2.1/README.md#your-source-stays-yours) are local plaintext. Detaching a draft doesn’t erase those files.
 
-Korean input has a second boundary: a syllable may still be forming. In the [Mac 1.2.1 check](https://github.com/mud-the-developer/rusty-note/blob/macos-v1.2.1/docs/macos-validation.md#local-121-apple-silicon-check), committing `새` inside bold text kept the emphasis. Cancelling the composition created no draft. The check exercised the system text framework, not a physical Korean keyboard.
+With Korean input, a syllable may still be forming when I edit a block. In the [Mac 1.2.1 check](https://github.com/mud-the-developer/rusty-note/blob/macos-v1.2.1/docs/macos-validation.md#local-121-apple-silicon-check), committing `새` inside bold text kept the emphasis. Cancelling the composition created no draft. The check exercised the system text framework, not a physical Korean keyboard.
 
 ## What each platform draws
 

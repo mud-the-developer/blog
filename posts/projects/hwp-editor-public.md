@@ -13,7 +13,7 @@ repo: https://github.com/mud-the-developer/hwp-editor-public
 demo_url: /posts/hwp-editor-public/#edit-the-form
 demo_label: Watch the earlier phrase edit
 tags: [project, oss, hwp, hwpx, windows, linux, macos, desktop, agent, reports, tables]
-description: Turn notes and a spreadsheet into an editable Korean report. Review each claim against the source, check the arithmetic and save a new HWPX in the original form.
+description: HWP Editor drafts a Korean report from notes and a spreadsheet in an existing form. I can trace claims and calculations to their sources and edit the new HWPX.
 publish: true
 ---
 
@@ -26,9 +26,9 @@ publish: true
 
 ## Overview
 
-The report says **20% of the records were incomplete**. Before I sign off, I want to see the two counts behind that percentage. I also want the final table to open as editable cells in Hancom Office, in the form I was given.
+In the sample report, **20% of the records were incomplete**. That’s four records out of twenty. I want both counts in front of me when I review the claim, and I need the table to stay editable in Hancom Office without changing forms.
 
-I built HWP Editor to do both. The [December 3 source version](https://github.com/mud-the-developer/hwp-editor-public/tree/600c2776e4f0ecec489d9b07ee93eeadf0b84241) prepares a report and a map back to its sources. The Windows download predates this workflow. The two files in the opening illustration show an earlier, smaller edit.
+The [December 3 source version](https://github.com/mud-the-developer/hwp-editor-public/tree/600c2776e4f0ecec489d9b07ee93eeadf0b84241) of HWP Editor prepares the report and a map back to its sources. The Windows download predates this workflow. The two files above show an earlier edit to a single phrase.
 
 </div>
 </div>
@@ -37,9 +37,9 @@ I built HWP Editor to do both. The [December 3 source version](https://github.co
 
 In Oh My Pi (OMP) or Codex, I give the [report writer](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/.agents/skills/hwpx-edit/SKILL.md#author-a-report) a single-section HWP5 or HWPX form, my meeting notes, a spreadsheet exported as CSV, the purpose and a new filename. I ask to see the proposal first. The agent locates the writable parts of the form. I don’t have to find paragraph numbers.
 
-1. **Check the claim.** In the [worked proposal](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/.agents/skills/hwpx-edit/references/report-proposal.md#worked-proposal), the reviewer gets the two column headers, the values and `4 ÷ 20 × 100 = 20%`. The [checker](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/docs/report-harness.md#L7-L13) can verify a quotation and the calculation. I still have to decide whether the conclusion follows.
-2. **Check the rows.** Five records in a three-row form need two more rows. The writer copies the style and keeps the header and column widths. A missing value can stay blank instead of silently becoming zero.
-3. **Check the copy.** The proposal shows changes and evidence, not rendered pages. After review the agent writes a separate `.hwpx` file. I reopen it alongside the source map and check page breaks, figures and captions in Hancom Office.
+1. **Evidence.** The [worked proposal](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/.agents/skills/hwpx-edit/references/report-proposal.md#worked-proposal) shows both column headers, the values and `4 ÷ 20 × 100 = 20%`. The [checker](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/docs/report-harness.md#L7-L13) can verify a quotation and the calculation. I still have to decide whether the conclusion follows.
+2. **Table layout.** Five records in a three-row form need two more rows. The writer copies the style and keeps the header and column widths. A missing value can stay blank instead of silently becoming zero.
+3. **Review copy.** The proposal shows changes and evidence, not rendered pages. After review the agent writes a separate `.hwpx` file. I reopen it alongside the source map and check page breaks, figures and captions in Hancom Office.
 
 With only two records, the table can shrink by one designated blank row. If a merged cell or formula makes that unsafe, the writer leaves the table alone and explains why. A source PDF needs a text layer: the [report workflow](https://github.com/mud-the-developer/hwp-editor-public/blob/600c2776e4f0ecec489d9b07ee93eeadf0b84241/docs/user-guide.md) does not read scans as text.
 

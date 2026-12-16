@@ -52,7 +52,7 @@ test('keyboard discovery restores a shared project view, history, and empty rese
   await expect(count).toHaveText(`${total} projects`);
   await expect(page.locator('[data-project-card]:visible')).toHaveCount(total);
   await expect(page).toHaveURL(/\/projects\/$/);
-  expect(movies.filter((url) => !new URL(url).pathname.startsWith('/assets/media/rusty-island'))).toEqual([]);
+  expect(movies).toEqual([]);
 });
 
 test('dark narrow directory shows a static print and usable category controls without movie requests', async ({ page, context }) => {

@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// The CSS reduced-data signal is available behind this flag in Chromium.
-test.use({ launchOptions: { args: ['--enable-blink-features=PrefersReducedData'] } });
-
 const cuts = {
   'licheerv-nano-fido2': 5, mudplot: 7,
   'mwc25-drl-beamforming': 8, 'mwc26-ai-ran-beamforming': 8, 'niri-desktop-suite': 7,
@@ -20,7 +17,25 @@ function trackDemoRequests(page, slug) {
   return files;
 }
 
-async function expectVariant(page, slug, theme, { compact = false, startupRequests } = {}) {
+async function playAndPause(page, requests) {
+  const video = page.locator('video');
+  const play = page.getByRole('button', { name: 'Play video', exact: true });
+  await expect(play).toBeVisible();
+  await expect(video).toHaveJSProperty('controls', false);
+  await expect(video).toHaveJSProperty('currentSrc', '');
+  if (requests) {
+    const poster = await video.getAttribute('poster');
+    await expect.poll(() => [...requests]).toEqual([poster]);
+  }
+  await play.click();
+  await expect.poll(() => video.evaluate((v) => !v.paused && v.currentTime > 0.1)).toBe(true);
+  await video.evaluate((v) => {
+    v.pause();
+    v.currentTime = 0.25;
+  });
+}
+
+async function expectVariant(page, slug, theme, { compact = false, requests } = {}) {
   const video = page.locator('video');
   const variant = `${compact ? '-compact' : ''}${theme === 'dark' ? '-dark' : ''}`;
   const src = asset(slug, `${variant}.mp4`);
@@ -29,8 +44,6 @@ async function expectVariant(page, slug, theme, { compact = false, startupReques
     v.poster && new URL(v.poster).pathname + new URL(v.poster).search
   ))).toBe(poster);
   await expect.poll(() => video.evaluate((v) => v.videoWidth / v.videoHeight)).toBeCloseTo(compact ? 1 : 16 / 9, 3);
-  // A never-played video can report HAVE_ENOUGH_DATA while showing only its poster.
-  await video.evaluate((v) => { if (v.paused && v.currentTime === 0) v.currentTime = 0.25; });
   await expect.poll(() => video.evaluate((v) => {
     if (v.seeking || v.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return null;
     // Sample the edge of the decoded canvas, not the poster or URL.
@@ -40,20 +53,21 @@ async function expectVariant(page, slug, theme, { compact = false, startupReques
     if (!alpha) return null;
     return Math.max(red, green, blue) < 64 ? 'dark' : 'light';
   })).toBe(theme);
-  if (startupRequests) {
-    await expect.poll(() => [...startupRequests].sort()).toEqual([poster, src].sort());
+  if (requests) {
+    await expect.poll(() => [...requests].sort()).toEqual([poster, src].sort());
   }
   return video;
 }
 
 for (const slug of Object.keys(cuts)) {
-  test(`${slug} initially loads only system-dark media, then switches both assets to light`, async ({ page }) => {
+  test(`${slug} shows only the dark poster until Play, then switches both assets to light`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     const requests = trackDemoRequests(page, slug);
     await page.goto(`/posts/${slug}/`);
     await expect(page.getByRole('article').locator('video')).toHaveCount(1);
     await expect(page.locator('figure[data-project-action]')).toHaveCount(0);
-    const video = await expectVariant(page, slug, 'dark', { startupRequests: requests });
+    await playAndPause(page, requests);
+    const video = await expectVariant(page, slug, 'dark', { requests });
     for (const property of ['controls', 'loop', 'muted', 'playsInline', 'paused']) {
       await expect(video).toHaveJSProperty(property, true);
     }
@@ -69,7 +83,8 @@ test('stored theme wins on startup; storage and OS changes reload only a differe
   await page.emulateMedia({ colorScheme: 'dark' });
   const requests = trackDemoRequests(page, 'mudplot');
   await page.goto('/posts/mudplot/');
-  const video = await expectVariant(page, 'mudplot', 'light', { startupRequests: requests });
+  await playAndPause(page, requests);
+  const video = await expectVariant(page, 'mudplot', 'light', { requests });
 
   // Removing the override while the OS is light changes the setting, not the media resource.
   await video.evaluate((v) => {
@@ -98,6 +113,7 @@ test('native playback retains a paused seek and resumes at speed after rapid tog
   });
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/posts/mudplot/');
+  await playAndPause(page);
   const video = await expectVariant(page, 'mudplot', 'light');
   const seekTime = await video.evaluate((v) => Math.floor(v.duration / 2));
   await video.evaluate((v, t) => new Promise((resolve) => {
@@ -130,18 +146,11 @@ test('native playback retains a paused seek and resumes at speed after rapid tog
 test('mudplot at 320px requests only the matching movie and poster', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.emulateMedia({ colorScheme: 'dark' });
-  const media = [];
-  page.on('request', (request) => {
-    const url = new URL(request.url());
-    if (url.pathname.startsWith('/assets/media/mudplot')) media.push(url.pathname + url.search);
-  });
+  const requests = trackDemoRequests(page, 'mudplot');
   await page.goto('/posts/mudplot/');
-  const video = await expectVariant(page, 'mudplot', 'dark', { compact: true });
+  await playAndPause(page, requests);
+  const video = await expectVariant(page, 'mudplot', 'dark', { compact: true, requests });
   await expect(video).toHaveJSProperty('controls', true);
-  expect([...new Set(media)].sort()).toEqual([
-    asset('mudplot', '-compact-dark-poster.png'),
-    asset('mudplot', '-compact-dark.mp4'),
-  ]);
 });
 
 for (const width of [320, 1280]) {
@@ -150,6 +159,7 @@ for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/posts/mudplot/#inspect-the-print');
+    await playAndPause(page);
     for (const theme of ['dark', 'light']) {
       const video = await expectVariant(page, 'mudplot', theme, { compact });
       const plates = await video.evaluate((v, square) => {
@@ -184,6 +194,7 @@ test('MWC switches at 320px, preserving paused seek and native playback', async 
   await page.emulateMedia({ colorScheme: 'dark' });
   const dark = page.waitForResponse(asset(slug, '-compact-dark.mp4'));
   await page.goto(`/posts/${slug}/#signal-gap-film`);
+  await playAndPause(page);
   expect((await dark).ok()).toBe(true);
   const video = await expectVariant(page, slug, 'dark', { compact: true });
   await expect(video).toHaveJSProperty('controls', true);
@@ -207,6 +218,7 @@ test('MWC uses the wide poster and decoded frame at 1280px', async ({ page }) =>
   await page.emulateMedia({ colorScheme: 'light' });
   const movie = page.waitForResponse(asset(slug, '.mp4'));
   await page.goto(`/posts/${slug}/#signal-gap-film`);
+  await playAndPause(page);
   expect((await movie).ok()).toBe(true);
   const video = await expectVariant(page, slug, 'light');
   await expect(video).toHaveAttribute('poster', asset(slug, '-poster.png'));
@@ -219,6 +231,7 @@ test('both MWC posters show the simulation result before the reader presses play
     await page.emulateMedia({ colorScheme: theme });
     for (const slug of ['mwc25-drl-beamforming', 'mwc26-ai-ran-beamforming']) {
       await page.goto(`/posts/${slug}/`);
+      await playAndPause(page);
       const video = await expectVariant(page, slug, theme, { compact: width === 320 });
       const { schematic, result } = await video.evaluate(async (v) => {
         const poster = new Image();
@@ -258,7 +271,8 @@ test('the phone downloads only its square cut and keeps its paused frame on rota
   await page.emulateMedia({ colorScheme: 'dark' });
   const requests = trackDemoRequests(page, slug);
   await page.goto(`/posts/${slug}/`);
-  const video = await expectVariant(page, slug, 'dark', { compact: true, startupRequests: requests });
+  await playAndPause(page, requests);
+  const video = await expectVariant(page, slug, 'dark', { compact: true, requests });
   const box = await video.boundingBox();
   expect(box.width).toBeCloseTo(box.height, 0);
   expect(box.width).toBeGreaterThan(280);
@@ -274,29 +288,18 @@ test('the phone downloads only its square cut and keeps its paused frame on rota
   await expect(video).toHaveJSProperty('playbackRate', 1.5);
 });
 
-test.describe('data-saving preference', () => {
+test.describe('poster activation', () => {
   test.use({ hasTouch: true });
-
-  function setPreferences(session, data, colorScheme) {
-    return session.send('Emulation.setEmulatedMedia', {
-      features: [
-        { name: 'prefers-reduced-data', value: data },
-        { name: 'prefers-color-scheme', value: colorScheme },
-      ],
-    });
-  }
 
   for (const { theme, compact, activate } of [
     { theme: 'light', compact: false, activate: 'click' },
     { theme: 'dark', compact: true, activate: 'tap' },
   ]) {
-    test(`shows only the ${compact ? 'compact' : 'wide'} ${theme} poster until ${activate}`, async ({ page, context }) => {
-      const session = await context.newCDPSession(page);
-      await setPreferences(session, 'reduce', theme);
+    test(`shows only the ${compact ? 'compact' : 'wide'} ${theme} poster until ${activate}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
       if (compact) await page.setViewportSize({ width: 320, height: 700 });
       const requests = trackDemoRequests(page, 'mudplot');
       await page.goto('/posts/mudplot/');
-      expect(await page.evaluate(() => matchMedia('(prefers-reduced-data: reduce)').matches)).toBe(true);
 
       const play = page.getByRole('button', { name: 'Play video', exact: true });
       const video = page.locator('video');
@@ -307,17 +310,21 @@ test.describe('data-saving preference', () => {
       await expect.poll(() => [...requests]).toEqual([poster]);
       await expect(video).toHaveJSProperty('currentSrc', '');
       await expect(video).toHaveJSProperty('controls', false);
+      const captionOffset = () => video.evaluate((v) =>
+        v.closest('figure').querySelector('figcaption').getBoundingClientRect().top - v.getBoundingClientRect().top);
+      const beforePlay = await captionOffset();
 
-      await play[activate]();
-      await expectVariant(page, 'mudplot', theme, { compact, startupRequests: requests });
+      if (compact) await video.tap();
+      else await play.click();
+      await expectVariant(page, 'mudplot', theme, { compact, requests });
       await expect(video).toHaveJSProperty('controls', true);
       await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0.5);
+      expect(await captionOffset()).toBeCloseTo(beforePlay, 0);
     });
   }
 
-  test('keyboard Play coalesces repeated activation and follows the selected cut', async ({ page, context }) => {
-    const session = await context.newCDPSession(page);
-    await setPreferences(session, 'reduce', 'dark');
+  test('keyboard Play coalesces repeated activation and follows the selected cut', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
     const movies = [];
     page.on('request', (request) => {
       const { pathname, search } = new URL(request.url());
@@ -347,32 +354,40 @@ test.describe('data-saving preference', () => {
     expect(movies).toEqual([compact, asset('mudplot', '.mp4')]);
   });
 
-  test('adjusts to data preference changes before the native player has been used', async ({ page, context }) => {
-    const session = await context.newCDPSession(page);
-    await setPreferences(session, 'no-preference', 'light');
-    const requests = trackDemoRequests(page, 'mudplot');
+  test('an unplayable response can be retried without leaving the article', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.route(asset('mudplot', '.mp4'), (route) => (
+      route.fulfill({ contentType: 'text/html', body: '<title>Missing film</title>' })
+    ), { times: 1 });
     await page.goto('/posts/mudplot/');
-    const video = await expectVariant(page, 'mudplot', 'light', { startupRequests: requests });
-    const play = page.getByRole('button', { name: 'Play video', exact: true });
-    await expect(play).toBeHidden();
+    await page.locator('video').click();
+    await page.getByRole('button', { name: 'Retry video' }).press('Enter');
+    const video = await expectVariant(page, 'mudplot', 'light');
+    await expect(video).toBeFocused();
+    await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0.1);
+    await expect(page.getByRole('link', { name: /Open the MP4 directly/ })).toBeHidden();
+  });
 
-    await setPreferences(session, 'reduce', 'dark');
-    await expect(play).toBeVisible();
-    await expect(video).toHaveAttribute('poster', asset('mudplot', '-dark-poster.png'));
-    // Chromium may still report the previous currentSrc after unloading it.
-    await expect(video).toHaveJSProperty('readyState', 0); // HAVE_NOTHING: no playable frame.
-    await expect(video).toHaveJSProperty('videoWidth', 0);
-    expect([...requests].filter((path) => path.includes('.mp4'))).toEqual([asset('mudplot', '.mp4')]);
-
-    await setPreferences(session, 'no-preference', 'dark');
-    await expectVariant(page, 'mudplot', 'dark');
-    await expect(play).toBeHidden();
+  test('a failed theme switch keeps the timeline usable while offering a retry', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.route(asset('mudplot', '.mp4'), (route) => route.fulfill({ status: 503 }), { times: 1 });
+    await page.goto('/posts/mudplot/');
+    await playAndPause(page);
+    const video = await expectVariant(page, 'mudplot', 'dark');
+    await page.locator('[data-theme-toggle]').click();
+    const retry = page.getByRole('button', { name: 'Retry video' });
+    await expect(retry).toBeVisible();
+    await expect(video).toHaveJSProperty('controls', true);
+    const frame = await video.boundingBox();
+    expect((await retry.boundingBox()).y).toBeGreaterThanOrEqual(frame.y + frame.height);
+    await retry.click();
+    await expectVariant(page, 'mudplot', 'light');
+    await expect(retry).toBeHidden();
     await expect(video).toHaveJSProperty('paused', true);
   });
 
-  test('a failed fetch offers a keyboard-accessible link to the real MP4', async ({ page, context }) => {
-    const session = await context.newCDPSession(page);
-    await setPreferences(session, 'reduce', 'dark');
+  test('a failed fetch offers a keyboard-accessible link to the real MP4', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
     const movie = asset('mudplot', '-dark.mp4');
     await page.route(movie, (route) => (
       route.request().resourceType() === 'fetch' ? route.fulfill({ status: 503 }) : route.continue()

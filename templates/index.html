@@ -57,13 +57,11 @@
       <div class="v3-intro-copy">
         <p class="v3-intro-eyebrow">RAMO Laboratory · Yonsei University</p>
         <h1 id="profile-name" class="v3-intro-name">{{ cv.profile.full_name }}</h1>
-        <div class="v3-bio-wrap" data-pretext-bio-wrap>
-          <p class="v3-bio-source" data-pretext-bio-source>Ph.D. researcher in the Robotics and Mobile Networks (RAMO) Laboratory at Yonsei University. Working on AI-native RAN, hybrid language model inference, semantic communications, and distributed quantum AI.</p>
-          <div class="v3-bio-canvas" data-pretext-bio-lines aria-hidden="true"></div>
+        <div class="v3-bio-wrap" data-pretext-bio-wrap data-pretext-mode="native">
+          <p class="v3-bio-source" data-pretext-bio-source>I study how base stations track phones between position reports and when a small language model should defer to a larger one.</p>
         </div>
         <div class="v3-intro-links" aria-label="Profile links">
           <a class="v3-inline-link v3-inline-link-accent" href="/cv/"><span class="ui-icon" data-icon="file-text" aria-hidden="true"></span><span>CV →</span></a>
-          <span class="v3-inline-sep" aria-hidden="true">·</span>
           {% if !cv.profile.email.is_empty() %}
           <a class="v3-inline-link" href="mailto:{{ cv.profile.email }}"><span class="ui-icon" data-icon="mail" aria-hidden="true"></span><span>Email</span></a>
           {% endif %}
@@ -73,15 +71,14 @@
         </div>
       </div>
 
-      <aside class="v3-affil-panel v3-glass-panel" aria-labelledby="section-affiliations">
+      <aside class="v3-affil-panel" aria-labelledby="section-affiliations">
         <div class="v3-affil-head">
           <h2 id="section-affiliations">Affiliations</h2>
-          <a class="v3-section-more" href="/cv/">Full CV →</a>
         </div>
         <div class="v3-affil-strip">
           <div class="v3-affil-item">
             <div class="v3-affil-logo-wrap">
-              <img class="v3-logo-adaptive" src="/assets/cv/yonsei_logo.png" alt="Yonsei University" />
+              <img class="v3-logo-adaptive" src="/assets/media/yonsei-336.webp" width="336" height="98" alt="Yonsei University" />
             </div>
             <div class="v3-affil-copy">
               <span class="v3-affil-role">Ph.D. Researcher · RAMO Lab</span>
@@ -90,7 +87,7 @@
           </div>
           <div class="v3-affil-item">
             <div class="v3-affil-logo-wrap">
-              <img class="v3-logo-adaptive" src="/assets/cv/sutd_logo.png" alt="Singapore University of Technology and Design" />
+              <img class="v3-logo-adaptive" src="/assets/cv/sutd_logo.png" width="240" height="96" alt="Singapore University of Technology and Design" />
             </div>
             <div class="v3-affil-copy">
               <span class="v3-affil-role">Visiting Student</span>
@@ -99,7 +96,7 @@
           </div>
           <div class="v3-affil-item">
             <div class="v3-affil-logo-wrap">
-              <img class="v3-logo-adaptive" src="/assets/cv/logo_isct.png" alt="Institute of Science Tokyo" />
+              <img class="v3-logo-adaptive" src="/assets/cv/logo_isct.png" width="323" height="154" alt="Institute of Science Tokyo" />
             </div>
             <div class="v3-affil-copy">
               <span class="v3-affil-role">Visiting Student</span>
@@ -109,66 +106,70 @@
         </div>
       </aside>
     </section>
+    {% if !recent_writing.is_empty() %}
+    <section class="v3-section" aria-labelledby="section-writing">
+      <div class="v3-section-head">
+        <h2 id="section-writing">Writing</h2>
+        <a class="v3-section-more" href="/writing/">All notes →</a>
+      </div>
+      <div class="v3-writing-list">
+        {% for post in recent_writing %}
+        <a class="v3-writing-row" href="{{ post.url }}">
+          <time class="v3-writing-date" datetime="{{ post.date }}">{{ post.date }}</time>
+          <strong class="v3-writing-title">{{ post.title }}</strong>
+          <span class="v3-writing-folder">{% if post.folder == "papers" %}Paper note{% else %}Engineering note{% endif %}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
     <section class="v3-section" aria-labelledby="section-work">
       <div class="v3-section-head">
         <h2 id="section-work">Selected Work</h2>
         <a class="v3-section-more" href="/projects/">All projects ({{ project_count }}) →</a>
       </div>
       <div class="v3-work-grid">
-        <article class="v3-work-tile v3-work-tile-live v3-glass-panel v3-work-card" data-work-item>
-          <div class="v3-tile-meta">
-            <span class="v3-tile-tag"><span class="ui-icon v3-tag-icon" data-icon="workflow" aria-hidden="true"></span>Automation</span>
-          </div>
-          <h3 class="v3-tile-title"><a href="/cfp/">Call for Papers</a></h3>
-          {% match cfp_snapshot %}
-          {% when Some with (snapshot) %}
-          <p class="v3-tile-live-line">{{ snapshot.active_count }} calls were open at collection on <time datetime="{{ snapshot.issue_date }}">{{ snapshot.issue_date }}</time> (KST).</p>
-          {% when None %}
-          {% endmatch %}
-          <p class="v3-tile-desc">Check current submission deadlines or subscribe to the calendar for wireless, AI and networking venues.</p>
-          <div class="v3-tile-foot">
-            <a class="v3-tile-link-primary" href="/cfp/">Open CFP →</a>
-            <a class="v3-tile-link-muted" href="/posts/cfp-radar-system/">Case study</a>
-          </div>
-        </article>
-
-        <article class="v3-work-tile v3-work-tile-live v3-glass-panel v3-work-card" data-work-item>
-          <div class="v3-tile-meta">
-            <span class="v3-tile-tag"><span class="ui-icon v3-tag-icon" data-icon="workflow" aria-hidden="true"></span>Automation</span>
-            <span class="v3-tile-stat">{{ news_latest_date }}</span>
-          </div>
-          <h3 class="v3-tile-title"><a href="/news/">AI News Digest</a></h3>
-          <p class="v3-tile-live-line">{{ news_latest_title }}</p>
-          <p class="v3-tile-desc">Automated daily research &amp; AI signal brief paired with an interactive multi-source search desk.</p>
-          <div class="v3-tile-foot">
-            <a class="v3-tile-link-primary" href="/news/">Read Brief →</a>
-            <a class="v3-tile-link-muted" href="/news/search/">Search desk</a>
-            <a class="v3-tile-link-muted" href="/posts/ai-news-digest-system/">Case study</a>
-          </div>
-        </article>
-
         {% for project in featured_projects %}
         {% if project.category != "system" %}
         <article class="v3-work-tile v3-work-card" data-work-item>
           <div class="v3-tile-meta">
-            {% if project.category == "demo" %}
-            <span class="v3-tile-tag"><span class="ui-icon v3-tag-icon" data-icon="radio-tower" aria-hidden="true"></span>MWC Demo</span>
-            {% else %}
-            <span class="v3-tile-tag"><span class="ui-icon v3-tag-icon" data-icon="layers" aria-hidden="true"></span>Open Source</span>
-            {% endif %}
+            <span class="v3-tile-tag">{% if project.category == "demo" %}MWC demo{% else %}Open source{% endif %}</span>
             <span class="v3-tile-stat">{% if !project.period.is_empty() %}{{ project.period }}{% else %}{{ project.date }}{% endif %}</span>
           </div>
           <h3 class="v3-tile-title"><a href="{{ project.url }}">{{ project.title }}</a></h3>
           <p class="v3-tile-desc">{{ project.excerpt }}</p>
           <div class="v3-tile-foot">
-            <a class="v3-tile-link-primary" href="{{ project.url }}">Case Study →</a>
-            {% if !project.repo.is_empty() %}
+            {% if !project.demo_url.is_empty() && project.demo_url != project.url && !project.demo_label.is_empty() %}
+            <a class="v3-tile-link-primary" href="{{ project.demo_url }}">{{ project.demo_label }} <span aria-hidden="true">→</span></a>
+            {% endif %}
+            {% if !project.repo.is_empty() && project.repo != project.demo_url %}
             <a class="v3-tile-link-muted" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">GitHub</a>
             {% endif %}
           </div>
         </article>
         {% endif %}
         {% endfor %}
+        <article class="v3-work-tile v3-work-tile-live v3-glass-panel v3-work-card" data-work-item>
+          <h3 class="v3-tile-title"><a href="/cfp/">Call for Papers</a></h3>
+          {% match cfp_snapshot %}
+          {% when Some with (snapshot) %}
+          <p class="v3-tile-desc">{{ snapshot.active_count }} calls were open at collection on <time datetime="{{ snapshot.issue_date }}">{{ snapshot.issue_date }}</time> (KST).</p>
+          {% when None %}
+          <p class="v3-tile-desc">Submission deadlines for wireless, AI and networking venues.</p>
+          {% endmatch %}
+          <div class="v3-tile-foot">
+            <a class="v3-tile-link-primary" href="webcal://mud-blog.pages.dev/cfp/radar.ics">Subscribe to calendar</a>
+            <a class="v3-tile-link-muted" href="/posts/cfp-radar-system/">How I track deadlines</a>
+          </div>
+        </article>
+        <article class="v3-work-tile v3-work-tile-live v3-glass-panel v3-work-card" data-work-item>
+          <h3 class="v3-tile-title"><a href="/news/">AI News Digest</a></h3>
+          <p class="v3-tile-desc">{{ news_latest_date }} · {{ news_latest_title }}</p>
+          <div class="v3-tile-foot">
+            <a class="v3-tile-link-primary" href="/news/search/">Search sources</a>
+            <a class="v3-tile-link-muted" href="/posts/ai-news-digest-system/">How the digest works</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -212,27 +213,10 @@
       </ol>
     </section>
 
-    {% if !recent_writing.is_empty() %}
-    <section class="v3-section" aria-labelledby="section-writing">
-      <div class="v3-section-head">
-        <h2 id="section-writing">Writing</h2>
-        <a class="v3-section-more" href="/writing/">All notes →</a>
-      </div>
-      <div class="v3-writing-list">
-        {% for post in recent_writing %}
-        <a class="v3-writing-row" href="{{ post.url }}">
-          <time class="v3-writing-date" datetime="{{ post.date }}">{{ post.date }}</time>
-          <strong class="v3-writing-title">{{ post.title }}</strong>
-          <span class="v3-writing-folder">{% if post.folder == "papers" %}Paper note{% else %}Engineering note{% endif %}</span>
-        </a>
-        {% endfor %}
-      </div>
-    </section>
-    {% endif %}
   </main>
 
   <footer class="v3-footer">
-    <span>{{ cv.profile.full_name }} · Built with Rust, Askama &amp; Pretext</span>
+    <span>{{ cv.profile.full_name }}</span>
     <span class="v3-footer-links">
       <a href="/cv/">CV</a>
       <a href="/projects/">Projects</a>

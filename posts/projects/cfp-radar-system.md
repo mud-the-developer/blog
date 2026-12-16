@@ -13,7 +13,7 @@ demo_url: /cfp/
 demo_label: Browse CFP deadlines
 repo: https://github.com/mud-the-developer/blog
 tags: [project, system, rust, cfp, automation, deadlines, conference, calendar, extensions, submissions]
-description: Find a call for papers, check the official submission deadline and subscribe to extensions. A date-only call stays an all-day reminder, not an invented cutoff.
+description: My calendar subscription tracks changes to paper deadlines. When organisers give a date without a time, the calendar shows an all-day reminder.
 publish: true
 ---
 
@@ -26,20 +26,20 @@ publish: true
 
 ## Overview
 
-The organisers moved a paper deadline by two weeks. Would my calendar move with it? For the DySPAN conference, the answer depended on whether I subscribed to the calendar or saved a copy of one event.
+When DySPAN extended its paper deadline by two weeks, the calendar feed moved the same event from December 7 to December 21. Anyone who saved a separate copy had to change it by hand.
 
-I built [CFP Radar](/cfp/) to plan submissions across wireless, networking and machine learning. It brings calls for papers from conferences, workshops and journal special issues together, with the official source beside each deadline.
+I built [CFP Radar](/cfp/) to plan submissions across wireless, networking and machine learning. It lists conferences, workshops and journal special issues, with the official call beside each deadline.
 
 </div>
 </div>
 
 ## Finding a venue
 
-On the radar, choose **Conference** and search `Dublin` for IFIP Networking 2027. Expand the row and compare the paper deadline with the [organisers’ call](https://networking.ifip.org/2027/index.php/author-info/call-for-papers). On a phone, the venue and deadline stay together while the details are folded away. **Due ≤ 30d** narrows the view to the next month.
+I can find IFIP Networking 2027 by filtering for **Conference** and searching `Dublin`. The expanded row lets me compare the paper deadline with the [organisers’ call](https://networking.ifip.org/2027/index.php/author-info/call-for-papers). On a phone, the venue and deadline stay together even when the details are folded away. **Due ≤ 30d** shows the next 30 days.
 
 ## Following an extension
 
-The [December 2 calendar](https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/static/cfp/radar.ics#L32-L45) listed **December 7** for DySPAN. After the [official extension](https://dyspan2027.ieee-dyspan.org/call-papers), the [December 12 calendar](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/static/cfp/radar.ics#L81-L94) listed **December 21**. Same event identifier, still all day.
+The [December 2 calendar](https://github.com/mud-the-developer/blog/blob/303b04576083020c27f63725f04973c55e5af3c7/static/cfp/radar.ics#L32-L45) listed **December 7** for DySPAN. After the [official extension](https://dyspan2027.ieee-dyspan.org/call-papers), the [December 12 calendar](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/static/cfp/radar.ics#L81-L94) listed **December 21**. The event kept its identifier and remained an all-day reminder.
 
 With a [calendar subscription](/cfp/radar.ics), a calendar client can move that event on its next refresh. **+ GCal** makes a separate copy. I have to update that copy myself. The comparison below keeps the December 2 wording alongside a check of the currently published feeds.
 
@@ -79,7 +79,7 @@ With a [calendar subscription](/cfp/radar.ics), a calendar client can move that 
 
 ## Architecture
 
-Each day `mud-blog cfp update` checks the official pages and builds a snapshot for the table and calendar. When a venue fails to load, the [collection rules](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/docs/cfp-automation.md#L18-L28) let a last-confirmed date carry a cached warning for up to seven days. A stale date stays available for inspection but drops out of the calendar. The page also flags an overall snapshot older than 36 hours.
+Each day `mud-blog cfp update` checks the official pages and builds a snapshot for the table and calendar. If a page fails to load, the [collection rules](https://github.com/mud-the-developer/blog/blob/748b86384a8f80af2687c97e2fb1f4bf380fc603/docs/cfp-automation.md#L18-L28) allow the last confirmed date to appear with a cache warning for up to seven days. After that, the date stays visible for inspection but drops out of the calendar. The page also flags a snapshot older than 36 hours.
 
 ## Deadline precision
 

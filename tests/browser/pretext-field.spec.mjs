@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
 
 const rejectedCopy = [
   '읽기 좋은 노트',
@@ -19,7 +20,7 @@ async function archivePostCount(page) {
   });
 }
 
-test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio, command palette, and dedicated routes', async ({ page }) => {
+test('personal homepage, writing, project and CV links work with the command palette', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/', { waitUntil: 'networkidle' });
   const archiveCount = await archivePostCount(page);
@@ -44,8 +45,13 @@ test('v3 personal homepage renders No-Hero Swiss Glass Dossier with Pretext bio,
   const bioWrap = page.locator('[data-pretext-bio-wrap]');
   await expect(bioWrap).toHaveAttribute('data-pretext-mode', 'active');
   await expect(bioWrap).toHaveAttribute('data-pretext-engine', 'chenglou-pretext');
-  const initialLines = await page.locator('.v3-bio-line').count();
-  expect(initialLines).toBeGreaterThanOrEqual(2);
+  const lines = await bioWrap.locator('p').evaluate((bio) => {
+    const range = document.createRange();
+    range.selectNodeContents(bio);
+    return [...range.getClientRects()].map((rect) => rect.width);
+  });
+  expect(lines.length).toBeGreaterThanOrEqual(2);
+  expect(Math.max(...lines)).toBeLessThanOrEqual((await bioWrap.boundingBox()).width + 1);
 
   // Home links to the latest independent writing, separately from projects.
   await expect(page.locator('[data-research-cluster]')).toHaveCount(0);
@@ -179,12 +185,27 @@ test('local preview serves focused issue API and a dedicated news page', async (
   const newsVisualBox = await page.locator('[data-news-visual-summary] svg.news-visual-svg').first().boundingBox();
   expect(newsVisualBox?.width ?? 0).toBeGreaterThan(200);
   await expect(page.locator('[data-news-featured] .news-feature-card')).toHaveCount(1);
-  await expect(page.locator('[data-news-featured] .news-feature-thumb')).toHaveCount(1);
+  await expect(page.locator('[data-news-featured] strong')).toBeInViewport();
   const newsIssues = await page.locator('[data-news-monthly-archive] .news-month-link').count();
   await expect(page.locator('[data-news-recent] .news-row')).toHaveCount(Math.min(7, Math.max(0, newsIssues - 1)));
   await expect(page.locator('[data-news-monthly-archive] .news-month-link')).toHaveCount(newsIssues);
-  await expect(page.locator('[data-news-utility]').getByRole('link', { name: 'Latest source snapshot' })).toHaveAttribute('href', '/news/data/latest.json');
+  await expect(page.getByRole('link', { name: 'Latest source snapshot' })).toHaveAttribute('href', '/news/data/latest.json');
   await expect(page.locator('[data-news-digest-json]')).toHaveCount(0);
+  const { trends, source_counts: sources } = JSON.parse(fs.readFileSync('data/news/latest.json', 'utf8'));
+  await page.setViewportSize({ width: 320, height: 640 });
+  const values = page.locator('[data-news-visual-summary] dl');
+  const topic = trends.find((row) => row.label.trim());
+  const chartSources = sources.filter((row) => row.label.trim() && row.value > 0).slice(0, 6);
+  const [source] = chartSources;
+  const total = chartSources.reduce((sum, row) => sum + row.value, 0);
+  await expect(values.first().locator('dt').first()).toHaveText(topic.label);
+  await expect(values.first().locator('dd').first()).toContainText(`${topic.count} total · ${topic.fresh_count} new`);
+  await expect(values.last().locator('dt').first()).toHaveText(source.label);
+  await expect(values.last().locator('dd').first()).toHaveText(`${source.value} · ${Math.round(source.value / total * 100)}%`);
+  for (const list of await values.all()) {
+    expect((await list.boundingBox()).width).toBeGreaterThan(200);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
   const latest = page.locator('[data-news-monthly-archive] .news-month-link').first();
   const title = await latest.locator('strong').textContent();
   const featured = page.locator('[data-news-featured] .news-feature-card');
@@ -329,7 +350,7 @@ test('global blog chrome is glass over space black with an inverted light mode a
   await page.goto('/news/search/');
 
   const auditTheme = async (
-    selectors = ['.site-header', '.focused-issue-lab', '.news-desk-grid', '.source-picker', '.news-command-strip span'],
+    selectors = ['.site-header', '.focused-issue-lab'],
   ) =>
     page.evaluate((selectorsToAudit) => {
       const css = [...document.styleSheets]
@@ -382,7 +403,8 @@ test('global blog chrome is glass over space black with an inverted light mode a
   expect(homeDark.scrollWidth).toBeLessThanOrEqual(homeDark.clientWidth + 1);
 
   await page.goto('/writing/');
-  const writingDark = await auditTheme(['.post-card']);
+  const writingDark = await auditTheme(['.site-header']);
+  await expect(page.locator('.post-card strong').first()).toBeInViewport();
   expect(writingDark.glass.every((item) => item.present && item.backdrop.includes('blur'))).toBe(true);
   expect(writingDark.scrollWidth).toBeLessThanOrEqual(writingDark.clientWidth + 1);
   await page.goto('/news/search/');
@@ -461,7 +483,7 @@ test('dark mode keeps news desk buttons and chips readable', async ({ page }) =>
       ['disabled draft button', '.draft-selected-button:disabled', 3.6],
       ['disabled markdown button', '.download-draft-button:disabled', 3.6],
       ['source chip', '.source-picker label', 4.5],
-      ['pipeline chip', '.news-command-strip span', 4.5],
+      ['query label', '.news-query label', 4.5],
     ];
     return checks.map(([name, selector, minimum]) => {
       const node = document.querySelector(selector);
@@ -512,8 +534,10 @@ test('post pages keep typography and layout aligned with the article width', asy
 });
 
 test('narrow news search and post chrome keep controls separated without overlap', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 1200 });
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/news/search/');
+  await expect(page.getByRole('searchbox', { name: 'Search query' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Search news' })).toBeInViewport({ ratio: 1 });
 
   const newsLayout = await page.evaluate(() => {
     const rect = (selector) => {
@@ -752,16 +776,9 @@ test('news page searches candidates before drafting an issue and does not expose
   await expect(page.getByLabel('Endigest')).toBeChecked();
   await expect(page.getByRole('button', { name: 'Search news' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Draft from selected news' })).toBeDisabled();
-  await expect(page.locator('.news-command-strip span')).toHaveCount(4);
-  await expect(page.locator('[data-news-signal-stack]')).toBeVisible();
-  await expect(page.locator('[data-news-signal-stack] .signal-row')).toHaveCount(7);
   await expect(page.locator('[data-news-pretext-board]')).toHaveCount(0);
   await expect(page.getByText('RANKING LANES')).toHaveCount(0);
-  const stackMotion = await page
-    .locator('[data-news-signal-stack] .signal-row')
-    .first()
-    .evaluate((node) => getComputedStyle(node).animationName);
-  expect(stackMotion).toContain('signal-row-drift');
+  await expect(page.getByLabel('GeekNews')).toHaveAccessibleDescription(/latest published snapshot, not live/);
 
   await page.getByRole('searchbox', { name: 'Search query' }).fill('open RAN AI');
   await page.getByLabel('AI-assisted expansion').check();
@@ -795,11 +812,6 @@ test('news page searches candidates before drafting an issue and does not expose
   await expect(page.locator('.news-candidate-rank')).toHaveCount(0);
   await expect(page.locator('[data-news-search-results]')).not.toContainText(/score \d/i);
   await expect(page.locator('.news-candidate-meter')).toHaveCount(2);
-  const candidateAnimation = await page
-    .locator('.news-candidate-card')
-    .first()
-    .evaluate((node) => getComputedStyle(node).animationName);
-  expect(candidateAnimation).toContain('candidate-rise');
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileNewsLayout = await page.evaluate(() => {
     const card = document.querySelector('.news-candidate-card');
@@ -834,10 +846,6 @@ test('news page searches candidates before drafting an issue and does not expose
   await expect(page.locator('[data-focused-issue-output] .generated-news-cover')).toBeVisible();
   await expect(page.locator('[data-focused-issue-output] .generated-news-metrics')).toContainText('sources');
   await expect(page.locator('[data-focused-issue-output] .generated-news-tape')).toContainText(/Example News/i);
-  const draftAnimation = await page
-    .locator('[data-focused-issue-output] .generated-news-card')
-    .evaluate((node) => getComputedStyle(node).animationName);
-  expect(draftAnimation).toContain('generated-card-enter');
   await expect(page.locator('[data-focused-issue-output] strong').filter({ hasText: 'source context' })).toBeVisible();
   await expect(page.locator('[data-news-search-results]')).not.toContainText(/score \d/i);
   await expect(page.locator('[data-focused-issue-output] .generated-news-thumbnail')).toHaveCount(1);

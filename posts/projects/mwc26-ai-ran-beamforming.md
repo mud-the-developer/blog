@@ -13,7 +13,7 @@ featured: true
 themes: [ai-ran, hybrid-llm]
 stack: [LLM, In-Context Learning, 5G NR, VIAVI TeraVM AI RSG, AI-RAN]
 tags: [project, demo, ai-ran, llm, mwc]
-description: Could a slower controller aim better when a phone stops reporting? Compare one-step prediction with conventional steering under report gaps and local interference.
+description: We compared one-step prediction with conventional beam steering in two 5G simulations. The throughput gain was larger with gaps in phone reports than with local interference.
 publish: true
 ---
 <div class="project-opening">
@@ -25,9 +25,9 @@ publish: true
 
 ## Overview
 
-Our faster controller could make a decision in **34 milliseconds**. It couldn’t bring back a missing position report. By the time a beam pointed at the last known location, the phone could already be somewhere else.
+The conventional controller took **34 milliseconds** to decide where to aim. If a position report went missing, that quick decision could still point the beam at a spot the phone had already left.
 
-For Mobile World Congress 2026 in Barcelona, I helped develop a language-model controller that aimed one step ahead. Each decision took **1,475 milliseconds**. We tested what that extra time bought us when reports went missing and when interference affected just one area.
+For Mobile World Congress 2026 in Barcelona, I helped develop a language-model controller that aimed one step ahead. Inference took **1,475 milliseconds** per decision. We compared the two controllers in simulations with missing reports and with interference confined to one area.
 
 </div>
 </div>

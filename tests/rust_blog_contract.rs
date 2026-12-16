@@ -254,7 +254,6 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(index.contains("RAMO Laboratory"));
     assert!(index.contains("Uncertainty-Aware Hybrid Inference"));
     assert!(index.contains("Call for Papers"));
-    assert!(index.contains("Automation"));
     assert!(index.contains("data-icon=\"home\""));
     assert!(!index.contains("CFP Radar"));
     assert!(!index.contains("Live System"));
@@ -327,7 +326,7 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(cv_html.contains("Singapore University of Technology and Design"));
     assert!(cv_html.contains("Institute of Science Tokyo"));
     assert!(cv_html.contains("/cv/jinhyuk-kim-cv.pdf"));
-    assert!(cv_html.contains("/assets/cv/yonsei_logo.png"));
+    assert!(cv_html.contains("Yonsei University emblem"));
     assert!(!contains_korean_mobile(&cv_html));
     assert!(!cv_html.contains("Submitted to"));
     let writing_html = fs::read_to_string(out_dir.join("writing/index.html"))?;
@@ -347,7 +346,6 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(style.contains(".v3-pub-list"));
     assert!(style.contains(".v3-affil-strip"));
     assert!(style.contains(".v3-logo-adaptive"));
-    assert!(style.contains(".v3-bio-line"));
     assert!(!style.contains(".v3-cluster-card"));
     assert!(!style.contains(".v3-filter-dock"));
     assert!(style.contains(".v3-cv-entry"));
@@ -507,19 +505,16 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(news.contains("href=\"/news/search/\""));
     assert!(news.contains("data-news-archive"));
     assert!(news.contains("data-news-featured"));
-    assert!(news.contains("class=\"news-feature-thumb\""));
     assert!(news.contains("Read latest issue"));
     assert!(news.contains("data-news-recent"));
     assert!(news.contains("data-news-monthly-archive"));
-    assert!(news.contains("data-news-utility"));
     assert!(news.contains("Latest issue"));
     assert!(news.contains("Recent 7 issues"));
     assert!(news.contains("Monthly archive"));
-    assert!(news.contains("pipeline utility"));
     assert!(news.contains("latest.json"));
     assert!(news.contains("data-news-visual-summary"));
     assert!(news.contains("<svg class=\"news-visual-svg\""));
-    assert!(news.find("Latest issue") < news.find("pipeline utility"));
+    assert!(news.find("data-news-featured") < news.find("data-news-visual-summary"));
     assert!(news.matches("class=\"news-row\"").count() <= 7);
     assert!(!news.contains("data-news-digest-json"));
     assert!(!news.contains("data-focused-issue-lab"));
@@ -623,12 +618,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(news_search.contains("Draft from selected news"));
     assert!(news_search.contains("Download Markdown"));
     assert!(news_search.contains("Download PDF"));
-    assert!(news_search.contains("news-command-strip"));
-    assert!(news_search.contains("data-news-signal-stack"));
     assert!(!news_search.contains("data-news-pretext-board"));
-    assert!(news_search.contains("source scan"));
     assert!(!news_search.contains("RANKING LANES"));
-    assert!(news_search.contains("source map"));
     assert!(!news_search.contains("data-overview-figure"));
     assert!(!news_search.contains("data-blog-chat"));
     assert!(!news_search.contains("Gemma guide"));
