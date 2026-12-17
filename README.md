@@ -6,7 +6,7 @@ Static-first personal site, research showcase, CV, CFP radar, and daily AI news 
 
 - **Rust + Tokio + Axum + Askama** static site generator and local preview server (`mud-blog`).
 - **Text layout:** the browser balances short titles and summaries. Long news search and draft headlines load `@chenglou/pretext` only for short final lines, keeping the original text and line count.
-- **Markdown content** under `posts/` (`projects/`, `cfp/`, `news/`), plus LaTeX CV assets in `cv/`.
+- **Markdown content** under `posts/` (`projects/`, `cfp/`, `news/`), plus LaTeX CV assets in `cv/`. See the [CV template and font licenses](cv/README.md#cv-licenses-and-attribution).
 - **Cloudflare Pages + Functions** deployment with edge news search / focused brief APIs.
 - Restrained editorial glass UI: full-width `1240px` layouts, light/dark themes, zero neon/aurora blobs.
 

@@ -1,6 +1,6 @@
 # Blog v3 Notes
 
-Repository notes for `/home/mud/repo/blog`.
+Repository notes for the blog.
 
 ## Current Architecture
 

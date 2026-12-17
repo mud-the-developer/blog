@@ -1,3 +1,15 @@
+## CV licenses and attribution
+
+These licenses apply only to the components listed below. They grant no permission to reuse the résumé’s personal content or details. Third-party logos in `figures/` and trademarks, including brand marks in Font Awesome, belong to their respective owners. No rights to those logos or trademarks are granted here.
+
+- **[Awesome CV](https://github.com/posquit0/Awesome-CV) by Claud D. Park (posquit0).** The class file `awesome-cv.cls` is licensed under the [LaTeX Project Public License 1.3c](licenses/LPPL-1.3c.txt). The [upstream résumé template](https://github.com/posquit0/Awesome-CV/blob/master/examples/resume.tex) was adapted for this CV. The template and its adaptations are licensed under [Creative Commons Attribution-ShareAlike 4.0 International](licenses/CC-BY-SA-4.0.txt).
+- **[Roboto](https://github.com/googlefonts/roboto)** (`fonts/Roboto-*.ttf`, version 1.00000). Font data copyright Google 2011. [Apache License 2.0](licenses/Apache-2.0.txt). Roboto is a trademark of Google.
+- **[Font Awesome 4.7.0](https://github.com/FortAwesome/Font-Awesome/tree/v4.7.0)** (`fonts/FontAwesome.ttf`). Copyright Dave Gandy 2016. All rights reserved. The [font license](https://fontawesome.com/v4/license/) is the [SIL Open Font License 1.1](licenses/OFL-1.1.txt).
+
+The README below is from the upstream Awesome CV project. Its first-person statements refer to the template author and the upstream examples, not to the owner of this site or the résumé published here.
+
+---
+
 <h1 align="center">
   <a href="https://github.com/posquit0/Awesome-CV" title="AwesomeCV Documentation">
     <img alt="AwesomeCV" src="https://github.com/posquit0/Awesome-CV/raw/master/icon.png" width="200px" height="200px" />

@@ -11,6 +11,8 @@ fuzz/corpus/
 test-results/
 playwright-report/
 *.log
+__pycache__/
+*.py[cod]
 
 # Local agent/tool scratch from the previous repo; intentionally not part of the fresh blog branch.
 .mudcode/
