@@ -23,6 +23,8 @@ test('deadline status uses the current KST date and rejects impossible dates', (
   assert.equal(currentDateInKst(new Date('2026-10-16T15:00:00Z')), '2026-10-17');
   assert.equal(deadlineStatus('2026-10-16', '2026-10-17'), 'closed');
   assert.equal(deadlineStatus('2026-10-17', '2026-10-17'), 'due today');
+  assert.equal(deadlineStatus('2026-10-18', '2026-10-17'), 'due in 1 day');
+  assert.equal(deadlineStatus('2026-10-19', '2026-10-17'), 'due in 2 days');
   assert.equal(deadlineStatus('2026-10-30', '2026-10-17'), 'due in 13 days');
   assert.equal(deadlineStatus('2026-11-10', '2026-10-17'), 'upcoming in 24 days');
   assert.equal(deadlineStatus('2027-01-01', '2026-10-17'), 'watching: 76 days out');

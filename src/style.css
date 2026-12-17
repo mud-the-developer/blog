@@ -745,7 +745,8 @@ html:not([data-theme]) .theme-toggle[data-active-theme="system-dark"] .theme-ico
 .cfp-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--line);border-radius:var(--radius-panel);background:color-mix(in srgb,var(--paper-2) 60%,var(--paper))}
 .cfp-search{display:flex;align-items:center;gap:8px;flex:1 1 240px;min-width:180px;padding:7px 11px;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--paper)}
 .cfp-search:focus-within{border-color:var(--accent)}
-.cfp-search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:.9rem}
+.cfp-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem}
+.cfp-search input::placeholder{color:var(--muted);opacity:1}
 .cfp-search kbd{font:.72rem/1 var(--font-mono);color:var(--muted);padding:2px 5px;border:1px solid var(--line);border-radius:var(--radius-detail)}
 .cfp-chip-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cfp-filter-chip,.cfp-filter-reset{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:var(--radius-control);padding:5px 11px;font:600 .76rem/1.2 var(--font-mono);cursor:pointer;transition:border-color .12s,color .12s,background .12s}

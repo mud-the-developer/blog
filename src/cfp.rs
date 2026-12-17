@@ -116,13 +116,13 @@ pub async fn validate_cfp_artifacts(root: impl AsRef<Path>) -> BlogResult<CfpIss
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::Utc;
+    use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
     fn test_issue(date: &str) -> CfpIssue {
         let mut issue: CfpIssue =
             serde_json::from_str(include_str!("../data/cfp/latest.json")).unwrap();
         issue.issue_date = date.to_string();
-        issue.generated_at = Utc::now().to_rfc3339();
+        issue.generated_at = OffsetDateTime::now_utc().format(&Rfc3339).unwrap();
         issue.active_count = 0;
         issue.with_configured_deadline_count = 0;
         for item in &mut issue.items {
@@ -217,7 +217,7 @@ mod tests {
         let root = std::env::temp_dir().join(format!(
             "blog-cfp-weeks-{}-{}",
             std::process::id(),
-            Utc::now().timestamp_micros()
+            OffsetDateTime::now_utc().unix_timestamp_nanos()
         ));
         let first = test_issue("2026-10-15");
         persist_cfp_artifacts(&root, &first).await?;
@@ -257,7 +257,7 @@ mod tests {
         let root = std::env::temp_dir().join(format!(
             "blog-cfp-validate-{}-{}",
             std::process::id(),
-            Utc::now().timestamp_micros()
+            OffsetDateTime::now_utc().unix_timestamp_nanos()
         ));
         persist_cfp_artifacts(&root, &test_issue("2026-10-15")).await?;
         let path = root.join("static/cfp/radar.ics");

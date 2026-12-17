@@ -1,5 +1,9 @@
 use std::fmt::Write;
 
+use time::{
+    OffsetDateTime, UtcOffset, format_description::well_known::Rfc3339, macros::format_description,
+};
+
 use super::{CfpIssue, collection_warnings, deadline_cell, venue_cell};
 
 fn text(s: &str) -> String {
@@ -11,13 +15,17 @@ fn text(s: &str) -> String {
 /// A portable page: filters work on file:// without a server, CDN or network access.
 pub fn render_report(issue: &CfpIssue) -> String {
     let mut html = String::from(include_str!("../web/report.html"));
-    let checked = chrono::DateTime::parse_from_rfc3339(&issue.generated_at)
+    let checked = OffsetDateTime::parse(&issue.generated_at, &Rfc3339)
         .expect("validated generation timestamp")
-        .with_timezone(&chrono::Utc);
+        .to_offset(UtcOffset::UTC)
+        .format(format_description!(
+            "[day] [month repr:short] [year], [hour]:[minute] UTC"
+        ))
+        .expect("valid generation timestamp");
     write!(
         html,
         "<p class=\"status\">{}/{} sources reached · <time data-cfp-generated-at=\"{}\">{}</time></p>",
-        issue.fetched_count, issue.source_count, issue.generated_at, checked.format("%d %b %Y, %H:%M UTC")
+        issue.fetched_count, issue.source_count, issue.generated_at, checked
     )
     .unwrap();
     for warning in collection_warnings(issue) {

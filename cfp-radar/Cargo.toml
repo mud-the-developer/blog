@@ -7,11 +7,11 @@ description = "Track call-for-papers deadlines from official venue pages and exp
 license = "MIT"
 
 [dependencies]
-chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "native-tls"] }
-scraper = { version = "0.24", default-features = false }
+scraper = { version = "0.25", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+time = { version = "0.3.55", features = ["macros", "serde-well-known"] }
 tokio = { version = "1", features = ["fs", "macros", "rt-multi-thread"] }
 
 [dev-dependencies]

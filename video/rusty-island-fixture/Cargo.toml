@@ -1,3 +1,5 @@
+[workspace]
+
 [package]
 name = "render-rusty-island-fixture"
 version = "0.1.0"
@@ -12,3 +14,7 @@ path = "main.rs"
 island-core = { git = "https://github.com/mud-the-developer/rusty-island", rev = "68d0af775ceb84496913998b46b0150714e05765" }
 island-draw = { git = "https://github.com/mud-the-developer/rusty-island", rev = "68d0af775ceb84496913998b46b0150714e05765" }
 island-platform = { git = "https://github.com/mud-the-developer/rusty-island", rev = "68d0af775ceb84496913998b46b0150714e05765" }
+
+# Keep the film's native renderer pinned, but use Xberg's fixed font parser.
+[patch.crates-io]
+owned_ttf_parser = { path = "vendor/owned_ttf_parser" }

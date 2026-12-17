@@ -1,0 +1,59 @@
+# Vendored from crates.io owned_ttf_parser 0.25.1 (Apache-2.0), source unchanged.
+# Archive SHA-256: 36820e9051aca1014ddc75770aab4d68bc1e9e632f0f5627c4086bc216fb583b
+# This manifest replaces the abandoned parser with Xberg's MIT-licensed fork
+# (https://github.com/xberg-io/xberg), including its composite glyph limits.
+
+[package]
+edition = "2021"
+name = "owned_ttf_parser"
+version = "0.25.1"
+authors = ["Alex Butler <alexheretic@gmail.com>"]
+build = false
+include = [
+    "Cargo.toml",
+    "src/**/*.rs",
+    "LICENSE",
+]
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "ttf-parser plus support for owned data"
+publish = false
+keywords = [
+    "ttf",
+    "truetype",
+    "otf",
+    "opentype",
+]
+license = "Apache-2.0"
+repository = "https://github.com/alexheretic/owned-ttf-parser"
+
+[features]
+apple-layout = ["ttf-parser/apple-layout"]
+default = [
+    "std",
+    "opentype-layout",
+    "apple-layout",
+    "variable-fonts",
+    "glyph-names",
+]
+glyph-names = ["ttf-parser/glyph-names"]
+gvar-alloc = [
+    "std",
+    "ttf-parser/gvar-alloc",
+]
+no-std-float = ["ttf-parser/no-std-float"]
+opentype-layout = ["ttf-parser/opentype-layout"]
+std = ["ttf-parser/std"]
+variable-fonts = ["ttf-parser/variable-fonts"]
+
+[lib]
+name = "owned_ttf_parser"
+path = "src/lib.rs"
+
+[dependencies.ttf-parser]
+package = "xberg-ttf-parser"
+version = "=1.1.0"
+default-features = false

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 const snapshot = JSON.parse(fs.readFileSync('data/cfp/latest.json', 'utf8'));
 
 for (const [width, colorScheme] of [
+  [320, 'light'],
   [390, 'light'],
   [1440, 'light'],
   [390, 'dark'],
@@ -17,6 +18,18 @@ for (const [width, colorScheme] of [
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('/cfp/');
     await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('data-active-theme', `system-${colorScheme}`);
+    const search = page.getByRole('searchbox', { name: /venue, topic, or location/i });
+    await expect(search).toBeVisible();
+    const fits = await search.evaluate(async (input) => {
+      await document.fonts.ready;
+      const style = getComputedStyle(input);
+      const placeholder = getComputedStyle(input, '::placeholder');
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = `${placeholder.fontWeight} ${placeholder.fontSize} ${placeholder.fontFamily}`;
+      const width = input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      return ctx.measureText(input.placeholder).width <= width;
+    });
+    expect(fits).toBe(true);
     await page.screenshot({ path: `target/cfp-review/after-top-${width}-${colorScheme}.png` });
     const actions = page.locator('.cfp-actions');
     for (const link of await actions.locator('a').all()) {

@@ -1,21 +1,21 @@
 use std::{fs, process::Command};
 
-use chrono::Utc;
 use serde_json::json;
+use time::{Duration, OffsetDateTime, format_description::well_known::Rfc3339};
 
 #[test]
 fn one_venue_renders_offline_and_validation_never_repairs_or_refreshes_it() {
-    let now = Utc::now();
+    let now = OffsetDateTime::now_utc();
     let root = std::env::temp_dir().join(format!(
         "cfp-radar-{}-{}",
         std::process::id(),
-        now.timestamp_micros()
+        now.unix_timestamp_nanos()
     ));
     let out = root.join("output");
     fs::create_dir_all(&out).unwrap();
     let snapshot = out.join("latest.json");
     let calendar = out.join("radar.ics");
-    let generated = now.to_rfc3339();
+    let generated = now.format(&Rfc3339).unwrap();
     let mut issue = json!({
         "generatedAt": generated, "issueDate": "2027-01-01", "sourceCount": 1,
         "activeCount": 1, "fetchedCount": 1, "conferenceCount": 1, "workshopCount": 0,
@@ -74,7 +74,7 @@ fn one_venue_renders_offline_and_validation_never_repairs_or_refreshes_it() {
             assert_eq!(fs::read_to_string(out.join("index.html")).unwrap(), report);
         }
     }
-    issue["generatedAt"] = (now - chrono::Duration::hours(37)).to_rfc3339().into();
+    issue["generatedAt"] = (now - Duration::hours(37)).format(&Rfc3339).unwrap().into();
     fs::write(&snapshot, serde_json::to_vec(&issue).unwrap()).unwrap();
     assert!(!run(&["render"]).status.success());
     assert_eq!(fs::read_to_string(&calendar).unwrap(), "old feed");

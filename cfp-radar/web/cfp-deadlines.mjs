@@ -69,6 +69,7 @@ function statusForDays(days) {
   if (days === null) return null;
   if (days < 0) return 'closed';
   if (days === 0) return 'due today';
+  if (days === 1) return 'due in 1 day';
   if (days <= 14) return `due in ${days} days`;
   if (days <= 45) return `upcoming in ${days} days`;
   return `watching: ${days} days out`;

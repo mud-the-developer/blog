@@ -38,7 +38,7 @@ Use `publicNote` only for text you want published in snapshots, calendars and ca
 
 Before sharing older output, run `update` successfully and replace any published copies. `render` and `validate` refuse snapshots with nonempty legacy notes because the report links to the raw JSON. A failed update leaves old output in place. Regeneration cannot remove notes from repository history, earlier downloads or imported calendars.
 
-If a venue uses a new domain, check the organizer and add the narrowest official host to [config/trusted-domains.txt](config/trusted-domains.txt), one lowercase host per line, without a scheme or path. Each entry also permits its subdomains. Rebuild after editing the list; `cargo run` does this automatically. The same policy applies to redirects and evidence links. Do not trust arbitrary domains or use source lists from untrusted publishers.
+If a venue uses a new domain, check the organizer and add the narrowest official host to [config/trusted-domains.txt](config/trusted-domains.txt), one lowercase host per line, without a scheme or path. A plain entry also permits subdomains. Prefix a host with `=` to allow only that exact host over HTTPS on the standard port. Rebuild after editing the list; `cargo run` does this automatically. The same policy applies to redirects and evidence links. Do not trust arbitrary domains or use source lists from untrusted publishers.
 
 ## Update daily
 
@@ -54,6 +54,7 @@ Run only one writer per output directory. If you publish a calendar, set `CFP_CA
 
 - The planning day uses Korea Standard Time (UTC+9). `update --date YYYY-MM-DD` overrides that day, not the actual collection time. The report recalculates status against the current clock. Dates without a verified time are all-day reminders. Explicit Anywhere on Earth cutoffs (UTC−12) become timed events.
 - If a page fails, the previous verification can remain usable for seven days. The report marks cached dates. A snapshot older than 36 hours fails `render` and `validate`; run `update` again.
+- If a publisher blocks collection, follow the official link in the watchlist. An old date without submission evidence is not a verified closing date. A struck-through date alone cannot reopen a call.
 - Each official response is limited to 8 MiB. A configured venue has a 16 MiB total across frames, linked calls, retries, edition checks and optional Google responses. Each Google response is limited to 1 MiB. Exceeding a limit marks the source `response too large` and discards partial results instead of parsing a truncated page.
 - Collection rejects fetch coverage below 60% or a drop of more than 20 percentage points from the previous run before writing new results. With fewer than five sources, a single failure after a perfect run is enough to stop an update. Check the official pages and try again later.
 - Not all sites publish machine-readable dates. Always confirm with the organizer. Keep automated requests infrequent and respect each site's access and reuse terms.

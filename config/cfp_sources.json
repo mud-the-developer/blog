@@ -211,7 +211,7 @@
       "title": "ACM International Symposium on Mobile Ad Hoc Networking and Computing",
       "acronym": "MobiHoc",
       "track": "Wireless / Mobile",
-      "url": "https://www.sigmobile.org/mobihoc/2026/",
+      "url": "https://www.sigmobile.org/mobihoc/2026/cfp.html",
       "conferenceDates": "TBD / official page",
       "location": "TBD / official page",
       "qualityTier": "specialized wireless-networking",
@@ -225,8 +225,7 @@
       "venueType": "Conference",
       "rankingSource": "Conference proxy: specialized or solid venue; map to CORE B/field-equivalent when available, not an official journal Q2.",
       "rankingYear": "2026 watchlist metadata; review yearly",
-      "impactFactorYear": "N/A for conferences",
-      "deadline": "2026-04-20"
+      "impactFactorYear": "N/A for conferences"
     },
     {
       "title": "IEEE International Conference on Communications",
@@ -556,12 +555,12 @@
       "title": "IEEE Global Communications Conference Workshops",
       "acronym": "GLOBECOM Workshops",
       "track": "Wireless / Workshops",
-      "url": "https://globecom2026.ieee-globecom.org/call-workshop-proposals",
+      "url": "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers",
       "conferenceDates": "TBD / official page",
       "location": "TBD / official page",
       "qualityTier": "workshop track under flagship communications",
       "impactFactor": "N/A — workshop; use parent conference context instead",
-      "publicNote": "Workshop CFP source for emerging wireless, RAN, edge, and 6G topics. Official GLOBECOM 2026 workshop-proposals page lists the workshop paper submission deadline.",
+      "publicNote": "Workshop paper submissions, not proposals to organize workshops.",
       "tags": [
         "communications",
         "wireless",
@@ -573,7 +572,7 @@
       "rankingSource": "Workshop proxy: specialized venue or workshop track; use parent society/conference context and field relevance, not journal Q1/Q2.",
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactorYear": "N/A for workshops",
-      "deadline": "2026-08-10"
+      "deadline": "2026-08-19"
     },
     {
       "title": "ACM Symposium on Cloud Computing",
@@ -787,15 +786,14 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "publicNote": "Official ScienceDirect Computer Networks call-for-papers page; next open special-issue deadline observed in official page data.",
+      "publicNote": "Check the publisher’s open special issues and their individual manuscript deadlines.",
       "tags": [
         "journal",
         "special-issue",
         "networking",
         "wireless",
         "edge"
-      ],
-      "deadline": "2026-10-15"
+      ]
     },
     {
       "title": "Ad Hoc Networks — Calls for Papers / Special Issues",
@@ -810,7 +808,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "publicNote": "Official ScienceDirect Ad Hoc Networks call-for-papers page; next open special-issue deadline observed in official page data.",
+      "publicNote": "Check the publisher’s open special issues and their individual manuscript deadlines.",
       "tags": [
         "journal",
         "special-issue",
@@ -818,15 +816,14 @@
         "mobile",
         "vehicular",
         "iot"
-      ],
-      "deadline": "2026-08-08"
+      ]
     },
     {
       "title": "IEEE International Workshop on Computer Aided Modeling and Design of Communication Links and Networks",
       "acronym": "CAMAD",
       "venueType": "Workshop",
       "track": "Wireless / Communications",
-      "url": "https://camad2026.ieee-camad.org/",
+      "url": "https://camad2026.ieee-camad.org/authors/call-symposia-papers",
       "conferenceDates": "TBD / official page",
       "location": "TBD / official page",
       "qualityTier": "specialized communications workshop",
@@ -834,7 +831,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — workshop; use IEEE ComSoc workshop relevance instead",
       "impactFactorYear": "N/A for workshops",
-      "publicNote": "Official CAMAD 2026 page; main paper submission deadline recorded to avoid selecting acceptance/camera-ready dates.",
+      "publicNote": "The symposium paper deadline was extended to June 6, 2026. July 10 is the notification date.",
       "tags": [
         "communications",
         "wireless",
@@ -1026,7 +1023,7 @@
       "acronym": "WiMob",
       "venueType": "Conference",
       "track": "Wireless / Mobile",
-      "url": "http://wimob.org/wimob2026/dates.php",
+      "url": "http://wimob.org/wimob2026/cfp.php",
       "conferenceDates": "October 14-16, 2026",
       "location": "Avignon, France",
       "qualityTier": "communications-networking venue",
@@ -1034,7 +1031,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "publicNote": "Official WiMob 2026 important-dates page; main conference submission date is June 28, 2026 firm.",
+      "publicNote": "Main conference papers only. The call lists the firm deadline in New York time.",
       "tags": [
         "wireless",
         "mobile",
@@ -1195,6 +1192,7 @@
       "acronym": "ICCPS",
       "track": "Cyber-Physical / Edge Systems",
       "url": "https://iccps.acm.org/2027/",
+      "editionUrlTemplate": "https://iccps.acm.org/{year}/",
       "conferenceDates": "2027-05-17 to 2027-05-20",
       "location": "Boulder, Colorado, USA",
       "publicNote": "Official HSCC+ICCPS 2027 site (CPS-IoT Week 2027, Boulder); paper deadline was November 5, 2026.",

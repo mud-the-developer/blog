@@ -19,6 +19,7 @@ use cfp_radar::markup::{strip_xml_tags, xml_blocks, xml_tag};
 use pulldown_cmark::{CodeBlockKind, Event, HeadingLevel, Options, Parser, Tag, TagEnd, html};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
+use time::{Date, format_description::well_known::Rfc2822, macros::format_description};
 use tokio::{fs, net::TcpListener};
 use tower_http::{
     compression::CompressionLayer,
@@ -226,10 +227,13 @@ struct LocalIssue {
     bullets: Vec<String>,
 }
 
+time::serde::format_description!(issue_day, Date, "[year]-[month]-[day]");
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct CfpSnapshotSummary {
-    issue_date: chrono::NaiveDate,
+    #[serde(with = "issue_day")]
+    issue_date: Date,
     active_count: usize,
 }
 
@@ -1036,8 +1040,8 @@ pub async fn load_posts(posts_dir: impl AsRef<Path>) -> BlogResult<Vec<Post>> {
 
 const ARCHIVE_RETENTION_DAYS: i64 = 7;
 
-fn archive_date(post: &Post) -> Option<chrono::NaiveDate> {
-    chrono::NaiveDate::parse_from_str(post.date.get(..10)?, "%Y-%m-%d").ok()
+fn post_date(date: &str) -> Option<Date> {
+    Date::parse(date.get(..10)?, format_description!("[year]-[month]-[day]")).ok()
 }
 
 fn archive_json(posts: &[Post]) -> BlogResult<String> {
@@ -1045,14 +1049,13 @@ fn archive_json(posts: &[Post]) -> BlogResult<String> {
     // only the most recent seven calendar days to the client-side archive/search
     // UI. Using the newest post as the reference makes builds reproducible and
     // still advances the retention window whenever new content is published.
-    let newest_date = posts.iter().filter_map(archive_date).max();
-    let cutoff =
-        newest_date.map(|date| date - chrono::Days::new((ARCHIVE_RETENTION_DAYS - 1) as u64));
+    let newest_date = posts.iter().filter_map(|post| post_date(&post.date)).max();
+    let cutoff = newest_date.map(|date| date - time::Duration::days(ARCHIVE_RETENTION_DAYS - 1));
 
     let archive = posts
         .iter()
         .filter(|post| {
-            archive_date(post).is_some_and(|date| cutoff.is_none_or(|cutoff| date >= cutoff))
+            post_date(&post.date).is_some_and(|date| cutoff.is_none_or(|cutoff| date >= cutoff))
         })
         .map(|post| ArchivePost {
             title: &post.title,
@@ -1719,16 +1722,15 @@ fn xml_escape(input: &str) -> String {
 }
 
 fn valid_iso_date(date: &str) -> Option<&str> {
-    let prefix = date.get(..10)?;
-    chrono::NaiveDate::parse_from_str(prefix, "%Y-%m-%d")
-        .ok()
-        .map(|_| prefix)
+    post_date(date).map(|_| &date[..10])
 }
 
 fn rfc2822_pub_date(date: &str) -> Option<String> {
-    let parsed = chrono::NaiveDate::parse_from_str(date.get(..10)?, "%Y-%m-%d").ok()?;
-    let dt = parsed.and_hms_opt(0, 0, 0)?.and_utc();
-    Some(dt.to_rfc2822())
+    post_date(date)?
+        .midnight()
+        .assume_utc()
+        .format(&Rfc2822)
+        .ok()
 }
 
 pub fn render_sitemap_xml(posts: &[Post]) -> String {

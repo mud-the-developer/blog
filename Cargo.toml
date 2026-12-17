@@ -16,14 +16,14 @@ name = "mud-blog"
 path = "src/main.rs"
 
 [dependencies]
-askama = "0.12"
+askama = { version = "0.12", default-features = false }
 axum = "0.8"
 cfp-radar = { path = "cfp-radar" }
-chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
 pulldown-cmark = "0.13"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "native-tls"] }
-scraper = { version = "0.24", default-features = false }
+scraper = { version = "0.25", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+time = { version = "0.3.55", features = ["macros", "serde-well-known"] }
 tokio = { version = "1", features = ["fs", "macros", "net", "rt-multi-thread", "signal"] }
 tower-http = { version = "0.6", features = ["compression-gzip", "fs", "trace"] }

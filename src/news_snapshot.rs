@@ -146,9 +146,9 @@ impl Snapshot {
                 }),
             });
         }
-        let captured_at = feed
-            .captured_at
-            .filter(|s| chrono::DateTime::parse_from_rfc3339(s).is_ok());
+        let captured_at = feed.captured_at.filter(|s| {
+            time::OffsetDateTime::parse(s, &time::format_description::well_known::Rfc3339).is_ok()
+        });
         Some(Self {
             sources,
             captured_at,
