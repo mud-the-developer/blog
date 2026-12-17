@@ -3,41 +3,41 @@
   <desc id="desc">Two alternative directions for one site. A reactive reinforcement learning policy can aim at the last reported position. The language model uses the recent track to aim at a one-step forecast, marked by a hollow diamond.</desc>
   <defs>
     <linearGradient id="stale" x2=".44" y2="1">
-      <stop stop-color="#c6c8cd"/><stop offset=".37" stop-color="#c6c8cd" stop-opacity=".2"/>
-      <stop offset="1" stop-color="#788293" stop-opacity=".65"/>
+      <stop stop-color="#c6c8cd"/><stop offset=".37" stop-color="#c6c8cd" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#788293" stop-opacity=".54"/>
     </linearGradient>
     <linearGradient id="aim" x1=".25" y1=".07" x2=".7" y2=".94">
-      <stop stop-color="#447aca" stop-opacity=".86"/><stop offset=".38" stop-color="#e0e7f6"/>
-      <stop offset=".7" stop-color="#6897df" stop-opacity=".67"/><stop offset="1" stop-color="#2753ab"/>
+      <stop stop-color="#447aca" stop-opacity=".86"/><stop offset=".32" stop-color="#e0e7f6"/>
+      <stop offset=".68" stop-color="#6897df" stop-opacity=".62"/><stop offset="1" stop-color="#2753ab"/>
     </linearGradient>
-    <path id="beam" d="M320 198L154 77C106 45 50 88 54 146C58 190 87 210 130 208Z"/>
+    <path id="beam" d="M320 198L154 81C105 46 50 87 54 146C57 190 87 210 130 208Z"/>
   </defs>
   <rect width="640" height="360" fill="#f5f5f5"/>
   <g stroke-linejoin="round" stroke-width="4">
-    <use xlink:href="#beam" fill="url(#stale)" stroke="#505054" stroke-dasharray="12 9"/>
+    <use xlink:href="#beam" fill="url(#stale)" stroke="#505054" stroke-dasharray="15 10"/>
     <use xlink:href="#beam" transform="translate(640) scale(-1 1)" fill="url(#aim)" stroke="#24408a"/>
   </g>
-  <path d="M294 192 154 149" stroke="#505054" stroke-width="4" stroke-dasharray="12 9"/>
-  <path d="M346 192 486 149" stroke="#24408a" stroke-width="4"/>
+  <path d="M320 198 121 140" stroke="#505054" stroke-width="4" stroke-dasharray="12 9"/>
+  <path d="M320 198 519 140" stroke="#24408a" stroke-width="4"/>
   <image width="640" height="360" xlink:href="forecast.png"/>
   <!-- A single handset in motion. Its future position is not a measurement. -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M230 99H410M392 83L410 99 392 115" stroke="#1c1c1e" stroke-width="6"/>
+    <path d="M222 107C280 80 360 80 418 107M407 85L418 107 395 115" stroke="#1c1c1e" stroke-width="6"/>
     <path d="M104 152v-5m11 5v-13m11 13v-21m11 21v-29" stroke="#dae1e8" stroke-width="6"/>
     <path d="M103 122 140 158" stroke="#161c24" stroke-width="11"/>
     <path d="M103 122 140 158" stroke="#ffb475" stroke-width="6"/>
-    <rect x="491" y="88" width="56" height="104" rx="10" fill="#f5f5f5" stroke="#24408a" stroke-dasharray="9 8" stroke-width="4"/>
+    <rect x="491" y="88" width="56" height="104" rx="10" fill="#f5f5f5" stroke="#24408a" stroke-dasharray="9 9.93" stroke-width="4.5"/>
     <path d="M519 122 536 140 519 158 502 140Z" stroke="#24408a" stroke-width="6"/>
   </g>
   <g font-family="Instrument Sans, sans-serif" text-anchor="middle" fill="#1c1c1e">
     <g font-size="38" font-weight="700">
       <text x="320" y="46">Missing position report</text>
-      <text x="121" y="269">RL</text>
-      <text x="519" y="269" fill="#24408a">LLM</text>
+      <text x="121" y="264">RL</text>
+      <text x="519" y="264" fill="#24408a">LLM</text>
     </g>
-    <g font-size="32" font-weight="600">
-      <text x="121" y="311">Last report</text>
-      <text x="519" y="311">Forecast</text>
+    <g font-size="32" font-weight="600" fill="#505054">
+      <text x="121" y="305">Last report</text>
+      <text x="519" y="305">Forecast</text>
     </g>
   </g>
 </svg>

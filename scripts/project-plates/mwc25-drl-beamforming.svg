@@ -2,26 +2,26 @@
   <title id="title">Interference as a phone moves between cells</title>
   <desc id="desc">Without AI, beams from neighbouring cells overlap at the moving phone. The deep reinforcement learning controller assigns it to the right cell and turns off the overlapping beam from the left.</desc>
   <defs>
-    <linearGradient id="west" x2="0.94" y2="0.35">
-      <stop stop-color="#477acb" stop-opacity=".85"/><stop offset=".34" stop-color="#e0e7f6"/>
-      <stop offset=".73" stop-color="#719ce8" stop-opacity=".54"/><stop offset="1" stop-color="#3565bf" stop-opacity=".83"/>
+    <linearGradient id="west" x2=".94" y2=".35">
+      <stop stop-color="#477acb" stop-opacity=".85"/><stop offset=".27" stop-color="#e0e7f6"/>
+      <stop offset=".63" stop-color="#719ce8" stop-opacity=".46"/><stop offset="1" stop-color="#3565bf" stop-opacity=".83"/>
     </linearGradient>
     <linearGradient id="east" x1=".1" x2=".96" y1=".25" y2=".59">
-      <stop stop-color="#119a85" stop-opacity=".76"/><stop offset=".34" stop-color="#d9eee7"/>
-      <stop offset=".76" stop-color="#47c2a8" stop-opacity=".5"/><stop offset="1" stop-color="#05816d" stop-opacity=".83"/>
+      <stop stop-color="#119a85" stop-opacity=".76"/><stop offset=".32" stop-color="#d9eee7"/>
+      <stop offset=".68" stop-color="#47c2a8" stop-opacity=".44"/><stop offset="1" stop-color="#05816d" stop-opacity=".83"/>
     </linearGradient>
-    <path id="outer" d="M56 103L18 225C-2 302 97 304 82 224Z"/>
-    <path id="old" d="M56 103L113 265C133 318 239 306 230 239C226 209 191 192 56 103Z"/>
-    <path id="wide" d="M264 103L139 206C91 248 135 300 186 297C257 295 318 268 293 214Z"/>
+    <path id="outer" d="M56 103L19 224C-4 299 99 303 82 224Z"/>
+    <path id="old" d="M56 103L113 265C132 318 239 304 230 239C226 209 191 192 56 103Z"/>
+    <path id="wide" d="M264 103L139 206C95 243 129 297 178 297C246 297 314 278 296 215Z"/>
     <clipPath id="old-field"><use xlink:href="#old"/></clipPath>
-    <pattern id="overlap" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
-      <rect width="13" height="13" fill="#ffe1bb"/>
-      <rect width="5" height="13" fill="#b4531c"/>
+    <pattern id="overlap" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <rect width="16" height="16" fill="#ffe1bb"/>
+      <rect width="5.5" height="16" fill="#a44d1c"/>
     </pattern>
-    <path id="move" d="M77 287h.2M84 274l3-4M96 261q15-14 41-15m-14-12 16 12-13 15"/>
+    <path id="move" d="M78 286l2-4m7-10 6-6m10-8q15-11 35-12m-15-13 15 13-13 15"/>
     <g id="movement" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <use xlink:href="#move" stroke="#f5f5f5" stroke-width="11"/>
-      <use xlink:href="#move" stroke="#1c1c1e" stroke-width="5.5"/>
+      <use xlink:href="#move" stroke="#f5f5f5" stroke-width="12"/>
+      <use xlink:href="#move" stroke="#1c1c1e" stroke-width="6"/>
     </g>
   </defs>
   <rect width="640" height="360" fill="#f5f5f5"/>
@@ -36,7 +36,7 @@
     <g fill="url(#east)" stroke="#125d4e">
       <use xlink:href="#wide"/>
       <g transform="translate(320)">
-        <path d="M264 103L138 220C94 267 166 329 201 272L264 103Z"/>
+        <path d="M264 103L138 220C91 264 177 330 201 266Z"/>
         <use xlink:href="#outer" transform="translate(320) scale(-1 1)"/>
       </g>
     </g>
@@ -52,10 +52,10 @@
   <path d="M480 253v-5m7 5v-10m7 10v-16m7 16v-22" stroke="#81edd1" stroke-width="4.5" stroke-linecap="round"/>
   <g font-family="Instrument Sans, sans-serif" text-anchor="middle" fill="#1c1c1e">
     <g font-size="38" font-weight="700">
-      <text x="160" y="48">Without AI</text>
-      <text x="480" y="48">Deep RL</text>
+      <text x="160" y="46">Without AI</text>
+      <text x="480" y="46">With deep RL</text>
     </g>
-    <g font-size="32" font-weight="600">
+    <g font-size="32" font-weight="600" fill="#505054">
       <text x="160" y="337">Interference</text>
       <text x="480" y="337">Less interference</text>
     </g>

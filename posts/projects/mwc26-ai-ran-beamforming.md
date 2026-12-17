@@ -18,8 +18,8 @@ publish: true
 ---
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=4" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=4" width="1280" height="720" alt="When a phone report goes missing, a reactive reinforcement learning policy can aim at the last reported position. The language model aims at the hollow diamond, a forecast one step ahead." decoding="async"></picture>
-  <figcaption>This schematic shows two ways to aim one site’s beam. The dashed phone is a prediction, not a new report. The <a href="https://youtu.be/IlL3bR87Vkg?t=240">2026 timing slide at 04:00</a> reports 34&nbsp;ms per decision for its conventional baseline and 1,475&nbsp;ms for the language model.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=5" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=5" width="1280" height="720" alt="When a phone report goes missing, a reactive reinforcement learning policy can aim at the last reported position. The language model aims at the hollow diamond, a forecast one step ahead." decoding="async"></picture>
+  <figcaption>This schematic compares two aims for one site. The dashed phone marks a forecast, not a report. The <a href="https://youtu.be/IlL3bR87Vkg?t=240">timing slide at 04:00</a> shows 34&nbsp;ms per decision for conventional control and 1,475&nbsp;ms for the language model.</figcaption>
 </figure>
 <div>
 
@@ -53,11 +53,11 @@ We simulated two different problems in VIAVI’s TeraVM AI RAN Scenario Generato
 - **[Irregular reports](https://youtu.be/IlL3bR87Vkg?t=209).** A handover or short disconnection can leave a gap. The model uses the recent track to estimate the next position. Both sites steer toward that forecast rather than the last dot.
 - **[Local interference](https://youtu.be/IlL3bR87Vkg?t=216).** Performance in a region drops for a reason the channel report doesn’t explain. We explicitly describe the anomaly in the prompt. This tests how the controller responds to a warning, not whether it can detect one on its own.
 
-The [timing slide](https://youtu.be/IlL3bR87Vkg?t=240) reports **34 ms** for conventional control and **1,475 ms** for the language model per decision. These numbers measure inference time, not how far ahead the model predicts or how long the beam takes to move. A sudden turn can defeat the forecast. The runs don’t tell us how long a reporting gap must be for prediction to pay off.
+The [timing slide](https://youtu.be/IlL3bR87Vkg?t=240) reports **34&nbsp;ms** for conventional control and **1,475&nbsp;ms** for the language model per decision. These numbers measure inference time, not how far ahead the model predicts or how long the beam takes to move. A sudden turn can defeat the forecast. The runs don’t tell us how long a reporting gap must be for prediction to pay off.
 
 ## Experimental Highlights
 
-With irregular reports, the demo’s conventional reactive controller delivered **7.03 Mbps** on the downlink, compared with **16.45 Mbps** for the language model. Under local interference the difference was smaller: **8.04 versus 10.12 Mbps**. The reported gains in energy efficiency were **95.7%** and **3.15%**, respectively.
+With irregular reports, the demo’s conventional reactive controller delivered **7.03&nbsp;Mbps** on the downlink, compared with **16.45&nbsp;Mbps** for the language model. Under local interference the difference was smaller: **8.04 versus 10.12&nbsp;Mbps**. The reported gains in energy efficiency were **95.7%** and **3.15%**, respectively.
 
 Higher efficiency did not always mean lower power. In the [irregular-report run](https://youtu.be/IlL3bR87Vkg?t=257), total power rose from 93.26 to 111.50. Throughput grew faster, so each joule delivered more bits.
 

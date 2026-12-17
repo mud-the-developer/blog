@@ -18,8 +18,8 @@ publish: true
 ---
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=4" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=4" width="1280" height="720" alt="Without AI, beams from two cells overlap at the moving middle phone. With deep reinforcement learning, the right cell serves it and the left cell drops only the interfering beam." decoding="async"></picture>
-  <figcaption>In this schematic, the arrows trace the middle phone’s movement and the stripes mark where the two cells’ beams overlap. The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI console at 04:09</a> compares average power across two simulation runs: 37.7&nbsp;kW with AI off and 21.3&nbsp;kW with it on.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=5" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=5" width="1280" height="720" alt="Without AI, beams from two cells overlap at the moving middle phone. With deep reinforcement learning, the right cell serves it and the left cell drops only the interfering beam." decoding="async"></picture>
+  <figcaption>In this schematic, arrows trace the phone’s path and stripes mark beam overlap. The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI console at 04:09</a> shows average power in separate simulations: 37.7&nbsp;kW with AI off and 21.3&nbsp;kW with it on.</figcaption>
 </figure>
 <div>
 
@@ -27,7 +27,7 @@ publish: true
 
 When a phone moves towards a neighbouring cell, two base stations can end up aiming beams at the same spot. The phone needs one of those signals. The other can interfere with it.
 
-For Mobile World Congress 2025 in Barcelona, I helped develop a controller trained with **deep reinforcement learning (RL)**. It uses phone positions and signal strengths to choose **which cell serves each phone**, then steers the beams. When phone 2 moves to site B, site A can switch off its beam to that phone while still serving phone 1.
+For Mobile World Congress 2025 in Barcelona, I helped develop a controller trained with **deep reinforcement learning (RL)**. It uses phone positions and signal strengths to choose **which cell serves each phone**, then steers the beams. When phone&nbsp;2 moves to site&nbsp;B, site&nbsp;A can switch off its beam to that phone while still serving phone&nbsp;1.
 
 </div>
 </div>
@@ -46,7 +46,7 @@ For Mobile World Congress 2025 in Barcelona, I helped develop a controller train
 
 ## Technical Scope
 
-We modelled neighbouring urban sites in VIAVI’s TeraVM AI RAN Scenario Generator at 3.6 GHz, with 64×64 antenna arrays and a 37 dBm transmit-power setting. In the [three-device scenario](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=135s), each phone, labelled UE for user equipment, connects to one site at a time. As it moves, both the serving choice and the estimate of the radio channel can go stale.
+We modelled neighbouring urban sites in VIAVI’s TeraVM AI RAN Scenario Generator at 3.6&nbsp;GHz, with 64×64 antenna arrays and a 37&nbsp;dBm transmit-power setting. In the [three-device scenario](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=135s), each phone, labelled UE for user equipment, connects to one site at a time. As it moves, both the serving choice and the estimate of the radio channel can go stale.
 
 The [controller](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=175s) learns the two decisions through deep reinforcement learning. It uses location and received reference signal power to pick a site. A changed assignment triggers a handover **before** beam commands go out. With the updated assignments, both sites choose horizontal angles and vertical tilt and can turn off redundant beams.
 
@@ -56,13 +56,13 @@ Cell reports feed back downlink throughput and average transmit power. During tr
 
 In the [original walkthrough](https://www.youtube.com/watch?v=DRRkBnKS0Fg&t=175s), the upper view runs without the learned controller and the lower one with it. The left side tracks movement and serving sites. The right side tracks power over time.
 
-The [console at 04:09](https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249) pairs **lower average power** (37.7 to 21.3 kW) with **higher downlink throughput** (0.00290 to 0.00356 Gb/s). These are simulation aggregates. They don’t tell us how much power the single handover in the film saved.
+The [console at 04:09](https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249) pairs **lower average power** (37.7 to 21.3&nbsp;kW) with **higher downlink throughput** (0.00290 to 0.00356&nbsp;Gb/s). These are simulation aggregates. They don’t tell us how much power the single handover in the film saved.
 
 | Metric | AI off → AI on | Console report | From displayed values |
 | --- | --- | --- | --- |
-| Average power usage | 37.7 → 21.3 kW | 43.49% saved | 43.50% saved |
-| Downlink throughput | 0.00290 → 0.00356 Gb/s | +22.71% | +22.76% |
-| Average energy efficiency | 0.161 → 0.243 kbit/J | +50.62% | +50.93% |
+| Average power usage | 37.7 → 21.3&nbsp;kW | 43.49% saved | 43.50% saved |
+| Downlink throughput | 0.00290 → 0.00356&nbsp;Gb/s | +22.71% | +22.76% |
+| Average energy efficiency | 0.161 → 0.243&nbsp;kbit/J | +50.62% | +50.93% |
 | Average cell QoS score | 102 → 121 | +19.14% | +18.63% |
 
 The last column uses the rounded numbers on screen. For the quality-of-service score (QoS), `(121 − 102) / 102 × 100 = 18.63%`. The console reports **19.14%**. The recording doesn’t show enough precision or calculation detail to reconcile them.

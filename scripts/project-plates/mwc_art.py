@@ -45,8 +45,9 @@ def mast():
     paint(image, side, gradient(x[columns], [
         (-46, 56, 63, 76), (-36, 219, 215, 204), (-27, 255, 255, 255),
         (-14, 142, 147, 155), (19, 76, 85, 99), (42, 183, 189, 197), (46, 61, 67, 76)]))
-    paint(image, base <= 1, blend(np.array([219, 223, 229]), WHITE, smooth((base[base <= 1] - 0.8) * 7)))
-    paint(image, base < 0.66, (147, 156, 165))
+    face = base <= 1
+    rim = smooth((base[face] - 0.8) * 7)
+    paint(image, face, blend(np.array([182, 190, 202], np.float32), WHITE, rim))
 
     def tube(a, b, c, d, radius):
         # Project the painted studio onto the round steel struts.
@@ -55,7 +56,10 @@ def mast():
         depth = 1 - u*u - v*v
         mask = depth >= 0
         metal = silver(u[mask], v[mask], np.sqrt(depth[mask]))
-        paint(image, mask, blend(metal, STEEL, 0.28 + 0.66 * (1 - smooth(depth[mask] * 2))))
+        # The antenna panels shade the top of the lattice.
+        shade = 0.36 + 0.52 * (1 - smooth(depth[mask] * 2))
+        shade += 0.12 * smooth((60 - y[np.nonzero(mask)[0], 0]) / 24)
+        paint(image, mask, blend(metal, STEEL, shade))
 
     tube(0, 22, 0, 113, 6)
     for sign in (-1, 1):
@@ -76,10 +80,10 @@ def mast():
         mask = edge <= 0
         row = np.nonzero(mask)[0]
         a, b = u[mask] / w, v[row, 0] / h
-        nx, ny = 0.34 * a + 0.5 * a**7 + 0.26 * sign, -0.34 * b - 0.58 * b**9
+        nx, ny = 0.44 * a + 0.59 * a**7 + 0.31 * sign, -0.45 * b - 0.65 * b**9
         nz = 1 / np.sqrt(1 + nx*nx + ny*ny)
         ceramic = porcelain(nx * nz, ny * nz, nz)
-        paint(image, mask, blend(ceramic, STEEL, 0.32 * smooth(1 + edge[mask] / 2)))
+        paint(image, mask, blend(ceramic, STEEL, 0.43 * smooth(1 + edge[mask] / 2.5)))
     return with_shadow(image, np.hypot((x - 3) / 46, (y - 127) / 13) < 1)
 
 
