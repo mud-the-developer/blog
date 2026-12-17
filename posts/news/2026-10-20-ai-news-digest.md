@@ -548,11 +548,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-20</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Speculative Sampling in Interactive Video Generation; community pick: Poor availability of GitHub Actions, GitHub Pages, and Webhooks. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-19-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-19</span>
-        <strong>AI News Brief — 2026-10-19</strong>
-        <span>Today&#x27;s AI developments highlight advancements in token compression for large language models, novel approaches to reinforcement learning policy transfer, and ongoing community discourse on the role of software engineers in the AI era.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
