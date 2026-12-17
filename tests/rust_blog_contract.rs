@@ -816,7 +816,7 @@ async fn restores_news_digest_pipeline_for_the_new_posts_folder()
         workflow
             .contains("NVIDIA_NIM_MODEL: ${{ vars.NVIDIA_NIM_MODEL || secrets.NVIDIA_NIM_MODEL }}")
     );
-    assert!(workflow.contains("git pull --rebase origin main"));
+    assert!(workflow.contains(r#"git "${auth[@]}" pull --rebase origin main"#));
     assert!(!workflow.contains("content/generated/news"));
     assert!(!workflow.contains("content/posts/news"));
     assert!(!workflow.contains("deploy-cloudflare-pages.yml/dispatches"));
@@ -829,12 +829,15 @@ async fn restores_news_digest_pipeline_for_the_new_posts_folder()
     assert!(deploy_workflow.contains("npm run build"));
     assert!(deploy_workflow.contains("npm test"));
     assert!(deploy_workflow.contains("npm run lint"));
+    assert!(
+        deploy_workflow
+            .contains("api.cloudflare.com/client/v4/accounts/{account}/pages/projects/{project}")
+    );
     assert!(deploy_workflow.contains(
-        "api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${CF_PAGES_PROJECT}"
+        r#"add_unredirected_header("Authorization", "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"])"#
     ));
-    assert!(deploy_workflow.contains("Authorization: Bearer ${CLOUDFLARE_API_TOKEN}"));
-    assert!(!deploy_workflow.contains("npx wrangler@4 whoami"));
-    assert!(deploy_workflow.contains("wrangler@4 pages deploy dist"));
+    assert!(!deploy_workflow.contains("npx wrangler"));
+    assert!(deploy_workflow.contains("pages deploy dist"));
     assert!(deploy_workflow.contains("pages secret put GOOGLE_AI_API_KEY"));
     assert!(deploy_workflow.contains("GOOGLE_AI_API_KEY"));
     assert!(deploy_workflow.contains("GOOGLE_API_KEY"));

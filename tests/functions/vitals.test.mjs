@@ -5,22 +5,28 @@ import vm from 'node:vm';
 
 import { onRequestPost } from '../../functions/api/vitals.js';
 
-test('RUM preserves fractional CLS and rounds only millisecond metrics', () => {
+test('metrics preserve fractional CLS without sending visitor or navigation data', () => {
   const sent = [];
   const sandbox = {
     window: {},
     document: { createElement: () => ({}), head: { appendChild() {} } },
-    navigator: { userAgent: 'test', sendBeacon: (_url, body) => sent.push(JSON.parse(body)) },
+    fetch: async (url, init) => sent.push({ url, ...init, body: JSON.parse(init.body) }),
+    navigator: { userAgent: 'private browser details' },
     performance: { getEntriesByType: () => [] },
-    location: { href: 'https://blog.test/' },
+    location: { href: 'https://blog.test/news/search/?q=private#secret' },
     Math,
     Date,
   };
   vm.runInNewContext(readFileSync('src/web-vitals-rum.js', 'utf8'), sandbox);
   sandbox.window.__mudReportWebVital({ name: 'CLS', value: 0.23, id: 'test-cls' });
   sandbox.window.__mudReportWebVital({ name: 'LCP', value: 1234.56, id: 'test-lcp' });
-  assert.equal(sent[0].value, 0.23);
-  assert.equal(sent[1].value, 1235);
+  assert.deepEqual(sent.map((r) => r.body), [{ name: 'CLS', value: 0.23 }, { name: 'LCP', value: 1235 }]);
+  for (const req of sent) {
+    assert.equal(req.url, '/api/vitals');
+    assert.equal(req.credentials, 'omit');
+    assert.equal(req.referrerPolicy, 'no-referrer');
+    assert.equal(req.redirect, 'error');
+  }
 });
 
 function request(body) {
@@ -30,7 +36,7 @@ function request(body) {
   });
 }
 
-test('vitals endpoint accepts a bounded known metric without content', async () => {
+test('vitals logs only a validated measurement and computed rating even for legacy clients', async () => {
   const originalInfo = console.info;
   const records = [];
   console.info = (record) => records.push(JSON.parse(record));
@@ -39,9 +45,9 @@ test('vitals endpoint accepts a bounded known metric without content', async () 
       request: request({
         name: 'LCP',
         value: 1234,
-        rating: 'good',
-        id: 'v4-123',
-        url: 'https://mud-blog.pages.dev/',
+        rating: 'private client label',
+        id: 'private id',
+        url: 'https://mud-blog.pages.dev/?q=private#secret',
         ts: 1,
       }),
     });
@@ -52,10 +58,10 @@ test('vitals endpoint accepts a bounded known metric without content', async () 
       name: 'LCP',
       value: 1234,
       rating: 'good',
-      id: 'v4-123',
-      url: 'https://mud-blog.pages.dev/',
-      ts: 1,
     });
+    const minimal = await onRequestPost({ request: request({ name: 'CLS', value: 0.23 }) });
+    assert.equal(minimal.status, 204);
+    assert.deepEqual(records[1], { event: 'web-vital', name: 'CLS', value: 0.23, rating: 'needs-improvement' });
   } finally {
     console.info = originalInfo;
   }
@@ -63,6 +69,9 @@ test('vitals endpoint accepts a bounded known metric without content', async () 
 
 test('vitals endpoint rejects malformed and unknown metrics', async () => {
   assert.equal((await onRequestPost({ request: request('not-json') })).status, 400);
+  assert.equal((await onRequestPost({ request: request(null) })).status, 400);
+  assert.equal((await onRequestPost({ request: request({ name: 'LCP', value: -1 }) })).status, 400);
+  assert.equal((await onRequestPost({ request: request({ name: 'LCP', value: 42, url: 'a'.repeat(4096) }) })).status, 413);
   assert.equal(
     (
       await onRequestPost({

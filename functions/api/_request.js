@@ -68,11 +68,8 @@ function validCandidate(item) {
   );
 }
 
-export async function readApiInput(request, kind) {
-  if ((request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() !== 'application/json') {
-    return jsonResponse({ ok: false, error: 'Content-Type must be application/json.' }, { status: 415 });
-  }
-  if (Number(request.headers.get('content-length')) > MAX_BYTES)
+export async function readJsonObject(request, maxBytes) {
+  if (Number(request.headers.get('content-length')) > maxBytes)
     return jsonResponse({ ok: false, error: 'Request body is too large.' }, { status: 413 });
   if (!request.body) return jsonResponse({ ok: false, error: 'Expected a JSON object.' }, { status: 400 });
   const reader = request.body.getReader();
@@ -85,7 +82,7 @@ export async function readApiInput(request, kind) {
       const { value, done } = await reader.read();
       if (done) break;
       bytes += value.byteLength;
-      if (bytes > MAX_BYTES) {
+      if (bytes > maxBytes) {
         await reader.cancel();
         return jsonResponse({ ok: false, error: 'Request body is too large.' }, { status: 413 });
       }
@@ -99,6 +96,15 @@ export async function readApiInput(request, kind) {
   }
   if (!input || typeof input !== 'object' || Array.isArray(input))
     return jsonResponse({ ok: false, error: 'Expected a JSON object.' }, { status: 400 });
+  return input;
+}
+
+export async function readApiInput(request, kind) {
+  if ((request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() !== 'application/json') {
+    return jsonResponse({ ok: false, error: 'Content-Type must be application/json.' }, { status: 415 });
+  }
+  const input = await readJsonObject(request, MAX_BYTES);
+  if (input instanceof Response) return input;
   const keywords = (value) => validText(value, 960) || validWords(value, 6, 160);
   const validDate =
     input.date === undefined ||

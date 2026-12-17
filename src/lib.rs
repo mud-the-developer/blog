@@ -2344,6 +2344,31 @@ fn nvidia_base_url() -> String {
         .to_string()
 }
 
+fn model_client(timeout_seconds: u64) -> Result<reqwest::Client, String> {
+    reqwest::Client::builder()
+        .use_rustls_tls()
+        .https_only(true)
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_secs(timeout_seconds))
+        .build()
+        .map_err(|_| "Could not initialize the model client.".to_string())
+}
+
+fn google_request(
+    model: &str,
+    api_key: &str,
+    timeout_seconds: u64,
+) -> Result<reqwest::RequestBuilder, String> {
+    let mut key = reqwest::header::HeaderValue::try_from(api_key)
+        .map_err(|_| "Invalid Google API key format.".to_string())?;
+    key.set_sensitive(true);
+    Ok(model_client(timeout_seconds)?
+        .post(format!(
+            "https://generativelanguage.googleapis.com/v1beta/{model}:generateContent"
+        ))
+        .header("x-goog-api-key", key))
+}
+
 async fn call_nim_chat(
     api_key: &str,
     system: &str,
@@ -2351,12 +2376,7 @@ async fn call_nim_chat(
     temperature: f32,
     max_tokens: u64,
 ) -> Result<String, String> {
-    let client = reqwest::Client::builder()
-        .use_rustls_tls()
-        .timeout(Duration::from_secs(25))
-        .build()
-        .unwrap_or_else(|_| reqwest::Client::new());
-    let response = client
+    let response = model_client(25)?
         .post(format!("{}/chat/completions", nvidia_base_url()))
         .bearer_auth(api_key)
         .json(&json!({
@@ -2462,18 +2482,7 @@ async fn call_gemma_for_issue(
         "ranked_news_items": sources,
         "blog_archive_context": blog_context
     });
-    let endpoint = format!(
-        "https://generativelanguage.googleapis.com/v1beta/{}:generateContent?key={}",
-        google_model_name(),
-        api_key
-    );
-    let client = reqwest::Client::builder()
-        .use_rustls_tls()
-        .timeout(Duration::from_secs(25))
-        .build()
-        .unwrap_or_else(|_| reqwest::Client::new());
-    let response = client
-        .post(endpoint)
+    let response = google_request(&google_model_name(), &api_key, 25)?
         .json(&json!({
             "contents": [{ "role": "user", "parts": [{ "text": serde_json::to_string_pretty(&payload).unwrap_or_default() }] }],
             "generationConfig": { "temperature": 0.35, "topP": 0.9, "maxOutputTokens": 2400 }
@@ -2691,16 +2700,7 @@ async fn call_gemma_for_query_plan(query: &str) -> Result<(Vec<String>, String, 
         ]
     });
     let model = google_model_name();
-    let endpoint = format!(
-        "https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={api_key}"
-    );
-    let client = reqwest::Client::builder()
-        .use_rustls_tls()
-        .timeout(Duration::from_secs(16))
-        .build()
-        .unwrap_or_else(|_| reqwest::Client::new());
-    let response = client
-        .post(endpoint)
+    let response = google_request(&model, &api_key, 16)?
         .json(&json!({
             "contents": [{ "role": "user", "parts": [{ "text": serde_json::to_string_pretty(&payload).unwrap_or_default() }] }],
             "generationConfig": { "temperature": 0.25, "topP": 0.9, "maxOutputTokens": 900, "responseMimeType": "application/json" }

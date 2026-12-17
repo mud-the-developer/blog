@@ -216,11 +216,30 @@ class GenerateNewsDigestAutomationTests(unittest.TestCase):
                 MODULE.parse_llm_json(invalid)
         self.assertEqual(MODULE.parse_llm_json('{"ok":true}'), {"ok": True})
 
-    def test_model_endpoints_reject_file_urls_before_network_io(self) -> None:
-        with patch.dict(os.environ, {"NVIDIA_API_KEY": "test-key", "NVIDIA_NIM_BASE_URL": "file:///tmp"}, clear=True), patch.dict(MODULE.BETA_DIGEST_CACHE, {}, clear=True), patch.object(MODULE.urllib.request, "urlopen") as fetch:
-            with self.assertRaises(MODULE.GemmaRequestError):
-                MODULE.gemma_json_request("unsafe-endpoint-test", {"task": "test"})
-            fetch.assert_not_called()
+    def test_model_endpoints_require_https_before_network_io(self) -> None:
+        for scheme in ("file:///tmp", "http://provider.test"):
+            with (
+                self.subTest(scheme=scheme),
+                patch.dict(os.environ, {"NVIDIA_API_KEY": "test-key", "NVIDIA_NIM_BASE_URL": scheme}, clear=True),
+                patch.dict(MODULE.BETA_DIGEST_CACHE, {}, clear=True),
+                patch.object(MODULE.urllib.request.OpenerDirector, "open") as fetch,
+            ):
+                with self.assertRaises(MODULE.GemmaRequestError):
+                    MODULE.gemma_json_request("unsafe-endpoint-test", {"task": "test"})
+                fetch.assert_not_called()
+
+    def test_model_key_never_enters_request_url_or_error_text(self) -> None:
+        with (
+            patch.dict(os.environ, {"GOOGLE_AI_API_KEY": "private-test-value"}, clear=True),
+            patch.dict(MODULE.BETA_DIGEST_CACHE, {}, clear=True),
+            patch.object(MODULE.urllib.request.OpenerDirector, "open", side_effect=ValueError("private-test-value")) as fetch,
+        ):
+            with self.assertRaises(MODULE.GemmaRequestError) as failure:
+                MODULE.gemma_json_request("private-test", {"task": "test"})
+            req = fetch.call_args.args[0]
+            self.assertNotIn("private-test-value", req.full_url)
+            self.assertEqual(req.get_header("X-goog-api-key"), "private-test-value")
+            self.assertNotIn("private-test-value", str(failure.exception))
 
     def test_modern_kst_dates_use_portable_labels(self) -> None:
         issue = MODULE.issue_date_from_args("2026-04-14")
@@ -407,7 +426,7 @@ class GenerateNewsDigestAutomationTests(unittest.TestCase):
                 self.subTest(mode=mode, draft=draft),
                 patch.object(MODULE, "gemma_beta_enabled", return_value=True),
                 patch.dict(MODULE.BETA_DIGEST_CACHE, {}, clear=True),
-                patch.object(MODULE.urllib.request, "urlopen", side_effect=AssertionError("unexpected network request")),
+                patch.object(MODULE.urllib.request.OpenerDirector, "open", side_effect=AssertionError("unexpected network request")),
             ):
                 if mode == "model":
                     with patch.object(MODULE, "gemma_json_request", return_value=draft):
@@ -446,7 +465,7 @@ class GenerateNewsDigestSnapshotTests(unittest.TestCase):
             BETA_DIGEST_CACHE_PATH=self.hub.parent / "beta.json",
         ))
         self.enterContext(patch.dict(os.environ, {}, clear=True))
-        self.enterContext(patch.object(MODULE.urllib.request, "urlopen", side_effect=AssertionError("unexpected network request")))
+        self.enterContext(patch.object(MODULE.urllib.request.OpenerDirector, "open", side_effect=AssertionError("unexpected network request")))
         self.today = datetime.now(tz=MODULE.KST).replace(hour=0, minute=0, second=0, microsecond=0)
 
     def run_issue(self, issue: datetime, *options: str) -> None:

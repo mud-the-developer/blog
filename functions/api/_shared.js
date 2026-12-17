@@ -88,11 +88,12 @@ export async function callGemma(env, payload) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15_000);
     try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent`;
       const response = await fetch(endpoint, {
         method: 'POST',
         signal: controller.signal,
-        headers: { 'content-type': 'application/json' },
+        redirect: 'error',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.35, topP: 0.9, maxOutputTokens: 2400, responseMimeType: 'application/json' },

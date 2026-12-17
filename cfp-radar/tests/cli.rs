@@ -58,6 +58,22 @@ fn one_venue_renders_offline_and_validation_never_repairs_or_refreshes_it() {
     assert_eq!(fs::read_to_string(&calendar).unwrap(), "old feed");
     assert!(!run(&["render", "--date", "2027-01-01"]).status.success());
     assert_eq!(fs::read(&snapshot).unwrap(), initial);
+    for key in ["note", "privateNote"] {
+        let mut legacy = issue.clone();
+        legacy["items"][0][key] = json!("DoNotDisclose");
+        let bytes = serde_json::to_vec(&legacy).unwrap();
+        fs::write(&snapshot, &bytes).unwrap();
+        for command in ["render", "validate"] {
+            let result = run(&[command]);
+            assert!(!result.status.success());
+            let error = String::from_utf8(result.stderr).unwrap();
+            assert!(error.contains("update"));
+            assert!(!error.contains("DoNotDisclose"));
+            assert_eq!(fs::read(&snapshot).unwrap(), bytes);
+            assert_eq!(fs::read_to_string(&calendar).unwrap(), "old feed");
+            assert_eq!(fs::read_to_string(out.join("index.html")).unwrap(), report);
+        }
+    }
     issue["generatedAt"] = (now - chrono::Duration::hours(37)).to_rfc3339().into();
     fs::write(&snapshot, serde_json::to_vec(&issue).unwrap()).unwrap();
     assert!(!run(&["render"]).status.success());

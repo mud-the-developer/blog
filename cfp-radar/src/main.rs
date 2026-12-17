@@ -9,6 +9,69 @@ const USAGE: &str = "Usage: cfp-radar update [--date YYYY-MM-DD] | render | vali
     render    Regenerate the report and calendar from a fresh local snapshot\n\
     validate  Check the snapshot and derived files without modifying them";
 
+// The offline report links to the original bytes. Check even unknown objects and
+// duplicate keys that the public model ignores.
+struct PublicSnapshot;
+
+impl<'de> serde::Deserialize<'de> for PublicSnapshot {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        deserializer.deserialize_any(Self)
+    }
+}
+
+impl<'de> serde::de::Visitor<'de> for PublicSnapshot {
+    type Value = Self;
+
+    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str("a snapshot without private notes")
+    }
+
+    fn visit_map<M: serde::de::MapAccess<'de>>(self, mut map: M) -> Result<Self, M::Error> {
+        while let Some(key) = map.next_key::<String>()? {
+            if matches!(key.as_str(), "note" | "privateNote") {
+                if map
+                    .next_value::<Option<String>>()?
+                    .is_some_and(|s| !s.is_empty())
+                {
+                    return Err(serde::de::Error::custom("nonempty legacy note"));
+                }
+            } else {
+                map.next_value::<Self>()?;
+            }
+        }
+        Ok(self)
+    }
+
+    fn visit_seq<S: serde::de::SeqAccess<'de>>(self, mut seq: S) -> Result<Self, S::Error> {
+        while seq.next_element::<Self>()?.is_some() {}
+        Ok(self)
+    }
+
+    fn visit_unit<E>(self) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_bool<E>(self, _: bool) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_i64<E>(self, _: i64) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_u64<E>(self, _: u64) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_f64<E>(self, _: f64) -> Result<Self, E> {
+        Ok(self)
+    }
+
+    fn visit_str<E>(self, _: &str) -> Result<Self, E> {
+        Ok(self)
+    }
+}
+
 #[tokio::main]
 async fn main() -> RadarResult<()> {
     let mut args = env::args().skip(1);
@@ -44,7 +107,10 @@ async fn main() -> RadarResult<()> {
                 snapshot.display()
             )
         })?;
-        let issue = serde_json::from_slice(&bytes)?;
+        let issue: CfpIssue = serde_json::from_slice(&bytes)?;
+        serde_json::from_slice::<PublicSnapshot>(&bytes).map_err(|_| {
+            "Cannot share output/latest.json with legacy or private notes. Run update to regenerate it."
+        })?;
         validate_issue(&issue)?;
         issue
     };

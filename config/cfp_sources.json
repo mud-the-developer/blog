@@ -10,7 +10,7 @@
       "deadline": "2026-05-06",
       "qualityTier": "top-tier AI",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Primary machine-learning conference CFP page; use this source for main-track deadline verification.",
+      "publicNote": "Primary machine-learning conference CFP page; use this source for main-track deadline verification.",
       "tags": [
         "ml",
         "ai",
@@ -31,7 +31,7 @@
       "deadline": "2026-01-23",
       "qualityTier": "top-tier AI",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Core ML venue; the CFP page is monitored for abstract, paper, and supplementary deadline language.",
+      "publicNote": "Core ML venue; the CFP page is monitored for abstract, paper, and supplementary deadline language.",
       "tags": [
         "ml",
         "ai"
@@ -51,7 +51,7 @@
       "deadline": "2025-09-24",
       "qualityTier": "top-tier AI",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Official ICLR 2026 CFP; submission date is Sep 24, 2025. Keep closed until ICLR 2027 CFP is published.",
+      "publicNote": "Official ICLR 2026 CFP; submission date is Sep 24, 2025. Keep closed until ICLR 2027 CFP is published.",
       "tags": [
         "ml",
         "ai",
@@ -71,7 +71,7 @@
       "location": "Bangkok, Thailand",
       "qualityTier": "top-tier networking",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Official ACM SIGCOMM 2027 page (Bangkok, Aug 8–12, 2027): Main Conference Paper Submission due February 2, 2027.",
+      "publicNote": "Official ACM SIGCOMM 2027 page (Bangkok, Aug 8–12, 2027): Main Conference Paper Submission due February 2, 2027.",
       "tags": [
         "networking",
         "systems"
@@ -91,7 +91,7 @@
       "location": "Hawaii, USA",
       "qualityTier": "top-tier networking",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Official IEEE INFOCOM 2027 CFP page (Hawaii, May 24–27, 2027); full paper deadline was July 31, 2026.",
+      "publicNote": "Official IEEE INFOCOM 2027 CFP page (Hawaii, May 24–27, 2027); full paper deadline was July 31, 2026.",
       "tags": [
         "networking",
         "wireless",
@@ -113,7 +113,7 @@
       "deadline": "2025-09-18",
       "qualityTier": "top-tier systems-networking",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Networked systems CFP source; useful for systems/networking submission windows.",
+      "publicNote": "Networked systems CFP source; useful for systems/networking submission windows.",
       "tags": [
         "systems",
         "networking"
@@ -132,7 +132,7 @@
       "location": "Utrecht, The Netherlands",
       "qualityTier": "strong networking",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Official CoNEXT 2026 CFP partial used because the public route is Angular-rendered.",
+      "publicNote": "Official CoNEXT 2026 CFP partial used because the public route is Angular-rendered.",
       "tags": [
         "networking",
         "systems",
@@ -153,7 +153,7 @@
       "location": "Dublin, Ireland",
       "qualityTier": "solid networking",
       "impactFactor": "N/A — conference; use indexing/reputation instead",
-      "note": "Official IFIP Networking 2027 CFP page (University College Dublin): abstract due Jan 15, 2027; paper submission Jan 22, 2027.",
+      "publicNote": "Official IFIP Networking 2027 CFP page (University College Dublin): abstract due Jan 15, 2027; paper submission Jan 22, 2027.",
       "tags": [
         "networking",
         "wireless",
@@ -174,7 +174,7 @@
       "location": "TBD / official page",
       "qualityTier": "top-tier mobile-wireless",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Mobile and wireless networking CFP source; relevant to RAN, edge, and mobile systems work.",
+      "publicNote": "Mobile and wireless networking CFP source; relevant to RAN, edge, and mobile systems work.",
       "tags": [
         "wireless",
         "mobile",
@@ -194,7 +194,7 @@
       "location": "TBD / official page",
       "qualityTier": "top-tier mobile systems",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Mobile systems venue; useful for edge AI, mobile computing, sensing, and wireless systems submissions.",
+      "publicNote": "Mobile systems venue; useful for edge AI, mobile computing, sensing, and wireless systems submissions.",
       "tags": [
         "wireless",
         "mobile",
@@ -216,7 +216,7 @@
       "location": "TBD / official page",
       "qualityTier": "specialized wireless-networking",
       "impactFactor": "N/A — conference; use indexing/reputation instead",
-      "note": "Mobile ad hoc, sensor, and wireless networking CFP source.",
+      "publicNote": "Mobile ad hoc, sensor, and wireless networking CFP source.",
       "tags": [
         "wireless",
         "mobile",
@@ -239,7 +239,7 @@
       "location": "Washington, DC, USA",
       "qualityTier": "flagship communications",
       "impactFactor": "N/A — conference; use IEEE ComSoc flagship status instead",
-      "note": "Use the conference's live symposium CFP for submission deadlines; the ComSoc event catalog can lag deadline extensions.",
+      "publicNote": "Use the conference's live symposium CFP for submission deadlines; the ComSoc event catalog can lag deadline extensions.",
       "tags": [
         "communications",
         "wireless",
@@ -259,7 +259,7 @@
       "location": "TBD / official page",
       "qualityTier": "flagship communications",
       "impactFactor": "N/A — conference; use IEEE ComSoc flagship status instead",
-      "note": "Communications and networking CFP source; relevant to 5G/6G, RAN, and edge networking tracks.",
+      "publicNote": "Communications and networking CFP source; relevant to 5G/6G, RAN, and edge networking tracks.",
       "tags": [
         "communications",
         "wireless",
@@ -279,7 +279,7 @@
       "location": "TBD / official page",
       "qualityTier": "major wireless communications",
       "impactFactor": "N/A — conference; use IEEE ComSoc venue reputation instead",
-      "note": "Major IEEE wireless communications venue; important for RAN, 5G/6G, and wireless networking CFP tracking.",
+      "publicNote": "Major IEEE wireless communications venue; important for RAN, 5G/6G, and wireless networking CFP tracking.",
       "tags": [
         "communications",
         "wireless",
@@ -300,7 +300,7 @@
       "location": "TBD / official page",
       "qualityTier": "major wireless communications",
       "impactFactor": "N/A — conference; use IEEE ComSoc venue reputation instead",
-      "note": "Wireless and mobile radio CFP source; useful for cellular, RAN, and radio access work.",
+      "publicNote": "Wireless and mobile radio CFP source; useful for cellular, RAN, and radio access work.",
       "tags": [
         "communications",
         "wireless",
@@ -322,7 +322,7 @@
       "location": "TBD / official page",
       "qualityTier": "specialized vehicular-wireless",
       "impactFactor": "N/A — conference; use IEEE VTS venue reputation instead",
-      "note": "Vehicular and wireless communications CFP source; useful for mobility, V2X, and cellular tracks.",
+      "publicNote": "Vehicular and wireless communications CFP source; useful for mobility, V2X, and cellular tracks.",
       "tags": [
         "communications",
         "wireless",
@@ -343,7 +343,7 @@
       "location": "TBD / official page",
       "qualityTier": "specialized vehicular-wireless",
       "impactFactor": "N/A — conference; use IEEE VTS venue reputation instead",
-      "note": "Fall VTC CFP source; complements VTC-Spring for vehicular, mobile, and wireless communications.",
+      "publicNote": "Fall VTC CFP source; complements VTC-Spring for vehicular, mobile, and wireless communications.",
       "tags": [
         "communications",
         "wireless",
@@ -366,7 +366,7 @@
       "location": "Ottawa, Canada",
       "qualityTier": "specialized spectrum-wireless",
       "impactFactor": "N/A — conference; use indexing/reputation instead",
-      "note": "Spectrum sharing, cognitive radio, and dynamic spectrum access CFP source.",
+      "publicNote": "Spectrum sharing, cognitive radio, and dynamic spectrum access CFP source.",
       "tags": [
         "wireless",
         "spectrum",
@@ -386,7 +386,7 @@
       "location": "Co-located with IEEE/ACM IWQoS 2026 / official page",
       "qualityTier": "workshop track under IEEE/ACM IWQoS",
       "impactFactor": "N/A — workshop; use parent symposium/workshop context instead",
-      "note": "Official IWQoS 2026 workshop CFP with an explicit submission deadline; replaces the previous SPAWC placeholder because its 2026 site is not resolving from the crawler.",
+      "publicNote": "Official IWQoS 2026 workshop CFP with an explicit submission deadline; replaces the previous SPAWC placeholder because its 2026 site is not resolving from the crawler.",
       "tags": [
         "networking",
         "workshops",
@@ -409,7 +409,7 @@
       "location": "TBD / official page",
       "qualityTier": "flagship information theory",
       "impactFactor": "N/A — conference; use IEEE ITS flagship status instead",
-      "note": "Information theory flagship CFP source; useful for coding, communication theory, and learning-theoretic communications.",
+      "publicNote": "Information theory flagship CFP source; useful for coding, communication theory, and learning-theoretic communications.",
       "tags": [
         "communications",
         "information-theory",
@@ -430,7 +430,7 @@
       "location": "Europe / official page",
       "qualityTier": "major 6G communications forum",
       "impactFactor": "N/A — conference; use 6G/ComSoc community relevance instead",
-      "note": "6G, wireless networks, and communications CFP source with strong RAN relevance.",
+      "publicNote": "6G, wireless networks, and communications CFP source with strong RAN relevance.",
       "tags": [
         "communications",
         "wireless",
@@ -451,7 +451,7 @@
       "location": "TBD / official page",
       "qualityTier": "specialized standards-networking",
       "impactFactor": "N/A — conference; use standards/ComSoc relevance instead",
-      "note": "Communications standards CFP source; relevant to 3GPP, O-RAN, 5G/6G, and networking standards.",
+      "publicNote": "Communications standards CFP source; relevant to 3GPP, O-RAN, 5G/6G, and networking standards.",
       "tags": [
         "communications",
         "standards",
@@ -473,7 +473,7 @@
       "location": "TBD / official page",
       "qualityTier": "applied communications-networking",
       "impactFactor": "N/A — conference; use indexing/reputation instead",
-      "note": "Consumer communications and networking CFP source; useful for IoT, edge, wireless, and consumer network systems.",
+      "publicNote": "Consumer communications and networking CFP source; useful for IoT, edge, wireless, and consumer network systems.",
       "tags": [
         "communications",
         "wireless",
@@ -494,7 +494,7 @@
       "location": "TBD / official page",
       "qualityTier": "specialized network softwarization",
       "impactFactor": "N/A — conference; use IEEE/IFIP venue reputation instead",
-      "note": "SDN/NFV/network softwarization CFP source; relevant to O-RAN, xApps/rApps, and programmable telecom systems.",
+      "publicNote": "SDN/NFV/network softwarization CFP source; relevant to O-RAN, xApps/rApps, and programmable telecom systems.",
       "tags": [
         "networking",
         "sdn",
@@ -517,7 +517,7 @@
       "location": "TBD / official page",
       "qualityTier": "network management flagship",
       "impactFactor": "N/A — conference; use IEEE/IFIP reputation instead",
-      "note": "Network operations and management CFP source; useful for autonomous network operations and telecom management.",
+      "publicNote": "Network operations and management CFP source; useful for autonomous network operations and telecom management.",
       "tags": [
         "networking",
         "management",
@@ -538,7 +538,7 @@
       "location": "TBD / official page",
       "qualityTier": "workshop track under flagship communications",
       "impactFactor": "N/A — workshop; use parent conference context instead",
-      "note": "Workshop CFP source for specialized RAN, AI-native communications, edge, and 6G topics. Official ICC 2026 workshop-paper page lists an extended firm workshop paper deadline of 2026-01-31.",
+      "publicNote": "Workshop CFP source for specialized RAN, AI-native communications, edge, and 6G topics. Official ICC 2026 workshop-paper page lists an extended firm workshop paper deadline of 2026-01-31.",
       "tags": [
         "communications",
         "wireless",
@@ -561,7 +561,7 @@
       "location": "TBD / official page",
       "qualityTier": "workshop track under flagship communications",
       "impactFactor": "N/A — workshop; use parent conference context instead",
-      "note": "Workshop CFP source for emerging wireless, RAN, edge, and 6G topics. Official GLOBECOM 2026 workshop-proposals page lists the workshop paper submission deadline.",
+      "publicNote": "Workshop CFP source for emerging wireless, RAN, edge, and 6G topics. Official GLOBECOM 2026 workshop-proposals page lists the workshop paper submission deadline.",
       "tags": [
         "communications",
         "wireless",
@@ -584,7 +584,7 @@
       "location": "TBD / official page",
       "qualityTier": "strong cloud systems",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Cloud systems CFP source; monitored for cloud, edge, and large-scale systems submission calls.",
+      "publicNote": "Cloud systems CFP source; monitored for cloud, edge, and large-scale systems submission calls.",
       "tags": [
         "cloud",
         "edge",
@@ -604,7 +604,7 @@
       "location": "TBD / official page",
       "qualityTier": "top-tier security",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Security CFP source; useful for AI systems, network security, and privacy-related submissions.",
+      "publicNote": "Security CFP source; useful for AI systems, network security, and privacy-related submissions.",
       "tags": [
         "security",
         "privacy"
@@ -623,7 +623,7 @@
       "location": "TBD / official page",
       "qualityTier": "top-tier security",
       "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "note": "Security CFP source; monitored for main-track and artifact deadline signals.",
+      "publicNote": "Security CFP source; monitored for main-track and artifact deadline signals.",
       "tags": [
         "security",
         "privacy",
@@ -648,7 +648,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "note": "Special-issue CFP hub for selected areas in communications; add individual SI deadlines as configured deadlines when posted.",
+      "publicNote": "Special-issue CFP hub for selected areas in communications; add individual SI deadlines as configured deadlines when posted.",
       "tags": [
         "journal",
         "special-issue",
@@ -671,7 +671,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "note": "Feature-topic CFP source for communications systems, wireless, networking, 6G, and telecom operations.",
+      "publicNote": "Feature-topic CFP source for communications systems, wireless, networking, 6G, and telecom operations.",
       "tags": [
         "journal",
         "special-issue",
@@ -694,7 +694,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "note": "Wireless communications feature-topic CFP source for RAN, 5G/6G, spectrum, mobile networking, and PHY/MAC themes.",
+      "publicNote": "Wireless communications feature-topic CFP source for RAN, 5G/6G, spectrum, mobile networking, and PHY/MAC themes.",
       "tags": [
         "journal",
         "special-issue",
@@ -717,7 +717,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "note": "Networking special-issue CFP source for network architectures, telecom operations, programmability, and edge networking.",
+      "publicNote": "Networking special-issue CFP source for network architectures, telecom operations, programmability, and edge networking.",
       "tags": [
         "journal",
         "special-issue",
@@ -740,7 +740,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "note": "Special issues for IoT, edge, sensing, wireless systems, and connected-device communications.",
+      "publicNote": "Special issues for IoT, edge, sensing, wireless systems, and connected-device communications.",
       "tags": [
         "journal",
         "special-issue",
@@ -763,7 +763,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "note": "Special issues for network/service management, automation, telecom operations, O-RAN management, and AI-native networking.",
+      "publicNote": "Special issues for network/service management, automation, telecom operations, O-RAN management, and AI-native networking.",
       "tags": [
         "journal",
         "special-issue",
@@ -787,7 +787,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "note": "Official ScienceDirect Computer Networks call-for-papers page; next open special-issue deadline observed in official page data.",
+      "publicNote": "Official ScienceDirect Computer Networks call-for-papers page; next open special-issue deadline observed in official page data.",
       "tags": [
         "journal",
         "special-issue",
@@ -810,7 +810,7 @@
       "rankingYear": "annual refresh required",
       "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
       "impactFactorYear": "annual refresh required",
-      "note": "Official ScienceDirect Ad Hoc Networks call-for-papers page; next open special-issue deadline observed in official page data.",
+      "publicNote": "Official ScienceDirect Ad Hoc Networks call-for-papers page; next open special-issue deadline observed in official page data.",
       "tags": [
         "journal",
         "special-issue",
@@ -834,7 +834,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — workshop; use IEEE ComSoc workshop relevance instead",
       "impactFactorYear": "N/A for workshops",
-      "note": "Official CAMAD 2026 page; main paper submission deadline recorded to avoid selecting acceptance/camera-ready dates.",
+      "publicNote": "Official CAMAD 2026 page; main paper submission deadline recorded to avoid selecting acceptance/camera-ready dates.",
       "tags": [
         "communications",
         "wireless",
@@ -857,7 +857,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Regional IEEE ComSoc communications and networking CFP source with wireless, 5G/6G, IoT, and networked systems tracks.",
+      "publicNote": "Regional IEEE ComSoc communications and networking CFP source with wireless, 5G/6G, IoT, and networked systems tracks.",
       "tags": [
         "communications",
         "wireless",
@@ -879,7 +879,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "IEEE ComSoc regional communications conference for wireless, optical, networking, IoT, and communication theory topics.",
+      "publicNote": "IEEE ComSoc regional communications conference for wireless, optical, networking, IoT, and communication theory topics.",
       "tags": [
         "communications",
         "wireless",
@@ -901,7 +901,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "IEEE ComSoc regional communications/networking venue; useful for 5G/6G, wireless, satellite, IoT, and network applications.",
+      "publicNote": "IEEE ComSoc regional communications/networking venue; useful for 5G/6G, wireless, satellite, IoT, and network applications.",
       "tags": [
         "communications",
         "wireless",
@@ -923,7 +923,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Routing, switching, transport, programmable networking, and carrier-network CFP source relevant to telecom infrastructure.",
+      "publicNote": "Routing, switching, transport, programmable networking, and carrier-network CFP source relevant to telecom infrastructure.",
       "tags": [
         "networking",
         "communications",
@@ -945,7 +945,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "LAN/MAN, edge networking, programmable networks, and metro-access systems CFP source.",
+      "publicNote": "LAN/MAN, edge networking, programmable networks, and metro-access systems CFP source.",
       "tags": [
         "networking",
         "communications",
@@ -966,7 +966,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Sensing, communication, mobile networking, edge/IoT, and wireless systems CFP source.",
+      "publicNote": "Sensing, communication, mobile networking, edge/IoT, and wireless systems CFP source.",
       "tags": [
         "wireless",
         "mobile",
@@ -988,7 +988,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Security-focused communications/networking CFP source for secure wireless, network security, privacy, and critical infrastructure.",
+      "publicNote": "Security-focused communications/networking CFP source for secure wireless, network security, privacy, and critical infrastructure.",
       "tags": [
         "communications",
         "networking",
@@ -1012,7 +1012,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Official ICNC 2026 CFP page with symposium CFP links and paper-submission dates.",
+      "publicNote": "Official ICNC 2026 CFP page with symposium CFP links and paper-submission dates.",
       "tags": [
         "communications",
         "networking",
@@ -1034,7 +1034,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Official WiMob 2026 important-dates page; main conference submission date is June 28, 2026 firm.",
+      "publicNote": "Official WiMob 2026 important-dates page; main conference submission date is June 28, 2026 firm.",
       "tags": [
         "wireless",
         "mobile",
@@ -1056,7 +1056,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Cloud networking, edge/cloud systems, network softwarization, and telecom cloud CFP source.",
+      "publicNote": "Cloud networking, edge/cloud systems, network softwarization, and telecom cloud CFP source.",
       "tags": [
         "networking",
         "cloud",
@@ -1079,7 +1079,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Military, tactical, resilient, satellite, spectrum, and wireless communications CFP source. Official current-year site may reject automated fetches; keep as manual official source until CFP text is crawlable.",
+      "publicNote": "Military, tactical, resilient, satellite, spectrum, and wireless communications CFP source. Official current-year site may reject automated fetches; keep as manual official source until CFP text is crawlable.",
       "tags": [
         "communications",
         "wireless",
@@ -1100,7 +1100,7 @@
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
       "impactFactorYear": "N/A for conferences",
-      "note": "Advanced networks, telecommunications systems, optical/wireless networks, SDN/NFV, and 5G/6G CFP source. Official current-year site may reject automated fetches; keep as manual official source until CFP text is crawlable.",
+      "publicNote": "Advanced networks, telecommunications systems, optical/wireless networks, SDN/NFV, and 5G/6G CFP source. Official current-year site may reject automated fetches; keep as manual official source until CFP text is crawlable.",
       "tags": [
         "communications",
         "networking",
@@ -1117,7 +1117,7 @@
       "url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
       "conferenceDates": "February 16-23, 2027",
       "location": "Montréal, Canada",
-      "note": "Official AAAI-27 main technical track CFP; full papers due July 28, 2026 after abstracts on July 21.",
+      "publicNote": "Official AAAI-27 main technical track CFP; full papers due July 28, 2026 after abstracts on July 21.",
       "tags": [
         "ai",
         "ml",
@@ -1133,7 +1133,7 @@
       "url": "https://icmlcn2026.ieee-icmlcn.org/",
       "conferenceDates": "TBD / official page",
       "location": "TBD / official page",
-      "note": "IEEE machine-learning-for-communications venue; important for AI-native wireless, network optimization, and learning-enabled RAN work.",
+      "publicNote": "IEEE machine-learning-for-communications venue; important for AI-native wireless, network optimization, and learning-enabled RAN work.",
       "tags": [
         "wireless",
         "communications",
@@ -1149,7 +1149,7 @@
       "url": "https://www.ieeelcn.org/",
       "conferenceDates": "TBD / official page",
       "location": "TBD / official page",
-      "note": "IEEE LCN annual hub; monitor for local, edge, IoT, and networked systems CFP updates.",
+      "publicNote": "IEEE LCN annual hub; monitor for local, edge, IoT, and networked systems CFP updates.",
       "tags": [
         "networking",
         "edge",
@@ -1164,7 +1164,7 @@
       "url": "https://sensys.acm.org/2026/",
       "conferenceDates": "TBD / official page",
       "location": "TBD / official page",
-      "note": "ACM SenSys official site; useful for sensing, IoT, mobile/edge systems, and wireless sensor-network submissions.",
+      "publicNote": "ACM SenSys official site; useful for sensing, IoT, mobile/edge systems, and wireless sensor-network submissions.",
       "tags": [
         "iot",
         "edge",
@@ -1181,7 +1181,7 @@
       "edition": 2027,
       "conferenceDates": "2027-12-07 to 2027-12-10 (tentative)",
       "location": "TBD / official page",
-      "note": "Official SEC 2027 call for papers. Consult the official schedule for submission dates.",
+      "publicNote": "Official SEC 2027 call for papers. Consult the official schedule for submission dates.",
       "tags": [
         "edge",
         "cloud",
@@ -1197,7 +1197,7 @@
       "url": "https://iccps.acm.org/2027/",
       "conferenceDates": "2027-05-17 to 2027-05-20",
       "location": "Boulder, Colorado, USA",
-      "note": "Official HSCC+ICCPS 2027 site (CPS-IoT Week 2027, Boulder); paper deadline was November 5, 2026.",
+      "publicNote": "Official HSCC+ICCPS 2027 site (CPS-IoT Week 2027, Boulder); paper deadline was November 5, 2026.",
       "tags": [
         "cps",
         "edge",
@@ -1214,7 +1214,7 @@
       "url": "https://iwqos2026.ieee-iwqos.org/",
       "conferenceDates": "TBD / official page",
       "location": "TBD / official page",
-      "note": "IWQoS official annual site; monitor for QoS, scheduling, network management, edge/cloud, and AI-for-networking calls.",
+      "publicNote": "IWQoS official annual site; monitor for QoS, scheduling, network management, edge/cloud, and AI-for-networking calls.",
       "tags": [
         "networking",
         "qos",
@@ -1230,7 +1230,7 @@
       "url": "https://www.comsoc.org/publications/journals/ieee-tccn/cfp",
       "conferenceDates": "Continuous submissions / special issues via official page",
       "location": "Journal / online submission",
-      "note": "Official IEEE ComSoc TCCN CFP page for cognitive communications, networking, spectrum sharing, and AI-native network topics.",
+      "publicNote": "Official IEEE ComSoc TCCN CFP page for cognitive communications, networking, spectrum sharing, and AI-native network topics.",
       "tags": [
         "journal",
         "wireless",
@@ -1247,7 +1247,7 @@
       "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
       "conferenceDates": "Continuous submissions / special issues via official page",
       "location": "Journal / online submission",
-      "note": "Official IEEE ComSoc TGCN CFP page for energy-efficient communications, sustainable networking, and green edge/cloud systems.",
+      "publicNote": "Official IEEE ComSoc TGCN CFP page for energy-efficient communications, sustainable networking, and green edge/cloud systems.",
       "tags": [
         "journal",
         "wireless",
@@ -1267,7 +1267,7 @@
       "deadline": "2026-01-12",
       "qualityTier": "workshop track under flagship wireless communications conference",
       "impactFactor": "N/A — workshop; use parent conference context instead",
-      "note": "Official WCNC 2026 call for workshop papers; monitored for wireless, RAN, 6G, and communications workshop deadlines.",
+      "publicNote": "Official WCNC 2026 call for workshop papers; monitored for wireless, RAN, 6G, and communications workshop deadlines.",
       "tags": [
         "wireless",
         "communications",
@@ -1290,7 +1290,7 @@
       "deadline": "2027-03-22",
       "qualityTier": "workshop track under IFIP Networking",
       "impactFactor": "N/A — workshop; use parent conference context instead",
-      "note": "The official workshop call lists Mar 22, 2027 as the tentative workshop paper deadline, separate from the organizer proposal and call deadlines. It names Lugano, Switzerland; the official IFIP Networking 2027 Venue page lists University College Dublin, Dublin, Ireland. Confirm the workshop venue before making travel plans.",
+      "publicNote": "The official workshop call lists Mar 22, 2027 as the tentative workshop paper deadline, separate from the organizer proposal and call deadlines. It names Lugano, Switzerland; the official IFIP Networking 2027 Venue page lists University College Dublin, Dublin, Ireland. Confirm the workshop venue before making travel plans.",
       "tags": [
         "networking",
         "workshops",
@@ -1313,7 +1313,7 @@
       "deadline": "2026-06-05",
       "qualityTier": "workshop track under ACM MobiCom",
       "impactFactor": "N/A — workshop; use parent conference context instead",
-      "note": "Official MobiCom 2026 workshop/tutorial CFP page; includes workshop paper submission date for mobile/wireless/networking workshops.",
+      "publicNote": "Official MobiCom 2026 workshop/tutorial CFP page; includes workshop paper submission date for mobile/wireless/networking workshops.",
       "tags": [
         "wireless",
         "mobile",
@@ -1336,7 +1336,7 @@
       "deadline": "2026-08-31",
       "qualityTier": "AI-RAN workshop under ACM MobiHoc",
       "impactFactor": "N/A — workshop; use parent conference/workshop context instead",
-      "note": "Official MobiHoc 2026 AI-RAN workshop page with explicit workshop paper submission deadline; highly relevant to AI-native RAN work.",
+      "publicNote": "Official MobiHoc 2026 AI-RAN workshop page with explicit workshop paper submission deadline; highly relevant to AI-native RAN work.",
       "tags": [
         "wireless",
         "ai-ran",
@@ -1359,7 +1359,7 @@
       "deadline": "2026-08-31",
       "qualityTier": "NextG/ML workshop under ACM MobiHoc",
       "impactFactor": "N/A — workshop; use parent conference/workshop context instead",
-      "note": "Official MobiHoc 2026 ML4NxtGNet workshop page with explicit workshop paper submission deadline; relevant to ML for wireless and next-generation networks.",
+      "publicNote": "Official MobiHoc 2026 ML4NxtGNet workshop page with explicit workshop paper submission deadline; relevant to ML for wireless and next-generation networks.",
       "tags": [
         "wireless",
         "machine-learning",
@@ -1382,7 +1382,7 @@
       "deadline": "2026-05-19",
       "qualityTier": "workshop track under IEEE VTC-Fall",
       "impactFactor": "N/A — workshop; use parent conference context instead",
-      "note": "Official VTC-Fall 2026 current workshops page; includes paper submission deadline for generative-AI air-ground collaborative robotics networks workshop.",
+      "publicNote": "Official VTC-Fall 2026 current workshops page; includes paper submission deadline for generative-AI air-ground collaborative robotics networks workshop.",
       "tags": [
         "wireless",
         "vehicular",
@@ -1405,7 +1405,7 @@
       "deadline": "2026-04-10",
       "qualityTier": "workshop track under EuCNC & 6G Summit",
       "impactFactor": "N/A — workshop; use parent conference context instead",
-      "note": "Official EuCNC & 6G Summit workshop page; tracks 6G workshop proposal and workshop paper submission deadlines.",
+      "publicNote": "Official EuCNC & 6G Summit workshop page; tracks 6G workshop proposal and workshop paper submission deadlines.",
       "tags": [
         "wireless",
         "6g",

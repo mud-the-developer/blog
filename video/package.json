@@ -13,10 +13,13 @@
     "render:all": "node render.mjs all"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.547",
+    "@remotion/cli": "4.0.550",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "remotion": "4.0.547"
+    "remotion": "4.0.550"
+  },
+  "overrides": {
+    "semver@7.5.3": "7.8.6"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

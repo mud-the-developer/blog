@@ -106,7 +106,10 @@ test('Gemma calls default to a Gemma 4 model unless overridden', () => {
 
 test('Gemma API helper falls back to another Google model when the primary model is unavailable', async () => {
   const urls = [];
-  globalThis.fetch = async (url) => {
+  globalThis.fetch = async (url, init) => {
+    assert.equal(new URL(url).search, '');
+    assert.equal(new Headers(init.headers).get('x-goog-api-key'), mockEnv().GOOGLE_AI_API_KEY);
+    assert.equal(init.redirect, 'error');
     urls.push(String(url));
     if (String(url).includes('/models/gemma-4-31b-it:generateContent')) {
       return new Response(JSON.stringify({ error: { message: 'temporarily unavailable' } }), { status: 503 });
@@ -621,7 +624,7 @@ test('a failed or malformed snapshot is not treated as empty coverage or cached'
       env: { ASSETS: { fetch: () => unavailable } },
     });
     const body = await response.json();
-    assert.equal(body.cacheStatus, 'miss');
+    assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.deepEqual(body.candidates, []);
     assert.deepEqual(body.sourceStatus, [
       { id: 'x', provenance: 'snapshot', status: 'error', reason: 'Snapshot could not be loaded' },
@@ -769,8 +772,9 @@ test('news search caches identical exact-source responses to avoid repeated prov
   assert.equal(first.status, 200);
   assert.equal(second.status, 200);
   assert.equal(providerFetches, 1);
-  assert.equal(firstBody.cacheStatus, 'miss');
-  assert.equal(secondBody.cacheStatus, 'hit');
+  assert.equal(first.headers.get('cache-control'), 'no-store');
+  assert.equal(second.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(secondBody, firstBody);
   assert.deepEqual(
     secondBody.candidates.map((candidate) => candidate.url),
     firstBody.candidates.map((candidate) => candidate.url),

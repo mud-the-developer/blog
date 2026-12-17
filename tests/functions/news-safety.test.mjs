@@ -101,7 +101,7 @@ test('duplicate source IDs fetch once and expansion cache hits do not call a mod
   const body = { query: 'safety-cache-query', queryMode: 'gemma-expand', sources: Array(100).fill('github-repositories') };
   await search({ request: request(body), env });
   const result = await (await search({ request: request(body), env })).json();
-  assert.equal(result.cacheStatus, 'hit');
+  assert.equal('cacheStatus' in result, false);
   assert.equal(models, 1);
   assert.equal(providers, 1);
   assert.deepEqual(result.searched, ['github-repositories']);

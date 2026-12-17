@@ -31,6 +31,17 @@ async function runtimeAudit(page) {
   });
 }
 
+test('performance measurements omit the full page address, cookies and referrer', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'private', value: 'fixture', url: baseURL }]);
+  const measurement = page.waitForRequest('**/api/vitals');
+  await page.goto('/cfp/?q=private#unpublished');
+  const request = await measurement;
+  const headers = await request.allHeaders();
+  expect(headers.referer).toBeUndefined();
+  expect(headers.cookie).toBeUndefined();
+  expect(request.postDataJSON()).toEqual({ name: expect.stringMatching(/^(TTFB|FCP|CLS|INP|LCP)$/), value: expect.any(Number) });
+});
+
 test('desktop and mobile v3 homepage stay fast, readable, and free of decorative motion', async ({ browser }) => {
   for (const [name, contextOptions] of [
     ['desktop', { viewport: desktopViewport }],

@@ -5,55 +5,32 @@
   'use strict';
 
   const endpoint = '/api/vitals';
-  const sampleRate = 1.0;
-
-  function rateMetric(name, value) {
-    const thresholds = {
-      CLS: [0.1, 0.25],
-      FCP: [1800, 3000],
-      INP: [200, 500],
-      LCP: [2500, 4000],
-      TTFB: [800, 1800],
-    };
-    const limits = thresholds[name];
-    if (!limits) return 'unknown';
-    if (value <= limits[0]) return 'good';
-    if (value <= limits[1]) return 'needs-improvement';
-    return 'poor';
-  }
 
   window.__mudReportWebVital = function reportWebVital(metric) {
-    if (!metric || Math.random() > sampleRate) return;
-    const navigation = performance.getEntriesByType('navigation')[0];
+    if (!metric) return;
     const value = metric.name === 'CLS' ? metric.value : Math.round(metric.value);
-    const body = JSON.stringify({
-      name: metric.name,
-      value,
-      rating: metric.rating || rateMetric(metric.name, value),
-      id: metric.id,
-      delta: metric.delta,
-      url: location.href,
-      ua: navigator.userAgent,
-      ts: Date.now(),
-      navType: navigation?.type || 'unknown',
-      connection: navigator.connection?.effectiveType || 'unknown',
+    // sendBeacon would include cookies and the full same-origin referrer.
+    fetch(endpoint, {
+      method: 'POST',
+      mode: 'same-origin',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      keepalive: true,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name: metric.name, value }),
+    }).catch(() => {
+      // A blocked measurement must not interrupt navigation or trigger retries.
     });
-    navigator.sendBeacon(endpoint, body);
   };
 
   if (typeof PerformanceObserver !== 'function') return;
 
-  const metricId = (prefix) => `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
   const reported = new Set();
   const emitOnce = (name, value) => {
     if (reported.has(name) || !Number.isFinite(value) || value < 0) return;
     reported.add(name);
-    window.__mudReportWebVital({
-      name,
-      value,
-      delta: value,
-      id: metricId(name.toLowerCase()),
-    });
+    window.__mudReportWebVital({ name, value });
   };
 
   const nav = performance.getEntriesByType('navigation')[0];

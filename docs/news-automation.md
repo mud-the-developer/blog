@@ -21,6 +21,7 @@ The function uses selected searched candidates first, adds deployed blog assets 
 ## Safety and request budgets
 
 - Pages APIs require a JSON object and cap streamed request bodies at **32 KiB**, even without `Content-Length`. Candidate lists are limited to 12, keywords to six bounded terms, and source IDs are deduplicated before upstream requests.
+- Search terms go to the selected live sources and, if expansion is enabled, to the model provider. Repeated identical requests can reuse a response for ten minutes in the same worker. Search responses are not written to the shared edge cache.
 - Search-cache lookup happens **before** AI keyword expansion. Each provider attempt has a **15-second** timeout including JSON reading; at most three models are attempted. Network/JSON failures return a source-backed fallback instead of leaking transport details or credentials.
 - Cross-site browser requests are rejected. A per-client, per-isolate burst guard allows **20 searches / 6 drafts per minute**, returning 429 and `Retry-After`. This is a local safeguard, **not a distributed or account-wide spending quota**: configure Cloudflare WAF rate limits on both API paths and provider-side budget controls before relying on public AI access at scale. No WAF resources are provisioned by the code change.
 - The Rust local preview caps bodies at 32 KiB and has a shared process-wide 20-search/6-draft per-minute budget. It is intended for trusted development networks, not an Internet-facing production API.

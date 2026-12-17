@@ -9,6 +9,7 @@ The package directory is a complete copy of the independent repository's tracked
 - `/cfp/` and `/posts/cfp-radar/` show the same latest dashboard.
 - `posts/cfp/cfp-radar.md` is replaced on every successful daily update. There are no dated CFP posts or weekly archive links. Git history retains previous revisions.
 - `/cfp/data/latest.json` holds collection time, venue edition, detected date, verification state, fetch status, original verification time, and the evidence URL. When available, `deadlineCutoff` is the verified RFC 3339 instant with the official local offset; `configuredDeadline` stays the official calendar date.
+- Use `publicNote` only for text meant for publication. It replaces `note` in the source list and JSON snapshots. Legacy `note` values are ignored, not promoted. Keep personal notes outside the repository: the source list itself is public.
 - `/cfp/radar.ics` and `/cfp/data/radar.ics` are identical public mirrors of `data/cfp/radar.ics`. They list confirmed open deadlines. Calendar identity uses venue, edition, and call type (plus journal topic), not a changeable source URL or deadline.
 
 ```bash

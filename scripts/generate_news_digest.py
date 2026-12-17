@@ -555,10 +555,12 @@ def gemma_model_name() -> str:
 
 
 def gemma_api_url() -> str:
-    return (
-        f"https://generativelanguage.googleapis.com/v1beta/"
-        f"{gemma_model_name()}:generateContent?key={google_ai_api_key()}"
-    )
+    return f"https://generativelanguage.googleapis.com/v1beta/{gemma_model_name()}:generateContent"
+
+
+class NoModelRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 def gemma_request_timeout_seconds() -> float:
@@ -2298,12 +2300,12 @@ def gemma_json_request(cache_key: str, payload: dict[str, Any], *, temperature: 
                 },
             )
         )
-    if google_ai_api_key():
+    if google_key := google_ai_api_key():
         providers.append(
             (
                 "Gemini fallback",
                 gemma_api_url(),
-                {"Content-Type": "application/json", "User-Agent": "blog-news-digest/1.0"},
+                {"x-goog-api-key": google_key, "Content-Type": "application/json", "User-Agent": "blog-news-digest/1.0"},
                 {
                     "contents": [{"role": "user", "parts": [{"text": prompt_text}]}],
                     "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
@@ -2315,18 +2317,19 @@ def gemma_json_request(cache_key: str, payload: dict[str, Any], *, temperature: 
 
     attempts = gemma_request_attempts()
     last_error: Exception | None = None
+    opener = urllib.request.build_opener(NoModelRedirects)
     for provider_name, endpoint, headers, request_body in providers:
         parsed_endpoint = urlparse(endpoint)
-        if parsed_endpoint.scheme not in {"https", "http"} or not parsed_endpoint.hostname:
-            raise GemmaRequestError("Model API endpoint must be an HTTP(S) URL.")
-        req = urllib.request.Request(  # noqa: S310 — HTTP(S) endpoint validated above
+        if parsed_endpoint.scheme != "https" or not parsed_endpoint.hostname:
+            raise GemmaRequestError("Model API endpoint must be an HTTPS URL.")
+        req = urllib.request.Request(  # noqa: S310 — HTTPS endpoint validated above
             endpoint,
             data=json.dumps(request_body).encode("utf-8"),
             headers=headers,
         )
         for attempt in range(1, attempts + 1):
             try:
-                with urllib.request.urlopen(req, timeout=gemma_request_timeout_seconds()) as response:  # noqa: S310 — validated request
+                with opener.open(req, timeout=gemma_request_timeout_seconds()) as response:
                     api_payload = json.loads(response.read().decode("utf-8"))
                 if provider_name == "NVIDIA NIM":
                     response_text = (((api_payload.get("choices") or [{}])[0].get("message") or {}).get("content") or "")
@@ -2347,7 +2350,7 @@ def gemma_json_request(cache_key: str, payload: dict[str, Any], *, temperature: 
                 warn_digest(f"{provider_name} failed; trying the next configured provider.")
                 break
 
-    detail = f"{type(last_error).__name__}: {last_error}" if last_error else "unknown error"
+    detail = type(last_error).__name__ if last_error else "unknown error"
     raise GemmaRequestError(f"NVIDIA NIM and Gemini requests failed: {detail}")
 
 

@@ -31,12 +31,15 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
+        with:
+          toolchain: stable
 
       - name: Cache Rust build
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: Set up Node
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -46,6 +49,9 @@ jobs:
 
       - name: Install Node dependencies
         run: npm ci
+
+      - name: Build CFP Radar CLI
+        run: cargo build --locked --bin mud-blog
 
       - name: Generate CFP Radar artifacts
         env:
@@ -61,13 +67,18 @@ jobs:
           if [[ -n "${INPUT_DATE:-}" ]]; then
             args+=(--date "${INPUT_DATE}")
           fi
-          cargo run -- cfp update "${args[@]}"
+          ./target/debug/mud-blog.exe cfp update "${args[@]}"
+
+      - name: Validate CFP Radar and verify static site
+        run: |
+          set -euo pipefail
           cargo run -- cfp validate
           npm run build
           npm test
           npm run lint
 
-      - name: Commit and push CFP artifacts
+      - name: Commit CFP artifacts
+        id: commit
         run: |
           set -euo pipefail
           paths=(data/cfp posts/cfp static/cfp)
@@ -84,7 +95,18 @@ jobs:
           git add "${paths[@]}"
           issue_date="$(node -p "JSON.parse(require('fs').readFileSync('data/cfp/latest.json','utf8')).issueDate" 2>/dev/null || date +%F)"
           git commit -m "Refresh daily CFP Radar for ${issue_date}"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Push CFP artifacts
+        if: ${{ steps.commit.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_AUTH_HELPER: '!f() { if test "$1" = get; then printf "%s\n" "username=x-access-token" "password=$GH_TOKEN"; fi; }; f'
+        run: |
+          set -euo pipefail
+          auth=(-c credential.helper= --config-env=credential.https://github.com.helper=GIT_AUTH_HELPER)
+          git "${auth[@]}" pull --rebase origin main
+          git "${auth[@]}" push origin HEAD:main
 
           echo "CFP artifacts pushed; deploy runs via workflow_run."

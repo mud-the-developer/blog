@@ -57,8 +57,8 @@ pub struct CfpSource {
     pub impact_factor: String,
     #[serde(default, rename = "impactFactorYear")]
     pub impact_factor_year: String,
-    #[serde(default)]
-    pub note: String,
+    #[serde(default, rename = "publicNote")]
+    pub public_note: String,
     #[serde(default)]
     pub tags: Vec<String>,
     #[serde(default)]
@@ -141,7 +141,8 @@ pub struct CfpItem {
     pub verified_rank_year: String,
     pub impact_factor: String,
     pub impact_factor_year: String,
-    pub note: String,
+    #[serde(default)]
+    pub public_note: String,
     pub tags: Vec<String>,
     pub configured_deadline: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1155,8 +1156,8 @@ fn accepted_ai_deadline_signal(
 
 fn cfp_ai_prompt(source: &CfpSource, issue_date: &str, fetch_status: &str) -> String {
     format!(
-        "Find the official CFP paper or manuscript submission deadline for this research venue source. Use only official society, publisher, or venue pages. If the current URL is inaccessible, use Google Search grounding to find the official current page. Do not use WikiCFP, WASET, OMICS, SCIRP, conference-index, allconferencealert, or generic SEO deadline aggregators. Return JSON only with fields: status ('found' or 'not_found'), deadline (YYYY-MM-DD or null), evidence (one short quote containing the deadline wording), source_url (official URL used). Exclude deadlines for organizers to submit workshop proposals or publish calls for papers, as well as notification, camera-ready, registration, and event dates. Issue date: {issue_date}. Fetch status from crawler: {fetch_status}. Venue title: {}. Acronym: {}. Venue type: {}. Track: {}. Configured URL: {}. Notes: {}.",
-        source.title, source.acronym, source.venue_type, source.track, source.url, source.note
+        "Find the official CFP paper or manuscript submission deadline for this research venue source. Use only official society, publisher, or venue pages. If the current URL is inaccessible, use Google Search grounding to find the official current page. Do not use WikiCFP, WASET, OMICS, SCIRP, conference-index, allconferencealert, or generic SEO deadline aggregators. Return JSON only with fields: status ('found' or 'not_found'), deadline (YYYY-MM-DD or null), evidence (one short quote containing the deadline wording), source_url (official URL used). Exclude deadlines for organizers to submit workshop proposals or publish calls for papers, as well as notification, camera-ready, registration, and event dates. Issue date: {issue_date}. Fetch status from crawler: {fetch_status}. Venue title: {}. Acronym: {}. Venue type: {}. Track: {}. Configured URL: {}.",
+        source.title, source.acronym, source.venue_type, source.track, source.url
     )
 }
 
@@ -1165,8 +1166,14 @@ async fn ai_deadline_signal(
     source: &CfpSource,
     issue_date: &str,
     fetch_status: &str,
-) -> Option<AiDeadlineSignal> {
-    let api_key = google_api_key()?;
+    remaining: &mut usize,
+) -> Result<Option<AiDeadlineSignal>, BodyError> {
+    let Some(mut api_key) =
+        google_api_key().and_then(|key| reqwest::header::HeaderValue::from_str(&key).ok())
+    else {
+        return Ok(None);
+    };
+    api_key.set_sensitive(true);
     let prompt = cfp_ai_prompt(source, issue_date, fetch_status);
     for model in cfp_ai_model_names() {
         let endpoint =
@@ -1181,7 +1188,7 @@ async fn ai_deadline_signal(
         });
         let Ok(response) = client
             .post(&endpoint)
-            .query(&[("key", api_key.as_str())])
+            .header("x-goog-api-key", api_key.clone())
             .json(&body)
             .send()
             .await
@@ -1195,9 +1202,14 @@ async fn ai_deadline_signal(
             ) {
                 continue;
             }
-            return None;
+            return Ok(None);
         }
-        let Ok(value) = response.json::<serde_json::Value>().await else {
+        let bytes = match bounded_body(response, AI_RESPONSE_LIMIT, remaining).await {
+            Ok(bytes) => bytes,
+            Err(BodyError::Read) => continue,
+            Err(error) => return Err(error),
+        };
+        let Ok(value) = serde_json::from_slice::<serde_json::Value>(&bytes) else {
             continue;
         };
         let text = value["candidates"]
@@ -1216,10 +1228,10 @@ async fn ai_deadline_signal(
             continue;
         };
         if let Some(signal) = accepted_ai_deadline_signal(finding, source, &model) {
-            return Some(signal);
+            return Ok(Some(signal));
         }
     }
-    None
+    Ok(None)
 }
 
 fn should_use_ai_deadline_fallback(
@@ -1280,7 +1292,7 @@ fn validate_source_quality(items: &[CfpItem]) -> RadarResult<()> {
             item.title.to_ascii_lowercase(),
             item.acronym.to_ascii_lowercase(),
             item.track.to_ascii_lowercase(),
-            item.note.to_ascii_lowercase()
+            item.public_note.to_ascii_lowercase()
         );
         if let Some(pattern) = contains_any(&haystack, BLOCKED_CFP_SOURCE_PATTERNS) {
             return Err(format!(
@@ -1458,11 +1470,60 @@ fn deadline_signals_from_text(text: &str, issue_date: &str) -> Vec<String> {
     signals
 }
 
+const PAGE_LIMIT: usize = 8 * 1024 * 1024;
+const SOURCE_LIMIT: usize = 16 * 1024 * 1024;
+const AI_RESPONSE_LIMIT: usize = 1024 * 1024;
+const OVERSIZED: &str = "response too large";
+
+#[derive(Debug, PartialEq)]
+enum BodyError {
+    Read,
+    TooLarge,
+}
+
+async fn bounded_body(
+    mut response: reqwest::Response,
+    limit: usize,
+    remaining: &mut usize,
+) -> Result<Vec<u8>, BodyError> {
+    let limit = limit.min(*remaining);
+    if response.content_length().is_some_and(|n| n > limit as u64) {
+        return Err(BodyError::TooLarge);
+    }
+    let mut bytes = Vec::new();
+    while let Some(chunk) = response.chunk().await.map_err(|_| BodyError::Read)? {
+        if chunk.len() > limit - bytes.len() {
+            return Err(BodyError::TooLarge);
+        }
+        // A later read failure must not refund earlier chunks to another attempt.
+        *remaining -= chunk.len();
+        bytes.extend_from_slice(&chunk);
+    }
+    Ok(bytes)
+}
+
+async fn bounded_html(
+    response: reqwest::Response,
+    remaining: &mut usize,
+) -> Result<String, BodyError> {
+    let bytes = bounded_body(response, PAGE_LIMIT, remaining).await?;
+    Ok(String::from_utf8(bytes)
+        .unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned()))
+}
+
 #[derive(Debug)]
 struct CfpPage {
     status: String,
     url: String,
     html: String,
+}
+
+impl CfpPage {
+    fn oversized(mut self) -> Self {
+        self.status = OVERSIZED.into();
+        self.html = String::new();
+        self
+    }
 }
 
 #[derive(Clone)]
@@ -1500,7 +1561,7 @@ fn cfp_http_client(system_tls: bool, user_agent: &str) -> RadarResult<reqwest::C
     .build()?)
 }
 
-async fn fetch_cfp_page(client: &CfpHttpClient, url: &str) -> CfpPage {
+async fn fetch_cfp_page(client: &CfpHttpClient, url: &str, remaining: &mut usize) -> CfpPage {
     let mut page = CfpPage {
         status: "fetch failed".to_string(),
         url: url.to_string(),
@@ -1518,7 +1579,7 @@ async fn fetch_cfp_page(client: &CfpHttpClient, url: &str) -> CfpPage {
         return page;
     }
     page.url = response.url().to_string();
-    match response.text().await {
+    match bounded_html(response, remaining).await {
         Ok(html) => {
             page.status = "fetched".to_string();
             let frames = cfp_frame_urls(&html, &page.url);
@@ -1527,9 +1588,12 @@ async fn fetch_cfp_page(client: &CfpHttpClient, url: &str) -> CfpPage {
             for url in frames {
                 if let Ok(response) = client.get(&url).await
                     && response.status().is_success()
-                    && let Ok(html) = response.text().await
                 {
-                    page.html.push_str(&html);
+                    match bounded_html(response, remaining).await {
+                        Ok(html) => page.html.push_str(&html),
+                        Err(BodyError::TooLarge) => return page.oversized(),
+                        Err(BodyError::Read) => {}
+                    }
                 }
             }
             if has_frames {
@@ -1551,14 +1615,19 @@ async fn fetch_cfp_page(client: &CfpHttpClient, url: &str) -> CfpPage {
                     && response.status().is_success()
                 {
                     let url = response.url().to_string();
-                    if let Ok(html) = response.text().await {
-                        page.html.push_str(&html);
-                        page.url = url;
+                    match bounded_html(response, remaining).await {
+                        Ok(html) => {
+                            page.html.push_str(&html);
+                            page.url = url;
+                        }
+                        Err(BodyError::TooLarge) => return page.oversized(),
+                        Err(BodyError::Read) => {}
                     }
                 }
             }
         }
-        Err(_) => page.status = "decode failed".to_string(),
+        Err(BodyError::TooLarge) => return page.oversized(),
+        Err(BodyError::Read) => page.status = "decode failed".to_string(),
     }
     page
 }
@@ -1725,6 +1794,7 @@ async fn resolve_primary_cfp_page(
     source: &CfpSource,
     mut page: CfpPage,
     issue_date: &str,
+    remaining: &mut usize,
 ) -> CfpPage {
     if page.status == "fetched"
         && source
@@ -1740,7 +1810,10 @@ async fn resolve_primary_cfp_page(
         let Some(url) = official_cfp_link(source, &page) else {
             break;
         };
-        let next = fetch_cfp_page(client, &url).await;
+        let next = fetch_cfp_page(client, &url, remaining).await;
+        if next.status == OVERSIZED {
+            return next;
+        }
         let same_edition = source
             .edition
             .is_none_or(|year| edition_in_url(&next.url).is_none_or(|found| found == year));
@@ -1773,11 +1846,19 @@ async fn resolve_primary_cfp_page(
     page
 }
 
+fn edition_note(source: &CfpSource, year: i32) -> String {
+    format!(
+        "Official {} {year} submission call. Automatically resolved from {}.",
+        source.acronym, source.url
+    )
+}
+
 async fn resolve_source_page(
     client: &CfpHttpClient,
     mut source: CfpSource,
     issue_date: &str,
     previous: Option<&CfpItem>,
+    remaining: &mut usize,
 ) -> (CfpSource, CfpPage) {
     source.edition = source_edition(&source);
     if let Some(previous) = previous
@@ -1789,12 +1870,16 @@ async fn resolve_source_page(
                 && !is_cfp_document_url(&source.url)))
         && trusted_cfp_url(&previous.url)
     {
+        if let Some(year) = previous.edition
+            && previous.edition > source.edition
+        {
+            source.public_note = edition_note(&source, year);
+        }
         source.url = previous.url.clone();
         source.edition = previous.edition;
         source.deadline = None;
         source.conference_dates = previous.conference_dates.clone();
         source.location = previous.location.clone();
-        source.note = previous.note.clone();
     }
     let issue_year = chrono::NaiveDate::parse_from_str(issue_date, "%Y-%m-%d")
         .expect("validated issue date")
@@ -1808,16 +1893,17 @@ async fn resolve_source_page(
         let mut next_source = source.clone();
         next_source.url = url.clone();
         next_source.edition = Some(next_year);
-        let page = fetch_cfp_page(client, &url).await;
-        let page = resolve_primary_cfp_page(client, &next_source, page, issue_date).await;
+        let page = fetch_cfp_page(client, &url, remaining).await;
+        let page =
+            resolve_primary_cfp_page(client, &next_source, page, issue_date, remaining).await;
+        if page.status == OVERSIZED {
+            return (source, page);
+        }
         let previous_deadline = previous
             .and_then(|item| item.configured_deadline.as_deref())
             .or(source.deadline.as_deref());
         if confirms_edition(&page, next_year, issue_date, previous_deadline) {
-            source.note = format!(
-                "Official {} {next_year} submission call. Automatically resolved from {}.",
-                source.acronym, source.url
-            );
+            source.public_note = edition_note(&source, next_year);
             source.url = page.url.clone();
             source.edition = Some(next_year);
             source.deadline = None;
@@ -1826,8 +1912,8 @@ async fn resolve_source_page(
             return (source, page);
         }
     }
-    let page = fetch_cfp_page(client, &source.url).await;
-    let page = resolve_primary_cfp_page(client, &source, page, issue_date).await;
+    let page = fetch_cfp_page(client, &source.url, remaining).await;
+    let page = resolve_primary_cfp_page(client, &source, page, issue_date, remaining).await;
     if page.status == "fetched" {
         source.url = page.url.clone();
     }
@@ -1920,7 +2006,7 @@ fn special_issue_source(
     );
     call.url = url;
     call.deadline = Some(deadline.to_string());
-    call.note = format!(
+    call.public_note = format!(
         "Special issue: {title}. Manuscript submission deadline: {deadline}. Source hub: {}",
         source.url
     );
@@ -2140,7 +2226,7 @@ fn item_from_source(
         verified_rank_year: source.verified_rank_year,
         impact_factor: configured_or_tbd(&source.impact_factor),
         impact_factor_year: source.impact_factor_year,
-        note: source.note,
+        public_note: source.public_note,
         tags: source.tags,
         configured_deadline: deadline,
         deadline_cutoff,
@@ -2504,7 +2590,11 @@ fn calendar_dates(item: &CfpItem) -> Option<CalendarDates> {
     Some(CalendarDates::AllDay(date, date.succ_opt()?))
 }
 
-fn append_calendar_cutoff(details: &mut String, item: &CfpItem) {
+fn append_calendar_details(details: &mut String, item: &CfpItem) {
+    if !item.public_note.is_empty() {
+        details.push_str("\nNote: ");
+        details.push_str(&item.public_note);
+    }
     if let Some(cutoff) = item.deadline_cutoff {
         details.push_str("\nCutoff: ");
         details.push_str(&cutoff_label(cutoff));
@@ -2524,10 +2614,10 @@ fn google_calendar_url(item: &CfpItem) -> Option<String> {
     };
     let title = format!("[CFP] {} ({}) Submission", item.acronym, item.venue_type);
     let mut details = format!(
-        "Track: {}\nDeadline Status: {}\nOfficial CFP Page: {}\nNote: {}",
-        item.track, item.deadline_status, item.url, item.note
+        "Track: {}\nDeadline Status: {}\nOfficial CFP Page: {}",
+        item.track, item.deadline_status, item.url
     );
-    append_calendar_cutoff(&mut details, item);
+    append_calendar_details(&mut details, item);
 
     let mut url = String::from("https://calendar.google.com/calendar/render?action=TEMPLATE");
     url.push_str("&text=");
@@ -2638,10 +2728,10 @@ pub fn render_calendar(issue: &CfpIssue, product: &str, domain: &str) -> String 
                 ),
             );
             let mut details = format!(
-                "Field: {}\nStatus: {}\nOfficial CFP: {}\nNote: {}",
-                item.track, item.deadline_status, item.url, item.note
+                "Field: {}\nStatus: {}\nOfficial CFP: {}",
+                item.track, item.deadline_status, item.url
             );
-            append_calendar_cutoff(&mut details, item);
+            append_calendar_details(&mut details, item);
             push_ics_line(&mut out, &format!("DESCRIPTION:{}", ics_escape(&details)));
             push_ics_line(&mut out, &format!("URL:{}", item.url));
             if !item.location.is_empty() && item.location != "TBD / official page" {
@@ -2872,7 +2962,9 @@ pub fn append_markdown(output: &mut String, issue: &CfpIssue) {
         if let Some(verified) = &item.last_verified_at {
             output.push_str(&format!("- Last verified: `{verified}`\n"));
         }
-        output.push_str(&format!("- Note: {}\n", markdown_escape(&item.note)));
+        if !item.public_note.is_empty() {
+            output.push_str(&format!("- Note: {}\n", markdown_escape(&item.public_note)));
+        }
         if item.deadline_signals.is_empty() {
             output.push_str(
                 "- Page signal: no compact deadline snippet was detected in this run.\n\n",
@@ -2930,6 +3022,18 @@ pub async fn collect(
     let mut fetched_count = 0;
     let ai_targets = cfp_ai_target_tokens();
     let mut ai_requests_remaining = cfp_ai_max_requests();
+    let ai_client = if ai_requests_remaining > 0 && cfp_ai_fallback_enabled() {
+        Some(
+            reqwest::Client::builder()
+                .use_rustls_tls()
+                .timeout(Duration::from_secs(18))
+                .user_agent(user_agent)
+                .redirect(reqwest::redirect::Policy::none())
+                .build()?,
+        )
+    } else {
+        None
+    };
     loop {
         while pending.len() < 8 {
             let Some(source) = sources.next() else { break };
@@ -2945,17 +3049,18 @@ pub async fn collect(
             let client = client.clone();
             let date = issue_date.clone();
             pending.spawn(async move {
-                resolve_source_page(&client, source, &date, previous.as_ref()).await
+                let mut remaining = SOURCE_LIMIT;
+                let (source, page) =
+                    resolve_source_page(&client, source, &date, previous.as_ref(), &mut remaining)
+                        .await;
+                (source, page, remaining)
             });
         }
         let Some(result) = pending.join_next().await else {
             break;
         };
-        let (mut source, page) = result?;
+        let (mut source, mut page, mut remaining) = result?;
         *tracks.entry(source.track.clone()).or_insert(0) += 1;
-        if page.status == "fetched" {
-            fetched_count += 1;
-        }
         let previous_items: Vec<&CfpItem> = previous
             .as_ref()
             .map(|issue| {
@@ -2969,9 +3074,11 @@ pub async fn collect(
         if source.venue_type.to_ascii_lowercase().contains("journal") {
             let calls = journal_calls_from_html(&source, &page.html);
             if !calls.is_empty() {
+                fetched_count += 1;
                 for call in calls {
                     let deadline = call.deadline.clone();
-                    let signals = vec![call.note.clone()];
+                    // Only the generated hub excerpt is evidence, never a configured note.
+                    let signals = vec![call.public_note.clone()];
                     items.push(item_from_source(
                         call,
                         page.status.clone(),
@@ -2986,6 +3093,10 @@ pub async fn collect(
             if page.status != "fetched" && !previous_items.is_empty() {
                 for old in previous_items {
                     let mut item = old.clone();
+                    // Keep the per-call evidence, not a previous manually entered annotation.
+                    if !item.deadline_signals.contains(&item.public_note) {
+                        item.public_note.clone_from(&source.public_note);
+                    }
                     item.fetch_status = page.status.clone();
                     item.days_until_deadline = item
                         .configured_deadline
@@ -3003,6 +3114,8 @@ pub async fn collect(
         let mut evidence = deadline_evidence_from_html(&page.html, &issue_date);
         let mut detected = None;
         if ai_requests_remaining > 0
+            && page.status != OVERSIZED
+            && let Some(ai_client) = &ai_client
             && should_use_ai_deadline_fallback(&source, &page.status, &ai_targets)
             && !evidence
                 .signals
@@ -3011,8 +3124,19 @@ pub async fn collect(
             && inferred_deadline_from_signals(&evidence.signals, &issue_date).is_none()
         {
             ai_requests_remaining -= 1;
-            if let Some(ai) =
-                ai_deadline_signal(&client.primary, &source, &issue_date, &page.status).await
+            let finding = ai_deadline_signal(
+                ai_client,
+                &source,
+                &issue_date,
+                &page.status,
+                &mut remaining,
+            )
+            .await;
+            if finding.is_err() {
+                page = page.oversized();
+                evidence = Vec::new().into();
+            }
+            if let Ok(Some(ai)) = finding
                 && edition_in_url(&ai.source_url).is_none_or(|edition| {
                     source
                         .edition
@@ -3024,6 +3148,9 @@ pub async fn collect(
                 detected = ai.deadline;
                 evidence.signals.push(ai.signal);
             }
+        }
+        if page.status == "fetched" {
+            fetched_count += 1;
         }
         let old = previous_items
             .into_iter()
@@ -3281,7 +3408,7 @@ mod tests {
             verified_rank_year: String::new(),
             impact_factor: String::new(),
             impact_factor_year: String::new(),
-            note: "Official source quality test item".to_string(),
+            public_note: "Official source quality test item".to_string(),
             tags: vec!["wireless".to_string()],
             configured_deadline: None,
             deadline_cutoff: None,
@@ -3314,7 +3441,7 @@ mod tests {
             verified_rank_year: String::new(),
             impact_factor: String::new(),
             impact_factor_year: String::new(),
-            note: "Official source quality test item".to_string(),
+            public_note: "Official source quality test item".to_string(),
             tags: vec!["wireless".to_string()],
             deadline: None,
             edition: None,
@@ -4376,18 +4503,29 @@ mod tests {
     async fn mock_icc_pages(
         pages: Vec<(u16, String)>,
     ) -> (CfpHttpClient, String, tokio::task::JoinHandle<()>) {
+        let responses = pages
+            .into_iter()
+            .map(|(status, body)| {
+                format!(
+                    "HTTP/1.1 {status} Response\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                )
+            })
+            .collect();
+        mock_icc_responses(responses).await
+    }
+
+    async fn mock_icc_responses(
+        responses: Vec<String>,
+    ) -> (CfpHttpClient, String, tokio::task::JoinHandle<()>) {
         use tokio::io::{AsyncReadExt, AsyncWriteExt};
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let address = listener.local_addr().unwrap();
         let server = tokio::spawn(async move {
-            for (status, body) in pages {
+            for response in responses {
                 let (mut stream, _) = listener.accept().await.unwrap();
                 let mut request = [0; 4096];
                 assert!(stream.read(&mut request).await.unwrap() > 0);
-                let response = format!(
-                    "HTTP/1.1 {status} Response\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
-                    body.len()
-                );
                 stream.write_all(response.as_bytes()).await.unwrap();
             }
         });
@@ -4406,6 +4544,76 @@ mod tests {
             format!("http://icc2027.ieee-icc.org:{}/", address.port()),
             server,
         )
+    }
+
+    #[tokio::test]
+    async fn streamed_bodies_enforce_both_limits_without_truncating() {
+        let (client, root, server) = mock_icc_responses(vec![
+            "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\n".into(),
+            "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n3\r\nabc\r\n2\r\nde\r\n0\r\n\r\n".into(),
+            "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nabcd".into(),
+            "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nxyz".into(),
+        ])
+        .await;
+        let mut remaining = 16;
+        for _ in 0..2 {
+            let response = client.get(&root).await.unwrap();
+            assert_eq!(
+                bounded_body(response, 4, &mut remaining).await,
+                Err(BodyError::TooLarge)
+            );
+        }
+        let mut remaining = 6;
+        let response = client.get(&root).await.unwrap();
+        assert_eq!(
+            bounded_body(response, 4, &mut remaining).await.unwrap(),
+            b"abcd"
+        );
+        let response = client.get(&root).await.unwrap();
+        assert_eq!(
+            bounded_body(response, 4, &mut remaining).await,
+            Err(BodyError::TooLarge)
+        );
+        server.await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn oversized_subpages_discard_catalogue_dates_and_stop_edition_fallback() {
+        for link in [
+            "<frame src='/dates'>",
+            "<a href='/authors/call-symposium-papers'>Call for Symposium Papers</a>",
+        ] {
+            let html = format!("<p>Paper submission deadline: 16 October 2026</p>{link}");
+            let (client, root, server) = mock_icc_responses(vec![
+                format!("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{html}"),
+                format!(
+                    "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n",
+                    PAGE_LIMIT + 1
+                ),
+            ])
+            .await;
+            let source = quality_test_source("ICC", &root.replace("icc2027", "icc2026"));
+            let mut remaining = SOURCE_LIMIT;
+            let (source, page) =
+                resolve_source_page(&client, source, "2026-10-01", None, &mut remaining).await;
+            server.await.unwrap();
+            assert_eq!(page.status, OVERSIZED);
+            assert!(page.html.is_empty());
+            assert_eq!(source.edition, Some(2026));
+        }
+    }
+
+    #[tokio::test]
+    async fn edition_attempt_and_original_page_share_one_budget() {
+        let (client, root, server) =
+            mock_icc_pages(vec![(200, "pending".into()), (200, "more".into())]).await;
+        let source = quality_test_source("ICC", &root.replace("icc2027", "icc2026"));
+        let mut remaining = 10;
+        let (_, page) =
+            resolve_source_page(&client, source, "2026-10-01", None, &mut remaining).await;
+        server.await.unwrap();
+        assert_eq!(page.status, OVERSIZED);
+        assert!(page.html.is_empty());
     }
 
     #[tokio::test]
@@ -4434,7 +4642,10 @@ mod tests {
             .as_deref(),
             Some("2026-10-02")
         );
-        let page = resolve_primary_cfp_page(&client, &source, catalogue, "2026-10-01").await;
+        let mut remaining = SOURCE_LIMIT;
+        let page =
+            resolve_primary_cfp_page(&client, &source, catalogue, "2026-10-01", &mut remaining)
+                .await;
         server.abort();
         assert_eq!(page.status, "fetched");
         assert!(page.url.ends_with("/authors/call-symposium-papers"));
@@ -4459,7 +4670,10 @@ mod tests {
                 "<h1>IEEE ICC 2027</h1><p>Call for Technical Papers Deadline 2 October 2026</p><a href='{root}'>Visit Website</a>"
             ),
         };
-        let page = resolve_primary_cfp_page(&client, &source, catalogue, "2026-10-15").await;
+        let mut remaining = SOURCE_LIMIT;
+        let page =
+            resolve_primary_cfp_page(&client, &source, catalogue, "2026-10-15", &mut remaining)
+                .await;
         server.abort();
         let signals = deadline_signals_from_text(&strip_html(&page.html), "2026-10-15");
         let item = item_from_source(source, page.status, signals, "2026-10-15", None, None);
@@ -4483,8 +4697,18 @@ mod tests {
         previous.deadline_verified = true;
         previous.last_verified_at = Some((Utc::now() - chrono::Duration::days(1)).to_rfc3339());
         previous.deadline_signals = vec!["Paper Submission Deadline 16 October 2026".to_string()];
-        let (source, page) =
-            resolve_source_page(&client, source, "2026-10-15", Some(&previous)).await;
+        previous.public_note = "RetiredAnnotation".into();
+        source.public_note = "CurrentAnnotation".into();
+        let mut remaining = SOURCE_LIMIT;
+        let (source, page) = resolve_source_page(
+            &client,
+            source,
+            "2026-10-15",
+            Some(&previous),
+            &mut remaining,
+        )
+        .await;
+        assert_eq!(source.public_note, "CurrentAnnotation");
         server.abort();
         assert_eq!(source.url, previous.url);
         let item = item_from_source(
@@ -4739,10 +4963,19 @@ mod tests {
         let mut configured = resolved;
         configured.url = configured.url.replace("icc2027", "icc2026");
         configured.edition = Some(2026);
+        configured.public_note = "Retired edition details".into();
         for _ in 0..2 {
-            let (source, page) =
-                resolve_source_page(&client, configured.clone(), "2026-10-17", Some(&previous))
-                    .await;
+            let mut remaining = SOURCE_LIMIT;
+            let (source, page) = resolve_source_page(
+                &client,
+                configured.clone(),
+                "2026-10-17",
+                Some(&previous),
+                &mut remaining,
+            )
+            .await;
+            assert!(source.public_note.contains("Official ICC 2027"));
+            assert!(!source.public_note.contains("Retired edition details"));
             previous = item_from_source(
                 source,
                 page.status,
@@ -4771,8 +5004,15 @@ mod tests {
             let mut previous = quality_test_item(acronym, &format!("{root}cfp"));
             previous.edition = Some(2027);
             previous.venue_type = venue_type.to_string();
-            let (resolved, _) =
-                resolve_source_page(&client, source, "2026-10-17", Some(&previous)).await;
+            let mut remaining = SOURCE_LIMIT;
+            let (resolved, _) = resolve_source_page(
+                &client,
+                source,
+                "2026-10-17",
+                Some(&previous),
+                &mut remaining,
+            )
+            .await;
             server.abort();
             assert_eq!(resolved.edition, Some(2026));
             assert_eq!(resolved.url, old_url);
@@ -5093,6 +5333,54 @@ mod tests {
             fetched_count: 48,
             tracks: (0..4).map(|index| (format!("Track {index}"), 12)).collect(),
             items,
+        }
+    }
+
+    #[test]
+    fn notes_require_public_opt_in_and_never_enter_the_ai_prompt() {
+        let config = parse_config(
+            br#"{"conferences":[{"title":"Signals","acronym":"SIG","track":"Networks",
+                "url":"https://www.ieee.org/cfp","note":"LegacySentinel",
+                "privateNote":"PrivateSentinel","publicNote":"PublicAnnotation"}]}"#,
+        )
+        .unwrap();
+        let source = &config.conferences[0];
+        let prompt = cfp_ai_prompt(source, "2026-10-15", "fetch failed");
+        assert!(!prompt.contains("PublicAnnotation"));
+        let mut snapshot = serde_json::to_value(test_issue("2026-10-15")).unwrap();
+        let item = &mut snapshot["items"][0];
+        item.as_object_mut().unwrap().remove("publicNote");
+        item["note"] = json!("LegacySentinel");
+        item["privateNote"] = json!("PrivateSentinel");
+        let mut issue: CfpIssue = serde_json::from_value(snapshot).unwrap();
+        assert!(issue.items[0].public_note.is_empty());
+        let initial = render_ics(&issue).replace("\r\n ", "");
+        assert!(!initial.contains("Note: "));
+        issue.items[0].public_note.clone_from(&source.public_note);
+        let calendar = render_ics(&issue).replace("\r\n ", "");
+        assert_eq!(
+            initial.lines().find(|line| line.starts_with("UID:")),
+            calendar.lines().find(|line| line.starts_with("UID:"))
+        );
+        let serialized = serde_json::to_string(&issue).unwrap();
+        assert!(serialized.contains(r#""publicNote":"PublicAnnotation""#));
+        let markdown = render_markdown(&issue);
+        let google = google_calendar_url(&issue.items[0]).unwrap();
+        for text in [&calendar, &markdown, &google] {
+            assert!(text.contains("PublicAnnotation"));
+        }
+        for text in [
+            prompt,
+            serde_json::to_string(source).unwrap(),
+            initial,
+            calendar,
+            markdown,
+            google,
+            serialized,
+            render_report(&issue),
+        ] {
+            assert!(!text.contains("LegacySentinel"));
+            assert!(!text.contains("PrivateSentinel"));
         }
     }
 
