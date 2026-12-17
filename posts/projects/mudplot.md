@@ -10,7 +10,7 @@ featured: false
 themes: [systems]
 stack: [Python, Matplotlib, Rust, Axum, Askama, LCH Color Engine]
 repo: https://github.com/mud-the-developer/mudplot
-demo_url: https://github.com/mud-the-developer/mudplot/tree/v3.0.0/examples/paper_handoff
+demo_url: https://github.com/mud-the-developer/mudplot/tree/main/examples/paper_handoff
 demo_label: Inspect the two-figure paper
 tags: [project, oss, visualization, python, rust, figurespec, publication, terminal, accessibility]
 description: I use mudplot to preview Python figures in a terminal, check legends and citations, and send coauthors print proofs in an archive they can verify.
@@ -35,7 +35,7 @@ I built mudplot so I could fix the figure without rebuilding the analysis. I can
 
 ## Which series survives the printer?
 
-The six default colours in [mudplot 3.0](https://github.com/mud-the-developer/mudplot/releases/tag/v3.0.0) have equal lightness. No one series looks important just because it’s darker. The cost shows up in greyscale: under the documented conversion all six become `#848484`.
+The six default colours in mudplot 3.0 had equal lightness. No one series looks important just because it’s darker. The cost shows up in greyscale: under the documented conversion all six become `#848484`.
 
 <figure class="project-exhibit">
   <a href="/assets/media/project-studies/mudplot-colour.png"><img src="/assets/media/project-studies/mudplot-colour.png" width="1400" height="530" loading="lazy" decoding="async" alt="Equal lightness: six coloured trajectories use different markers and line styles. The matching bars repeat the series letters and add patterns."></a>
@@ -43,21 +43,21 @@ The six default colours in [mudplot 3.0](https://github.com/mud-the-developer/mu
   <figcaption>Version 3 palette examples. In both prints, series B has square markers and a striped bar. These are example values, not radio measurements.</figcaption>
 </figure>
 
-The first image uses **equal-lightness**. In the second, **mono-lightstep** adds a lightness scale to the markers and patterns. The [other palettes](https://github.com/mud-the-developer/mudplot/tree/v3.0.0/docs/images/categorical-palettes) include **mono-tones**, which leaves out automatic cues, and **mono-pattern** for distinctions carried by pattern.
+The first image uses **equal-lightness**. In the second, **mono-lightstep** adds a lightness scale to the markers and patterns. The [other palettes](https://github.com/mud-the-developer/mudplot/tree/main/docs/images/categorical-palettes) include **mono-tones**, which leaves out automatic cues, and **mono-pattern** for distinctions carried by pattern.
 
 ## From draft to proof
 
-I open a saved figure in a [local editor](https://github.com/mud-the-developer/mudplot/blob/v3.0.0/dashboard/README.md), change **Categorical palette**, then position a label with the keyboard or pointer. I can undo the move, save a copy and reopen it at publication size. The editors are separate from the Python distribution.
+I open a saved figure in a [local editor](https://github.com/mud-the-developer/mudplot/blob/main/dashboard/README.md), change **Categorical palette**, then position a label with the keyboard or pointer. I can undo the move, save a copy and reopen it at publication size. The editors are separate from the Python distribution.
 
-In the [preflight example](https://github.com/mud-the-developer/mudplot/blob/v3.0.0/examples/preflight_sources.py), two legend entries both read “Model”. The file is valid, but one entry cites `stduyB`. With the bibliography supplied, **Run preflight** locates the typo in panel 1, layer 1, legend slot 1. Correcting it to `studyB` fixes the reference without changing the observations. A visual check that didn’t run is not a pass.
+In the [preflight example](https://github.com/mud-the-developer/mudplot/blob/main/examples/preflight_sources.py), two legend entries both read “Model”. The file is valid, but one entry cites `stduyB`. With the bibliography supplied, **Run preflight** locates the typo in panel 1, layer 1, legend slot 1. Correcting it to `studyB` fixes the reference without changing the observations. A visual check that didn’t run is not a pass.
 
 ## Sending a figure to a coauthor
 
-The [two-figure paper](https://github.com/mud-the-developer/mudplot/tree/v3.0.0/examples/paper_handoff) puts citations beside individual curves in a legend and another in the heatmap title. With [PGF output](https://github.com/mud-the-developer/mudplot/blob/v3.0.0/docs/PUBLICATION.md), the paper can number those references. A static PDF can’t renumber itself when the bibliography changes.
+The [two-figure paper](https://github.com/mud-the-developer/mudplot/tree/main/examples/paper_handoff) puts citations beside individual curves in a legend and another in the heatmap title. With [PGF output](https://github.com/mud-the-developer/mudplot/blob/main/docs/PUBLICATION.md), the paper can number those references. A static PDF can’t renumber itself when the bibliography changes.
 
 `mudplot bundle build` renders the figures at their saved sizes and packs them with a manifest. A coauthor can run `mudplot bundle verify` without extracting the archive, rendering it or installing TeX. That checks the file list and hashes, not authorship.
 
-The [two opt-ins](https://github.com/mud-the-developer/mudplot/blob/v3.0.0/docs/OUTPUT_PROVENANCE.md) matter: `--include-specs` shares editable figures **with their inline data**. `--include-bib` sends the entire bibliography, including unused entries. A rendered chart can still reveal its values.
+The [two opt-ins](https://github.com/mud-the-developer/mudplot/blob/main/docs/OUTPUT_PROVENANCE.md) matter: `--include-specs` shares editable figures **with their inline data**. `--include-bib` sends the entire bibliography, including unused entries. A rendered chart can still reveal its values.
 
 ## Inspect the print
 
@@ -92,11 +92,11 @@ At fixed lightness ($L^*$), colour alone cannot carry the distinction into greys
 
 ## Spec-Centric Architecture
 
-Matplotlib draws the figure. Its `.mplot.json` file holds the editable `FigureSpec`: the panels, layers, labels and data needed to draw it again. The [terminal viewer](https://github.com/mud-the-developer/mudplot/releases/tag/v2.3.0) can browse saved plots without modifying them. In a text terminal, matching symbols connect each scatter series to its legend without drawing lines between observations.
+Matplotlib draws the figure. Its `.mplot.json` file holds the editable `FigureSpec`: the panels, layers, labels and data needed to draw it again. The [terminal viewer](https://github.com/mud-the-developer/mudplot/blob/main/docs/AUTOMATION.md) can browse saved plots without modifying them. In a text terminal, matching symbols connect each scatter series to its legend without drawing lines between observations.
 
-Version 3 still opens valid `FigureSpec` 0.1 files. The difference is what happens to a typo like `panels[0].layers[0].lable`: the [loader now reports the exact field](https://github.com/mud-the-developer/mudplot/blob/v3.0.0/docs/COMPATIBILITY.md) instead of silently dropping it. An editor keeps both the open figure and the rejected draft.
+Version 3 still opens valid `FigureSpec` 0.1 files. The difference is what happens to a typo like `panels[0].layers[0].lable`: the [loader now reports the exact field](https://github.com/mud-the-developer/mudplot/blob/main/docs/COMPATIBILITY.md) instead of silently dropping it. An editor keeps both the open figure and the rejected draft.
 
-**After 3.0.0.** The [December 12 changes on the main branch](https://github.com/mud-the-developer/mudplot/pull/28) check how much of a dash pattern is actually visible in a small legend key. They also reject ambiguous scatter identifiers and distinguish scale factors from offsets in terminal previews. These changes are not in the 3.0.0 download.
+**After 3.0.0.** The [December 12 changes on the main branch](https://github.com/mud-the-developer/mudplot/pull/28) check how much of a dash pattern is actually visible in a small legend key. They also reject ambiguous scatter identifiers and distinguish scale factors from offsets in terminal previews.
 
 ## Links
 

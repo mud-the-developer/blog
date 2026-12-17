@@ -53,3 +53,9 @@ Body...
 ```
 
 See the [content guide](docs/content-guide.md#project-discovery-and-result-artifacts) for project facets, primary action links and the measurement source. The [MWC’26 figure kit](static/media/mwc26-kit/v3/README.md) explains how to reproduce the two prints and calculate relative changes from the published aggregates.
+
+## Copyright and reuse
+
+© Jinhyuk Kim. Unless a separate license applies, I reserve the rights to my code, writing, images, site design and personal CV content. You can link to the site and view or fork this repository under GitHub’s terms. Please ask before reusing my work beyond what those terms or the law allow.
+
+The [CFP Radar license](cfp-radar/LICENSE) applies only to that package. The [CV credits](cv/README.md#cv-licenses-and-attribution) cover the template and its adaptations, class file and fonts, not the personal details in the résumé. Third-party material remains subject to its owners’ terms.
