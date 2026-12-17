@@ -61,7 +61,7 @@ Choose the medium by what the reader can actually do. If the browser can produce
 
 Open a case study with a static plate that shows its result or a limit of its evidence. Put the takeaway in the image alternative and the source in a short caption. The plate is not a second demonstration. Follow the [drawing and export guide](../scripts/project-plates/README.md) for the light and dark PNGs; both must remain legible on a 320px screen.
 
-The MWC plates show the final steering decision, not recorded positions. Identify the drawings as schematics in the captions, alongside the measured values and their sources.
+The MWC plates compare steering decisions, not recorded positions. The 2025 drawing holds phone positions fixed to show inter-cell interference. The 2026 drawing shows two possible aims at one site during a reporting gap. Identify them as schematics in the captions. Keep the measured values and sources separate: the 2026 demo calls its baseline “conventional.”
 
 | Project | Medium | What the reader gets |
 | --- | --- | --- |

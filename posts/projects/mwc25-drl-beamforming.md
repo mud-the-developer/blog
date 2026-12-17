@@ -13,21 +13,21 @@ featured: false
 themes: [ai-ran]
 stack: [Deep RL, Massive MIMO, VIAVI TeraVM AI RSG, AI-RAN]
 tags: [project, demo, ai-ran, drl, mwc]
-description: In our Barcelona simulation with three moving phones and two base stations, average power fell from 37.7 to 21.3 kW while downlink throughput rose.
+description: As phones moved, beams from neighbouring cells overlapped. We used deep reinforcement learning to choose the serving cell and redirect the beams.
 publish: true
 ---
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=3" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=3" width="1280" height="720" alt="Site A’s silver signal stops short of phone 2. Site B’s green signal reaches it from the right. Only A’s beam to this phone switches off." decoding="async"></picture>
-  <figcaption>This schematic shows phone 2 switching from site A to site B. The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI console at 04:09</a> compares average power across two simulation runs: 37.7&nbsp;kW with AI off and 21.3&nbsp;kW with it on.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=4" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=4" width="1280" height="720" alt="Without AI, beams from two cells overlap at the moving middle phone. With deep reinforcement learning, the right cell serves it and the left cell drops only the interfering beam." decoding="async"></picture>
+  <figcaption>In this schematic, the arrows trace the middle phone’s movement and the stripes mark where the two cells’ beams overlap. The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI console at 04:09</a> compares average power across two simulation runs: 37.7&nbsp;kW with AI off and 21.3&nbsp;kW with it on.</figcaption>
 </figure>
 <div>
 
 ## Overview
 
-In our simulation, three phones move between two base stations. If the stations keep aiming their beams in the same directions, the beams can overlap. Even after a phone switches stations, the old site can keep transmitting a beam nobody needs.
+When a phone moves towards a neighbouring cell, two base stations can end up aiming beams at the same spot. The phone needs one of those signals. The other can interfere with it.
 
-For Mobile World Congress 2025 in Barcelona, I helped develop the controller that decides **which station serves each phone**, then **where to aim each beam**. In the film, phone 2 moves to site B. Site A can turn off its old beam to that phone without switching off the whole cell.
+For Mobile World Congress 2025 in Barcelona, I helped develop a controller trained with **deep reinforcement learning (RL)**. It uses phone positions and signal strengths to choose **which cell serves each phone**, then steers the beams. When phone 2 moves to site B, site A can switch off its beam to that phone while still serving phone 1.
 
 </div>
 </div>
@@ -67,7 +67,7 @@ The [console at 04:09](https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30
 
 The last column uses the rounded numbers on screen. For the quality-of-service score (QoS), `(121 − 102) / 102 × 100 = 18.63%`. The console reports **19.14%**. The recording doesn’t show enough precision or calculation detail to reconcile them.
 
-In the [2026 demonstration](/posts/mwc26-ai-ran-beamforming/), we tested a controller that aims before the next position report arrives.
+What happens when a phone keeps moving but stops reporting its position? In the [2026 demonstration](/posts/mwc26-ai-ran-beamforming/), we used a language model to predict where to aim next.
 
 ## Collaboration
 

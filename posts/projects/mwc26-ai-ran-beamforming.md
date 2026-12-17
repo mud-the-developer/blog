@@ -13,21 +13,21 @@ featured: false
 themes: [ai-ran, hybrid-llm]
 stack: [LLM, In-Context Learning, 5G NR, VIAVI TeraVM AI RSG, AI-RAN]
 tags: [project, demo, ai-ran, llm, mwc]
-description: We compared one-step prediction with conventional beam steering in two 5G simulations. The throughput gain was larger with gaps in phone reports than with local interference.
+description: When a phone stops reporting, a reinforcement learning policy can aim at its old position. Our language model uses recent reports to aim one step ahead.
 publish: true
 ---
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=3" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=3" width="1280" height="720" alt="Three silver spheres mark reported positions. Both beams aim at the blue diamond one step ahead of the circled last report." decoding="async"></picture>
-  <figcaption>The diamond in this schematic is a prediction, not a fourth report. The <a href="https://youtu.be/IlL3bR87Vkg?t=240">demo slide at 04:00</a> shows the time per decision: 34&nbsp;ms for conventional control and 1,475&nbsp;ms for the language model.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=4" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=4" width="1280" height="720" alt="When a phone report goes missing, a reactive reinforcement learning policy can aim at the last reported position. The language model aims at the hollow diamond, a forecast one step ahead." decoding="async"></picture>
+  <figcaption>This schematic shows two ways to aim one site’s beam. The dashed phone is a prediction, not a new report. The <a href="https://youtu.be/IlL3bR87Vkg?t=240">2026 timing slide at 04:00</a> reports 34&nbsp;ms per decision for its conventional baseline and 1,475&nbsp;ms for the language model.</figcaption>
 </figure>
 <div>
 
 ## Overview
 
-The conventional controller took **34 milliseconds** to decide where to aim. If a position report went missing, that quick decision could still point the beam at a spot the phone had already left.
+Our [2025 reinforcement learning (RL) controller](/posts/mwc25-drl-beamforming/) learned to steer beams from phone reports. But a phone can keep moving during a brief disconnection. Without a fresh report, the policy can aim at a position the phone has already left.
 
-For Mobile World Congress 2026 in Barcelona, I helped develop a language-model controller that aimed one step ahead. Inference took **1,475 milliseconds** per decision. We compared the two controllers in simulations with missing reports and with interference confined to one area.
+For Mobile World Congress 2026 in Barcelona, I helped develop a **large language model (LLM)** controller. It uses recent reports to predict the phone’s next position and aims both sites there. We also tested local interference that the radio measurements didn’t explain. In that case, we told the model about the interference in its prompt.
 
 </div>
 </div>
@@ -57,7 +57,7 @@ The [timing slide](https://youtu.be/IlL3bR87Vkg?t=240) reports **34 ms** for con
 
 ## Experimental Highlights
 
-With irregular reports, downlink throughput rose from **7.03 to 16.45 Mbps**. Under local interference the change was smaller: **8.04 to 10.12 Mbps**. The reported gains in energy efficiency were **95.7%** and **3.15%**, respectively.
+With irregular reports, the demo’s conventional reactive controller delivered **7.03 Mbps** on the downlink, compared with **16.45 Mbps** for the language model. Under local interference the difference was smaller: **8.04 versus 10.12 Mbps**. The reported gains in energy efficiency were **95.7%** and **3.15%**, respectively.
 
 Higher efficiency did not always mean lower power. In the [irregular-report run](https://youtu.be/IlL3bR87Vkg?t=257), total power rose from 93.26 to 111.50. Throughput grew faster, so each joule delivered more bits.
 
