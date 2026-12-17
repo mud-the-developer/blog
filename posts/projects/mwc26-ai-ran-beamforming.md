@@ -18,7 +18,7 @@ publish: true
 ---
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=2" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=2" width="1280" height="720" alt="Three dots mark reported phone positions. With no new report, both sites aim at the diamond one step ahead instead of the last dot." decoding="async"></picture>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=3" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=3" width="1280" height="720" alt="Three silver spheres mark reported positions. Both beams aim at the blue diamond one step ahead of the circled last report." decoding="async"></picture>
   <figcaption>The diamond in this schematic is a prediction, not a fourth report. The <a href="https://youtu.be/IlL3bR87Vkg?t=240">demo slide at 04:00</a> shows the time per decision: 34&nbsp;ms for conventional control and 1,475&nbsp;ms for the language model.</figcaption>
 </figure>
 <div>

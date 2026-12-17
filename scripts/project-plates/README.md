@@ -20,6 +20,8 @@ To rebuild just the previews from existing PNGs, run `python scripts/project-pla
 
 The interlocking rings are an original study of the [Matter Design palette](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/references/palettes.md). With NumPy and Pillow installed, run `python -B scripts/project-plates/matter_links.py` from the repository root to rebuild `matter-links.png` (1280 × 720, transparent). It draws the straight and refracted sections of the blue lines together so they match on either paper. Run `python -B scripts/project-plates/render.py matter-design` to export both editions.
 
+The two MWC close-ups use the same studio lighting. Edit `mwc_art.py`, then run `python -B scripts/project-plates/mwc_art.py` to rebuild `handover.png` and `forecast.png` for both papers. Run `python -B scripts/project-plates/render.py mwc25-drl-beamforming` and `python -B scripts/project-plates/render.py mwc26-ai-ran-beamforming` to export the articles and previews.
+
 The article’s `matter-slide.webp` is a lossless conversion of the original [edge inference slide](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/slide.png). Its numbers are illustrative.
 
 For the page’s colour comparison, cut 186-pixel squares centred at x = 137, 525, 913 (monochrome) or 1337, 1725, 2113 (tinted) and y = 210, 414, 619 on the [original sheet](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/materials-tints.png). Keep the same grid order in both lossless WebP files.

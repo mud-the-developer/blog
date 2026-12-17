@@ -18,8 +18,8 @@ publish: true
 ---
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=2" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=2" width="1280" height="720" alt="Site B now serves the middle phone as well as the one on the right. Site A drops its old beam to the middle phone but keeps serving the phone on the left." decoding="async"></picture>
-  <figcaption>The handover is schematic. The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI console at 04:09</a> compares average power across two simulation runs: 37.7&nbsp;kW with AI off and 21.3&nbsp;kW with it on.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=3" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=3" width="1280" height="720" alt="Site A’s silver signal stops short of phone 2. Site B’s green signal reaches it from the right. Only A’s beam to this phone switches off." decoding="async"></picture>
+  <figcaption>This schematic shows phone 2 switching from site A to site B. The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI console at 04:09</a> compares average power across two simulation runs: 37.7&nbsp;kW with AI off and 21.3&nbsp;kW with it on.</figcaption>
 </figure>
 <div>
 
