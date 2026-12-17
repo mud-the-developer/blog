@@ -1,3 +1,7 @@
+[workspace]
+members = ["cfp-radar"]
+exclude = ["fuzz"]
+
 [package]
 name = "mud-blog"
 version = "0.1.0"
@@ -14,6 +18,7 @@ path = "src/main.rs"
 [dependencies]
 askama = "0.12"
 axum = "0.8"
+cfp-radar = { path = "cfp-radar" }
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
 pulldown-cmark = "0.13"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "native-tls"] }

@@ -1,0 +1,59 @@
+# CFP Radar
+
+Track calls for papers from official conference, workshop and journal pages. One command produces a searchable local report, a calendar of verified open deadlines and a snapshot with the supporting evidence. No blog, web server, Node.js, account or API key is required.
+
+## Run it
+
+Use a current stable Rust toolchain (edition 2024, Rust 1.88 or newer) with Cargo. Linux builds need `pkg-config` and OpenSSL development headers for native TLS. Run these commands from the package directory:
+
+```sh
+cargo run --locked -- update
+cargo run --locked -- validate
+```
+
+Open `output/index.html` directly in a browser. Search by venue, topic or location, choose a type, or narrow the list to confirmed deadlines within 30 days. Expand a venue to check its official page. The report includes its filtering code and works offline. Import `output/radar.ics` into a calendar, or serve it at a stable address for subscribers. An imported copy will not update itself.
+
+`output/latest.json` is the local snapshot and cache. It contains the collection time, original verification time, evidence links and snippets. Keep it between runs. `render` rebuilds the report and calendar from this file without fetching pages or changing its timestamp. `validate` checks freshness, evidence, counts and both generated files without repairing them. Start with `update`, not `render`, on a new checkout.
+
+## Choose venues
+
+Edit [config/sources.json](config/sources.json). Start with one entry or replace the five examples. Each entry needs a unique `acronym`, a `title`, a `track` and an official `url`:
+
+```json
+{
+  "conferences": [
+    {
+      "acronym": "ICML",
+      "title": "International Conference on Machine Learning",
+      "track": "Machine learning",
+      "url": "https://icml.cc/Conferences/2027/CallForPapers"
+    }
+  ]
+}
+```
+
+`venueType` defaults to `Conference`; use `Workshop` or `Journal special issue` for the other groups. Optional fields include `location`, `conferenceDates`, `edition`, `editionUrlTemplate` (use `{year}`), `note` and `tags`. Give different calls separate acronyms. A manually configured `deadline` alone does not make a date verified.
+
+If a venue uses a new domain, check the organizer and add the narrowest official host to [config/trusted-domains.txt](config/trusted-domains.txt), one lowercase host per line, without a scheme or path. Each entry also permits its subdomains. Rebuild after editing the list; `cargo run` does this automatically. The same policy applies to redirects and evidence links. Do not trust arbitrary domains or use source lists from untrusted publishers.
+
+## Update daily
+
+Build once with `cargo build --release --locked`. For a checkout at `$HOME/cfp-radar`, add this line to your own crontab to refresh at 07:00 in the scheduler's time zone:
+
+```cron
+0 7 * * * cd "$HOME/cfp-radar" && ./target/release/cfp-radar update && ./target/release/cfp-radar validate
+```
+
+Run only one writer per output directory. If you publish a calendar, set `CFP_CALENDAR_DOMAIN` to a stable host you control for **all** commands, including the scheduled job. The default is `cfp-radar.local`. Changing it changes event identifiers; extending a deadline does not. Rebuild the release binary when updating the software or domain list.
+
+## How to read the results
+
+- The planning day uses Korea Standard Time (UTC+9). `update --date YYYY-MM-DD` overrides that day, not the actual collection time. The report recalculates status against the current clock. Dates without a verified time are all-day reminders. Explicit Anywhere on Earth cutoffs (UTC−12) become timed events.
+- If a page fails, the previous verification can remain usable for seven days. The report marks cached dates. A snapshot older than 36 hours fails `render` and `validate`; run `update` again.
+- Collection rejects fetch coverage below 60% or a drop of more than 20 percentage points from the previous run before writing new results. With fewer than five sources, a single failure after a perfect run is enough to stop an update. Check the official pages and try again later.
+- Not all sites publish machine-readable dates. Always confirm with the organizer. Keep automated requests infrequent and respect each site's access and reuse terms.
+- Optional Google search assistance is off by default. Enabling `CFP_AI_FALLBACK_ENABLED=1` with `GOOGLE_AI_API_KEY` can send venue information to Google and incur charges. Leave it off for normal use.
+
+## License
+
+The [MIT License](LICENSE) covers this package's original code, configuration examples, synthetic test inputs and documentation. Retain the copyright and permission notice with copies or substantial portions. Dependencies retain their own licenses. This grant does not cover third-party pages, collected excerpts or feeds, or the originating blog's content, design and branding. The example links are not a license to republish those sites.

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
-import { currentDateInKst } from '../../src/cfp-deadlines.mjs';
+import { currentDateInKst } from '../../cfp-radar/web/cfp-deadlines.mjs';
 
 const snapshot = JSON.parse(fs.readFileSync('data/cfp/latest.json', 'utf8'));
 const asOf = new Date(snapshot.generatedAt);

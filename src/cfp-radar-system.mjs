@@ -1,5 +1,5 @@
 import { safeUrl } from './safe-url.mjs';
-import { deadlineStatus } from './cfp-deadlines.mjs';
+import { deadlineStatus } from '../cfp-radar/web/cfp-deadlines.mjs';
 
 function publishedEvents(calendar, uid) {
   // A conference can move its CFP page without changing its subscribed event.

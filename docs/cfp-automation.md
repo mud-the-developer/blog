@@ -1,5 +1,9 @@
 # Daily CFP dashboard
 
+The blog builds against the [standalone CFP Radar package](../cfp-radar/) in this checkout. Use the blog commands below for publication, not the standalone executable. The blog keeps its own source list, calendar identity, post introduction and publication paths. Its minimum of 48 sources and 4 tracks applies even to offline rendering.
+
+The package directory is a complete copy of the independent repository's tracked files. To sync a release, export the reviewed revision with `git -C ../cfp-radar archive HEAD` into an empty directory, compare it with `cfp-radar/` and apply the full difference, including removed files. Do not import the independent checkout's `.git`, `target/` or `output/`. Keep the package lockfile for standalone users and update the workspace lockfile for the blog. Run the workspace tests and `npm run cfp:validate` before publishing.
+
 ## Published views
 
 - `/cfp/` and `/posts/cfp-radar/` show the same latest dashboard.

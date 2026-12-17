@@ -3,6 +3,7 @@
   "files": {
     "includes": [
       "src/**/*.mjs",
+      "cfp-radar/web/**/*.mjs",
       "functions/**/*.js",
       "scripts/**/*.mjs",
       "tests/**/*.mjs",

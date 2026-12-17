@@ -34,6 +34,7 @@ npm run dev           # serves 0.0.0.0:4173
 
 - **Daily AI News Digest** (`.github/workflows/update-news-digest.yml`): generates dated briefs, refreshes the archive and latest feeds, and keeps a 60-day rolling window. Each issue links to an immutable public source snapshot.
 - **Daily CFP Radar** (`.github/workflows/update-cfp-radar.yml`): validates and refreshes tracked wireless/networking conference deadlines (`config/cfp_sources.json`), updates `posts/cfp/cfp-radar.md`, JSON feeds, and `static/cfp/radar.ics`. See [CFP automation](docs/cfp-automation.md).
+  The [standalone CFP Radar package](cfp-radar/) includes the collector, calendar exporter and browser filters. Its [MIT License](cfp-radar/LICENSE) covers that package only, not the rest of this site, its watchlist, snapshots or third-party excerpts.
 - **Cloudflare Pages Deploy** (`.github/workflows/deploy-cloudflare-pages.yml`): runs build/test/lint, publishes `dist/`, and smoke-tests live v3 routes.
 
 ## Content

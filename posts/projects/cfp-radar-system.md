@@ -11,7 +11,7 @@ themes: [ai-ran, systems]
 stack: [Rust, Tokio, Askama, iCalendar, Cloudflare Pages]
 demo_url: /cfp/
 demo_label: Browse CFP deadlines
-repo: https://github.com/mud-the-developer/blog
+repo: https://github.com/mud-the-developer/cfp-radar
 tags: [project, system, rust, cfp, automation, deadlines, conference, calendar, extensions, submissions]
 description: My calendar subscription tracks changes to paper deadlines. When organisers give a date without a time, the calendar shows an all-day reminder.
 publish: true

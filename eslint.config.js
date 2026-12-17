@@ -17,7 +17,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ['src/**/*.mjs', 'src/**/*.js'],
+    files: ['src/**/*.mjs', 'src/**/*.js', 'cfp-radar/web/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

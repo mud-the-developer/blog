@@ -1,0 +1,34 @@
+{
+  "conferences": [
+    {
+      "acronym": "ICML",
+      "title": "International Conference on Machine Learning",
+      "track": "Machine learning",
+      "url": "https://icml.cc/Conferences/2027/CallForPapers"
+    },
+    {
+      "acronym": "ISIT",
+      "title": "International Symposium on Information Theory",
+      "track": "Information theory",
+      "url": "https://2027.ieee-isit.org/call-papers"
+    },
+    {
+      "acronym": "CoNEXT",
+      "title": "Conference on emerging Networking EXperiments and Technologies",
+      "track": "Networking",
+      "url": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html"
+    },
+    {
+      "acronym": "SEC",
+      "title": "Symposium on Edge Computing",
+      "track": "Edge computing",
+      "url": "https://acm-ieee-sec.org/2027/call_for_papers.php"
+    },
+    {
+      "acronym": "DySPAN",
+      "title": "International Symposium on Dynamic Spectrum Access Networks",
+      "track": "Wireless",
+      "url": "https://dyspan2027.ieee-dyspan.org/call-papers"
+    }
+  ]
+}

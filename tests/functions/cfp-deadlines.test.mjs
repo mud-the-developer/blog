@@ -8,7 +8,7 @@ import {
   verificationIsRecent,
   refreshCfpDeadlineCells,
   refreshCfpDashboard,
-} from '../../src/cfp-deadlines.mjs';
+} from '../../cfp-radar/web/cfp-deadlines.mjs';
 const now = new Date('2026-10-17T12:00:00Z');
 function cell(date, verified = true, cached = false, last = '2026-10-17T10:00:00Z') {
   const td = { dataset: {} };

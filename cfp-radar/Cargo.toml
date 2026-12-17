@@ -1,0 +1,19 @@
+[package]
+name = "cfp-radar"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Track call-for-papers deadlines from official venue pages and export a searchable report and calendar"
+license = "MIT"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "native-tls"] }
+scraper = { version = "0.24", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "macros", "rt-multi-thread"] }
+
+[dev-dependencies]
+pulldown-cmark = "0.13"
+tokio = { version = "1", features = ["net", "io-util"] }
