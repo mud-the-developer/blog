@@ -6,7 +6,7 @@ period: Dec. 2026 – Present
 role: Creator · Visual Design Tools
 category: project
 status: active
-featured: false
+featured: true
 themes: [systems]
 stack: [SVG, CSS, Python]
 repo: https://github.com/mud-the-developer/matter-design

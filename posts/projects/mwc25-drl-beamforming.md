@@ -9,7 +9,7 @@ demo_url: https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385
 demo_label: View the original simulation console
 status: exhibited
 logo: /assets/cv/mwc25_logo.jpg
-featured: true
+featured: false
 themes: [ai-ran]
 stack: [Deep RL, Massive MIMO, VIAVI TeraVM AI RSG, AI-RAN]
 tags: [project, demo, ai-ran, drl, mwc]
@@ -18,8 +18,8 @@ publish: true
 ---
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=1" width="1280" height="720" alt="On a shared scale starting at zero, simulated average power is 37.7 kW with AI off and 21.3 kW with AI on." decoding="async"></picture>
-  <figcaption>The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI AVE console at 04:09</a> compares two simulations, not readings from physical base stations.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc25-drl-beamforming-dark.png?v=2" width="1280" height="720"><img src="/assets/media/project-plates/mwc25-drl-beamforming.png?v=2" width="1280" height="720" alt="Site B now serves the middle phone as well as the one on the right. Site A drops its old beam to the middle phone but keeps serving the phone on the left." decoding="async"></picture>
+  <figcaption>The handover is schematic. The <a href="https://video.wixstatic.com/video/7fa153_c143b357e0ef4d30a2953d894b385c2c/720p/mp4/file.mp4#t=249">VIAVI console at 04:09</a> compares average power across two simulation runs: 37.7&nbsp;kW with AI off and 21.3&nbsp;kW with it on.</figcaption>
 </figure>
 <div>
 

@@ -6,7 +6,7 @@ period: 2026
 role: Creator · Desktop Software
 category: project
 status: active
-featured: false
+featured: true
 themes: [systems]
 stack: [Rust, Win32, Wayland, niri, D-Bus, tiny-skia]
 repo: https://github.com/mud-the-developer/rusty-island

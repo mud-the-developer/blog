@@ -9,7 +9,7 @@ demo_url: /posts/mwc26-ai-ran-beamforming/#experimental-highlights
 demo_label: Compare simulation results
 status: exhibited
 logo: /assets/cv/mwc26_logo.jpg
-featured: true
+featured: false
 themes: [ai-ran, hybrid-llm]
 stack: [LLM, In-Context Learning, 5G NR, VIAVI TeraVM AI RSG, AI-RAN]
 tags: [project, demo, ai-ran, llm, mwc]
@@ -18,8 +18,8 @@ publish: true
 ---
 <div class="project-opening">
 <figure class="project-plate">
-  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=1" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=1" width="1280" height="720" alt="On the same zero-based timing scale, conventional control takes 34 ms per decision and language-model inference takes 1,475 ms per decision." decoding="async"></picture>
-  <figcaption>The <a href="https://youtu.be/IlL3bR87Vkg?t=240">demo slide at 04:00</a> compares time per decision, not the forecast horizon or end-to-end delay.</figcaption>
+  <picture><source data-dark-layout="all" media="(prefers-color-scheme: dark)" srcset="/assets/media/project-plates/mwc26-ai-ran-beamforming-dark.png?v=2" width="1280" height="720"><img src="/assets/media/project-plates/mwc26-ai-ran-beamforming.png?v=2" width="1280" height="720" alt="Three dots mark reported phone positions. With no new report, both sites aim at the diamond one step ahead instead of the last dot." decoding="async"></picture>
+  <figcaption>The diamond in this schematic is a prediction, not a fourth report. The <a href="https://youtu.be/IlL3bR87Vkg?t=240">demo slide at 04:00</a> shows the time per decision: 34&nbsp;ms for conventional control and 1,475&nbsp;ms for the language model.</figcaption>
 </figure>
 <div>
 
