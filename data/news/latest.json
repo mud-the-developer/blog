@@ -1,69 +1,39 @@
 {
-  "generated_at": "2026-12-18T04:45:20.881364+09:00",
-  "generated_label": "Dec 18, 2026 · 4:45 AM KST",
-  "issue_date": "2026-12-18",
-  "issue_label": "Dec 18, 2026",
-  "summary": "Repository pick: headroomlabs-ai/headroom; paper pick: Nosy Neighbors: Real-Time Cross-Operator SRS Acquisition with O-RAN dApps; community pick: Alpöge와 Anthropic의 반과학적 행태를 규탄하라. 10 repo picks, 10 paper picks, and 10 community items made this issue.",
+  "generated_at": "2026-12-19T04:46:15.042298+09:00",
+  "generated_label": "Dec 19, 2026 · 4:46 AM KST",
+  "issue_date": "2026-12-19",
+  "issue_label": "Dec 19, 2026",
+  "summary": "Repository pick: firecrawl/firecrawl; paper pick: SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos; community pick: Anthropic's Rattle - Rust-style programming language that formally verifies even executable fil… 10 repo picks, 10 paper picks, and 10 community items made this issue.",
   "keywords": [],
   "trends": [
     {
       "slug": "agents",
       "label": "Agentic Systems",
-      "count": 71,
-      "fresh_count": 52,
+      "count": 75,
+      "fresh_count": 53,
       "sources": [
+        "GeekNews",
         "GitHub",
         "HF Papers",
         "LinkedIn",
         "X",
         "arXiv"
       ],
-      "burst_ratio": 1.87,
-      "burst_label": "5 feeds · 1.9× share ratio",
-      "score": 28.0,
-      "lead_title": "headroomlabs-ai/headroom",
-      "lead_url": "https://github.com/headroomlabs-ai/headroom",
+      "burst_ratio": 2.07,
+      "burst_label": "6 feeds · 2.1× share ratio",
+      "score": 31.13,
+      "lead_title": "firecrawl/firecrawl",
+      "lead_url": "https://github.com/firecrawl/firecrawl",
       "lead_source": "GitHub",
       "items": [
         {
-          "title": "headroomlabs-ai/headroom",
-          "url": "https://github.com/headroomlabs-ai/headroom",
+          "title": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
           "source": "GitHub"
         },
         {
-          "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-          "url": "https://huggingface.co/papers/2612.19034",
-          "source": "HF Papers"
-        }
-      ]
-    },
-    {
-      "slug": "coding",
-      "label": "AI Coding & Dev",
-      "count": 38,
-      "fresh_count": 28,
-      "sources": [
-        "GeekNews",
-        "GitHub",
-        "HF Papers",
-        "X",
-        "arXiv"
-      ],
-      "burst_ratio": 1.2,
-      "burst_label": "5 feeds",
-      "score": 26.89,
-      "lead_title": "headroomlabs-ai/headroom",
-      "lead_url": "https://github.com/headroomlabs-ai/headroom",
-      "lead_source": "GitHub",
-      "items": [
-        {
-          "title": "headroomlabs-ai/headroom",
-          "url": "https://github.com/headroomlabs-ai/headroom",
-          "source": "GitHub"
-        },
-        {
-          "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Di…",
-          "url": "https://huggingface.co/papers/2612.26075",
+          "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+          "url": "https://huggingface.co/papers/2612.29408",
           "source": "HF Papers"
         }
       ]
@@ -71,8 +41,39 @@
     {
       "slug": "models",
       "label": "Frontier Models",
-      "count": 37,
-      "fresh_count": 24,
+      "count": 40,
+      "fresh_count": 26,
+      "sources": [
+        "GeekNews",
+        "GitHub",
+        "HF Papers",
+        "LinkedIn",
+        "X"
+      ],
+      "burst_ratio": 0.98,
+      "burst_label": "5 feeds",
+      "score": 26.53,
+      "lead_title": "mksglu/context-mode",
+      "lead_url": "https://github.com/mksglu/context-mode",
+      "lead_source": "GitHub",
+      "items": [
+        {
+          "title": "mksglu/context-mode",
+          "url": "https://github.com/mksglu/context-mode",
+          "source": "GitHub"
+        },
+        {
+          "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+          "url": "https://huggingface.co/papers/2612.26210",
+          "source": "HF Papers"
+        }
+      ]
+    },
+    {
+      "slug": "coding",
+      "label": "AI Coding & Dev",
+      "count": 29,
+      "fresh_count": 17,
       "sources": [
         "GeekNews",
         "GitHub",
@@ -80,263 +81,259 @@
         "X",
         "arXiv"
       ],
-      "burst_ratio": 0.9,
+      "burst_ratio": 0.87,
       "burst_label": "5 feeds",
-      "score": 26.39,
-      "lead_title": "lidge-jun/opencodex",
-      "lead_url": "https://github.com/lidge-jun/opencodex",
+      "score": 26.35,
+      "lead_title": "mksglu/context-mode",
+      "lead_url": "https://github.com/mksglu/context-mode",
       "lead_source": "GitHub",
       "items": [
         {
-          "title": "lidge-jun/opencodex",
-          "url": "https://github.com/lidge-jun/opencodex",
+          "title": "mksglu/context-mode",
+          "url": "https://github.com/mksglu/context-mode",
           "source": "GitHub"
         },
         {
-          "title": "Accept, Repair, or Restart: Step-Level Risk-Aware SLM-LLM Collaboration",
-          "url": "https://huggingface.co/papers/2612.07094",
+          "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
+          "url": "https://huggingface.co/papers/2612.28819",
           "source": "HF Papers"
         }
       ]
     },
     {
-      "slug": "reasoning",
-      "label": "Reasoning & Evals",
+      "slug": "rag",
+      "label": "Retrieval & Memory",
       "count": 11,
-      "fresh_count": 10,
+      "fresh_count": 8,
       "sources": [
+        "GeekNews",
         "GitHub",
         "HF Papers",
-        "X",
-        "arXiv"
+        "LinkedIn"
       ],
-      "burst_ratio": 0.8,
+      "burst_ratio": 0.78,
       "burst_label": "4 feeds",
-      "score": 19.43,
-      "lead_title": "NVIDIA/auto-ontology",
-      "lead_url": "https://github.com/NVIDIA/auto-ontology",
+      "score": 23.4,
+      "lead_title": "volcengine/OpenViking",
+      "lead_url": "https://github.com/volcengine/OpenViking",
       "lead_source": "GitHub",
       "items": [
         {
-          "title": "NVIDIA/auto-ontology",
-          "url": "https://github.com/NVIDIA/auto-ontology",
+          "title": "volcengine/OpenViking",
+          "url": "https://github.com/volcengine/OpenViking",
           "source": "GitHub"
         },
         {
-          "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
-          "url": "https://huggingface.co/papers/2612.26079",
-          "source": "HF Papers"
+          "title": "Dive Makeup - OpenAI Skydive open source alternative made in Go, about 30MB of memory.",
+          "url": "https://news.hada.io/topic?id=39246&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "source": "GeekNews"
         }
       ]
     }
   ],
   "top_cards": [
     {
-      "headline": "lidge-jun/opencodex",
-      "title": "lidge-jun/opencodex — Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code",
-      "url": "https://github.com/lidge-jun/opencodex",
+      "headline": "firecrawl/firecrawl",
+      "title": "firecrawl/firecrawl — Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "url": "https://github.com/firecrawl/firecrawl",
       "source": "github.com",
-      "tags": [
-        "AI"
-      ],
-      "score": 13.576,
-      "raw_score": 9.094,
-      "published_hours_ago": 0,
-      "stars": 19117,
-      "image_url": "https://opengraph.githubassets.com/1/lidge-jun/opencodex",
-      "badge": "Repo",
-      "deck": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code. Updated <1h ago. 19117 stars, avg…",
-      "meta": "GitHub · 19117 stars · avg 105.1/day · created 182d ago · updated <1h ago · signal 13.58",
-      "rank": 32,
-      "rank_delta": null
-    },
-    {
-      "headline": "Nosy Neighbors: Real-Time Cross-Operator SRS Acquisition with O-RAN dApps",
-      "title": "Nosy Neighbors: Real-Time Cross-Operator SRS Acquisition with O-RAN dApps",
-      "url": "http://arxiv.org/abs/2612.27047v1",
-      "source": "arxiv.org",
       "tags": [],
-      "score": 4.038,
-      "raw_score": 2.537,
-      "published_hours_ago": 25,
-      "stars": 0,
-      "image_url": "/assets/news/thumb-paper.svg",
-      "badge": "Paper",
-      "deck": "Fresh arXiv paper posted 1d ago and surfacing in the current feed.",
-      "meta": "arXiv · 1d ago · signal 4.04",
-      "rank": 248,
+      "score": 15.523,
+      "raw_score": 14.131,
+      "published_hours_ago": 3794,
+      "stars": 150288,
+      "image_url": "https://opengraph.githubassets.com/1/firecrawl/firecrawl",
+      "badge": "Repo",
+      "deck": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. Updated 158d ago. 150288 stars,…",
+      "meta": "GitHub · 150288 stars · +800/7d · created 977d ago · updated 158d ago · signal 15.52",
+      "rank": 10,
       "rank_delta": null
     },
     {
-      "headline": "Alpöge와 Anthropic의 반과학적 행태를 규탄하라",
-      "title": "Alpöge와 Anthropic의 반과학적 행태를 규탄하라",
-      "url": "https://news.hada.io/topic?id=39178&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "source": "geeknews",
-      "tags": [
-        "social"
-      ],
-      "score": 4.655,
-      "raw_score": 2.613,
-      "published_hours_ago": 4,
-      "stars": 0,
-      "image_url": "/assets/news/thumb-ai.svg",
-      "badge": "Social",
-      "deck": "Community signal picked up on GeekNews 4h ago.",
-      "meta": "GeekNews · 4h ago · signal 4.66",
-      "rank": 245,
-      "rank_delta": null
-    },
-    {
-      "headline": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-      "url": "https://huggingface.co/papers/2612.19034",
+      "headline": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+      "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+      "url": "https://huggingface.co/papers/2612.26210",
       "source": "huggingface.co",
       "tags": [
         "AI"
       ],
-      "score": 6.318,
-      "raw_score": 3.786,
+      "score": 6.47,
+      "raw_score": 3.927,
       "published_hours_ago": 19,
       "stars": 0,
-      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.19034.png",
+      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26210.png",
       "badge": "Paper",
-      "deck": "PLAMI is an agentic framework that plans, monitors, and intervenes with a frozen vision-language-action policy to improve long-horizon robot task success while reducing inference cost. Surf…",
-      "meta": "HF Papers · 19h ago · signal 6.32",
-      "rank": 178,
+      "deck": "Answering spatial questions from monocular video requires inferring 3D relationships from a sequence of partial 2D views. The evidence for a question is scattered across time and viewpoints…",
+      "meta": "HF Papers · 19h ago · signal 6.47",
+      "rank": 175,
+      "rank_delta": null
+    },
+    {
+      "headline": "Anthropic's Rattle - Rust-style programming language that formally verifies even executable fil…",
+      "title": "Anthropic's Rattle - Rust-style programming language that formally verifies even executable files",
+      "url": "https://news.hada.io/topic?id=39251&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "source": "geeknews",
+      "tags": [
+        "social"
+      ],
+      "score": 4.982,
+      "raw_score": 2.886,
+      "published_hours_ago": 1,
+      "stars": 0,
+      "image_url": "/assets/news/thumb-ai.svg",
+      "badge": "Social",
+      "deck": "Community signal picked up on GeekNews 1h ago.",
+      "meta": "GeekNews · 1h ago · signal 4.98",
+      "rank": 245,
+      "rank_delta": null
+    },
+    {
+      "headline": "Dive Makeup - OpenAI Skydive open source alternative made in Go, about 30MB of memory.",
+      "title": "Dive Makeup - OpenAI Skydive open source alternative made in Go, about 30MB of memory.",
+      "url": "https://news.hada.io/topic?id=39246&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "source": "geeknews",
+      "tags": [
+        "social"
+      ],
+      "score": 5.816,
+      "raw_score": 3.537,
+      "published_hours_ago": 1,
+      "stars": 0,
+      "image_url": "/assets/news/thumb-ai.svg",
+      "badge": "Social",
+      "deck": "Community signal picked up on GeekNews 1h ago.",
+      "meta": "GeekNews · 1h ago · signal 5.82",
+      "rank": 190,
       "rank_delta": null
     }
   ],
   "repo_scoreboard": [
     {
-      "headline": "headroomlabs-ai/headroom",
-      "title": "headroomlabs-ai/headroom — Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
-      "url": "https://github.com/headroomlabs-ai/headroom",
+      "headline": "firecrawl/firecrawl",
+      "title": "firecrawl/firecrawl — Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "url": "https://github.com/firecrawl/firecrawl",
       "source": "github.com",
-      "tags": [
-        "AI"
-      ],
-      "score": 22.307,
-      "raw_score": 16.694,
-      "published_hours_ago": 3613,
-      "stars": 60623,
-      "image_url": "https://opengraph.githubassets.com/1/headroomlabs-ai/headroom",
+      "tags": [],
+      "score": 15.523,
+      "raw_score": 14.131,
+      "published_hours_ago": 3794,
+      "stars": 150288,
+      "image_url": "https://opengraph.githubassets.com/1/firecrawl/firecrawl",
       "badge": "Repo",
-      "deck": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server. Upd…",
-      "meta": "GitHub · 60623 stars · +800/7d · created 344d ago · updated 151d ago · up 1 · signal 22.31",
-      "rank": 3,
-      "rank_delta": 1
-    },
-    {
-      "headline": "mvanhorn/last30days-skill",
-      "title": "mvanhorn/last30days-skill — The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
-      "url": "https://github.com/mvanhorn/last30days-skill",
-      "source": "github.com",
-      "tags": [
-        "AI"
-      ],
-      "score": 20.377,
-      "raw_score": 14.981,
-      "published_hours_ago": 3623,
-      "stars": 52867,
-      "image_url": "https://opengraph.githubassets.com/1/mvanhorn/last30days-skill",
-      "badge": "Repo",
-      "deck": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources. Updated 151d ago. 52867 stars, +800/7d, create…",
-      "meta": "GitHub · 52867 stars · +800/7d · created 328d ago · updated 151d ago · up 2 · signal 20.38",
-      "rank": 8,
-      "rank_delta": 2
-    },
-    {
-      "headline": "lidge-jun/opencodex",
-      "title": "lidge-jun/opencodex — Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code",
-      "url": "https://github.com/lidge-jun/opencodex",
-      "source": "github.com",
-      "tags": [
-        "AI"
-      ],
-      "score": 13.576,
-      "raw_score": 9.094,
-      "published_hours_ago": 0,
-      "stars": 19117,
-      "image_url": "https://opengraph.githubassets.com/1/lidge-jun/opencodex",
-      "badge": "Repo",
-      "deck": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code. Updated <1h ago. 19117 stars, avg…",
-      "meta": "GitHub · 19117 stars · avg 105.1/day · created 182d ago · updated <1h ago · signal 13.58",
-      "rank": 32,
+      "deck": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. Updated 158d ago. 150288 stars,…",
+      "meta": "GitHub · 150288 stars · +800/7d · created 977d ago · updated 158d ago · signal 15.52",
+      "rank": 10,
       "rank_delta": null
     },
     {
-      "headline": "multica-ai/multica",
-      "title": "multica-ai/multica — The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.",
-      "url": "https://github.com/multica-ai/multica",
+      "headline": "nexu-io/open-design",
+      "title": "nexu-io/open-design — The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+      "url": "https://github.com/nexu-io/open-design",
       "source": "github.com",
       "tags": [
         "AI"
       ],
-      "score": 14.264,
-      "raw_score": 8.77,
-      "published_hours_ago": 3581,
-      "stars": 41385,
-      "image_url": "https://opengraph.githubassets.com/1/multica-ai/multica",
+      "score": 20.988,
+      "raw_score": 15.86,
+      "published_hours_ago": 3603,
+      "stars": 80322,
+      "image_url": "https://opengraph.githubassets.com/1/nexu-io/open-design",
       "badge": "Repo",
-      "deck": "The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable. Updated 149d ago. 41385 stars, +800/7d, created 338d ago.",
-      "meta": "GitHub · 41385 stars · +800/7d · created 338d ago · updated 149d ago · up 10 · signal 14.26",
-      "rank": 40,
+      "deck": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI…",
+      "meta": "GitHub · 80322 stars · +800/7d · created 235d ago · updated 150d ago · signal 20.99",
+      "rank": 4,
+      "rank_delta": 0
+    },
+    {
+      "headline": "volcengine/OpenViking",
+      "title": "volcengine/OpenViking — Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
+      "url": "https://github.com/volcengine/OpenViking",
+      "source": "github.com",
+      "tags": [
+        "AI"
+      ],
+      "score": 15.045,
+      "raw_score": 9.393,
+      "published_hours_ago": 3,
+      "stars": 43839,
+      "image_url": "https://opengraph.githubassets.com/1/volcengine/OpenViking",
+      "badge": "Repo",
+      "deck": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills. Updated 3h ago. 43839 stars, avg 126.2/day, created 348d ago.",
+      "meta": "GitHub · 43839 stars · avg 126.2/day · created 348d ago · updated 3h ago · up 14 · signal 15.04",
+      "rank": 25,
+      "rank_delta": 14
+    },
+    {
+      "headline": "mksglu/context-mode",
+      "title": "mksglu/context-mode — Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "github.com",
+      "tags": [],
+      "score": 14.571,
+      "raw_score": 9.172,
+      "published_hours_ago": 5,
+      "stars": 42454,
+      "image_url": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "badge": "Repo",
+      "deck": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, Open…",
+      "meta": "GitHub · 42454 stars · avg 142.2/day · created 299d ago · updated 5h ago · up 13 · signal 14.57",
+      "rank": 29,
+      "rank_delta": 13
+    },
+    {
+      "headline": "Leonxlnx/taste-skill",
+      "title": "Leonxlnx/taste-skill — Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "source": "github.com",
+      "tags": [
+        "AI"
+      ],
+      "score": 14.339,
+      "raw_score": 8.964,
+      "published_hours_ago": 1,
+      "stars": 130952,
+      "image_url": "https://opengraph.githubassets.com/1/Leonxlnx/taste-skill",
+      "badge": "Repo",
+      "deck": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages. Updated 1h ago. 130952 stars, avg 433.8/day, created 302d ago.",
+      "meta": "GitHub · 130952 stars · avg 433.8/day · created 302d ago · updated 1h ago · up 10 · signal 14.34",
+      "rank": 34,
       "rank_delta": 10
     },
     {
-      "headline": "JuliusBrussee/caveman",
-      "title": "JuliusBrussee/caveman — why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
-      "url": "https://github.com/JuliusBrussee/caveman",
+      "headline": "alibaba/open-code-review",
+      "title": "alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "url": "https://github.com/alibaba/open-code-review",
+      "source": "github.com",
+      "tags": [
+        "AI"
+      ],
+      "score": 14.039,
+      "raw_score": 9.235,
+      "published_hours_ago": 7,
+      "stars": 59626,
+      "image_url": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
+      "badge": "Repo",
+      "deck": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ru…",
+      "meta": "GitHub · 59626 stars · avg 277.7/day · created 215d ago · updated 7h ago · down 6 · signal 14.04",
+      "rank": 28,
+      "rank_delta": -6
+    },
+    {
+      "headline": "rohitg00/ai-engineering-from-scratch",
+      "title": "rohitg00/ai-engineering-from-scratch — Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
       "source": "github.com",
       "tags": [],
-      "score": 14.248,
-      "raw_score": 9.976,
-      "published_hours_ago": 4016,
-      "stars": 91637,
-      "image_url": "https://opengraph.githubassets.com/1/JuliusBrussee/caveman",
+      "score": 12.564,
+      "raw_score": 8.41,
+      "published_hours_ago": 9,
+      "stars": 83592,
+      "image_url": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
       "badge": "Repo",
-      "deck": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable. Updated 167d ago. 91637 stars, +800/7d,…",
-      "meta": "GitHub · 91637 stars · +800/7d · created 257d ago · updated 167d ago · up 2 · signal 14.25",
-      "rank": 19,
-      "rank_delta": 2
-    },
-    {
-      "headline": "openbot-hub/openbot",
-      "title": "openbot-hub/openbot — OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace.",
-      "url": "https://github.com/openbot-hub/openbot",
-      "source": "github.com",
-      "tags": [
-        "AI"
-      ],
-      "score": 14.179,
-      "raw_score": 9.031,
-      "published_hours_ago": 0,
-      "stars": 17658,
-      "image_url": "https://opengraph.githubassets.com/1/openbot-hub/openbot",
-      "badge": "Repo",
-      "deck": "OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace. Updated <1h ago. 17658 stars, avg 139.1/day, cre…",
-      "meta": "GitHub · 17658 stars · avg 139.1/day · created 127d ago · updated <1h ago · down 3 · signal 14.18",
-      "rank": 35,
-      "rank_delta": -3
-    },
-    {
-      "headline": "career-ops-hq/career-ops",
-      "title": "career-ops-hq/career-ops — Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors an ATS-friendly resume and cover letter, preps interviews and tracks applications. You press Submit. Runs locally in Claude Code, Codex and other AI CLIs.",
-      "url": "https://github.com/career-ops-hq/career-ops",
-      "source": "github.com",
-      "tags": [
-        "AI"
-      ],
-      "score": 13.898,
-      "raw_score": 9.042,
-      "published_hours_ago": 0,
-      "stars": 89171,
-      "image_url": "https://opengraph.githubassets.com/1/career-ops-hq/career-ops",
-      "badge": "Repo",
-      "deck": "Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors…",
-      "meta": "GitHub · 89171 stars · avg 346.9/day · created 257d ago · updated <1h ago · down 3 · signal 13.90",
-      "rank": 34,
-      "rank_delta": -3
+      "deck": "Learn AI Engineering! Learn it. Build it. Ship it for others. Updated 9h ago. 83592 stars, avg 303.9/day, created 275d ago.",
+      "meta": "GitHub · 83592 stars · avg 303.9/day · created 275d ago · updated 9h ago · signal 12.56",
+      "rank": 55,
+      "rank_delta": null
     },
     {
       "headline": "rtk-ai/rtk",
@@ -346,16 +343,16 @@
       "tags": [
         "AI"
       ],
-      "score": 18.138,
+      "score": 17.97,
       "raw_score": 13.04,
-      "published_hours_ago": 3585,
+      "published_hours_ago": 3609,
       "stars": 72291,
       "image_url": "https://opengraph.githubassets.com/1/rtk-ai/rtk",
       "badge": "Repo",
-      "deck": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 149d ago. 72291 stars, +800/7d, created 329d ago.",
-      "meta": "GitHub · 72291 stars · +800/7d · created 329d ago · updated 149d ago · up 3 · signal 18.14",
-      "rank": 11,
-      "rank_delta": 3
+      "deck": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 150d ago. 72291 stars, +800/7d, created 330d ago.",
+      "meta": "GitHub · 72291 stars · +800/7d · created 330d ago · updated 150d ago · down 2 · signal 17.97",
+      "rank": 13,
+      "rank_delta": -2
     }
   ],
   "sections": [
@@ -365,79 +362,73 @@
       "description": "Editorial picks across repos, papers, and community discussion.",
       "items": [
         {
-          "headline": "headroomlabs-ai/headroom",
-          "title": "headroomlabs-ai/headroom — Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
-          "url": "https://github.com/headroomlabs-ai/headroom",
+          "headline": "firecrawl/firecrawl",
+          "title": "firecrawl/firecrawl — Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "source": "github.com",
+          "tags": [],
+          "score": 15.523,
+          "raw_score": 14.131,
+          "published_hours_ago": 3794,
+          "stars": 150288,
+          "image_url": "https://opengraph.githubassets.com/1/firecrawl/firecrawl",
+          "badge": "Repo",
+          "deck": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. Updated 158d ago. 150288 stars,…",
+          "meta": "GitHub · 150288 stars · +800/7d · created 977d ago · updated 158d ago · signal 15.52",
+          "rank": 10,
+          "rank_delta": null
+        },
+        {
+          "headline": "volcengine/OpenViking",
+          "title": "volcengine/OpenViking — Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
+          "url": "https://github.com/volcengine/OpenViking",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 22.307,
-          "raw_score": 16.694,
-          "published_hours_ago": 3613,
-          "stars": 60623,
-          "image_url": "https://opengraph.githubassets.com/1/headroomlabs-ai/headroom",
+          "score": 15.045,
+          "raw_score": 9.393,
+          "published_hours_ago": 3,
+          "stars": 43839,
+          "image_url": "https://opengraph.githubassets.com/1/volcengine/OpenViking",
           "badge": "Repo",
-          "deck": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server. Upd…",
-          "meta": "GitHub · 60623 stars · +800/7d · created 344d ago · updated 151d ago · up 1 · signal 22.31",
-          "rank": 3,
-          "rank_delta": 1
+          "deck": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills. Updated 3h ago. 43839 stars, avg 126.2/day, created 348d ago.",
+          "meta": "GitHub · 43839 stars · avg 126.2/day · created 348d ago · updated 3h ago · up 14 · signal 15.04",
+          "rank": 25,
+          "rank_delta": 14
         },
         {
-          "headline": "Alpöge와 Anthropic의 반과학적 행태를 규탄하라",
-          "title": "Alpöge와 Anthropic의 반과학적 행태를 규탄하라",
-          "url": "https://news.hada.io/topic?id=39178&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-          "source": "geeknews",
-          "tags": [
-            "social"
-          ],
-          "score": 4.655,
-          "raw_score": 2.613,
-          "published_hours_ago": 4,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-ai.svg",
-          "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 4h ago.",
-          "meta": "GeekNews · 4h ago · signal 4.66",
-          "rank": 245,
-          "rank_delta": null
+          "headline": "mksglu/context-mode",
+          "title": "mksglu/context-mode — Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+          "url": "https://github.com/mksglu/context-mode",
+          "source": "github.com",
+          "tags": [],
+          "score": 14.571,
+          "raw_score": 9.172,
+          "published_hours_ago": 5,
+          "stars": 42454,
+          "image_url": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+          "badge": "Repo",
+          "deck": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, Open…",
+          "meta": "GitHub · 42454 stars · avg 142.2/day · created 299d ago · updated 5h ago · up 13 · signal 14.57",
+          "rank": 29,
+          "rank_delta": 13
         },
         {
-          "headline": "Xorg-Server 26.1.0 - 5년 만의 메이저 릴리스, XQuartz에 X11 창 접근성 지원 추가",
-          "title": "Xorg-Server 26.1.0 - 5년 만의 메이저 릴리스, XQuartz에 X11 창 접근성 지원 추가",
-          "url": "https://news.hada.io/topic?id=39186&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-          "source": "geeknews",
-          "tags": [
-            "social"
-          ],
-          "score": 4.082,
-          "raw_score": 2.233,
-          "published_hours_ago": 1,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-ai.svg",
-          "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 1h ago.",
-          "meta": "GeekNews · 1h ago · signal 4.08",
-          "rank": 999,
-          "rank_delta": null
-        },
-        {
-          "headline": "xkcd의 ‘Internet Friends’를 읽고 든 생각",
-          "title": "xkcd의 ‘Internet Friends’를 읽고 든 생각",
-          "url": "https://news.hada.io/topic?id=39185&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-          "source": "geeknews",
-          "tags": [
-            "social"
-          ],
-          "score": 4.082,
-          "raw_score": 2.233,
-          "published_hours_ago": 1,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-ai.svg",
-          "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 1h ago.",
-          "meta": "GeekNews · 1h ago · signal 4.08",
-          "rank": 999,
+          "headline": "rohitg00/ai-engineering-from-scratch",
+          "title": "rohitg00/ai-engineering-from-scratch — Learn AI Engineering! Learn it. Build it. Ship it for others.",
+          "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+          "source": "github.com",
+          "tags": [],
+          "score": 12.564,
+          "raw_score": 8.41,
+          "published_hours_ago": 9,
+          "stars": 83592,
+          "image_url": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
+          "badge": "Repo",
+          "deck": "Learn AI Engineering! Learn it. Build it. Ship it for others. Updated 9h ago. 83592 stars, avg 303.9/day, created 275d ago.",
+          "meta": "GitHub · 83592 stars · avg 303.9/day · created 275d ago · updated 9h ago · signal 12.56",
+          "rank": 55,
           "rank_delta": null
         }
       ]
@@ -448,135 +439,131 @@
       "description": "GitHub projects selected for this issue.",
       "items": [
         {
-          "headline": "headroomlabs-ai/headroom",
-          "title": "headroomlabs-ai/headroom — Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
-          "url": "https://github.com/headroomlabs-ai/headroom",
+          "headline": "firecrawl/firecrawl",
+          "title": "firecrawl/firecrawl — Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+          "url": "https://github.com/firecrawl/firecrawl",
           "source": "github.com",
-          "tags": [
-            "AI"
-          ],
-          "score": 22.307,
-          "raw_score": 16.694,
-          "published_hours_ago": 3613,
-          "stars": 60623,
-          "image_url": "https://opengraph.githubassets.com/1/headroomlabs-ai/headroom",
+          "tags": [],
+          "score": 15.523,
+          "raw_score": 14.131,
+          "published_hours_ago": 3794,
+          "stars": 150288,
+          "image_url": "https://opengraph.githubassets.com/1/firecrawl/firecrawl",
           "badge": "Repo",
-          "deck": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server. Upd…",
-          "meta": "GitHub · 60623 stars · +800/7d · created 344d ago · updated 151d ago · up 1 · signal 22.31",
-          "rank": 3,
-          "rank_delta": 1
-        },
-        {
-          "headline": "mvanhorn/last30days-skill",
-          "title": "mvanhorn/last30days-skill — The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
-          "url": "https://github.com/mvanhorn/last30days-skill",
-          "source": "github.com",
-          "tags": [
-            "AI"
-          ],
-          "score": 20.377,
-          "raw_score": 14.981,
-          "published_hours_ago": 3623,
-          "stars": 52867,
-          "image_url": "https://opengraph.githubassets.com/1/mvanhorn/last30days-skill",
-          "badge": "Repo",
-          "deck": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources. Updated 151d ago. 52867 stars, +800/7d, create…",
-          "meta": "GitHub · 52867 stars · +800/7d · created 328d ago · updated 151d ago · up 2 · signal 20.38",
-          "rank": 8,
-          "rank_delta": 2
-        },
-        {
-          "headline": "lidge-jun/opencodex",
-          "title": "lidge-jun/opencodex — Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code",
-          "url": "https://github.com/lidge-jun/opencodex",
-          "source": "github.com",
-          "tags": [
-            "AI"
-          ],
-          "score": 13.576,
-          "raw_score": 9.094,
-          "published_hours_ago": 0,
-          "stars": 19117,
-          "image_url": "https://opengraph.githubassets.com/1/lidge-jun/opencodex",
-          "badge": "Repo",
-          "deck": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code. Updated <1h ago. 19117 stars, avg…",
-          "meta": "GitHub · 19117 stars · avg 105.1/day · created 182d ago · updated <1h ago · signal 13.58",
-          "rank": 32,
+          "deck": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. Updated 158d ago. 150288 stars,…",
+          "meta": "GitHub · 150288 stars · +800/7d · created 977d ago · updated 158d ago · signal 15.52",
+          "rank": 10,
           "rank_delta": null
         },
         {
-          "headline": "multica-ai/multica",
-          "title": "multica-ai/multica — The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.",
-          "url": "https://github.com/multica-ai/multica",
+          "headline": "nexu-io/open-design",
+          "title": "nexu-io/open-design — The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+          "url": "https://github.com/nexu-io/open-design",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 14.264,
-          "raw_score": 8.77,
-          "published_hours_ago": 3581,
-          "stars": 41385,
-          "image_url": "https://opengraph.githubassets.com/1/multica-ai/multica",
+          "score": 20.988,
+          "raw_score": 15.86,
+          "published_hours_ago": 3603,
+          "stars": 80322,
+          "image_url": "https://opengraph.githubassets.com/1/nexu-io/open-design",
           "badge": "Repo",
-          "deck": "The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable. Updated 149d ago. 41385 stars, +800/7d, created 338d ago.",
-          "meta": "GitHub · 41385 stars · +800/7d · created 338d ago · updated 149d ago · up 10 · signal 14.26",
-          "rank": 40,
+          "deck": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI…",
+          "meta": "GitHub · 80322 stars · +800/7d · created 235d ago · updated 150d ago · signal 20.99",
+          "rank": 4,
+          "rank_delta": 0
+        },
+        {
+          "headline": "volcengine/OpenViking",
+          "title": "volcengine/OpenViking — Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
+          "url": "https://github.com/volcengine/OpenViking",
+          "source": "github.com",
+          "tags": [
+            "AI"
+          ],
+          "score": 15.045,
+          "raw_score": 9.393,
+          "published_hours_ago": 3,
+          "stars": 43839,
+          "image_url": "https://opengraph.githubassets.com/1/volcengine/OpenViking",
+          "badge": "Repo",
+          "deck": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills. Updated 3h ago. 43839 stars, avg 126.2/day, created 348d ago.",
+          "meta": "GitHub · 43839 stars · avg 126.2/day · created 348d ago · updated 3h ago · up 14 · signal 15.04",
+          "rank": 25,
+          "rank_delta": 14
+        },
+        {
+          "headline": "mksglu/context-mode",
+          "title": "mksglu/context-mode — Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+          "url": "https://github.com/mksglu/context-mode",
+          "source": "github.com",
+          "tags": [],
+          "score": 14.571,
+          "raw_score": 9.172,
+          "published_hours_ago": 5,
+          "stars": 42454,
+          "image_url": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+          "badge": "Repo",
+          "deck": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, Open…",
+          "meta": "GitHub · 42454 stars · avg 142.2/day · created 299d ago · updated 5h ago · up 13 · signal 14.57",
+          "rank": 29,
+          "rank_delta": 13
+        },
+        {
+          "headline": "Leonxlnx/taste-skill",
+          "title": "Leonxlnx/taste-skill — Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+          "url": "https://github.com/Leonxlnx/taste-skill",
+          "source": "github.com",
+          "tags": [
+            "AI"
+          ],
+          "score": 14.339,
+          "raw_score": 8.964,
+          "published_hours_ago": 1,
+          "stars": 130952,
+          "image_url": "https://opengraph.githubassets.com/1/Leonxlnx/taste-skill",
+          "badge": "Repo",
+          "deck": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages. Updated 1h ago. 130952 stars, avg 433.8/day, created 302d ago.",
+          "meta": "GitHub · 130952 stars · avg 433.8/day · created 302d ago · updated 1h ago · up 10 · signal 14.34",
+          "rank": 34,
           "rank_delta": 10
         },
         {
-          "headline": "JuliusBrussee/caveman",
-          "title": "JuliusBrussee/caveman — why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
-          "url": "https://github.com/JuliusBrussee/caveman",
+          "headline": "alibaba/open-code-review",
+          "title": "alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+          "url": "https://github.com/alibaba/open-code-review",
+          "source": "github.com",
+          "tags": [
+            "AI"
+          ],
+          "score": 14.039,
+          "raw_score": 9.235,
+          "published_hours_ago": 7,
+          "stars": 59626,
+          "image_url": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
+          "badge": "Repo",
+          "deck": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ru…",
+          "meta": "GitHub · 59626 stars · avg 277.7/day · created 215d ago · updated 7h ago · down 6 · signal 14.04",
+          "rank": 28,
+          "rank_delta": -6
+        },
+        {
+          "headline": "rohitg00/ai-engineering-from-scratch",
+          "title": "rohitg00/ai-engineering-from-scratch — Learn AI Engineering! Learn it. Build it. Ship it for others.",
+          "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
           "source": "github.com",
           "tags": [],
-          "score": 14.248,
-          "raw_score": 9.976,
-          "published_hours_ago": 4016,
-          "stars": 91637,
-          "image_url": "https://opengraph.githubassets.com/1/JuliusBrussee/caveman",
+          "score": 12.564,
+          "raw_score": 8.41,
+          "published_hours_ago": 9,
+          "stars": 83592,
+          "image_url": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
           "badge": "Repo",
-          "deck": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable. Updated 167d ago. 91637 stars, +800/7d,…",
-          "meta": "GitHub · 91637 stars · +800/7d · created 257d ago · updated 167d ago · up 2 · signal 14.25",
-          "rank": 19,
-          "rank_delta": 2
-        },
-        {
-          "headline": "openbot-hub/openbot",
-          "title": "openbot-hub/openbot — OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace.",
-          "url": "https://github.com/openbot-hub/openbot",
-          "source": "github.com",
-          "tags": [
-            "AI"
-          ],
-          "score": 14.179,
-          "raw_score": 9.031,
-          "published_hours_ago": 0,
-          "stars": 17658,
-          "image_url": "https://opengraph.githubassets.com/1/openbot-hub/openbot",
-          "badge": "Repo",
-          "deck": "OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace. Updated <1h ago. 17658 stars, avg 139.1/day, cre…",
-          "meta": "GitHub · 17658 stars · avg 139.1/day · created 127d ago · updated <1h ago · down 3 · signal 14.18",
-          "rank": 35,
-          "rank_delta": -3
-        },
-        {
-          "headline": "career-ops-hq/career-ops",
-          "title": "career-ops-hq/career-ops — Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors an ATS-friendly resume and cover letter, preps interviews and tracks applications. You press Submit. Runs locally in Claude Code, Codex and other AI CLIs.",
-          "url": "https://github.com/career-ops-hq/career-ops",
-          "source": "github.com",
-          "tags": [
-            "AI"
-          ],
-          "score": 13.898,
-          "raw_score": 9.042,
-          "published_hours_ago": 0,
-          "stars": 89171,
-          "image_url": "https://opengraph.githubassets.com/1/career-ops-hq/career-ops",
-          "badge": "Repo",
-          "deck": "Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors…",
-          "meta": "GitHub · 89171 stars · avg 346.9/day · created 257d ago · updated <1h ago · down 3 · signal 13.90",
-          "rank": 34,
-          "rank_delta": -3
+          "deck": "Learn AI Engineering! Learn it. Build it. Ship it for others. Updated 9h ago. 83592 stars, avg 303.9/day, created 275d ago.",
+          "meta": "GitHub · 83592 stars · avg 303.9/day · created 275d ago · updated 9h ago · signal 12.56",
+          "rank": 55,
+          "rank_delta": null
         },
         {
           "headline": "rtk-ai/rtk",
@@ -586,53 +573,53 @@
           "tags": [
             "AI"
           ],
-          "score": 18.138,
+          "score": 17.97,
           "raw_score": 13.04,
-          "published_hours_ago": 3585,
+          "published_hours_ago": 3609,
           "stars": 72291,
           "image_url": "https://opengraph.githubassets.com/1/rtk-ai/rtk",
           "badge": "Repo",
-          "deck": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 149d ago. 72291 stars, +800/7d, created 329d ago.",
-          "meta": "GitHub · 72291 stars · +800/7d · created 329d ago · updated 149d ago · up 3 · signal 18.14",
-          "rank": 11,
-          "rank_delta": 3
+          "deck": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 150d ago. 72291 stars, +800/7d, created 330d ago.",
+          "meta": "GitHub · 72291 stars · +800/7d · created 330d ago · updated 150d ago · down 2 · signal 17.97",
+          "rank": 13,
+          "rank_delta": -2
         },
         {
           "headline": "ZhuLinsen/daily_stock_analysis",
-          "title": "ZhuLinsen/daily_stock_analysis — LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
+          "title": "ZhuLinsen/daily_stock_analysis — LLM-driven multi-market stock intelligent analysis system: multi-source quotes, real-time news, decision-making boards and automatic push, supporting zero-cost scheduled operation. LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
           "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 17.925,
+          "score": 17.758,
           "raw_score": 12.867,
-          "published_hours_ago": 3604,
+          "published_hours_ago": 3628,
           "stars": 58009,
           "image_url": "https://opengraph.githubassets.com/1/ZhuLinsen/daily_stock_analysis",
           "badge": "Repo",
-          "deck": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications,…",
-          "meta": "GitHub · 58009 stars · +800/7d · created 342d ago · updated 150d ago · up 3 · signal 17.93",
-          "rank": 14,
-          "rank_delta": 3
+          "deck": "LLM-driven multi-market stock intelligent analysis system: multi-source quotes, real-time news, decision-making boards and automatic push, supporting zero-cost scheduled operation. LLM-powe…",
+          "meta": "GitHub · 58009 stars · +800/7d · created 342d ago · updated 151d ago · down 2 · signal 17.76",
+          "rank": 16,
+          "rank_delta": -2
         },
         {
-          "headline": "onyx-dot-app/onyx",
-          "title": "onyx-dot-app/onyx — Open Source AI Platform - AI Chat with advanced features that works with every LLM",
-          "url": "https://github.com/onyx-dot-app/onyx",
+          "headline": "unslothai/unsloth",
+          "title": "unslothai/unsloth — Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+          "url": "https://github.com/unslothai/unsloth",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 11.206,
-          "raw_score": 9.163,
-          "published_hours_ago": 0,
-          "stars": 33848,
-          "image_url": "https://opengraph.githubassets.com/1/onyx-dot-app/onyx",
+          "score": 16.939,
+          "raw_score": 14.877,
+          "published_hours_ago": 3651,
+          "stars": 68408,
+          "image_url": "https://opengraph.githubassets.com/1/unslothai/unsloth",
           "badge": "Repo",
-          "deck": "Open Source AI Platform - AI Chat with advanced features that works with every LLM. Updated <1h ago. 33848 stars, avg 25.4/day, created 1330d ago.",
-          "meta": "GitHub · 33848 stars · avg 25.4/day · created 1330d ago · updated <1h ago · signal 11.21",
-          "rank": 31,
+          "deck": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more. Updated 152d ago. 68408 stars, +392/7d, created 1115d ago.",
+          "meta": "GitHub · 68408 stars · +392/7d · created 1115d ago · updated 152d ago · signal 16.94",
+          "rank": 9,
           "rank_delta": null
         }
       ]
@@ -643,191 +630,191 @@
       "description": "Research worth bookmarking for a deeper read.",
       "items": [
         {
-          "headline": "Nosy Neighbors: Real-Time Cross-Operator SRS Acquisition with O-RAN dApps",
-          "title": "Nosy Neighbors: Real-Time Cross-Operator SRS Acquisition with O-RAN dApps",
-          "url": "http://arxiv.org/abs/2612.27047v1",
-          "source": "arxiv.org",
-          "tags": [],
-          "score": 4.038,
-          "raw_score": 2.537,
-          "published_hours_ago": 25,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-paper.svg",
-          "badge": "Paper",
-          "deck": "Fresh arXiv paper posted 1d ago and surfacing in the current feed.",
-          "meta": "arXiv · 1d ago · signal 4.04",
-          "rank": 248,
-          "rank_delta": null
-        },
-        {
-          "headline": "Prediction-Powered Corpus Mining: Coverage-Valid Statistics from Scarce Labels",
-          "title": "Prediction-Powered Corpus Mining: Coverage-Valid Statistics from Scarce Labels",
-          "url": "http://arxiv.org/abs/2612.27149v1",
-          "source": "arxiv.org",
-          "tags": [
-            "AI"
-          ],
-          "score": 4.434,
-          "raw_score": 2.608,
-          "published_hours_ago": 24,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-paper.svg",
-          "badge": "Paper",
-          "deck": "Fresh arXiv paper from the ai cluster, posted 1d ago.",
-          "meta": "arXiv · 1d ago · signal 4.43",
-          "rank": 246,
-          "rank_delta": null
-        },
-        {
-          "headline": "Exploring Natural Language Interfaces for Storage Systems",
-          "title": "Exploring Natural Language Interfaces for Storage Systems",
-          "url": "http://arxiv.org/abs/2612.27088v1",
-          "source": "arxiv.org",
-          "tags": [
-            "AI"
-          ],
-          "score": 4.1,
-          "raw_score": 2.512,
-          "published_hours_ago": 25,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-paper.svg",
-          "badge": "Paper",
-          "deck": "Fresh arXiv paper from the ai cluster, posted 1d ago.",
-          "meta": "arXiv · 1d ago · signal 4.10",
-          "rank": 251,
-          "rank_delta": null
-        },
-        {
-          "headline": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
-          "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
-          "url": "https://huggingface.co/papers/2612.25958",
+          "headline": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+          "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
+          "url": "https://huggingface.co/papers/2612.26210",
           "source": "huggingface.co",
           "tags": [
             "AI"
           ],
-          "score": 6.66,
-          "raw_score": 4.203,
+          "score": 6.47,
+          "raw_score": 3.927,
           "published_hours_ago": 19,
           "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.25958.png",
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26210.png",
           "badge": "Paper",
-          "deck": "We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and edi…",
-          "meta": "HF Papers · 19h ago · signal 6.66",
-          "rank": 165,
-          "rank_delta": null
-        },
-        {
-          "headline": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Di…",
-          "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
-          "url": "https://huggingface.co/papers/2612.26075",
-          "source": "huggingface.co",
-          "tags": [
-            "AI"
-          ],
-          "score": 6.167,
-          "raw_score": 3.881,
-          "published_hours_ago": 19,
-          "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26075.png",
-          "badge": "Paper",
-          "deck": "StreamDuo harmonizes past and present by distilling history and realtime teachers into a unified student for streaming video understanding under fixed memory. Surfaced via HF Papers 19h ago.",
-          "meta": "HF Papers · 19h ago · signal 6.17",
+          "deck": "Answering spatial questions from monocular video requires inferring 3D relationships from a sequence of partial 2D views. The evidence for a question is scattered across time and viewpoints…",
+          "meta": "HF Papers · 19h ago · signal 6.47",
           "rank": 175,
           "rank_delta": null
         },
         {
-          "headline": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
-          "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
-          "url": "https://huggingface.co/papers/2612.21936",
+          "headline": "RoboForcing: Streaming Action-Conditioned World Models across Embodiments",
+          "title": "RoboForcing: Streaming Action-Conditioned World Models across Embodiments",
+          "url": "https://huggingface.co/papers/2612.28590",
           "source": "huggingface.co",
           "tags": [
             "AI"
           ],
-          "score": 5.628,
-          "raw_score": 3.306,
+          "score": 6.322,
+          "raw_score": 3.94,
           "published_hours_ago": 19,
           "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.21936.png",
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28590.png",
           "badge": "Paper",
-          "deck": "As Embodied AI advances in perception, prediction, and control, safety evaluation becomes increasingly critical before real-world deployment. Yet existing safety evaluations primarily empha…",
-          "meta": "HF Papers · 19h ago · signal 5.63",
-          "rank": 199,
-          "rank_delta": null
-        },
-        {
-          "headline": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
-          "title": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
-          "url": "https://huggingface.co/papers/2612.26249",
-          "source": "huggingface.co",
-          "tags": [
-            "AI"
-          ],
-          "score": 5.499,
-          "raw_score": 3.271,
-          "published_hours_ago": 19,
-          "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26249.png",
-          "badge": "Paper",
-          "deck": "Lorikeet unifies 13 panoramic photography, perception, and editing tasks in a single multimodal framework that accepts both unstitched dual-fisheye and equirectangular inputs and uses promp…",
-          "meta": "HF Papers · 19h ago · signal 5.50",
-          "rank": 204,
-          "rank_delta": null
-        },
-        {
-          "headline": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-          "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-          "url": "https://huggingface.co/papers/2612.19034",
-          "source": "huggingface.co",
-          "tags": [
-            "AI"
-          ],
-          "score": 6.318,
-          "raw_score": 3.786,
-          "published_hours_ago": 19,
-          "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.19034.png",
-          "badge": "Paper",
-          "deck": "PLAMI is an agentic framework that plans, monitors, and intervenes with a frozen vision-language-action policy to improve long-horizon robot task success while reducing inference cost. Surf…",
+          "deck": "Action-conditioned video world models offer a promising approach to simulating physical interactions for embodied AI. To support applications such as policy learning, evaluation, and planni…",
           "meta": "HF Papers · 19h ago · signal 6.32",
-          "rank": 178,
+          "rank": 174,
           "rank_delta": null
         },
         {
-          "headline": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
-          "title": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
-          "url": "https://huggingface.co/papers/2612.26190",
+          "headline": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+          "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+          "url": "https://huggingface.co/papers/2612.27404",
           "source": "huggingface.co",
           "tags": [
             "AI"
           ],
-          "score": 6.107,
-          "raw_score": 3.733,
+          "score": 6.767,
+          "raw_score": 4.091,
           "published_hours_ago": 19,
           "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26190.png",
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.27404.png",
           "badge": "Paper",
-          "deck": "VideoFoundry is a self-evolving agentic data engine that automates video collection and annotation using verifier feedback to improve target VideoLLM performance across diverse domains, out…",
-          "meta": "HF Papers · 19h ago · signal 6.11",
+          "deck": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communicat…",
+          "meta": "HF Papers · 19h ago · signal 6.77",
+          "rank": 166,
+          "rank_delta": null
+        },
+        {
+          "headline": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+          "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+          "url": "https://huggingface.co/papers/2612.29408",
+          "source": "huggingface.co",
+          "tags": [
+            "AI"
+          ],
+          "score": 6.762,
+          "raw_score": 4.086,
+          "published_hours_ago": 19,
+          "stars": 0,
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29408.png",
+          "badge": "Paper",
+          "deck": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we…",
+          "meta": "HF Papers · 19h ago · signal 6.76",
+          "rank": 167,
+          "rank_delta": null
+        },
+        {
+          "headline": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadi…",
+          "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+          "url": "https://huggingface.co/papers/2612.29005",
+          "source": "huggingface.co",
+          "tags": [
+            "AI"
+          ],
+          "score": 6.703,
+          "raw_score": 4.047,
+          "published_hours_ago": 19,
+          "stars": 0,
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29005.png",
+          "badge": "Paper",
+          "deck": "In face-to-face conversation, unspoken meaning often surfaces through fleeting nonverbal shifts: brief visual or vocal departures from personal baselines in dyadic context. Prior paradigms…",
+          "meta": "HF Papers · 19h ago · signal 6.70",
+          "rank": 170,
+          "rank_delta": null
+        },
+        {
+          "headline": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+          "title": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+          "url": "https://huggingface.co/papers/2612.29327",
+          "source": "huggingface.co",
+          "tags": [
+            "AI"
+          ],
+          "score": 6.146,
+          "raw_score": 3.533,
+          "published_hours_ago": 19,
+          "stars": 0,
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29327.png",
+          "badge": "Paper",
+          "deck": "Well-log interpretation requires reasoning over long, multivariate, depth-indexed measurements. The oil and gas industry relies on it to identify hydrocarbon-bearing zones, estimate reserve…",
+          "meta": "HF Papers · 19h ago · signal 6.15",
+          "rank": 192,
+          "rank_delta": null
+        },
+        {
+          "headline": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+          "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+          "url": "https://huggingface.co/papers/2612.29037",
+          "source": "huggingface.co",
+          "tags": [
+            "AI"
+          ],
+          "score": 6.088,
+          "raw_score": 3.799,
+          "published_hours_ago": 19,
+          "stars": 0,
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29037.png",
+          "badge": "Paper",
+          "deck": "Flow-matching action experts in world action models (WAMs) and vision-language-action models (VLAs) typically generate action chunks through iterative denoising. Can direct prediction reduc…",
+          "meta": "HF Papers · 19h ago · signal 6.09",
           "rank": 180,
           "rank_delta": null
         },
         {
-          "headline": "TrialCopilot: An agentic AI system for target trial emulation using real-world data",
-          "title": "TrialCopilot: An agentic AI system for target trial emulation using real-world data",
-          "url": "http://arxiv.org/abs/2612.27064v1",
+          "headline": "Building Agentic Inference Platforms: The Case for Storage",
+          "title": "Building Agentic Inference Platforms: The Case for Storage",
+          "url": "http://arxiv.org/abs/2612.29155v1",
           "source": "arxiv.org",
           "tags": [
             "AI"
           ],
-          "score": 4.771,
-          "raw_score": 2.931,
-          "published_hours_ago": 25,
+          "score": 5.209,
+          "raw_score": 3.195,
+          "published_hours_ago": 26,
           "stars": 0,
           "image_url": "/assets/news/thumb-paper.svg",
           "badge": "Paper",
           "deck": "Fresh arXiv paper from the ai cluster, posted 1d ago.",
-          "meta": "arXiv · 1d ago · signal 4.77",
-          "rank": 230,
+          "meta": "arXiv · 1d ago · signal 5.21",
+          "rank": 214,
+          "rank_delta": null
+        },
+        {
+          "headline": "ClinTRACE: Benchmarking Clinical Reasoning as Evidence Accumulates",
+          "title": "ClinTRACE: Benchmarking Clinical Reasoning as Evidence Accumulates",
+          "url": "http://arxiv.org/abs/2612.29148v1",
+          "source": "arxiv.org",
+          "tags": [],
+          "score": 4.391,
+          "raw_score": 2.773,
+          "published_hours_ago": 26,
+          "stars": 0,
+          "image_url": "/assets/news/thumb-paper.svg",
+          "badge": "Paper",
+          "deck": "Fresh arXiv paper posted 1d ago and surfacing in the current feed.",
+          "meta": "arXiv · 1d ago · signal 4.39",
+          "rank": 248,
+          "rank_delta": null
+        },
+        {
+          "headline": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+          "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+          "url": "https://huggingface.co/papers/2612.28528",
+          "source": "huggingface.co",
+          "tags": [
+            "AI"
+          ],
+          "score": 5.335,
+          "raw_score": 3.296,
+          "published_hours_ago": 19,
+          "stars": 0,
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28528.png",
+          "badge": "Paper",
+          "deck": "A$^2$-JEPA combines action excitation and action inference to improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations. Surfaced via HF Papers 19h ago.",
+          "meta": "HF Papers · 19h ago · signal 5.33",
+          "rank": 208,
           "rank_delta": null
         }
       ]
@@ -838,28 +825,47 @@
       "description": "Directional signals from discussion-heavy sources.",
       "items": [
         {
-          "headline": "Alpöge와 Anthropic의 반과학적 행태를 규탄하라",
-          "title": "Alpöge와 Anthropic의 반과학적 행태를 규탄하라",
-          "url": "https://news.hada.io/topic?id=39178&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "Anthropic's Rattle - Rust-style programming language that formally verifies even executable fil…",
+          "title": "Anthropic's Rattle - Rust-style programming language that formally verifies even executable files",
+          "url": "https://news.hada.io/topic?id=39251&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
           ],
-          "score": 4.655,
-          "raw_score": 2.613,
-          "published_hours_ago": 4,
+          "score": 4.982,
+          "raw_score": 2.886,
+          "published_hours_ago": 1,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 4h ago.",
-          "meta": "GeekNews · 4h ago · signal 4.66",
+          "deck": "Community signal picked up on GeekNews 1h ago.",
+          "meta": "GeekNews · 1h ago · signal 4.98",
           "rank": 245,
           "rank_delta": null
         },
         {
-          "headline": "Xorg-Server 26.1.0 - 5년 만의 메이저 릴리스, XQuartz에 X11 창 접근성 지원 추가",
-          "title": "Xorg-Server 26.1.0 - 5년 만의 메이저 릴리스, XQuartz에 X11 창 접근성 지원 추가",
-          "url": "https://news.hada.io/topic?id=39186&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "Dive Makeup - OpenAI Skydive open source alternative made in Go, about 30MB of memory.",
+          "title": "Dive Makeup - OpenAI Skydive open source alternative made in Go, about 30MB of memory.",
+          "url": "https://news.hada.io/topic?id=39246&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "source": "geeknews",
+          "tags": [
+            "social"
+          ],
+          "score": 5.816,
+          "raw_score": 3.537,
+          "published_hours_ago": 1,
+          "stars": 0,
+          "image_url": "/assets/news/thumb-ai.svg",
+          "badge": "Social",
+          "deck": "Community signal picked up on GeekNews 1h ago.",
+          "meta": "GeekNews · 1h ago · signal 5.82",
+          "rank": 190,
+          "rank_delta": null
+        },
+        {
+          "headline": "Chat won't go away",
+          "title": "Chat won't go away",
+          "url": "https://news.hada.io/topic?id=39242&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
@@ -876,9 +882,9 @@
           "rank_delta": null
         },
         {
-          "headline": "xkcd의 ‘Internet Friends’를 읽고 든 생각",
-          "title": "xkcd의 ‘Internet Friends’를 읽고 든 생각",
-          "url": "https://news.hada.io/topic?id=39185&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "How GitHub Next is shaping the future when AI changes faster than product development",
+          "title": "How GitHub Next is shaping the future when AI changes faster than product development",
+          "url": "https://news.hada.io/topic?id=39241&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
@@ -895,139 +901,120 @@
           "rank_delta": null
         },
         {
-          "headline": "Ask HN: Google이 저희 회사의 청구서 수신용 이메일 계정을 갑자기 비활성화했습니다",
-          "title": "Ask HN: Google이 저희 회사의 청구서 수신용 이메일 계정을 갑자기 비활성화했습니다",
-          "url": "https://news.hada.io/topic?id=39183&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "TikTok faces largest-ever fine of $2 billion in Europe for 'designed to cause addiction'",
+          "title": "TikTok faces largest-ever fine of $2 billion in Europe for 'designed to cause addiction'",
+          "url": "https://news.hada.io/topic?id=39248&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
           ],
-          "score": 4.025,
-          "raw_score": 2.181,
-          "published_hours_ago": 2,
+          "score": 4.082,
+          "raw_score": 2.233,
+          "published_hours_ago": 1,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 2h ago.",
-          "meta": "GeekNews · 2h ago · signal 4.03",
+          "deck": "Community signal picked up on GeekNews 1h ago.",
+          "meta": "GeekNews · 1h ago · signal 4.08",
           "rank": 999,
           "rank_delta": null
         },
         {
-          "headline": "OpenCode, Electron에서 Rust 네이티브 앱으로 전환해 최대 100배 빨라지고 RAM 사용량은 최저 40MB",
-          "title": "OpenCode, Electron에서 Rust 네이티브 앱으로 전환해 최대 100배 빨라지고 RAM 사용량은 최저 40MB",
-          "url": "https://news.hada.io/topic?id=39184&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-          "source": "geeknews",
-          "tags": [
-            "social"
-          ],
-          "score": 4.025,
-          "raw_score": 2.181,
-          "published_hours_ago": 2,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-ai.svg",
-          "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 2h ago.",
-          "meta": "GeekNews · 2h ago · signal 4.03",
-          "rank": 999,
-          "rank_delta": null
-        },
-        {
-          "headline": "TPU ALERT🚨: Google’s TPU7x on SGLang now beats even GB300 NVL72 apples to apples on FP8 for GLM…",
-          "title": "TPU ALERT🚨: Google’s TPU7x on SGLang now beats even GB300 NVL72 apples to apples on FP8 for GLM-5.3 Flash, with up to 3.24x the tokens per dollar on our agentic inference benchmark AgentX! (1/3)🧵 - X",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9oblVQUEh3YmIzZTNyb1M5WDZjY1Zmd3lTcnpPdkJnQ1RvLXlYZ2NOclBFaVNCa0hkeXF2X3JqTnZzclNYOUZZLUVPbF8zUllYMkZJSG54WEpOV2lQZGFTNkNZRkE?oc=5",
+          "headline": "We’re dropping Gemini Helium. Built for speed and efficiency, it brings best-in-class intellige…",
+          "title": "We’re dropping Gemini Helium. Built for speed and efficiency, it brings best-in-class intelligence across coding, reasoning, and complex workflows. - X",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBPVEdvdDVBZjdxVTRUVndFeXhaVTJ4TnJheDFzdnFqU1NWWko3VGxHUDZPVkNTSmoyS1dYeEk1aTROcHRnMFUwSjYxTlFLSl9QM2VxSS1SZnpIcmRUQXVrQXVtdnlIUQ?oc=5",
           "source": "x.com",
           "tags": [
-            "AI",
             "social"
           ],
-          "score": 3.634,
-          "raw_score": 2.157,
+          "score": 3.516,
+          "raw_score": 2.103,
           "published_hours_ago": 72,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
           "deck": "Community signal picked up on X 3d ago.",
-          "meta": "X · 3d ago · signal 3.63",
+          "meta": "X · 3d ago · signal 3.52",
           "rank": 999,
           "rank_delta": null
         },
         {
-          "headline": "Muse Realtime Voice, the speech-to-speech system that powers voice in @Muse, is now available t…",
-          "title": "Muse Realtime Voice, the speech-to-speech system that powers voice in @Muse, is now available to developers via the Meta Model API. It pairs a conversational voice model with a reasoning and agentic text backend. When a request needs tools or more inte - X",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBMRVFWZVVkclhqUm5RTE9SNjJjcnd1OVZOMW9ScGFXVWlveU1VMXhoN1lHNk5LNU9FelRkYld4dVhfWU5IZ01kT1U1bktYeVNOcTBMcEdDMUxYN3JIVFE?oc=5",
+          "headline": "The @ExaAILabs plugin brings agentic web search to ChatGPT and Codex.",
+          "title": "The @ExaAILabs plugin brings agentic web search to ChatGPT and Codex. @jeeyoungk’s team used OpenAI models to build ATLAS, a benchmark for how well agents find answers on the web. - X",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBPVFU4NWE1blpaRzhITFdoc2xHN3V0ZlllS3ROckwzc2NsQXpqd3FGWkR1aHhBdVhuZnpRZDh5c0NzdjAyQXhKaGxlMHJxTmJQWmdaQzI2RTZmQ0NwbHNlRQ?oc=5",
           "source": "x.com",
           "tags": [
             "AI",
             "social"
           ],
-          "score": 3.547,
-          "raw_score": 2.106,
+          "score": 3.883,
+          "raw_score": 2.154,
           "published_hours_ago": 72,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
           "deck": "Community signal picked up on X 3d ago.",
-          "meta": "X · 3d ago · signal 3.55",
+          "meta": "X · 3d ago · signal 3.88",
           "rank": 999,
           "rank_delta": null
         },
         {
-          "headline": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse,…",
-          "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance - X",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5NVERIYmxNQVBtWDU1dDZxamljbVhqSWRUZFN4TXcwWmJvZDJtTXJGV2pjNjYxb1Qwa0MwZXVXLUxBLWlFYjhZN0Q0dGlRTk03MzdFZXB3Vzdha1c4VzJZUlhFX1I?oc=5",
+          "headline": "Hy Image3.5 for professional agentic creative workflows: input one space-cat illustration.",
+          "title": "Hy Image3.5 for professional agentic creative workflows: input one space-cat illustration. The agent calls Hy Image3.5, splits it into different digital assets — scene, character, lighting — then builds a relightable web page. Drag the work lamp or the cat; cabin lig - X",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1qSksxSk5NekNjUVFBTU5OLWtKQWttb3pMQVVveWhHRl9xeU5uWkdsNmJqLWM1Z25kSjFOQWhNY0ctanpfNjdDV0NYbXl1Q0FSc0JESFRmRjZndHAwSEtOdEttbC02dw?oc=5",
           "source": "x.com",
           "tags": [
             "AI",
             "social"
           ],
-          "score": 3.547,
-          "raw_score": 2.106,
+          "score": 3.721,
+          "raw_score": 2.208,
           "published_hours_ago": 72,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
           "deck": "Community signal picked up on X 3d ago.",
-          "meta": "X · 3d ago · signal 3.55",
+          "meta": "X · 3d ago · signal 3.72",
           "rank": 999,
           "rank_delta": null
         },
         {
-          "headline": "Agentic vs. VLA is too high-level a distinction.",
-          "title": "Agentic vs. VLA is too high-level a distinction. You can make all of perception, reasoning and action first class citizens: native text, image, action. With native discrete action representations that don't hurt performance compared to continuous diffusion based acti - X",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9GdnVPSE1GN1lxak9DeC1uWk84V2EyTHYwNE5Obmk0dmVhdURuMXpIMm5LdlRoS09RY1pLaHN3MEZnRl9nRjFYTjRESzFUdDJ4ckRoOFB4bElvcE5w?oc=5",
+          "headline": "The Tool Use Index is a weighted combination of agents’ scores on six new signals.",
+          "title": "The Tool Use Index is a weighted combination of agents’ scores on six new signals. Dive into the thread below to learn more. The top 5 labs in the Tool Use Index are: - #1 @AnthropicAI with Claude Fable 5.2 (Max) | 1,284 pts - #2 @OpenAI with GPT-6.1 Terra - X",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8wdE5BSHRDT0VCMm8yX09zaXFZaVJXMUcwYXNrSUx0NGlsSzA5VElFSE1lYkt6TDl4LWdDdmxud3RJU0FFOEpCb3FNTE5IUE1sbjhhT3BINzdXUQ?oc=5",
           "source": "x.com",
           "tags": [
             "AI",
             "social"
           ],
-          "score": 3.447,
-          "raw_score": 2.106,
+          "score": 3.444,
+          "raw_score": 1.947,
           "published_hours_ago": 72,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
           "deck": "Community signal picked up on X 3d ago.",
-          "meta": "X · 3d ago · signal 3.45",
+          "meta": "X · 3d ago · signal 3.44",
           "rank": 999,
           "rank_delta": null
         },
         {
-          "headline": "화웨이 가속기로 로컬 AI를 돌리는 법을 묻자 Claude Opus 5.5가 Opus 5로 전환",
-          "title": "화웨이 가속기로 로컬 AI를 돌리는 법을 묻자 Claude Opus 5.5가 Opus 5로 전환",
-          "url": "https://news.hada.io/topic?id=39177&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-          "source": "geeknews",
+          "headline": "Simple RAG isn't enough when the topic is sensitive.",
+          "title": "Simple RAG isn't enough when the topic is sensitive. I've worked with sensitive data and topics, and the pattern repeats. A single retrieve-then-generate pipeline gives you fluent answers with no control over what happens in between. So I built an agentic RAG",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQR1JNbmI5RGdTM1RNX1Npbjh0NjhORGNZRzBUN2ZSQWV2V0hNMWxFRlNFWjgwRlNzdnkzSFo0LTdvT0FENk1wU1ZYRVlsTVVnZW8ya2JCblNaNURza0RTdVQwNXJ0RW1TUHYzbjBSRDlfNE9qNlNmX0RoZG5iQTdiSUhaTVhxSUxIU0s0R1MtTy1yb1VzZ2poT21Wa1hsQjJnNDJFWHFneE5oSVA0Y2lrbkZFUGJFZXRT?oc=5",
+          "source": "linkedin.com",
           "tags": [
+            "AI",
             "social"
           ],
-          "score": 4.017,
-          "raw_score": 2.081,
-          "published_hours_ago": 4,
+          "score": 3.431,
+          "raw_score": 2.125,
+          "published_hours_ago": 72,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 4h ago.",
-          "meta": "GeekNews · 4h ago · signal 4.02",
+          "deck": "Community signal picked up on LinkedIn 3d ago.",
+          "meta": "LinkedIn · 3d ago · signal 3.43",
           "rank": 999,
           "rank_delta": null
         }
@@ -1040,12 +1027,12 @@
       "value": 10
     },
     {
-      "label": "GeekNews",
-      "value": 6
+      "label": "HF Papers",
+      "value": 8
     },
     {
-      "label": "HF Papers",
-      "value": 6
+      "label": "GeekNews",
+      "value": 5
     },
     {
       "label": "X",
@@ -1053,22 +1040,32 @@
     },
     {
       "label": "arXiv",
-      "value": 4
+      "value": 2
+    },
+    {
+      "label": "LinkedIn",
+      "value": 1
     }
   ],
   "digest": {
-    "title": "AI News Brief — 2026-12-18",
-    "url": "/posts/2026-12-18-ai-news-digest/",
-    "description": "Repository pick: headroomlabs-ai/headroom; paper pick: Nosy Neighbors: Real-Time Cross-Operator SRS Acquisition with O-RAN dApps; community pick: Alpöge와 Anthropic의 반과학적 행태를 규탄하라. 10 repo picks, 10 paper picks, and 10 community items made this issue."
+    "title": "AI News Brief — 2026-12-19",
+    "url": "/posts/2026-12-19-ai-news-digest/",
+    "description": "Repository pick: firecrawl/firecrawl; paper pick: SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos; community pick: Anthropic's Rattle - Rust-style programming language that formally verifies even executable fil… 10 repo picks, 10 paper picks, and 10 community items made this issue."
   },
   "structured_digest": {
-    "title": "AI News Brief — 2026-12-18",
-    "url": "/posts/2026-12-18-ai-news-digest/",
-    "description": "Repository pick: headroomlabs-ai/headroom; paper pick: Nosy Neighbors: Real-Time Cross-Operator SRS Acquisition with O-RAN dApps; community pick: Alpöge와 Anthropic의 반과학적 행태를 규탄하라. 10 repo picks, 10 paper picks, and 10 community items made this issue."
+    "title": "AI News Brief — 2026-12-19",
+    "url": "/posts/2026-12-19-ai-news-digest/",
+    "description": "Repository pick: firecrawl/firecrawl; paper pick: SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos; community pick: Anthropic's Rattle - Rust-style programming language that formally verifies even executable fil… 10 repo picks, 10 paper picks, and 10 community items made this issue."
   },
   "beta_digest": null,
   "archive_url": "/posts/news-digest-archive/",
   "archives": [
+    {
+      "title": "AI News Brief — 2026-12-19",
+      "url": "/posts/2026-12-19-ai-news-digest/",
+      "date_label": "2026-12-19",
+      "description": "A look at recent open-source repositories and research papers focusing on agent memory, spatial reasoning, and software engineering infrastructure."
+    },
     {
       "title": "AI News Brief — 2026-12-18",
       "url": "/posts/2026-12-18-ai-news-digest/",
@@ -1110,12 +1107,6 @@
       "url": "/posts/2026-12-12-ai-news-digest/",
       "date_label": "2026-12-12",
       "description": "Recent developments emphasize token optimization, real-time control architectures, and rigorous cryptographic model oversight."
-    },
-    {
-      "title": "AI News Brief — 2026-12-11",
-      "url": "/posts/2026-12-11-ai-news-digest/",
-      "date_label": "2026-12-11",
-      "description": "An overview of new agent education resources, code review toolkits, and regulatory developments impacting open-weight models."
     }
   ]
 }

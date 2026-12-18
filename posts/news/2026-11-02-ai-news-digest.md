@@ -577,11 +577,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-21</strong>
         <span>Agentic systems continue to drive GitHub development, while new research explores multimodal memory and visual agentic tool-use. Community discussions include cloud infrastructure stability and open-source inference engines.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-20-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-20</span>
-        <strong>AI News Brief — 2026-10-20</strong>
-        <span>Today&#x27;s AI brief highlights strong momentum in agent-based GitHub projects, new research in interactive video generation, and community discussion around GitHub service disruptions.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

@@ -349,44 +349,6 @@
     "takeaways": [],
     "title": "Daily AI Beta: Agent Development and MLLM Research in Focus"
   },
-  "5400580cdca1c531179afa1544f5c83efcb36e4896718751f6251dea85824b5d": {
-    "article_body": [
-      "Leading the GitHub velocity charts is NousResearch/hermes-agent, an evolving agent project that continues to attract significant developer attention, boasting over 218,000 stars. This trend underscores a sustained focus on AI agents designed to enhance coding efficiency and automate development workflows. Other notable agent-related projects, including openai/codex and anomalyco/opencode, also maintained high engagement.",
-      "In AI research, the paper 'Speculative Sampling in Interactive Video Generation' emerged as a focal point, indicating a growing interest in methods to reduce latency and improve the quality of real-time video synthesis. This work explores caching predictions to deliver incremental results, an advancement critical for interactive applications. Additionally, 'Enhancing RAG-based Medical VQA with Gated Multimodal Representations' highlighted ongoing efforts to refine retrieval-augmented generation in specialized domains.",
-      "Community channels, particularly GeekNews, registered significant discussion regarding the availability of core GitHub services. Reports cited poor availability impacting GitHub Actions, GitHub Pages, and Webhooks, prompting user concern. This incident reflects the critical reliance on these platforms for continuous integration and deployment workflows within the broader AI development ecosystem.",
-      "Overall, today's digest compiled 10 significant repository signals, 10 paper picks, and 10 community items, reflecting a dynamic and occasionally challenging day in AI development."
-    ],
-    "closing": "This concludes the daily AI beta brief for October 20, 2026. We will continue to monitor these trends.",
-    "dek": "Today's AI brief highlights strong momentum in agent-based GitHub projects, new research in interactive video generation, and community discussion around GitHub service disruptions.",
-    "lead": "The AI development landscape on October 20, 2026, saw significant activity across several key areas. GitHub repositories continued to be dominated by agent-centric projects, with NousResearch's hermes-agent leading in velocity. Concurrently, academic attention gravitated towards novel approaches in interactive video generation, particularly speculative sampling techniques. Community discourse also centered on reports of service availability issues affecting GitHub Actions, Pages, and Webhooks.",
-    "section_bodies": {},
-    "section_titles": {},
-    "takeaways": [
-      "Agent-based development continues to drive significant GitHub activity.",
-      "Research is advancing interactive video generation techniques, focusing on efficiency.",
-      "GitHub service disruptions underscore critical infrastructure dependencies for AI workflows.",
-      "Specialized applications of Retrieval-Augmented Generation (RAG) remain an active research area."
-    ],
-    "title": "AI Beta Brief: October 20, 2026"
-  },
-  "5400580cdca1c531179afa1544f5c83efcb36e4896718751f6251dea85824b5d::overview": {
-    "article_body": [
-      "Leading the GitHub velocity charts is NousResearch/hermes-agent, an evolving agent project that continues to attract significant developer attention, boasting over 218,000 stars. This trend underscores a sustained focus on AI agents designed to enhance coding efficiency and automate development workflows. Other notable agent-related projects, including openai/codex and anomalyco/opencode, also maintained high engagement.",
-      "In AI research, the paper 'Speculative Sampling in Interactive Video Generation' emerged as a focal point, indicating a growing interest in methods to reduce latency and improve the quality of real-time video synthesis. This work explores caching predictions to deliver incremental results, an advancement critical for interactive applications. Additionally, 'Enhancing RAG-based Medical VQA with Gated Multimodal Representations' highlighted ongoing efforts to refine retrieval-augmented generation in specialized domains.",
-      "Community channels, particularly GeekNews, registered significant discussion regarding the availability of core GitHub services. Reports cited poor availability impacting GitHub Actions, GitHub Pages, and Webhooks, prompting user concern. This incident reflects the critical reliance on these platforms for continuous integration and deployment workflows within the broader AI development ecosystem.",
-      "Overall, today's digest compiled 10 significant repository signals, 10 paper picks, and 10 community items, reflecting a dynamic and occasionally challenging day in AI development."
-    ],
-    "closing": "This concludes the daily AI beta brief for October 20, 2026. We will continue to monitor these trends.",
-    "dek": "Today's AI brief highlights strong momentum in agent-based GitHub projects, new research in interactive video generation, and community discussion around GitHub service disruptions.",
-    "lead": "The AI development landscape on October 20, 2026, saw significant activity across several key areas. GitHub repositories continued to be dominated by agent-centric projects, with NousResearch's hermes-agent leading in velocity. Concurrently, academic attention gravitated towards novel approaches in interactive video generation, particularly speculative sampling techniques. Community discourse also centered on reports of service availability issues affecting GitHub Actions, Pages, and Webhooks.",
-    "takeaways": [
-      "Agent-based development continues to drive significant GitHub activity.",
-      "Research is advancing interactive video generation techniques, focusing on efficiency.",
-      "GitHub service disruptions underscore critical infrastructure dependencies for AI workflows.",
-      "Specialized applications of Retrieval-Augmented Generation (RAG) remain an active research area."
-    ],
-    "title": "AI Beta Brief: October 20, 2026"
-  },
   "55ff1680775357631386965251fd58ee2abeba4092082bc413e2a04d841080e0": {
     "article_body": [
       "GitHub's development velocity is notably influenced by projects centered on AI agents. NousResearch/hermes-agent, described as 'The agent that grows with you,' continues to lead in repository activity, reflecting a sustained interest in adaptive AI systems. This trend underscores a broader focus on autonomous and adaptive AI systems within the open-source community, with other projects like `headroomlabs-ai/headroom` also gaining traction for optimizing agent operations through token compression.",
@@ -1302,6 +1264,44 @@
       "Social channels reflect a broad spectrum of discussions, from core AI applications to wider technological and societal topics."
     ],
     "title": "Daily AI Beta Brief: November 17, 2026"
+  },
+  "c8436d241c3323bf66f6e830a620a0ad4c1b70dfd767044af431e68a40cb46c1": {
+    "article_body": [
+      "Open-source tooling for AI agents continues to expand into specialized niches, with projects like Firecrawl providing web connection infrastructure and Volcengine's OpenViking offering a self-evolving context database for agent memory and knowledge RAG. Complementing these storage and retrieval layers are context management utilities such as mksglu/context-mode, which aims to keep tool output out of coding agent context windows using local sandboxing and search.",
+      "Design and development workflows are also seeing integrated agent tooling. Projects like nexu-io/open-design provide collaborative local-first workspaces for AI-assisted design, while Leonxlnx/taste-skill introduces specialized agent skills aimed at improving the stylistic and visual output of coding assistants.",
+      "On the research front, recent papers examine multi-modal and spatial challenges. SceneCompiler addresses token-efficient spatial reasoning over monocular videos by structuring 3D relationships across time and viewpoints, while other works such as COOK-E explore human-robot collaboration in long-horizon tasks.",
+      "Community discussions have highlighted various tooling updates and structural questions, including language-level formal verification tools and open-source alternatives like Dive Makeup, reflecting an ongoing industry focus on performance, safety, and verifiable correctness."
+    ],
+    "closing": "Review the full selection of repositories and papers for complete implementation details and benchmark references.",
+    "dek": "A look at recent open-source repositories and research papers focusing on agent memory, spatial reasoning, and software engineering infrastructure.",
+    "lead": "Recent developments in the AI ecosystem center heavily on improving agent infrastructure, context management, and domain-specific reasoning tools. Developers are increasingly focused on local-first workspaces and reducing context overhead. Meanwhile, research papers explore token-efficient spatial reasoning and embodied collaboration.",
+    "section_bodies": {},
+    "section_titles": {},
+    "takeaways": [
+      "Agent infrastructure is shifting toward specialized local memory and context reduction plugins to preserve context windows.",
+      "Collaborative design and coding assistant workspaces are incorporating structured rulesets and aesthetic skills.",
+      "New research highlights efficiency gains in spatial reasoning over video and multi-modal interaction tasks.",
+      "Community discourse continues to track lightweight execution alternatives and formal verification frameworks."
+    ],
+    "title": "Engineering Agentic Systems and Workspaces"
+  },
+  "c8436d241c3323bf66f6e830a620a0ad4c1b70dfd767044af431e68a40cb46c1::overview": {
+    "article_body": [
+      "Open-source tooling for AI agents continues to expand into specialized niches, with projects like Firecrawl providing web connection infrastructure and Volcengine's OpenViking offering a self-evolving context database for agent memory and knowledge RAG. Complementing these storage and retrieval layers are context management utilities such as mksglu/context-mode, which aims to keep tool output out of coding agent context windows using local sandboxing and search.",
+      "Design and development workflows are also seeing integrated agent tooling. Projects like nexu-io/open-design provide collaborative local-first workspaces for AI-assisted design, while Leonxlnx/taste-skill introduces specialized agent skills aimed at improving the stylistic and visual output of coding assistants.",
+      "On the research front, recent papers examine multi-modal and spatial challenges. SceneCompiler addresses token-efficient spatial reasoning over monocular videos by structuring 3D relationships across time and viewpoints, while other works such as COOK-E explore human-robot collaboration in long-horizon tasks.",
+      "Community discussions have highlighted various tooling updates and structural questions, including language-level formal verification tools and open-source alternatives like Dive Makeup, reflecting an ongoing industry focus on performance, safety, and verifiable correctness."
+    ],
+    "closing": "Review the full selection of repositories and papers for complete implementation details and benchmark references.",
+    "dek": "A look at recent open-source repositories and research papers focusing on agent memory, spatial reasoning, and software engineering infrastructure.",
+    "lead": "Recent developments in the AI ecosystem center heavily on improving agent infrastructure, context management, and domain-specific reasoning tools. Developers are increasingly focused on local-first workspaces and reducing context overhead. Meanwhile, research papers explore token-efficient spatial reasoning and embodied collaboration.",
+    "takeaways": [
+      "Agent infrastructure is shifting toward specialized local memory and context reduction plugins to preserve context windows.",
+      "Collaborative design and coding assistant workspaces are incorporating structured rulesets and aesthetic skills.",
+      "New research highlights efficiency gains in spatial reasoning over video and multi-modal interaction tasks.",
+      "Community discourse continues to track lightweight execution alternatives and formal verification frameworks."
+    ],
+    "title": "Engineering Agentic Systems and Workspaces"
   },
   "c870c5ae07616929aaf9114571f92dd4c32bb8a4e5c34d0ed4e122e143d6a5f6": {
     "article_body": [
