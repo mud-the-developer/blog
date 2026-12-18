@@ -45,23 +45,26 @@ function putOnCooldown(source, searchQuery, reason, nowMs = Date.now()) {
   });
 }
 
-function decodeXml(value) {
-  return String(value || '')
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", nbsp: ' ', '#160': ' ', '#xa0': ' ' };
+
+function decodeEntities(text) {
+  return text.replace(/&(amp|lt|gt|quot|apos|#39|nbsp|#160|#x[aA]0);/g, (_, name) => ENTITIES[name.toLowerCase()]);
+}
+
+function decodeXml(value, html = false) {
+  const raw = String(value || '');
+  const decoded = raw.includes('<![CDATA[')
+    ? raw.split(/<!\[CDATA\[([\s\S]*?)\]\]>/g).map((part, i) => (i % 2 ? part : decodeEntities(part))).join('')
+    : decodeEntities(raw);
+  // RSS descriptions contain an HTML fragment inside XML. Decode its text
+  // only after removing tags; plain titles and links have no second layer.
+  const text = decoded.replace(/<[^>]+>/g, ' ');
+  return (html ? decodeEntities(text) : text).replace(/\s+/g, ' ').trim();
 }
 
 function xmlTag(block, tag) {
   const match = String(block || '').match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, 'i'));
-  return decodeXml(match?.[1] || '');
+  return decodeXml(match?.[1], tag === 'description');
 }
 
 function queryTokens(query) {
@@ -537,7 +540,7 @@ async function searchGoogleScholar(query, limit) {
         title: decodeXml(titleAnchor?.[2] || plainTitle?.[1] || `Google Scholar result ${index + 1}`),
         url: htmlAttr(titleAnchor?.[1] || '', 'href'),
         source: 'Google Scholar',
-        summary: decodeXml(block.match(/<div[^>]+class=["'][^"']*gs_rs[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] || meta),
+        summary: decodeXml(block.match(/<div[^>]+class=["'][^"']*gs_rs[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1]) || meta,
         publishedAt: year,
         type: 'paper',
       };

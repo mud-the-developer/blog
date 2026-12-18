@@ -28,7 +28,7 @@ from html import escape as html_escape
 from html import unescape as html_unescape
 from pathlib import Path
 from typing import Any, TextIO
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlparse, urlsplit
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -890,11 +890,14 @@ def canonical_key(item: dict[str, Any]) -> str:
 
 
 def canonical_key_from_url_and_title(url: str, title: str) -> str:
-    normalized_url = url.strip().lower()
-    if "github.com/" in normalized_url:
-        match = re.search(r"github\.com/([^/?#]+/[^/?#]+)", normalized_url)
-        if match:
-            return f"repo::{match.group(1).lower()}"
+    try:
+        parsed = urlsplit(url.strip())
+    except ValueError:
+        parsed = None
+    if parsed and parsed.scheme in {"http", "https"} and parsed.netloc.lower() == "github.com":
+        match = re.fullmatch(r"/([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)/?", parsed.path)
+        if match and match[2] not in {".", ".."}:
+            return f"repo::{match[1].lower()}/{match[2].lower()}"
     normalized = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
     return " ".join(normalized.split()[:14])
 

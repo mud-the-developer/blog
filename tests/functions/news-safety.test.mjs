@@ -85,11 +85,29 @@ test('rate window and cross-site checks bound bursts without calling upstream', 
   assert.equal(requestLimit(request({}, { origin: 'https://elsewhere.test' }), 'search').status, 403);
 });
 
+test('RSS search decodes each XML and embedded HTML layer exactly once', async () => {
+  globalThis.fetch = async () =>
+    new Response(`<rss><channel><item>
+      <title>Entity fixture &amp; &amp;lt;literal&amp;gt; &amp;quot;</title>
+      <link>https://example.test/item?a=1&amp;b=2</link>
+      <description>&lt;b&gt;AT&amp;amp;T&lt;/b&gt;&amp;nbsp;A&amp;#160;B&amp;#xA0;C
+        &amp;lt;literal&amp;gt; <![CDATA[<i>&quot;A&amp;B&quot;</i>]]> &amp;amp;nbsp;</description>
+    </item></channel></rss>`);
+  const response = await search({
+    request: request({ query: 'entity fixture', queryMode: 'exact', sources: ['google-news-rss'] }),
+    env,
+  });
+  const { candidates } = await response.json();
+  assert.equal(candidates[0].title, 'Entity fixture & &lt;literal&gt; &quot;');
+  assert.equal(candidates[0].url, 'https://example.test/item?a=1&b=2');
+  assert.equal(candidates[0].summary, 'AT&T A B C <literal> "A&B" &nbsp;');
+});
+
 test('duplicate source IDs fetch once and expansion cache hits do not call a model', async () => {
   let models = 0;
   let providers = 0;
   globalThis.fetch = async (url) => {
-    if (String(url).includes('generativelanguage.googleapis.com')) {
+    if (new URL(url).origin === 'https://generativelanguage.googleapis.com') {
       models += 1;
       return Response.json({
         candidates: [{ content: { parts: [{ text: '{"keywords":["safety-cache-query"],"searchQuery":"safety-cache-query"}' }] } }],
@@ -109,7 +127,7 @@ test('duplicate source IDs fetch once and expansion cache hits do not call a mod
 
 test('expanded search keywords fit the subsequent draft request schema', async () => {
   globalThis.fetch = async (url) =>
-    String(url).includes('generativelanguage.googleapis.com')
+    new URL(url).origin === 'https://generativelanguage.googleapis.com'
       ? Response.json({
           candidates: [
             {

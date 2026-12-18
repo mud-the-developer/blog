@@ -394,7 +394,7 @@ test('news search expands natural-language queries with Gemma but preserves exac
   const requests = [];
   globalThis.fetch = async (url, init) => {
     requests.push(String(url));
-    if (String(url).includes('generativelanguage.googleapis.com')) {
+    if (new URL(url).origin === 'https://generativelanguage.googleapis.com') {
       const gemmaPayload = JSON.parse(init.body);
       const plannerPayload = JSON.parse(gemmaPayload.contents[0].parts[0].text);
       assert.equal(plannerPayload.task, 'Expand an editorial news search query into precise source-search keywords.');
@@ -482,7 +482,7 @@ test('news search expands natural-language queries with Gemma but preserves exac
   assert.equal(exact.queryMode, 'exact');
   assert.deepEqual(exact.keywords, ['model-intrinsic feature']);
   assert.equal(exact.searchQuery, 'model-intrinsic feature');
-  assert.ok(!requests.some((url) => url.includes('generativelanguage.googleapis.com')));
+  assert.ok(!requests.some((url) => new URL(url).origin === 'https://generativelanguage.googleapis.com'));
 });
 
 test('news search Gemma-expand falls back to unquoted exact query when Gemma key is missing', async () => {
@@ -518,7 +518,7 @@ test('news search Gemma-expand falls back to unquoted exact query when Gemma key
   assert.equal(body.searchQuery, 'about model-intrinsic feature');
   assert.match(body.warning, /Google AI API key/);
   assert.ok(body.candidates.some((candidate) => candidate.title === 'Model-intrinsic feature discussion'));
-  assert.ok(!requests.some((url) => url.includes('generativelanguage.googleapis.com')));
+  assert.ok(!requests.some((url) => new URL(url).origin === 'https://generativelanguage.googleapis.com'));
 });
 
 test('snapshot search does not match on generic query words alone', async () => {

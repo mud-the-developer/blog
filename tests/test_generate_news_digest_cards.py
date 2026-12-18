@@ -22,6 +22,21 @@ SPEC.loader.exec_module(MODULE)
 
 
 class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
+    def test_canonical_key_only_for_github_repository_roots(self) -> None:
+        for url in ("https://GitHub.com/Org-One/Lib_2.0/?tab=readme#top", "http://github.com/org-one/lib_2.0"):
+            self.assertEqual(MODULE.canonical_key_from_url_and_title(url, "Article"), "repo::org-one/lib_2.0")
+        for url in (
+            "https://notgithub.com/org/lib",
+            "https://example.test/?url=https://github.com/org/lib",
+            "https://name@github.com/org/lib",
+            "ftp://github.com/org/lib",
+            "https://github.com/org/lib/issues/2",
+            "https://github.com/org/..",
+            "https://[bad-host/org/lib",
+        ):
+            with self.subTest(url=url):
+                self.assertEqual(MODULE.canonical_key_from_url_and_title(url, "News Article!"), "news article")
+
     def test_render_digest_card_lines_includes_summary_and_meta(self) -> None:
         card = MODULE.NewsItem(
             headline="PackForcing",

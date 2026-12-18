@@ -72,9 +72,9 @@ test('unsafe draft links stay inert and PDF uses an isolated print frame, not an
   expect(
     await page.evaluate(() => {
       const doc = new DOMParser().parseFromString(window.__printedHtml, 'text/html');
-      return [...doc.querySelectorAll('a')].some((link) => link.getAttribute('href')?.startsWith('javascript:'));
+      return [...doc.querySelectorAll('a[href]')].every((link) => ['https:', 'http:'].includes(link.protocol));
     }),
-  ).toBe(false);
+  ).toBe(true);
   expect(downloads).toEqual([]);
 });
 
