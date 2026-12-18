@@ -58,4 +58,13 @@ See the [content guide](docs/content-guide.md#project-discovery-and-result-artif
 
 © Jinhyuk Kim. Unless a separate license applies, I reserve the rights to my code, writing, images, site design and personal CV content. You can link to the site and view or fork this repository under GitHub’s terms. Please ask before reusing my work beyond what those terms or the law allow.
 
-The [CFP Radar license](cfp-radar/LICENSE) applies only to that package. The [CV credits](cv/README.md#cv-licenses-and-attribution) cover the template and its adaptations, class file and fonts, not the personal details in the résumé. Third-party material remains subject to its owners’ terms.
+The [CFP Radar license](cfp-radar/LICENSE) applies only to that package's code. The [CV credits](cv/README.md#cv-licenses-and-attribution) cover the template and its adaptations, class file and fonts, not the personal details in the résumé. Third-party material remains subject to its owners’ terms.
+
+### CFP Radar data
+
+The CFP data this site publishes is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): [`/cfp/data/latest.json`](https://mud-blog.pages.dev/cfp/data/latest.json), the calendar feeds [`/cfp/radar.ics`](https://mud-blog.pages.dev/cfp/radar.ics) and `/cfp/data/radar.ics`, and the watchlist in [`config/cfp_sources.json`](config/cfp_sources.json). Excluded: text quoted from official calls (the `note`, `deadlineSignals` and `structuredDeadlineSignals` fields, and such text inside calendar descriptions) and third-party metrics. That material remains subject to its owners’ terms.
+
+- Attribution: `CFP Radar data by Jinhyuk Kim (https://mud-blog.pages.dev/cfp/), CC BY 4.0`.
+- The data is provided as is, without warranty. Confirm every deadline on the official call.
+- The collector runs once a day. Poll at most hourly and use `generatedAt` to detect a new snapshot. The JSON shape is not versioned and may change.
+- Report data problems or request venues through [GitHub issues](https://github.com/mud-the-developer/blog/issues).

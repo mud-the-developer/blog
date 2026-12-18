@@ -31,3 +31,9 @@
 
 /cfp/radar.ics
   Cache-Control: public, max-age=600
+
+/cfp/data/radar.ics
+  Cache-Control: public, max-age=600
+
+/cfp/data/latest.json
+  Cache-Control: public, max-age=600
