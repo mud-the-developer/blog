@@ -64,7 +64,7 @@ The [CFP Radar license](cfp-radar/LICENSE) applies only to that package's code. 
 
 The CFP data this site publishes is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): [`/cfp/data/latest.json`](https://mud-blog.pages.dev/cfp/data/latest.json), the calendar feeds [`/cfp/radar.ics`](https://mud-blog.pages.dev/cfp/radar.ics) and `/cfp/data/radar.ics`, and the watchlist in [`config/cfp_sources.json`](config/cfp_sources.json). Excluded: text quoted from official calls (the `note`, `deadlineSignals` and `structuredDeadlineSignals` fields, and such text inside calendar descriptions) and third-party metrics. That material remains subject to its owners’ terms.
 
-- Attribution: `CFP Radar data by Jinhyuk Kim (https://mud-blog.pages.dev/cfp/), CC BY 4.0`.
+- Attribution: `CFP Radar (https://mud-blog.pages.dev/cfp/), CC BY 4.0`. A name is not required; the link is enough.
 - The data is provided as is, without warranty. Confirm every deadline on the official call.
 - The collector runs once a day. Poll at most hourly and use `generatedAt` to detect a new snapshot. The JSON shape is not versioned and may change.
 - Report data problems or request venues through [GitHub issues](https://github.com/mud-the-developer/blog/issues).
