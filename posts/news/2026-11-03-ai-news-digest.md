@@ -571,11 +571,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-22</strong>
         <span>Today&#x27;s AI landscape is characterized by robust development in agentic systems on GitHub, new research in diffusion model acceleration, and community discussion on AI-driven security vulnerability discovery.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-21-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-21</span>
-        <strong>AI News Brief — 2026-10-21</strong>
-        <span>Agentic systems continue to drive GitHub development, while new research explores multimodal memory and visual agentic tool-use. Community discussions include cloud infrastructure stability and open-source inference engines.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

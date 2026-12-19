@@ -1,0 +1,727 @@
+---
+title: "Token Optimization and Agentic Workflows Dominate Development Tooling"
+description: "Recent releases highlight a shift toward local resource management, efficient token proxies, and evolving AI agent capabilities."
+date: 2026-12-20
+tags: [news, news-brief, ai, radar]
+publish: true
+content-classes: [news-digest-note]
+---
+<div class="news-digest-shell">
+  <section class="news-digest-hero">
+    <div class="news-digest-hero-copy">
+      <p class="section-kicker">Daily Signal Brief</p>
+      <h1 data-pretext-target>Token Optimization and Agentic Workflows Dominate Development Tooling</h1>
+      <p class="news-digest-lead" data-pretext-target>Recent releases highlight a shift toward local resource management, efficient token proxies, and evolving AI agent capabilities.</p>
+      <div class="news-digest-actions" role="group" aria-label="News actions">
+        <a class="post-cta-link" href="/news/data/snapshots/be5420000919a7a6572ae09d3e7f961ecd07d5643cab7e74e2f71496a1ec0a60.json" target="_blank" rel="noreferrer">Source snapshot · captured <time datetime="2026-12-20T03:50:50.359211+09:00">Dec 20, 2026 · 3:50 AM KST</time></a>
+        <a class="post-cta-link" href="#digest-archive">Digest archive</a>
+        <a class="post-cta-link" href="/posts/news-digest-archive/">Monthly archive</a>
+      </div>
+    </div>
+    <div class="news-digest-meta-grid">
+      <div class="news-digest-meta-card">
+        <span class="news-digest-meta-label">Issue date</span>
+        <strong><time datetime="2026-12-20">Dec 20, 2026</time></strong>
+      </div>
+      <div class="news-digest-meta-card">
+        <span class="news-digest-meta-label">Top trend</span>
+        <strong>Agentic Systems</strong>
+      </div>
+      <div class="news-digest-meta-card">
+        <span class="news-digest-meta-label">Signals</span>
+        <strong>10 repos · 10 papers</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-digest-signal-brief" data-digest-layout="editorial-signal" aria-label="Daily signal brief">
+    <header class="news-digest-section-head">
+      <p class="section-kicker">Daily Brief</p>
+      <h2 data-pretext-target>Today’s read list</h2>
+    </header>
+    <div class="news-digest-visual-brief" data-news-visual-summary aria-label="Issue signal charts and pipeline">
+      <article class="news-visual-card">
+        <div class="news-visual-head">
+          <span>Topic radar</span>
+          <strong>163 topic memberships · 103 not seen in prior issues</strong>
+        </div>
+        <svg class="news-visual-svg" viewBox="0 0 540 220" role="img" aria-label="Topic memberships and prior-issue comparison" aria-describedby="news-topic-chart-caption">
+          <g font-family="var(--font-mono)" font-size="10" fill="var(--muted)">
+            <text x="154" y="22" text-anchor="middle">0</text>
+            <text x="262" y="22" text-anchor="middle">40</text>
+            <text x="370" y="22" text-anchor="middle">80</text>
+          </g>
+          <g stroke="var(--line)" stroke-width="1">
+            <line x1="154" y1="30" x2="154" y2="184" />
+            <line x1="262" y1="30" x2="262" y2="184" stroke-dasharray="3 3" />
+            <line x1="370" y1="30" x2="370" y2="184" stroke-dasharray="3 3" />
+          </g>
+          <g>
+            <text x="144" y="53" text-anchor="end" font-family="var(--font-display)" font-size="12.5" font-weight="600" fill="var(--ink)">Agentic Systems</text>
+            <rect x="154" y="40" width="216" height="18" rx="4" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
+            <rect x="154" y="40" width="199.8" height="18" rx="4" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 2" />
+            <rect x="154" y="40" width="126.9" height="18" rx="4" fill="var(--accent)" />
+            <text x="380" y="53" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="var(--ink)">74</text>
+            <text x="412" y="53" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">7 feeds · 1.9×</text>
+          </g>
+          <g>
+            <text x="144" y="91" text-anchor="end" font-family="var(--font-display)" font-size="12.5" font-weight="600" fill="var(--ink)">Frontier Models</text>
+            <rect x="154" y="78" width="216" height="18" rx="4" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
+            <rect x="154" y="78" width="129.6" height="18" rx="4" fill="var(--accent-2)" fill-opacity="0.2" stroke="var(--accent-2)" stroke-width="1" stroke-dasharray="3 2" />
+            <rect x="154" y="78" width="86.4" height="18" rx="4" fill="var(--accent-2)" />
+            <text x="380" y="91" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="var(--ink)">48</text>
+            <text x="412" y="91" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">3 feeds · 1.3×</text>
+          </g>
+          <g>
+            <text x="144" y="129" text-anchor="end" font-family="var(--font-display)" font-size="12.5" font-weight="600" fill="var(--ink)">AI Coding &amp; Dev</text>
+            <rect x="154" y="116" width="216" height="18" rx="4" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
+            <rect x="154" y="116" width="86.4" height="18" rx="4" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 2" />
+            <rect x="154" y="116" width="43.2" height="18" rx="4" fill="var(--accent)" />
+            <text x="380" y="129" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="var(--ink)">32</text>
+            <text x="412" y="129" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">3 feeds · 0.9×</text>
+          </g>
+          <g>
+            <text x="144" y="167" text-anchor="end" font-family="var(--font-display)" font-size="12.5" font-weight="600" fill="var(--ink)">Inference &amp; Systems</text>
+            <rect x="154" y="154" width="216" height="18" rx="4" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
+            <rect x="154" y="154" width="24.3" height="18" rx="4" fill="var(--accent-2)" fill-opacity="0.2" stroke="var(--accent-2)" stroke-width="1" stroke-dasharray="3 2" />
+            <rect x="154" y="154" width="21.6" height="18" rx="4" fill="var(--accent-2)" />
+            <text x="380" y="167" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="var(--ink)">9</text>
+            <text x="412" y="167" font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">3 feeds · 0.7×</text>
+          </g>
+          <g font-family="var(--font-mono)" font-size="10.5" fill="var(--muted)">
+            <rect x="154" y="197" width="12" height="8" rx="2" fill="var(--accent)" />
+            <text x="172" y="205">Not in prior issues</text>
+            <rect x="298" y="197" width="12" height="8" rx="2" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 1.5" />
+            <text x="316" y="205">All memberships</text>
+            <text x="532" y="205" text-anchor="end">Share ratio</text>
+          </g>
+        </svg>
+        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. Solid bars show memberships not seen in issues from the previous seven days. Share ratios compare the current candidate pool with a reference share.</small></p>
+      </article>
+      <article class="news-visual-card">
+        <div class="news-visual-head">
+          <span>Source mix &amp; pipeline</span>
+          <strong>30 curated · 6 feeds</strong>
+        </div>
+        <svg class="news-visual-svg" viewBox="0 0 380 220" role="img" aria-label="Curated source mix donut chart and daily news pipeline">
+          <circle cx="68" cy="74" r="44" fill="none" stroke="var(--line)" stroke-width="15" />
+          <circle cx="68" cy="74" r="44" fill="none" stroke="var(--accent)" stroke-opacity="1" stroke-width="15" stroke-dasharray="90.2 276.5" stroke-dashoffset="-0.0" transform="rotate(-90 68 74)" />
+          <circle cx="68" cy="74" r="44" fill="none" stroke="var(--accent-2)" stroke-opacity="1" stroke-width="15" stroke-dasharray="71.7 276.5" stroke-dashoffset="-92.2" transform="rotate(-90 68 74)" />
+          <circle cx="68" cy="74" r="44" fill="none" stroke="var(--accent)" stroke-opacity="0.58" stroke-width="15" stroke-dasharray="44.1 276.5" stroke-dashoffset="-165.9" transform="rotate(-90 68 74)" />
+          <circle cx="68" cy="74" r="44" fill="none" stroke="var(--accent-2)" stroke-opacity="0.58" stroke-width="15" stroke-dasharray="34.9 276.5" stroke-dashoffset="-212.0" transform="rotate(-90 68 74)" />
+          <circle cx="68" cy="74" r="44" fill="none" stroke="var(--ink)" stroke-opacity="0.48" stroke-width="15" stroke-dasharray="16.4 276.5" stroke-dashoffset="-248.8" transform="rotate(-90 68 74)" />
+          <circle cx="68" cy="74" r="44" fill="none" stroke="var(--muted)" stroke-opacity="0.62" stroke-width="15" stroke-dasharray="7.2 276.5" stroke-dashoffset="-267.2" transform="rotate(-90 68 74)" />
+          <text x="68" y="72" text-anchor="middle" font-family="var(--font-mono)" font-size="22" font-weight="700" fill="var(--ink)">30</text>
+          <text x="68" y="88" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="var(--muted)">SIGNALS</text>
+          <g>
+            <circle cx="144" cy="23" r="4" fill="var(--accent)" fill-opacity="1" />
+            <text x="158" y="26" font-family="var(--font-display)" font-size="11.5" font-weight="550" fill="var(--ink)">GitHub</text>
+            <text x="370" y="26" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)"><tspan fill="var(--ink)" font-weight="700">10</tspan> · 33%</text>
+          </g>
+          <g>
+            <rect x="140" y="39" width="8" height="8" rx="1.5" fill="var(--accent-2)" fill-opacity="1" />
+            <text x="158" y="46" font-family="var(--font-display)" font-size="11.5" font-weight="550" fill="var(--ink)">HF Papers</text>
+            <text x="370" y="46" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)"><tspan fill="var(--ink)" font-weight="700">8</tspan> · 27%</text>
+          </g>
+          <g>
+            <rect x="140.5" y="59.5" width="7" height="7" transform="rotate(45 144 63)" fill="var(--accent)" fill-opacity="0.58" />
+            <text x="158" y="66" font-family="var(--font-display)" font-size="11.5" font-weight="550" fill="var(--ink)">GeekNews</text>
+            <text x="370" y="66" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)"><tspan fill="var(--ink)" font-weight="700">5</tspan> · 17%</text>
+          </g>
+          <g>
+            <polygon points="144,79 148,87 140,87" fill="var(--accent-2)" fill-opacity="0.58" />
+            <text x="158" y="86" font-family="var(--font-display)" font-size="11.5" font-weight="550" fill="var(--ink)">X</text>
+            <text x="370" y="86" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)"><tspan fill="var(--ink)" font-weight="700">4</tspan> · 13%</text>
+          </g>
+          <g>
+            <circle cx="144" cy="103" r="3.5" fill="none" stroke="var(--ink)" stroke-opacity="0.48" stroke-width="2" />
+            <text x="158" y="106" font-family="var(--font-display)" font-size="11.5" font-weight="550" fill="var(--ink)">arXiv</text>
+            <text x="370" y="106" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)"><tspan fill="var(--ink)" font-weight="700">2</tspan> · 7%</text>
+          </g>
+          <g>
+            <rect x="139" y="121" width="10" height="4" rx="2" fill="var(--muted)" fill-opacity="0.62" />
+            <text x="158" y="126" font-family="var(--font-display)" font-size="11.5" font-weight="550" fill="var(--ink)">LinkedIn</text>
+            <text x="370" y="126" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--muted)"><tspan fill="var(--ink)" font-weight="700">1</tspan> · 3%</text>
+          </g>
+          <line x1="8" y1="146" x2="372" y2="146" stroke="var(--line)" stroke-width="1" />
+          <g>
+            <rect x="8" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
+            <text x="60" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">6 FEEDS</text>
+            <text x="60" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Across sources</text>
+            <line x1="115" y1="183" x2="131" y2="183" stroke="var(--muted)" stroke-width="1.2" />
+            <polygon points="135,183 129,179.5 129,186.5" fill="var(--muted)" />
+            <rect x="138" y="160" width="104" height="46" rx="9" fill="var(--paper-2)" stroke="var(--line)" stroke-width="1" />
+            <text x="190" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--ink)">CURATION</text>
+            <text x="190" y="195" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">Prior-issue checks</text>
+            <line x1="245" y1="183" x2="261" y2="183" stroke="var(--muted)" stroke-width="1.2" />
+            <polygon points="265,183 259,179.5 259,186.5" fill="var(--muted)" />
+            <rect x="268" y="160" width="104" height="46" rx="9" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4" />
+            <text x="320" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent)">DAILY BRIEF</text>
+            <text x="320" y="195" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">2026-12-20</text>
+          </g>
+        </svg>
+      </article>
+    </div>
+    <div class="news-digest-lead-strip" aria-label="Editorial picks and context">
+      <article class="news-digest-lead-story">
+        <p class="section-kicker">Trend radar</p>
+        <h3 data-pretext-target>Cross-source clusters today</h3>
+        <ul class="news-trend-inline-list">
+          <li class="news-trend-inline-item"><a href="https://github.com/Ebony-Vinyl/dsh-our-free-model" target="_blank" rel="noreferrer"><strong>Agentic Systems</strong><span>7 feeds · 1.9× share ratio · Cloudflare Blog AI + GitHub + Google AI Blog + HF Papers + LinkedIn + X + arXiv</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/rtk-ai/rtk" target="_blank" rel="noreferrer"><strong>Frontier Models</strong><span>3 feeds · GitHub + HF Papers + X</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/career-ops-hq/career-ops" target="_blank" rel="noreferrer"><strong>AI Coding &amp; Dev</strong><span>3 feeds · GitHub + HF Papers + X</span></a></li>
+          <li class="news-trend-inline-item"><a href="https://github.com/sgl-project/sglang" target="_blank" rel="noreferrer"><strong>Inference &amp; Systems</strong><span>3 feeds · GitHub + HF Papers + arXiv</span></a></li>
+        </ul>
+      </article>
+      <div class="news-digest-lead-cards">
+        <a class="news-digest-lead-card news-digest-lead-card--repo" href="https://github.com/rtk-ai/rtk" target="_blank" rel="noreferrer">
+          <span class="news-digest-lead-index">GH</span>
+          <strong data-pretext-target>rtk-ai/rtk</strong>
+          <em>GitHub · 72.3k stars</em>
+        </a>
+        <a class="news-digest-lead-card news-digest-lead-card--paper" href="https://huggingface.co/papers/2612.28819" target="_blank" rel="noreferrer">
+          <span class="news-digest-lead-index">HF</span>
+          <strong data-pretext-target>Geometric Decomposition of Reasoning Logic in Latent Spaces</strong>
+          <em>HF Papers · 2d ago paper</em>
+        </a>
+        <a class="news-digest-lead-card news-digest-lead-card--social" href="https://news.hada.io/topic?id=39314&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news" target="_blank" rel="noreferrer">
+          <span class="news-digest-lead-index">GN</span>
+          <strong data-pretext-target>전 직원들 “OpenAI와 Anthropic은 안전보다 경쟁에서 이기는 걸 우선했다”</strong>
+          <em>GeekNews · Community wire</em>
+        </a>
+      </div>
+    </div>
+    <div class="news-digest-signal-board">
+      <section class="news-digest-signal-column">
+        <p class="section-kicker">Repo picks</p>
+        <h3 data-pretext-target>Repository Picks</h3>
+        <p data-pretext-target>GitHub projects selected for this issue.</p>
+      <div class="news-digest-compact-list">
+        <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/rtk-ai/rtk" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
+            <strong>GH</strong>
+            <em>Repo</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--github-com">
+              <span class="news-digest-source-mark" aria-hidden="true">GH</span>
+              <span class="news-digest-source-label">GitHub</span>
+            </span>
+            <strong data-pretext-target>rtk-ai/rtk</strong>
+            <span data-pretext-target>CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 151d ago. 72291 stars, +800/7d, created 331d ago.</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>72.3k</strong>
+            <em>stars</em>
+            <span>+800/7d · created 331d ago · updated 151d ago</span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/ZhuLinsen/daily_stock_analysis" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
+            <strong>GH</strong>
+            <em>Repo</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--github-com">
+              <span class="news-digest-source-mark" aria-hidden="true">GH</span>
+              <span class="news-digest-source-label">GitHub</span>
+            </span>
+            <strong data-pretext-target>ZhuLinsen/daily_stock_analysis</strong>
+            <span data-pretext-target>LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications,…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>58.0k</strong>
+            <em>stars</em>
+            <span>+800/7d · created 344d ago · updated 152d ago</span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/Ebony-Vinyl/dsh-our-free-model" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
+            <strong>GH</strong>
+            <em>Repo</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--github-com">
+              <span class="news-digest-source-mark" aria-hidden="true">GH</span>
+              <span class="news-digest-source-label">GitHub</span>
+            </span>
+            <strong data-pretext-target>Ebony-Vinyl/dsh-our-free-model</strong>
+            <span data-pretext-target>无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，本地 AI 路由网关 + Agent 客户端接管：复用各家客户端登录态，一键为你设备本地的agent接入 170+ 家模型额度，统一 OpenAI / Anthropic / 接口，多账号路由、签到、余额与请求报表统一管理，长期记忆，智能决策模型选择，支持…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>99.9k</strong>
+            <em>stars</em>
+            <span>avg 1160.6/day · created 86d ago · updated 1h ago</span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
+            <strong>GH</strong>
+            <em>Repo</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--github-com">
+              <span class="news-digest-source-mark" aria-hidden="true">GH</span>
+              <span class="news-digest-source-label">GitHub</span>
+            </span>
+            <strong data-pretext-target>vercel-labs/agent-browser</strong>
+            <span data-pretext-target>Browser automation CLI for AI agents. Updated &lt;1h ago. 56543 stars, avg 165.1/day, created 342d ago.</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>56.5k</strong>
+            <em>stars</em>
+            <span>avg 165.1/day · created 342d ago · updated &lt;1h ago</span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
+            <strong>GH</strong>
+            <em>Repo</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--github-com">
+              <span class="news-digest-source-mark" aria-hidden="true">GH</span>
+              <span class="news-digest-source-label">GitHub</span>
+            </span>
+            <strong data-pretext-target>rohitg00/ai-engineering-from-scratch</strong>
+            <span data-pretext-target>Learn AI Engineering! Learn it. Build it. Ship it for others. Updated 4h ago. 83658 stars, avg 303.1/day, created 276d ago.</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>83.7k</strong>
+            <em>stars</em>
+            <span>avg 303.1/day · created 276d ago · updated 4h ago</span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--repo" href="https://github.com/career-ops-hq/career-ops" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--github-com" aria-hidden="true">
+            <strong>GH</strong>
+            <em>Repo</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--github-com">
+              <span class="news-digest-source-mark" aria-hidden="true">GH</span>
+              <span class="news-digest-source-label">GitHub</span>
+            </span>
+            <strong data-pretext-target>career-ops-hq/career-ops</strong>
+            <span data-pretext-target>Open-source AI job search agent and job finder with a shared map of who&#x27;s hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>89.5k</strong>
+            <em>stars</em>
+            <span>avg 345.5/day · created 259d ago · updated &lt;1h ago</span>
+          </span>
+        </a>
+      </div>
+      </section>
+      <section class="news-digest-signal-column">
+        <p class="section-kicker">Paper queue</p>
+        <h3 data-pretext-target>Paper Picks</h3>
+        <p data-pretext-target>Research worth bookmarking for a deeper read.</p>
+      <div class="news-digest-compact-list">
+        <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2612.28819" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
+            <strong>HF</strong>
+            <em>Paper</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--huggingface-co">
+              <span class="news-digest-source-mark" aria-hidden="true">HF</span>
+              <span class="news-digest-source-label">HF Papers</span>
+            </span>
+            <strong data-pretext-target>Geometric Decomposition of Reasoning Logic in Latent Spaces</strong>
+            <span data-pretext-target>A geometric decomposition of latent reasoning chains based on singular value decomposition improves distillation-based latent reasoning by aligning principal directions and expanding orthog…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>2d ago</strong>
+            <em>paper</em>
+            <span></span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2612.29037" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
+            <strong>HF</strong>
+            <em>Paper</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--huggingface-co">
+              <span class="news-digest-source-mark" aria-hidden="true">HF</span>
+              <span class="news-digest-source-label">HF Papers</span>
+            </span>
+            <strong data-pretext-target>DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising</strong>
+            <span data-pretext-target>Flow-matching action experts in world action models (WAMs) and vision-language-action models (VLAs) typically generate action chunks through iterative denoising. Can direct prediction reduc…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>2d ago</strong>
+            <em>paper</em>
+            <span></span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2612.29446" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
+            <strong>HF</strong>
+            <em>Paper</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--huggingface-co">
+              <span class="news-digest-source-mark" aria-hidden="true">HF</span>
+              <span class="news-digest-source-label">HF Papers</span>
+            </span>
+            <strong data-pretext-target>What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models</strong>
+            <span data-pretext-target>In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from v…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>2d ago</strong>
+            <em>paper</em>
+            <span></span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2612.29160" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
+            <strong>HF</strong>
+            <em>Paper</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--huggingface-co">
+              <span class="news-digest-source-mark" aria-hidden="true">HF</span>
+              <span class="news-digest-source-label">HF Papers</span>
+            </span>
+            <strong data-pretext-target>ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices</strong>
+            <span data-pretext-target>ESPA enables large language models to run locally on consumer devices by co-optimizing memory, computation, and context handling while preserving privacy through sandboxed data access. Surf…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>2d ago</strong>
+            <em>paper</em>
+            <span></span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2612.25628" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
+            <strong>HF</strong>
+            <em>Paper</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--huggingface-co">
+              <span class="news-digest-source-mark" aria-hidden="true">HF</span>
+              <span class="news-digest-source-label">HF Papers</span>
+            </span>
+            <strong data-pretext-target>FEAL: The First Exam for Agentic Laboratories</strong>
+            <span data-pretext-target>AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>2d ago</strong>
+            <em>paper</em>
+            <span></span>
+          </span>
+        </a>
+        <a class="news-digest-compact-row news-digest-compact-row--paper" href="https://huggingface.co/papers/2612.29393" target="_blank" rel="noreferrer">
+          <span class="news-digest-row-visual news-digest-row-visual--huggingface-co" aria-hidden="true">
+            <strong>HF</strong>
+            <em>Paper</em>
+          </span>
+          <span class="news-digest-compact-copy">
+            <span class="news-digest-source-chip news-digest-source-chip--huggingface-co">
+              <span class="news-digest-source-mark" aria-hidden="true">HF</span>
+              <span class="news-digest-source-label">HF Papers</span>
+            </span>
+            <strong data-pretext-target>Benchmarking Embodied Fluid Intelligence</strong>
+            <span data-pretext-target>We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-di…</span>
+          </span>
+          <span class="news-digest-row-metric">
+            <strong>2d ago</strong>
+            <em>paper</em>
+            <span></span>
+          </span>
+        </a>
+      </div>
+      </section>
+    </div>
+    <div class="news-digest-interrupt-note">
+      <p class="section-kicker">Editor note</p>
+      <strong data-pretext-target>Token reduction proxies are gaining attention as developers seek ways to lower API overhead on frequent tasks.</strong>
+      <span>30 curated items made this issue; the source mix below shows where today’s brief came from.</span>
+    </div>
+    <aside class="news-digest-source-ledger" aria-label="Source mix">
+      <p class="section-kicker">Source mix</p>
+      <div class="news-digest-source-ledger-list">
+        <div class="news-digest-source-ledger-row">
+          <span>GitHub</span>
+          <span class="news-digest-source-ledger-track" aria-hidden="true">
+            <span style="width: 100.0%"></span>
+          </span>
+          <strong>10</strong>
+        </div>
+        <div class="news-digest-source-ledger-row">
+          <span>HF Papers</span>
+          <span class="news-digest-source-ledger-track" aria-hidden="true">
+            <span style="width: 80.0%"></span>
+          </span>
+          <strong>8</strong>
+        </div>
+        <div class="news-digest-source-ledger-row">
+          <span>GeekNews</span>
+          <span class="news-digest-source-ledger-track" aria-hidden="true">
+            <span style="width: 50.0%"></span>
+          </span>
+          <strong>5</strong>
+        </div>
+        <div class="news-digest-source-ledger-row">
+          <span>X</span>
+          <span class="news-digest-source-ledger-track" aria-hidden="true">
+            <span style="width: 40.0%"></span>
+          </span>
+          <strong>4</strong>
+        </div>
+        <div class="news-digest-source-ledger-row">
+          <span>arXiv</span>
+          <span class="news-digest-source-ledger-track" aria-hidden="true">
+            <span style="width: 20.0%"></span>
+          </span>
+          <strong>2</strong>
+        </div>
+        <div class="news-digest-source-ledger-row">
+          <span>LinkedIn</span>
+          <span class="news-digest-source-ledger-track" aria-hidden="true">
+            <span style="width: 18.0%"></span>
+          </span>
+          <strong>1</strong>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="news-digest-section news-digest-beta-overview">
+    <header class="news-digest-section-head">
+      <p class="section-kicker">Today in AI</p>
+      <h2>The day in one pass</h2>
+    </header>
+    <p class="news-digest-section-description" data-pretext-target>10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
+    <p class="news-digest-section-description" data-pretext-target>Developer tooling developments feature utilities designed to curb overhead during common workflows. For instance, command-line proxies like rtk target LLM token reduction directly at the terminal level, offering significant savings on frequent development commands through a compact Rust binary. In parallel, local routing gateways have emerged to manage multi-model access, enabling teams to interface with diverse frontier models while handling authentication state and resource reporting locally.</p>
+    <details class="news-digest-prose-more"><summary>Read full editorial notes (+3)</summary>
+      <p class="news-digest-section-description" data-pretext-target>Browser automation and task-specific agents are also expanding in scope. New command-line interfaces for browser automation provide structured primitives for agentic workflows, while open-source projects aim to streamline candidate sourcing and application tracking for job seekers. These utilities rely on tighter integration with local coding assistants and command-line environments, pointing to more modular setups for daily tasks.</p>
+      <p class="news-digest-section-description" data-pretext-target>In research, focus remains on optimizing latent reasoning models and action prediction. Recent papers explore geometric decompositions to improve distillation-based latent reasoning chains and investigate direct action prediction mechanisms that bypass iterative denoising in vision-language-action architectures. Concurrently, new evaluation frameworks target the capabilities of automated laboratory agents and the reliability of multi-modal self-evolving models.</p>
+      <p class="news-digest-section-description" data-pretext-target>Discussions across community boards and social channels underscore ongoing debates regarding commercial pressures and safety protocols within leading AI organizations. Observers continue to weigh the balance between rapid deployment schedules and rigorous oversight, highlighting the tension points shaping public perception of the industry&#x27;s trajectory.</p>
+    </details>
+  </section>
+
+  <section id="digest-social" class="news-digest-section">
+    <header class="news-digest-section-head">
+      <p class="section-kicker">Wire</p>
+      <h2 data-pretext-target>Community Chatter</h2>
+    </header>
+    <p class="news-digest-section-description" data-pretext-target>Directional signals from discussion-heavy sources.</p>
+    <div class="news-digest-grid">
+      <a class="news-digest-card news-digest-card--social" href="https://news.hada.io/topic?id=39314&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--geeknews">
+              <span class="news-digest-source-mark" aria-hidden="true">GN</span>
+              <span class="news-digest-source-label">GeekNews</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">1h ago</span>
+          </div>
+          <h3 data-pretext-target>전 직원들 “OpenAI와 Anthropic은 안전보다 경쟁에서 이기는 걸 우선했다”</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on GeekNews 1h ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.hada.io/topic?id=39303&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--geeknews">
+              <span class="news-digest-source-mark" aria-hidden="true">GN</span>
+              <span class="news-digest-source-label">GeekNews</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">5h ago</span>
+          </div>
+          <h3 data-pretext-target>OpenAI, 연구 에이전트가 내린 결정을 연구자가 얼마나 아는지 측정</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on GeekNews 5h ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.hada.io/topic?id=39313&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--geeknews">
+              <span class="news-digest-source-mark" aria-hidden="true">GN</span>
+              <span class="news-digest-source-label">GeekNews</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">1h ago</span>
+          </div>
+          <h3 data-pretext-target>Mitnc - Anthropic을 제외한 모두를 위한 MIT식 라이선스</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on GeekNews 1h ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.hada.io/topic?id=39310&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--geeknews">
+              <span class="news-digest-source-mark" aria-hidden="true">GN</span>
+              <span class="news-digest-source-label">GeekNews</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">2h ago</span>
+          </div>
+          <h3 data-pretext-target>Anthropic이 과학 연구의 자유를 가장 크게 위협하는 존재 중 하나가 되고 있다</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on GeekNews 2h ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.hada.io/topic?id=39312&amp;utm_source=geeknews&amp;utm_medium=rss&amp;utm_campaign=news" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--geeknews">
+              <span class="news-digest-source-mark" aria-hidden="true">GN</span>
+              <span class="news-digest-source-label">GeekNews</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">1h ago</span>
+          </div>
+          <h3 data-pretext-target>1Password의 2026년 11월 보안 사고 기술 분석</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on GeekNews 1h ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE9wM25OdzlFU2NDRDh4YmMxSEdhS2hTRkJZVXNfajNncjVNMklNLUthLTBfc1hKXzRSaENpSXJyS2gzWVZndHdFT1VjN3RHbXNOSWhkU3NhZFlGV1EwMUk5TlR5dFI?oc=5" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--x-com">
+              <span class="news-digest-source-mark" aria-hidden="true">X</span>
+              <span class="news-digest-source-label">X</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">3d ago</span>
+          </div>
+          <h3 data-pretext-target>Gemini Helium is now live on Perplexity. On our Frontier Knowledge Work benchmark, it scores 43…</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on X 3d ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9uVElhaTVhcXJzY1VrTnpKMGVRc1hNRTZrVkE4ZjRMYVk4alV3TmRieGdyWkhQZXEzMm43ZUp3Y2FScGJkdG9rSHNYelF3dnFKOC1xMFNxcjh3bWFISFE?oc=5" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--x-com">
+              <span class="news-digest-source-mark" aria-hidden="true">X</span>
+              <span class="news-digest-source-label">X</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">3d ago</span>
+          </div>
+          <h3 data-pretext-target>🚀 Introducing Nemotron Cascade 3 🚀 Cascade-3-30B-A3B is a 30B-parameter MoE model that delivers…</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on X 3d ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTFB6MFcwUTFxT1FteGptUlFuN3czbUhacGFORW1QYm9Da1hoaFJZTFlKN0hNSmJUYmdWaUFGQzVENUJjZ3JsZ0tPT25FelJHbk8xdEVKbkYwaTkwZ01jU3c?oc=5" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--x-com">
+              <span class="news-digest-source-mark" aria-hidden="true">X</span>
+              <span class="news-digest-source-label">X</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">3d ago</span>
+          </div>
+          <h3 data-pretext-target>Today we’re releasing Muse Glimmer 1.5, our 30B open-weights model that delivers best-in-class…</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on X 3d ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFBDWWZmeWFTQS1ySUJvZjRqVExKQl9RUTNzenlvMHRmYXZqUzNDdzJsdi1qV1dMUXdKa3pMVmdsckU3T1E0ZlNpSGc3SjMtYVByRHVTeDdoTUFTVGFHT3JsQXZ3?oc=5" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--x-com">
+              <span class="news-digest-source-mark" aria-hidden="true">X</span>
+              <span class="news-digest-source-label">X</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">3d ago</span>
+          </div>
+          <h3 data-pretext-target>@METR_Evals has an open-source, cloud-native agentic evaluation platform.</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on X 3d ago.</p>
+        </div>
+      </a>
+      <a class="news-digest-card news-digest-card--social" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdy11RTBzNmd4ejhJTENnVm5ZZ0Y2amR2QVdEcl9BcDIyRTR3dmZPZGdHdG9mTkt5amZxYnQ4N1gxaHBpZWJScUVZVkRGLTE2TTUtVER1ZEVUNXlTQ0lIYUJlSVo3V3JfbXpmZ3BoMElOTncyTzE0V09qN19KMFppSjh2S3F5YVFlcGNmbmVaMWNFYXFsLWV1Q0FpeUdJbHU0RFI3Vm5td1dPcVM1cnRlWUxfSDlSc2RRWW1NTVY5TUx5bDg?oc=5" target="_blank" rel="noreferrer">
+        <div class="news-digest-card-copy">
+          <div class="news-digest-card-topline">
+            <span class="news-digest-source-chip news-digest-source-chip--linkedin-com">
+              <span class="news-digest-source-mark" aria-hidden="true">in</span>
+              <span class="news-digest-source-label">LinkedIn</span>
+            </span>
+            <span class="news-digest-card-badge news-digest-card-badge--social">Social</span>
+          </div>
+          <div class="news-digest-card-eyebrow">
+            <span class="news-digest-card-meta">3d ago</span>
+          </div>
+          <h3 data-pretext-target>Building Without a Blueprint: Agentic Assessment | Workera</h3>
+          <p class="news-digest-card-deck" data-pretext-target>Community signal picked up on LinkedIn 3d ago.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="digest-archive" class="news-digest-archive">
+    <header class="news-digest-section-head">
+      <p class="section-kicker">Archive</p>
+      <h2 data-pretext-target>Recent issues</h2>
+    </header>
+    <div class="news-digest-archive-list">
+      <a class="news-digest-archive-item" href="/posts/2026-12-19-ai-news-digest/">
+        <span class="news-digest-archive-date">2026-12-19</span>
+        <strong>AI News Brief — 2026-12-19</strong>
+        <span>A look at recent open-source repositories and research papers focusing on agent memory, spatial reasoning, and software engineering infrastructure.</span>
+      </a>
+      <a class="news-digest-archive-item" href="/posts/2026-12-18-ai-news-digest/">
+        <span class="news-digest-archive-date">2026-12-18</span>
+        <strong>AI News Brief — 2026-12-18</strong>
+        <span>Developers focus on tool-output compression, multi-provider proxies, and agentic search systems.</span>
+      </a>
+      <a class="news-digest-archive-item" href="/posts/2026-12-17-ai-news-digest/">
+        <span class="news-digest-archive-date">2026-12-17</span>
+        <strong>AI News Brief — 2026-12-17</strong>
+        <span>Open-source agent infrastructure, novel mesh rendering techniques, and hardware matching tools shape current development cycles.</span>
+      </a>
+      <a class="news-digest-archive-item" href="/posts/2026-12-16-ai-news-digest/">
+        <span class="news-digest-archive-date">2026-12-16</span>
+        <strong>AI News Brief — 2026-12-16</strong>
+        <span>Recent releases span open-source agent applications, advanced visual encoders, and community debates on open-weight policy.</span>
+      </a>
+      <a class="news-digest-archive-item" href="/posts/2026-12-15-ai-news-digest/">
+        <span class="news-digest-archive-date">2026-12-15</span>
+        <strong>AI News Brief — 2026-12-15</strong>
+        <span>Recent releases emphasize production throughput, hardware-targeted engines, and structured reasoning methods.</span>
+      </a>
+      <a class="news-digest-archive-item" href="/posts/2026-12-14-ai-news-digest/">
+        <span class="news-digest-archive-date">2026-12-14</span>
+        <strong>AI News Brief — 2026-12-14</strong>
+        <span>A roundup of recent AI infrastructure tools, agent harnesses, and robotics research from development repositories and papers.</span>
+      </a>
+      <a class="news-digest-archive-item" href="/posts/2026-12-13-ai-news-digest/">
+        <span class="news-digest-archive-date">2026-12-13</span>
+        <strong>AI News Brief — 2026-12-13</strong>
+        <span>A daily look at new open-source tooling, video model research, and community discussions.</span>
+      </a>
+      <a class="news-digest-archive-item" href="/posts/2026-12-12-ai-news-digest/">
+        <span class="news-digest-archive-date">2026-12-12</span>
+        <strong>AI News Brief — 2026-12-12</strong>
+        <span>Recent developments emphasize token optimization, real-time control architectures, and rigorous cryptographic model oversight.</span>
+      </a>
+    </div>
+    <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
+  </section>
+
+  <p class="news-digest-footnote">Generated from the curated feed for Dec 20, 2026 as one daily issue.</p>
+</div>

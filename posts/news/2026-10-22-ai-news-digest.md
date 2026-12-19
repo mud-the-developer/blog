@@ -555,11 +555,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-22</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: SpecKCast: Spectral Kalman Forecasting for Diffusion Acceleration; community pick: PHP2Shell: AI로 PHP의 치명적인 원격 코드 실행 취약점 발견. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-21-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-21</span>
-        <strong>AI News Brief — 2026-10-21</strong>
-        <span>Agentic systems continue to drive GitHub development, while new research explores multimodal memory and visual agentic tool-use. Community discussions include cloud infrastructure stability and open-source inference engines.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

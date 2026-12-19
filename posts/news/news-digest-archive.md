@@ -1,7 +1,7 @@
 ---
 title: "Daily AI News Archive"
 description: "Monthly archive of every daily AI news issue."
-date: 2026-12-19
+date: 2026-12-20
 tags: [news, news-digest, ai, archive]
 publish: true
 content-classes: [news-digest-note, news-digest-archive-note]
@@ -13,14 +13,14 @@ content-classes: [news-digest-note, news-digest-archive-note]
       <h1>Daily AI News Archive</h1>
       <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>
       <div class="news-digest-actions" role="group" aria-label="Archive actions">
-        <a class="post-cta-link" href="/posts/2026-12-19-ai-news-digest/">Latest issue</a>
+        <a class="post-cta-link" href="/posts/2026-12-20-ai-news-digest/">Latest issue</a>
         <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>
       </div>
     </div>
     <div class="news-digest-meta-grid">
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Updated</span>
-        <strong><time datetime="2026-12-19T04:46:15.042298+09:00">Dec 19, 2026 · 4:46 AM KST</time></strong>
+        <strong><time datetime="2026-12-20T04:07:35.423735+09:00">Dec 20, 2026 · 4:07 AM KST</time></strong>
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Issues</span>
@@ -28,7 +28,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Latest issue</span>
-        <strong><time datetime="2026-12-19">Dec 19, 2026</time></strong>
+        <strong><time datetime="2026-12-20">Dec 20, 2026</time></strong>
       </div>
     </div>
   </section>
@@ -36,12 +36,17 @@ content-classes: [news-digest-note, news-digest-archive-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Monthly View</p>
       <h2>Digest archive</h2>
-      <p class="news-digest-section-description">Repository pick: firecrawl/firecrawl; paper pick: SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos; community pick: Anthropic&#x27;s Rattle - Rust-style programming language that formally verifies even executable fil… 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
+      <p class="news-digest-section-description">Repository pick: rtk-ai/rtk; paper pick: Geometric Decomposition of Reasoning Logic in Latent Spaces; community pick: 전 직원들 “OpenAI와 Anthropic은 안전보다 경쟁에서 이기는 걸 우선했다”. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
     </header>
     <div class="news-digest-month-groups">
       <details class="news-digest-month-group" open>
-        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">18 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">19 digests</span></summary>
         <div class="news-digest-month-list">
+          <a class="news-digest-archive-item" href="/posts/2026-12-20-ai-news-digest/">
+            <span class="news-digest-archive-date">2026-12-20</span>
+            <strong>AI News Brief — 2026-12-20</strong>
+            <span>Recent releases highlight a shift toward local resource management, efficient token proxies, and evolving AI agent capabilities.</span>
+          </a>
           <a class="news-digest-archive-item" href="/posts/2026-12-19-ai-news-digest/">
             <span class="news-digest-archive-date">2026-12-19</span>
             <strong>AI News Brief — 2026-12-19</strong>
@@ -285,7 +290,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
         </div>
       </details>
       <details class="news-digest-month-group">
-        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">6 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">5 digests</span></summary>
         <div class="news-digest-month-list">
           <a class="news-digest-archive-item" href="/posts/2026-10-26-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-26</span>
@@ -311,11 +316,6 @@ content-classes: [news-digest-note, news-digest-archive-note]
             <span class="news-digest-archive-date">2026-10-22</span>
             <strong>AI News Brief — 2026-10-22</strong>
             <span>Today&#x27;s AI landscape is characterized by robust development in agentic systems on GitHub, new research in diffusion model acceleration, and community discussion on AI-driven security vulnerability discovery.</span>
-          </a>
-          <a class="news-digest-archive-item" href="/posts/2026-10-21-ai-news-digest/">
-            <span class="news-digest-archive-date">2026-10-21</span>
-            <strong>AI News Brief — 2026-10-21</strong>
-            <span>Agentic systems continue to drive GitHub development, while new research explores multimodal memory and visual agentic tool-use. Community discussions include cloud infrastructure stability and open-source inference engines.</span>
           </a>
         </div>
       </details>
