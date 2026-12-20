@@ -567,11 +567,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-23</strong>
         <span>Today&#x27;s AI landscape is marked by advancements in token compression for LLMs, a surge in research on agentic world action models, and significant community interest in the official OpenAI CLI.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-22-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-22</span>
-        <strong>AI News Brief — 2026-10-22</strong>
-        <span>Today&#x27;s AI landscape is characterized by robust development in agentic systems on GitHub, new research in diffusion model acceleration, and community discussion on AI-driven security vulnerability discovery.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
