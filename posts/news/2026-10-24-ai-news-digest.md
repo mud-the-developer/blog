@@ -554,11 +554,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-24</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Making MLLM Latents Matter: Factor-Aware Predictive Learning for Cinematic Video Generation; community pick: Ask HN: 모델이 그렇게 뛰어나다면, OpenAI는 왜 직접 회사 100개를 세우지 않을까? 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-23-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-23</span>
-        <strong>AI News Brief — 2026-10-23</strong>
-        <span>Today&#x27;s AI landscape is marked by advancements in token compression for LLMs, a surge in research on agentic world action models, and significant community interest in the official OpenAI CLI.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
