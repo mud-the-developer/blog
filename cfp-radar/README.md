@@ -53,6 +53,8 @@ Run only one writer per output directory. If you publish a calendar, set `CFP_CA
 ## How to read the results
 
 - The planning day uses Korea Standard Time (UTC+9). `update --date YYYY-MM-DD` overrides that day, not the actual collection time. The report recalculates status against the current clock. Dates without a verified time are all-day reminders. Explicit Anywhere on Earth cutoffs (UTC−12) become timed events.
+- The report hides closed calls. `output/latest.json` keeps them because the next update reads each venue's last known edition from it. To publish the data without calls that closed more than 90 days ago, use `cfp_radar::published`.
+- A warning names conferences and workshops with no newer call more than 300 days after their last deadline. Check whether the venue moved, then update its `url` or `editionUrlTemplate`.
 - If a page fails, the previous verification can remain usable for seven days. The report marks cached dates. A snapshot older than 36 hours fails `render` and `validate`; run `update` again.
 - If a publisher blocks collection, follow the official link in the watchlist. An old date without submission evidence is not a verified closing date. A struck-through date alone cannot reopen a call.
 - Each official response is limited to 8 MiB. A configured venue has a 16 MiB total across frames, linked calls, retries, edition checks and optional Google responses. Each Google response is limited to 1 MiB. Exceeding a limit marks the source `response too large` and discards partial results instead of parsing a truncated page.

@@ -1828,6 +1828,48 @@ fn next_edition_url(source: &CfpSource, year: i32) -> Option<String> {
     (candidate != source.url && trusted_cfp_url(&candidate)).then_some(candidate)
 }
 
+/// A heading may spell the edition out or shorten it to an apostrophe and two digits.
+fn names_edition(heading: &str, year: i32) -> bool {
+    let short = format!("{:02}", year % 100);
+    heading.contains(&year.to_string())
+        || ["'", "’", "&#039;", "&#39;", "&apos;", "&rsquo;", "&#8217;"]
+            .iter()
+            .flat_map(|mark| heading.split(mark).skip(1))
+            .filter_map(|rest| rest.strip_prefix(&short))
+            .any(|rest| !rest.starts_with(|ch: char| ch.is_ascii_alphanumeric()))
+}
+
+/// A new edition's site can rename its pages. Read its front page, but accept only
+/// the call that page links to on the same site, never the front page itself.
+async fn moved_edition_page(
+    client: &CfpHttpClient,
+    source: &CfpSource,
+    year: i32,
+    issue_date: &str,
+    remaining: &mut usize,
+) -> Option<CfpPage> {
+    let mut root = reqwest::Url::parse(&source.url).ok()?;
+    let host = root.host_str()?.to_string();
+    if !host.contains(&year.to_string()) || root.path() == "/" {
+        return None;
+    }
+    root.set_path("/");
+    root.set_query(None);
+    root.set_fragment(None);
+    let on_site = |url: &str| {
+        reqwest::Url::parse(url).is_ok_and(|url| {
+            url.host_str() == Some(host.as_str()) && !url.path().contains(&(year - 1).to_string())
+        })
+    };
+    let front = fetch_cfp_page(client, root.as_str(), remaining).await;
+    if front.status != OVERSIZED && !on_site(&front.url) {
+        return None;
+    }
+    let page = resolve_primary_cfp_page(client, source, front, issue_date, remaining).await;
+    (page.status == OVERSIZED || (is_cfp_document_url(&page.url) && on_site(&page.url)))
+        .then_some(page)
+}
+
 fn confirms_edition(
     page: &CfpPage,
     year: i32,
@@ -1840,7 +1882,7 @@ fn confirms_edition(
         .collect::<Vec<_>>()
         .join(" ");
     page.status == "fetched"
-        && heading.contains(&year.to_string())
+        && names_edition(&heading, year)
         && edition_in_url(&page.url).is_none_or(|edition| edition == year)
         && submission_date(&page.html, issue_date)
             .and_then(|deadline| parse_date(&deadline).ok())
@@ -2026,8 +2068,17 @@ async fn resolve_source_page(
         next_source.url = url.clone();
         next_source.edition = Some(next_year);
         let page = fetch_cfp_page(client, &url, remaining).await;
-        let page =
+        let missing = ["http 404", "http 410"]
+            .iter()
+            .any(|status| page.status.starts_with(status));
+        let mut page =
             resolve_primary_cfp_page(client, &next_source, page, issue_date, remaining).await;
+        if missing
+            && let Some(moved) =
+                moved_edition_page(client, &next_source, next_year, issue_date, remaining).await
+        {
+            page = moved;
+        }
         if page.status == OVERSIZED {
             return (source, page);
         }
@@ -2944,7 +2995,10 @@ fn render_type_preview(output: &mut String, title: &str, items: Vec<&CfpItem>) {
 }
 
 /// Append the deadline, watchlist and evidence sections after a publisher's own introduction.
-pub fn append_markdown(output: &mut String, issue: &CfpIssue) {
+///
+/// Pass the complete snapshot: warnings cover every source, the lists only `published` calls.
+pub fn append_markdown(output: &mut String, snapshot: &CfpIssue) {
+    let issue = &published(snapshot);
     let cached = issue
         .items
         .iter()
@@ -2952,7 +3006,7 @@ pub fn append_markdown(output: &mut String, issue: &CfpIssue) {
         .count();
     output.push_str(&format!("<p><strong>Last refreshed:</strong> <time data-cfp-generated-at=\"{}\">{}</time> · <strong><span data-cfp-open-count>{}</span> confirmed open</strong> (<span data-cfp-fresh-count>{}</span> checked this run, <span data-cfp-cached-count>{cached}</span> cached) · {}/{} sources fetched. Expand a venue for full details and links.</p>\n\n", issue.generated_at, issue.generated_at, issue.active_count, issue.active_count - cached, issue.fetched_count, issue.source_count));
     output.push_str("<p data-cfp-stale-warning role=\"status\" hidden>This snapshot is more than 36 hours old. Dates may have changed; verify the official CFP.</p>\n\n");
-    for warning in collection_warnings(issue) {
+    for warning in collection_warnings(snapshot) {
         output.push_str(&format!(
             "<p class=\"cfp-warning\" role=\"status\">{}</p>\n\n",
             markdown_escape(&warning)
@@ -2967,6 +3021,17 @@ pub fn append_markdown(output: &mut String, issue: &CfpIssue) {
     output.push_str("## Snapshot\n\n");
     output.push_str(&format!("- Generated: `{}`\n", issue.generated_at));
     output.push_str(&format!("- Sources watched: **{}**\n", issue.source_count));
+    let listed = acronyms(issue.items.iter());
+    let waiting: Vec<&str> = acronyms(snapshot.items.iter())
+        .difference(&listed)
+        .copied()
+        .collect();
+    if !waiting.is_empty() {
+        output.push_str(&format!(
+            "- Still checked daily, but not listed because the last deadline passed more than {EXPIRED_AFTER_DAYS} days ago: {}\n",
+            markdown_escape(&waiting.join(", "))
+        ));
+    }
     output.push_str(&format!(
         "- Confirmed open submission deadlines at collection time: **{}**\n",
         issue.active_count
@@ -3374,6 +3439,45 @@ fn validate_fetch_coverage(issue: &CfpIssue, previous: Option<&CfpIssue>) -> Rad
     Ok(())
 }
 
+/// Calls stay published for this long after their deadline.
+const EXPIRED_AFTER_DAYS: i64 = 90;
+/// An annual venue has normally announced its next deadline by now.
+const OVERDUE_EDITION_DAYS: i64 = 300;
+
+/// The entries to publish: every call except those more than 90 days past their deadline.
+///
+/// Keep the complete snapshot for the next `collect`, which reads the last known edition of
+/// each venue from it. Source, fetch and track counts still describe the whole watchlist.
+pub fn published(issue: &CfpIssue) -> CfpIssue {
+    let items: Vec<CfpItem> = issue
+        .items
+        .iter()
+        .filter(|item| {
+            item.days_until_deadline
+                .is_none_or(|days| days >= -EXPIRED_AFTER_DAYS)
+        })
+        .cloned()
+        .collect();
+    let count = |matches: fn(&CfpItem) -> bool| items.iter().filter(|item| matches(item)).count();
+    CfpIssue {
+        generated_at: issue.generated_at.clone(),
+        issue_date: issue.issue_date.clone(),
+        source_count: issue.source_count,
+        active_count: count(CfpItem::is_confirmed_open),
+        conference_count: count(is_conference),
+        workshop_count: count(is_workshop),
+        journal_count: count(is_journal),
+        with_configured_deadline_count: count(|item| item.configured_deadline.is_some()),
+        fetched_count: issue.fetched_count,
+        tracks: issue.tracks.clone(),
+        items,
+    }
+}
+
+fn acronyms<'a>(items: impl Iterator<Item = &'a CfpItem>) -> std::collections::BTreeSet<&'a str> {
+    items.map(|item| item.acronym.as_str()).collect()
+}
+
 fn collection_warnings(issue: &CfpIssue) -> Vec<String> {
     let failed: std::collections::BTreeSet<&str> = issue
         .items
@@ -3406,6 +3510,18 @@ fn collection_warnings(issue: &CfpIssue) -> Vec<String> {
             "dates need"
         };
         warnings.push(format!("{stale} previously confirmed {label} rechecking; excluded from open counts and calendars"));
+    }
+    let overdue = acronyms(issue.items.iter().filter(|item| {
+        !is_journal(item)
+            && item
+                .days_until_deadline
+                .is_some_and(|days| days < -OVERDUE_EDITION_DAYS)
+    }));
+    if !overdue.is_empty() {
+        warnings.push(format!(
+            "No newer call found more than {OVERDUE_EDITION_DAYS} days after the last deadline; check the source list: {}",
+            overdue.into_iter().collect::<Vec<_>>().join(", ")
+        ));
     }
     warnings
 }
@@ -4755,6 +4871,95 @@ mod tests {
         assert!(!confirms_edition(&page, 2027, "2026-10-15", None));
         page.status = "http 404 Not Found".to_string();
         assert!(!confirms_edition(&page, 2027, "2026-10-15", None));
+    }
+
+    #[test]
+    fn short_edition_years_are_whole_tokens() {
+        for heading in [
+            "NSDI '27 Call for Papers",
+            "NSDI ’27",
+            "NSDI &#039;27 Call",
+            "ICC 2027",
+        ] {
+            assert!(names_edition(heading, 2027), "{heading}");
+        }
+        for heading in ["NSDI '26", "NSDI 27", "room '275", "'27th edition", ""] {
+            assert!(!names_edition(heading, 2027), "{heading}");
+        }
+    }
+
+    async fn renamed_call_page(front: &str, call: Option<&str>) -> (CfpSource, String) {
+        let mut pages = vec![(404, "Missing".to_string()), (200, front.to_string())];
+        pages.extend(call.map(|html| (200, html.to_string())));
+        // The last known edition stays reachable when the new one is not accepted.
+        pages.push((200, "<h1>IEEE ICC 2026</h1>".to_string()));
+        let (client, root, server) = mock_icc_pages(pages).await;
+        let source = quality_test_source(
+            "ICC",
+            &format!("{}call-papers", root.replace("icc2027", "icc2026")),
+        );
+        let mut remaining = SOURCE_LIMIT;
+        let (source, _) =
+            resolve_source_page(&client, source, "2026-10-15", None, &mut remaining).await;
+        server.abort();
+        (source, root)
+    }
+
+    #[tokio::test]
+    async fn a_renamed_call_page_is_found_from_the_new_front_page() {
+        let (source, root) = renamed_call_page(
+            "<h1>IEEE ICC 2027</h1><a href='/authors/call-technical-papers'>Call for Technical Papers</a>",
+            Some("<h1>IEEE ICC 2027</h1><p>Paper submission deadline: October 2, 2026</p>"),
+        )
+        .await;
+        assert_eq!(source.edition, Some(2027));
+        assert_eq!(source.url, format!("{root}authors/call-technical-papers"));
+    }
+
+    #[tokio::test]
+    async fn a_front_page_alone_never_starts_a_new_edition() {
+        let dated = "<h1>IEEE ICC 2027</h1><p>Paper submission deadline: October 2, 2026</p>";
+        for link in [
+            "",
+            "<a href='/call-workshop-papers'>Call for Workshop Papers</a>",
+            "<a href='https://www.usenix.org/call-for-papers'>Call for Papers</a>",
+            "<a href='/2026/call-for-papers'>Call for Papers</a>",
+        ] {
+            let (source, _) = renamed_call_page(&format!("{dated}{link}"), None).await;
+            assert_eq!(source.edition, Some(2026), "{link}");
+        }
+    }
+
+    #[test]
+    fn expired_calls_leave_the_publication_but_not_the_snapshot() {
+        let mut issue = test_issue("2026-10-15");
+        let template = issue.items[1].clone();
+        issue.items = [
+            ("KEPT", Some(-90)),
+            ("GONE", Some(-91)),
+            ("OVERDUE", Some(-301)),
+            ("UNDATED", None),
+        ]
+        .map(|(acronym, days)| CfpItem {
+            acronym: acronym.into(),
+            configured_deadline: days.map(|_| "2026-01-01".into()),
+            days_until_deadline: days,
+            deadline_status: deadline_status(days),
+            ..template.clone()
+        })
+        .into();
+        issue.source_count = 4;
+        let public = published(&issue);
+        let names: Vec<_> = public.items.iter().map(|item| &item.acronym).collect();
+        assert_eq!(names, ["KEPT", "UNDATED"]);
+        assert_eq!(public.conference_count, 2);
+        assert_eq!(public.with_configured_deadline_count, 1);
+        assert_eq!(public.source_count, 4);
+
+        let page = render_markdown(&issue);
+        assert!(page.contains("days ago: GONE, OVERDUE\n"));
+        assert!(page.contains("check the source list: OVERDUE</p>"));
+        assert!(page.contains("Inspect all 2 source evidence records"));
     }
 
     #[test]

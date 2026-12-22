@@ -6,9 +6,10 @@ The package directory is a complete copy of the independent repository's tracked
 
 ## Published views
 
-- `/cfp/` and `/posts/cfp-radar/` show the same latest dashboard.
+- `/cfp/` is the only dashboard. `static/_redirects` sends the former `/posts/cfp-radar/` address there.
+- A call leaves the page and public JSON once its deadline is more than 90 days old. `data/cfp/latest.json` keeps every entry because the next collection reads each venue's last known edition from it. Do not trim that file.
 - `posts/cfp/cfp-radar.md` is replaced on every successful daily update. There are no dated CFP posts or weekly archive links. Git history retains previous revisions.
-- `/cfp/data/latest.json` holds collection time, venue edition, detected date, verification state, fetch status, original verification time, and the evidence URL. When available, `deadlineCutoff` is the verified RFC 3339 instant with the official local offset; `configuredDeadline` stays the official calendar date.
+- `/cfp/data/latest.json` holds the published part of that snapshot. Source, fetch and track counts describe the whole watchlist; the other counts describe the listed calls. It holds collection time, venue edition, detected date, verification state, fetch status, original verification time, and the evidence URL. When available, `deadlineCutoff` is the verified RFC 3339 instant with the official local offset; `configuredDeadline` stays the official calendar date.
 - Reuse terms for the published data are in the [README](../README.md#cfp-radar-data).
 - Use `publicNote` only for text meant for publication. It replaces `note` in the source list and JSON snapshots. Legacy `note` values are ignored, not promoted. Keep personal notes outside the repository: the source list itself is public.
 - `/cfp/radar.ics` and `/cfp/data/radar.ics` are identical public mirrors of `data/cfp/radar.ics`. They list confirmed open deadlines. Calendar identity uses venue, edition, and call type (plus journal topic), not a changeable source URL or deadline.
@@ -53,7 +54,7 @@ The reviewed snapshot records these official paper cutoffs:
 
 [DySPAN 2027](https://dyspan2027.ieee-dyspan.org/call-papers) lists Ottawa, Canada, and May 17–20, 2027 as the event location and dates. Its December 7, 2026 submission is date-only. `eventMetadataEdition` ties those details to the confirmed 2027 edition. A temporary fetch failure keeps the same location and dates if the fresh cache confirms them for that edition. A different edition, missing confirmation or stale cache does not inherit them.
 
-The collector follows at most two official venue links (catalog → venue → CFP) before accepting an event-catalog date. Main papers and workshops remain separate. Candidate next editions must identify the edition and a plausible submission date. ICC uses its live symposium CFP; its ComSoc catalog template is only for discovering future editions.
+The collector follows at most two official venue links (catalog → venue → CFP) before accepting an event-catalog date. Main papers and workshops remain separate. Candidate next editions must identify the edition (`2027` or `'27`) and a plausible submission date. If a venue renamed its call page, the collector starts from the new site's front page and accepts only the call it links to on the same host. A conference or workshop with no newer call more than 300 days after its last deadline is named in the workflow warnings and on the page. ICC uses its live symposium CFP; its ComSoc catalog template is only for discovering future editions.
 
 Cache matching uses venue, edition, and call type, with journal topic identity as well. The source URL can change without discarding a confirmed date. Expiring date verification does not erase the discovered edition or official URL: repeated fetch failures retain that identity and the original evidence without making the stale deadline current again. `evidenceUrl` and `lastVerifiedAt` identify where and when the cached fact was checked; another edition or workshop cannot reuse it. A successful page that no longer contains valid dated submission evidence does not automatically keep a previous verified date.
 

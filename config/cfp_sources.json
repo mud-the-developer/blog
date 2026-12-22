@@ -533,6 +533,7 @@
       "acronym": "ICC Workshops",
       "track": "Wireless / Workshops",
       "url": "https://icc2026.ieee-icc.org/program/workshops",
+      "editionUrlTemplate": "https://icc{year}.ieee-icc.org/authors/call-workshop-papers",
       "conferenceDates": "TBD / official page",
       "location": "TBD / official page",
       "qualityTier": "workshop track under flagship communications",

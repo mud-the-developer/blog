@@ -1,3 +1,7 @@
+/* Installed fonts scaled to Inter's average width, so lines wrap alike before and after it loads. */
+@font-face { font-family: 'Inter Fallback'; font-weight: 400 500; src: local('Arial'), local('Liberation Sans'); size-adjust: 105%; }
+@font-face { font-family: 'Inter Fallback'; font-weight: 600 700; src: local('Arial Bold'), local('Liberation Sans Bold'); size-adjust: 101%; }
+@font-face { font-family: 'Inter Fallback Roboto'; font-weight: 400 700; src: local('Roboto'); size-adjust: 115%; }
 :root {
   color-scheme: light;
   --space-bg: #f5f5f5;
@@ -37,7 +41,7 @@
   --radius-control: 8px;
   --radius-card: 12px;
   --radius-panel: 16px;
-  --font-display: 'Inter', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-body: var(--font-display);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --gutter: clamp(16px, 3.2vw, 48px);
@@ -687,10 +691,9 @@ html:not([data-theme]) .theme-toggle[data-active-theme="system-dark"] .theme-ico
   max-width: none;
 }
 .cfp-sync-link { min-height: 38px; padding: 7px 13px; font-size: 0.86rem; font-weight: 600; }
-.cfp-sync-sep { color: var(--muted); opacity: 0.6; }
 .cfp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .cfp-actions .cfp-sync-link { max-width: 100%; padding: 8px 13px; white-space: normal; }
-[data-layout="cfp-index"] .cfp-calendar-sync-banner { display: none; }
+@media (max-width: 420px) { .cfp-actions { display: grid; } }
 .post-body .cfp-table-scroll {
   width: 100%;
   max-width: 100%;
@@ -753,7 +756,6 @@ html:not([data-theme]) .theme-toggle[data-active-theme="system-dark"] .theme-ico
 .cfp-filter-chip:hover,.cfp-filter-reset:hover{border-color:var(--edge);color:var(--ink)}
 .cfp-filter-chip[aria-pressed="true"]{background:var(--accent-primary);border-color:var(--accent-primary);color:#111622}
 .cfp-toolbar-meta{display:flex;align-items:center;gap:8px;margin-inline-start:auto;font-family:var(--font-mono);font-size:0.76rem;color:var(--muted)}
-.cfp-post-body .cfp-calendar-sync-banner{display:none}
 .post-body .cfp-watchlist-table th:first-child{width:24%}
 .post-body .cfp-watchlist-table th:nth-child(2){width:21%}
 .post-body .cfp-watchlist-table th:nth-child(3),.post-body .cfp-watchlist-table th:nth-child(4){width:14%}

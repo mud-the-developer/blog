@@ -36,6 +36,7 @@ mod project_study;
 pub type BlogResult<T> = Result<T, Box<dyn std::error::Error>>;
 const PUBLIC_SITE_URL: &str = "https://mud-blog.pages.dev";
 const HWP_FILM_URL: &str = "/projects/hwp-editor/film/";
+const CFP_URL: &str = "/cfp/";
 const ASSET_HASH_INPUTS: &[&str] = &[
     "static/media/mudskipper.svg",
     "src/style.css",
@@ -1011,6 +1012,9 @@ pub async fn load_posts(posts_dir: impl AsRef<Path>) -> BlogResult<Vec<Post>> {
         let aliases = frontmatter_list(&frontmatter, "aliases");
         let mut post = post_from_parts(frontmatter, body, fallback);
         post.folder = folder_for_relative_path(&relative_path);
+        if post.folder == "cfp" {
+            post.url = CFP_URL.to_string();
+        }
         post.has_project_preview = post.folder == "projects" && project_preview_exists(&post.slug);
         add_post_link_aliases(&mut link_index, aliases, fallback, &post);
         posts.push(post);
@@ -1209,7 +1213,11 @@ fn build_command_index_json(cv: &cv::CvData, posts: &[Post]) -> BlogResult<Strin
             "shortcut": ""
         }));
     }
-    for post in posts.iter().filter(|p| p.folder != "news").take(24) {
+    for post in posts
+        .iter()
+        .filter(|p| !matches!(p.folder.as_str(), "news" | "cfp"))
+        .take(24)
+    {
         items.push(json!({
             "label": post.title,
             "section": post.folder,
@@ -1454,9 +1462,7 @@ pub fn render_post_page(post: &Post, posts: &[Post]) -> BlogResult<String> {
     let canonical_url = format!("{PUBLIC_SITE_URL}{}", post.url);
     let article_json_ld = build_article_json_ld(post, &canonical_url);
 
-    let siblings: Vec<&Post> = if post.folder == "cfp" {
-        Vec::new()
-    } else if post.folder == "news" {
+    let siblings: Vec<&Post> = if post.folder == "news" {
         posts
             .iter()
             .filter(|p| p.folder == "news" && p.slug != "news-digest-archive")
@@ -1785,7 +1791,7 @@ pub fn render_sitemap_xml(posts: &[Post]) -> String {
         }
         output.push_str("  </url>\n");
     }
-    for post in posts {
+    for post in posts.iter().filter(|post| post.folder != "cfp") {
         output.push_str("  <url>\n    <loc>");
         output.push_str(PUBLIC_SITE_URL);
         output.push_str(&post.url);
@@ -1954,8 +1960,8 @@ pub async fn build_static_site(
     ] {
         fs::copy(Path::new("src").join(name), assets_dir.join(name)).await?;
     }
-    if Path::new("static/_headers").exists() {
-        fs::copy("static/_headers", out_dir.join("_headers")).await?;
+    for name in ["_headers", "_redirects"] {
+        fs::copy(Path::new("static").join(name), out_dir.join(name)).await?;
     }
     fs::copy("src/blog-lab.mjs", assets_dir.join("blog-lab.mjs")).await?;
     fs::copy(
@@ -2044,10 +2050,9 @@ pub async fn build_static_site(
         "news/index.html".to_string(),
         "news/search/index.html".to_string(),
         "cfp/index.html".to_string(),
+        "_headers".to_string(),
+        "_redirects".to_string(),
     ];
-    if out_dir.join("_headers").exists() {
-        files.push("_headers".to_string());
-    }
     if cv_dir.join("jinhyuk-kim-cv.pdf").exists() {
         files.push("cv/jinhyuk-kim-cv.pdf".to_string());
     }
@@ -2056,7 +2061,7 @@ pub async fn build_static_site(
         copy_dir_sync(Path::new("static/hwp-film"), &out_dir.join(path))?;
         files.push(format!("{path}/index.html"));
     }
-    for post in &posts {
+    for post in posts.iter().filter(|post| post.folder != "cfp") {
         let post_dir = out_dir.join("posts").join(&post.slug);
         fs::create_dir_all(&post_dir).await?;
         fs::write(post_dir.join("index.html"), render_post_page(post, &posts)?).await?;
@@ -3710,6 +3715,9 @@ async fn post_handler(
     let Some(post) = state.posts.iter().find(|post| post.slug == slug) else {
         return (StatusCode::NOT_FOUND, Html(render_not_found_page())).into_response();
     };
+    if post.folder == "cfp" {
+        return axum::response::Redirect::permanent(CFP_URL).into_response();
+    }
     match render_post_page(post, &state.posts) {
         Ok(html) => Html(html).into_response(),
         Err(error) => (StatusCode::INTERNAL_SERVER_ERROR, error.to_string()).into_response(),

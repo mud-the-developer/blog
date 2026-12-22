@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use cfp_radar::{CfpIssue, collect, validate_issue};
+use cfp_radar::{CfpIssue, collect, published, validate_issue};
 use tokio::fs;
 
 use crate::BlogResult;
@@ -22,7 +22,6 @@ fn render_markdown(issue: &CfpIssue) -> String {
     output.push_str("slug: cfp-radar\n");
     output.push_str("tags:\n  - cfp\n  - conferences\n  - workshops\n  - journals\n  - special-issues\n  - wireless\n  - communications\nexcerpt: \"Daily Call For Papers Dashboard with nearest submission deadlines, 1-click Google Calendar add links, and grouped watchlists for wireless/communications venues.\"\n---\n\n");
     output.push_str("Daily call-for-papers tracker for conferences, workshops, and journal special issues relevant to wireless communications, RAN/6G, networking, edge systems, AI systems, and security. Dates are operational leads: always verify the linked official CFP page before planning a submission.\n\n");
-    output.push_str("<div class=\"cfp-calendar-sync-banner\"><span class=\"ui-icon\" data-icon=\"calendar\"></span> <strong>1-Click Calendar Sync:</strong> <a class=\"cfp-sync-link\" href=\"webcal://mud-blog.pages.dev/cfp/radar.ics\"><span class=\"ui-icon\" data-icon=\"calendar-plus\"></span><span>Subscribe via Webcal</span></a> <span class=\"cfp-sync-sep\">|</span> <a class=\"cfp-sync-link\" href=\"/cfp/radar.ics\" download><span class=\"ui-icon\" data-icon=\"download\"></span><span>Download .ics</span></a></div>\n\n");
     cfp_radar::append_markdown(&mut output, issue);
     output
 }
@@ -72,7 +71,6 @@ async fn persist_cfp_artifacts(root: &Path, issue: &CfpIssue) -> BlogResult<()> 
     fs::create_dir_all(&data_dir).await?;
     fs::create_dir_all(&static_data_dir).await?;
     fs::create_dir_all(&posts_dir).await?;
-    let pretty = serde_json::to_string_pretty(issue)?;
     let markdown = render_markdown(issue);
     fs::write(posts_dir.join("cfp-radar.md"), markdown).await?;
     let calendar = render_ics(issue);
@@ -83,8 +81,17 @@ async fn persist_cfp_artifacts(root: &Path, issue: &CfpIssue) -> BlogResult<()> 
     ] {
         fs::write(path, &calendar).await?;
     }
-    fs::write(static_data_dir.join("latest.json"), &pretty).await?;
-    fs::write(data_dir.join("latest.json"), &pretty).await?;
+    fs::write(
+        static_data_dir.join("latest.json"),
+        serde_json::to_string_pretty(&published(issue))?,
+    )
+    .await?;
+    // The next collection finds each venue's last known edition here, so keep every entry.
+    fs::write(
+        data_dir.join("latest.json"),
+        serde_json::to_string_pretty(issue)?,
+    )
+    .await?;
     Ok(())
 }
 
@@ -93,8 +100,8 @@ pub async fn validate_cfp_artifacts(root: impl AsRef<Path>) -> BlogResult<CfpIss
     let issue = load_issue(root).await?;
     let static_issue: serde_json::Value =
         serde_json::from_str(&fs::read_to_string(root.join("static/cfp/data/latest.json")).await?)?;
-    if static_issue != serde_json::to_value(&issue)? {
-        return Err("Static CFP JSON differs from the source snapshot".into());
+    if static_issue != serde_json::to_value(published(&issue))? {
+        return Err("Static CFP JSON differs from the published part of the snapshot".into());
     }
     let expected_calendar = render_ics(&issue);
     for path in [

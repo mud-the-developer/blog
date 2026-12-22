@@ -37,6 +37,20 @@
 
 /* The two registered sheets keep the light, shapes and trace fixed as tint changes. */
 .tint-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.75rem), 1fr)); gap: .8rem clamp(.3rem, 1.2vw, 1rem); text-align: center; }
+.tint-board {
+  --mono: url('/assets/media/project-studies/matter-mono.webp?v=2');
+  --tinted: url('/assets/media/project-studies/matter-tinted.webp?v=2');
+}
+html[data-theme="dark"] .tint-board {
+  --mono: url('/assets/media/project-studies/matter-mono-dark.webp?v=1');
+  --tinted: url('/assets/media/project-studies/matter-tinted-dark.webp?v=1');
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .tint-board {
+    --mono: url('/assets/media/project-studies/matter-mono-dark.webp?v=1');
+    --tinted: url('/assets/media/project-studies/matter-tinted-dark.webp?v=1');
+  }
+}
 .tint-board > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
 .tint-board > div:nth-child(2) { --sample-x: 50%; }
 .tint-board > div:last-child { --sample-x: 100%; }
@@ -49,14 +63,14 @@
   position: relative;
   aspect-ratio: 1;
   margin-bottom: .5rem;
-  background: url('/assets/media/project-studies/matter-mono.webp?v=2') var(--sample-x, 0%) var(--sample-y, 0%)/300% 300% no-repeat;
+  background: var(--mono) var(--sample-x, 0%) var(--sample-y, 0%)/300% 300% no-repeat;
 }
 .tint-board i::after {
   content: '';
   position: absolute;
   inset: 0;
   background: inherit;
-  background-image: url('/assets/media/project-studies/matter-tinted.webp?v=2');
+  background-image: var(--tinted);
   opacity: var(--tint-strength, 1);
 }
 .project-action .tint-guide { align-self: start; }

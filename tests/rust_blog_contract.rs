@@ -215,7 +215,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
 
     assert_eq!(
         fs::read_dir(out_dir.join("posts"))?.count(),
-        result.posts.len()
+        result.posts.len() - 1,
+        "every post but the CFP dashboard has its own page"
     );
     assert!(out_dir.join("index.html").exists());
     assert!(out_dir.join("projects/index.html").exists());
@@ -261,7 +262,10 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/cfp/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/posts/hwp-editor-public/</loc>"));
     assert!(!sitemap.contains("<loc>https://mud-blog.pages.dev/projects/hwp-editor/film/</loc>"));
-    assert_eq!(sitemap.matches("<url>").count(), result.posts.len() + 7);
+    assert_eq!(sitemap.matches("<url>").count(), result.posts.len() + 6);
+    assert_eq!(sitemap.matches("/cfp/</loc>").count(), 1);
+    let redirects = fs::read_to_string(out_dir.join("_redirects"))?;
+    assert!(redirects.contains("/posts/cfp-radar/ /cfp/ 301\n"));
 
     assert!(index.contains("href=\"/projects/\""));
     assert!(index.contains("href=\"/cv/\""));
@@ -577,8 +581,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(out_dir.join("cfp/data/latest.json").exists());
     assert!(out_dir.join("cfp/radar.ics").exists());
 
-    let cfp_post = fs::read_to_string(out_dir.join("posts/cfp-radar/index.html"))?;
-    assert!(cfp_post.contains("Nearest submission deadlines"));
+    assert!(!out_dir.join("posts/cfp-radar").exists());
+    let cfp_post = &cfp;
     assert!(cfp_post.contains("/assets/cfp-deadlines.mjs"));
     assert!(cfp_post.contains("Three-by-three quick view"));
     assert!(cfp_post.contains("Full grouped watchlists"));
@@ -596,11 +600,6 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(!cfp_post.contains("Q1/Q2-like"));
     assert!(!cfp_post.contains("Top-tier"));
     assert!(!cfp_post.contains("Specialized venue"));
-    assert!(cfp_post.contains("IEEE International Conference on Communications"));
-    assert!(cfp_post.contains("IEEE Wireless Communications and Networking Conference"));
-    assert!(cfp_post.contains("IEEE International Workshop on Computer Aided Modeling"));
-    assert!(cfp_post.contains("IEEE International Mediterranean Conference on Communications"));
-    assert!(cfp_post.contains("IEEE Journal on Selected Areas in Communications"));
     assert!(cfp_post.contains("Journal special issue"));
     assert!(cfp_post.contains("Workshops"));
     assert!(cfp_post.contains("Verified-rank only"));
