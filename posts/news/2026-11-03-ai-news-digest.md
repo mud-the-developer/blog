@@ -556,11 +556,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-25</strong>
         <span>Today&#x27;s AI brief covers advancements in LLM efficiency, cinematic video generation, and an OpenAI account suspension incident.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-24-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-24</span>
-        <strong>AI News Brief — 2026-10-24</strong>
-        <span>Today&#x27;s AI landscape highlights significant activity in agentic systems, particularly on GitHub with NousResearch/hermes-agent, alongside emerging research in multimodal language models for cinematic video generation, and community discussion on OpenAI&#x27;s market strategy.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

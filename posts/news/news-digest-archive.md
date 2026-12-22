@@ -1,7 +1,7 @@
 ---
 title: "Daily AI News Archive"
 description: "Monthly archive of every daily AI news issue."
-date: 2026-12-22
+date: 2026-12-23
 tags: [news, news-digest, ai, archive]
 publish: true
 content-classes: [news-digest-note, news-digest-archive-note]
@@ -13,14 +13,14 @@ content-classes: [news-digest-note, news-digest-archive-note]
       <h1>Daily AI News Archive</h1>
       <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>
       <div class="news-digest-actions" role="group" aria-label="Archive actions">
-        <a class="post-cta-link" href="/posts/2026-12-22-ai-news-digest/">Latest issue</a>
+        <a class="post-cta-link" href="/posts/2026-12-23-ai-news-digest/">Latest issue</a>
         <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>
       </div>
     </div>
     <div class="news-digest-meta-grid">
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Updated</span>
-        <strong><time datetime="2026-12-22T07:39:02.629301+09:00">Dec 22, 2026 · 7:39 AM KST</time></strong>
+        <strong><time datetime="2026-12-23T05:51:49.077130+09:00">Dec 23, 2026 · 5:51 AM KST</time></strong>
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Issues</span>
@@ -28,7 +28,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Latest issue</span>
-        <strong><time datetime="2026-12-22">Dec 22, 2026</time></strong>
+        <strong><time datetime="2026-12-23">Dec 23, 2026</time></strong>
       </div>
     </div>
   </section>
@@ -36,12 +36,17 @@ content-classes: [news-digest-note, news-digest-archive-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Monthly View</p>
       <h2>Digest archive</h2>
-      <p class="news-digest-section-description">Repository pick: anomalyco/opencode; paper pick: Demystifying Thinking With Images; community pick: Free the Firmware - 자유 라이선스로 바이너리만 배포된 펌웨어의 소스 코드 재구성 프로젝트. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
+      <p class="news-digest-section-description">Repository pick: ggml-org/llama.cpp; paper pick: SyncStream: Implicit Two-View Video Streaming; community pick: Cancel my Anthropic Max subscription. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
     </header>
     <div class="news-digest-month-groups">
       <details class="news-digest-month-group" open>
-        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">21 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">22 digests</span></summary>
         <div class="news-digest-month-list">
+          <a class="news-digest-archive-item" href="/posts/2026-12-23-ai-news-digest/">
+            <span class="news-digest-archive-date">2026-12-23</span>
+            <strong>AI News Brief — 2026-12-23</strong>
+            <span>A look at recent open-source repositories, video streaming models, and developer community discussions.</span>
+          </a>
           <a class="news-digest-archive-item" href="/posts/2026-12-22-ai-news-digest/">
             <span class="news-digest-archive-date">2026-12-22</span>
             <strong>AI News Brief — 2026-12-22</strong>
@@ -300,7 +305,7 @@ content-classes: [news-digest-note, news-digest-archive-note]
         </div>
       </details>
       <details class="news-digest-month-group">
-        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">3 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>October 2026</span><span class="news-digest-month-count">2 digests</span></summary>
         <div class="news-digest-month-list">
           <a class="news-digest-archive-item" href="/posts/2026-10-26-ai-news-digest/">
             <span class="news-digest-archive-date">2026-10-26</span>
@@ -311,11 +316,6 @@ content-classes: [news-digest-note, news-digest-archive-note]
             <span class="news-digest-archive-date">2026-10-25</span>
             <strong>AI News Brief — 2026-10-25</strong>
             <span>Today&#x27;s AI brief covers advancements in LLM efficiency, cinematic video generation, and an OpenAI account suspension incident.</span>
-          </a>
-          <a class="news-digest-archive-item" href="/posts/2026-10-24-ai-news-digest/">
-            <span class="news-digest-archive-date">2026-10-24</span>
-            <strong>AI News Brief — 2026-10-24</strong>
-            <span>Today&#x27;s AI landscape highlights significant activity in agentic systems, particularly on GitHub with NousResearch/hermes-agent, alongside emerging research in multimodal language models for cinematic video generation, and community discussion on OpenAI&#x27;s market strategy.</span>
           </a>
         </div>
       </details>
