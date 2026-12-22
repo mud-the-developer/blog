@@ -29,7 +29,7 @@ publish: true
 
 Three blue lines run behind the interlocking rings. The porcelain and silver hide them. All three lines show through the glass and bend at the rim.
 
-That difference is why I expanded Glass Design into [Matter Design](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/SKILL.md). Even in monochrome, the light spreads softly across the porcelain and cuts a sharp line on the silver.
+That difference is why I expanded Glass Design into [Matter Design](https://github.com/mud-the-developer/matter-design/blob/9683114cb03be632e688fd0daf955d802aeb7e46/SKILL.md). Even in monochrome, the light spreads softly across the porcelain and cuts a sharp line on the silver.
 
 </div>
 </div>
@@ -42,7 +42,7 @@ That difference is why I expanded Glass Design into [Matter Design](https://gith
     <p class="action-note"><b>Porcelain white</b> warms the whole matte body. The soft shade stays slightly cool.</p>
     <p class="action-note"><b class="champagne">Champagne silver</b> catches the light along a reflection or rim. The metal in shadow stays neutral.</p>
     <p class="action-note"><b class="ice">Ice blue</b> collects where the glass is thickest. The centre stays almost clear of colour.</p>
-    <p class="action-note">The end points come from the <a href="https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/materials-tints.png">original sample sheet</a>. Intermediate settings blend the two prints.</p>
+    <p class="action-note">Both end points are renders of the <a href="https://github.com/mud-the-developer/matter-design/blob/9683114cb03be632e688fd0daf955d802aeb7e46/examples/matter/materials.svg">material board</a>, at tint strength 0 and 1. Intermediate settings blend the two.</p>
     <div data-tint-controls hidden>
       <label for="tint-strength">Tint strength</label>
       <output for="tint-strength">100%</output>
@@ -57,20 +57,15 @@ That difference is why I expanded Glass Design into [Matter Design](https://gith
   </div>
 </figure>
 
-In the monochrome samples, Silver Glass hides the diagonal line, Frosted Glass diffuses it and Liquid Glass bends it at the lip. The polished surfaces also hide the line, but their reflections have crisp edges.
+In the monochrome samples, Silver Glass hides the diagonal line, Frosted Glass diffuses it and Liquid Glass bends it at the lip. The polished surfaces also hide the line. On the silver and chrome, the reflections end in crisp edges.
 
-The [palette](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/references/palettes.md) puts porcelain `#F7F7F5` in the body, champagne `#EDE3CF` in the reflection and ice `#B6CEDF` at the edge. At strength **0**, the renderer substitutes greys of the same luminance. At **1**, it uses the full family colours. Neither setting changes a brand colour, a data series or a selected state.
+The [palette](https://github.com/mud-the-developer/matter-design/blob/9683114cb03be632e688fd0daf955d802aeb7e46/references/palettes.md) puts porcelain `#F7F7F5` in the body, champagne `#EDE3CF` in the reflection and ice `#B6CEDF` at the edge. At strength **0**, the renderer substitutes greys of the same luminance. At **1**, it uses the full family colours. Neither setting changes a brand colour, a data series or a selected state.
 
 ## What changed beyond glass
 
-I used the silver ring’s bright reflection on the processor in this slide. On a bar, that stripe makes the endpoint harder to read. I chose **Soft Polished Metal** for the chip and kept the chart **Flat**.
+A bright reflection suits a metal part. On a chart bar, the same stripe makes the endpoint harder to read, so charts and tables stay **Flat**.
 
-<figure class="project-exhibit">
-  <a href="/assets/media/project-studies/matter-slide.webp"><img src="/assets/media/project-studies/matter-slide.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Only the processor has a metallic reflection. Flat bars show illustrative latency per frame: 42 milliseconds for a cloud round trip, 21 for the edge CPU and 8 for the edge NPU."></a>
-  <figcaption>Example values, not a benchmark. <a href="https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/slide.svg">Open the editable slide</a></figcaption>
-</figure>
-
-I start with plain type, tables and connectors. A small icon stays planar. A control can take a shallow edge and shadow. In the [architecture study](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/examples/matter/architecture.svg), the processor catches the light and the connections stay plain. I use depth when the order of the parts matters, as it does where the links cross.
+I start with plain type, tables and connectors. A small icon stays planar. A control can take a shallow edge and shadow. I use depth when the order of the parts matters, as it does where the links cross.
 
 <div id="try-the-header"></div>
 
@@ -84,13 +79,13 @@ For a chart with two series, I can pick blue and amber from the ten accent pairs
 
 ## Making an editable version
 
-The [Python drawing tool](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/tools/matter_svg.py) writes editable vector paths and text. For a paper I use `--tint-strength 0`. In a browser the [stylesheet](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/assets/matter.css) applies a finish to a real control with `class="m m-matte-ceramic"`. Set `data-relief` for depth and `--m-tint-strength` on just that part of the page. Browser styles can suggest a glass rim but cannot bend the scene behind it.
+The [Python drawing tool](https://github.com/mud-the-developer/matter-design/blob/9683114cb03be632e688fd0daf955d802aeb7e46/tools/matter_svg.py) writes editable vector paths and text. For a paper I use `--tint-strength 0`. In a browser the [stylesheet](https://github.com/mud-the-developer/matter-design/blob/9683114cb03be632e688fd0daf955d802aeb7e46/assets/matter.css) applies a finish to a real control with `class="m m-matte-ceramic"`. Set `data-relief` for depth and `--m-tint-strength` on just that part of the page. Browser styles can suggest a glass rim but cannot bend the scene behind it.
 
 <details class="project-notes"><summary>Background, contrast and print checks</summary>
 
-The [background](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/references/backgrounds.md) can spread soft light across the canvas (**Diffuse Haze**), give a cover a direction (**Silk Gradient**) or stay uniformly neutral for print (**Clean Studio**). Its intensity is independent of the Soft, Balanced and Sharp contrast settings.
+The [background](https://github.com/mud-the-developer/matter-design/blob/9683114cb03be632e688fd0daf955d802aeb7e46/references/backgrounds.md) can spread soft light across the canvas (**Diffuse Haze**), give a cover a direction (**Silk Gradient**) or stay uniformly neutral for print (**Clean Studio**). Its intensity is independent of the Soft, Balanced and Sharp contrast settings.
 
-I check a reduced, greyscale export against the [legibility rules](https://github.com/mud-the-developer/matter-design/blob/e130855e5f17ec3d1a6ccbdd195c7744794b85c1/references/validation.md): at least 7:1 contrast for primary type, 4.5:1 for secondary type and 3:1 for essential boundaries. These apply to the finished picture, including the light and shadow behind the ink.
+I check a reduced, greyscale export against the [legibility rules](https://github.com/mud-the-developer/matter-design/blob/9683114cb03be632e688fd0daf955d802aeb7e46/references/validation.md): at least 7:1 contrast for primary type, 4.5:1 for secondary type and 3:1 for essential boundaries. These apply to the finished picture, including the light and shadow behind the ink.
 
 </details>
 

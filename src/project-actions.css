@@ -49,14 +49,14 @@
   position: relative;
   aspect-ratio: 1;
   margin-bottom: .5rem;
-  background: url('/assets/media/project-studies/matter-mono.webp') var(--sample-x, 0%) var(--sample-y, 0%)/300% 300% no-repeat;
+  background: url('/assets/media/project-studies/matter-mono.webp?v=2') var(--sample-x, 0%) var(--sample-y, 0%)/300% 300% no-repeat;
 }
 .tint-board i::after {
   content: '';
   position: absolute;
   inset: 0;
   background: inherit;
-  background-image: url('/assets/media/project-studies/matter-tinted.webp');
+  background-image: url('/assets/media/project-studies/matter-tinted.webp?v=2');
   opacity: var(--tint-strength, 1);
 }
 .project-action .tint-guide { align-self: start; }

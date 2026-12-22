@@ -239,7 +239,7 @@ test.describe('without JavaScript', () => {
     const action = await openAction(page, 'matter-design');
     await expect(action.getByRole('slider')).toHaveCount(0);
     await expect(action.getByText('Liquid Glass', { exact: true })).toBeVisible();
-    await expect(action.getByRole('link', { name: 'original sample sheet' })).toBeVisible();
+    await expect(action.getByRole('link', { name: 'material board' })).toBeVisible();
   });
 
   test('the original usage example stays readable without interactive controls', async ({ page }) => {
