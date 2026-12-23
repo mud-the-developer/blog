@@ -584,11 +584,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-10-26</strong>
         <span>Today&#x27;s AI brief highlights advancements in token compression for LLMs, new research in cinematic video generation using MLLMs, and community discussion surrounding an OpenAI account suspension.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-25-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-25</span>
-        <strong>AI News Brief — 2026-10-25</strong>
-        <span>Today&#x27;s AI brief covers advancements in LLM efficiency, cinematic video generation, and an OpenAI account suspension incident.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
