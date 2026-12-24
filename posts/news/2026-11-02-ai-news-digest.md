@@ -547,11 +547,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-11-02</strong>
         <span>Repository pick: NousResearch/hermes-agent; paper pick: Co-Design Bench: Multimodal Collaborative Coding Evaluation for Agentic Models; community pick: Anthropic, Claude Code에 기존 게임 재구현 제한 추가. 10 repo signals, 10 paper picks, and 10 community items made today&#x27;s cut.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-26-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-26</span>
-        <strong>AI News Brief — 2026-10-26</strong>
-        <span>Today&#x27;s AI brief highlights advancements in token compression for LLMs, new research in cinematic video generation using MLLMs, and community discussion surrounding an OpenAI account suspension.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>

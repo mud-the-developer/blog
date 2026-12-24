@@ -579,11 +579,6 @@ content-classes: [news-digest-note]
         <strong>AI News Brief — 2026-11-02</strong>
         <span>Today&#x27;s AI landscape highlights significant activity in agentic model development, particularly for collaborative coding, alongside notable policy adjustments from major LLM providers regarding content generation.</span>
       </a>
-      <a class="news-digest-archive-item" href="/posts/2026-10-26-ai-news-digest/">
-        <span class="news-digest-archive-date">2026-10-26</span>
-        <strong>AI News Brief — 2026-10-26</strong>
-        <span>Today&#x27;s AI brief highlights advancements in token compression for LLMs, new research in cinematic video generation using MLLMs, and community discussion surrounding an OpenAI account suspension.</span>
-      </a>
     </div>
     <a class="post-cta-link news-digest-archive-link" href="/posts/news-digest-archive/">Browse the monthly archive</a>
   </section>
