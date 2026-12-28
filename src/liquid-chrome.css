@@ -1,0 +1,89 @@
+/* The home page: glass blocks on liquid chrome. liquid-chrome.mjs draws both in one scene and
+   adds .chrome-live; until then, and without a graphics card, a still picture and CSS glass stand in. */
+body { position: relative; display: flow-root; }
+.chrome-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  --chrome-still: url('/assets/media/liquid-chrome-light.webp?v=1');
+}
+html[data-theme="dark"] .chrome-field { --chrome-still: url('/assets/media/liquid-chrome-dark.webp?v=1'); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .chrome-field { --chrome-still: url('/assets/media/liquid-chrome-dark.webp?v=1'); }
+}
+.chrome-field::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100vh;
+  background: var(--chrome-still) center / cover no-repeat;
+}
+.chrome-field canvas { position: absolute; inset: 0 auto auto 0; visibility: hidden; will-change: transform; }
+.chrome-live .chrome-field canvas { visibility: visible; }
+
+.v3-home-shell { gap: clamp(18px, 2.2vw, 30px); margin-block: clamp(1.4rem, 3vw, 2.6rem) clamp(18px, 2.2vw, 30px); }
+.v3-intro { gap: clamp(18px, 2.2vw, 30px); align-items: stretch; padding: 0; }
+.v3-work-grid { gap: clamp(18px, 2.2vw, 30px); }
+[data-glass], .v3-work-tile-live[data-glass] {
+  --pane: clamp(20px, 2.5vw, 34px);
+  padding: var(--pane);
+  border: 1px solid var(--glass-line);
+  border-radius: clamp(20px, 2vw, 28px);
+  background: linear-gradient(155deg, var(--glass-strong), var(--glass-bg) 70%);
+  box-shadow: inset 0 1px 0 var(--g1), inset 0 0 0 5px var(--g6), 0 14px 34px rgb(0 0 0 / 22%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.chrome-live [data-glass] {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.v3-section-head[data-glass] { margin-bottom: clamp(18px, 2.2vw, 30px); align-items: center; padding-block: 14px; }
+.v3-work-tile .project-preview { width: 100%; margin: 0 0 18px; border-radius: 12px; overflow: hidden; }
+.v3-work-tile .project-preview::before { background-size: cover; }
+.v3-pub-row.v3-work-card:last-child { padding-bottom: 0; }
+.v3-footer[data-glass] { margin: 0 auto 40px; padding-block: 14px; }
+.v3-footer-links { align-items: center; }
+.chrome-motion {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  cursor: pointer;
+}
+.chrome-motion:hover { color: var(--ink); }
+.site-header { background-image: linear-gradient(166deg, var(--glass-strong), var(--glass-bg)); }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .chrome-field { display: none; }
+  [data-glass], .v3-work-tile-live[data-glass] {
+    border-color: var(--edge);
+    background: var(--paper);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  [data-glass], .v3-work-tile-live[data-glass] { border: 1.5px solid var(--ink); }
+}
+@media print {
+  .chrome-field { display: none; }
+  [data-glass], .v3-work-tile-live[data-glass] {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
