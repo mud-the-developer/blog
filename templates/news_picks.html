@@ -54,7 +54,7 @@
     </div>
   </header>
 
-  {% include "news_figures.svg" %}
+  {{ issue.sprite()|safe }}
   <main id="main" tabindex="-1" class="np-shell">
     <header class="np-head">
       <p class="np-date"><time datetime="{{ issue.date }}">{{ issue.day() }}</time></p>

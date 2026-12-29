@@ -47,7 +47,11 @@ python3 scripts/news_picks.py --collect-only --save-candidates /tmp/candidates.j
 python3 scripts/news_picks.py --candidates /tmp/candidates.json                       # paid
 ```
 
-The drawings use a fixed set of parts in `templates/news_figures.svg`; `src/news_picks.rs` lays them out. To add an icon, add a `nf-` symbol there and its name to `Icon` and to `ICONS` in the script. To add a drawing, extend `Figure`, `FIGURES` and the prompt.
+The drawings use a fixed set of parts. `scripts/news-figures/build.py` builds each part from a few solids in one projection and light and writes `templates/news_figures.svg`; `src/news_picks.rs` lays them out, and a page carries only the parts it draws.
+
+- To add a part, write a function in the build script, list it in `PARTS`, run the script, and add the name to `icons!` in Rust and `ICONS` in the news script. Parts with a fixed role inside a drawing (`array`, `check`, `layer`, `switch`) stay out of those two lists.
+- To add a drawing, extend `Figure` in Rust. In the news script, extend `FIGURES`, `VARIANTS` if it has a fixed choice, the prompt, and the list of arrow directions in `CHECK_SYSTEM`.
+- Add either one to `tests/fixtures/news/every-drawing.json`. The tests use that sheet to check that both sides know it and that the longest labels fit. `cargo run -- news-figures tests/fixtures/news/every-drawing.json` prints it as a page.
 
 ### Publishing from a workstation
 

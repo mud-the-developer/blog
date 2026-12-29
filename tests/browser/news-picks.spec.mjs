@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
 
@@ -19,6 +20,52 @@ const collisions = (page) => page.evaluate(() => {
     });
   }
   return found;
+});
+
+// Every drawing with labels of the longest length a news file may use.
+const everyDrawing = async (page, width) => {
+  await page.setViewportSize({ width, height: 900 });
+  const body = execFileSync('cargo', ['run', '--quiet', '--', 'news-figures', 'tests/fixtures/news/every-drawing.json'], { maxBuffer: 2 ** 24 });
+  await page.route('**/every-drawing/', (route) => route.fulfill({ contentType: 'text/html', body }));
+  await page.goto('/every-drawing/');
+  await page.evaluate(() => document.fonts.ready);
+};
+
+test.describe('news drawings', () => {
+  for (const width of [360, 768, 1280]) {
+    test(`the longest labels fit at ${width}px`, async ({ page }) => {
+      await everyDrawing(page, width);
+      expect(await page.locator('svg.nf').count()).toBeGreaterThan(20);
+      expect(await collisions(page)).toEqual([]);
+    });
+  }
+
+  test('parts keep their colours, and marks follow the state and forced colours', async ({ page }) => {
+    // Marks inherit from the element that places the part, so that is where the colour is read.
+    const ink = () => page.evaluate(() => ['.nf-part.nf-on', '.nf-part:not(.nf-on)'].map((name) => getComputedStyle(document.querySelector(name)).getPropertyValue('--nf-ink')));
+    await page.emulateMedia({ colorScheme: 'light' });
+    await everyDrawing(page, 1280);
+    const light = await ink();
+    expect(light[0]).not.toBe(light[1]);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await ink()).toEqual(light);
+    await page.emulateMedia({ forcedColors: 'active' });
+    expect(await ink()).toEqual(['Highlight', 'GrayText']);
+    await expect(page.locator('.nf-hole').first()).toHaveCSS('opacity', '1');
+    const lobe = page.locator('.nf-lobe:not(.nf-aimed)').first();
+    await expect(lobe).toHaveCSS('opacity', '1');
+    expect(await lobe.evaluate((node) => getComputedStyle(node).fill)).not.toBe(await page.locator('.nf-aimed').first().evaluate((node) => getComputedStyle(node).fill));
+  });
+});
+
+test.describe('news drawing detail', () => {
+  test('fine marks show on large parts and leave small ones', async ({ page }) => {
+    const detail = (name) => page.locator(name).first().evaluate((node) => getComputedStyle(node).getPropertyValue('--nf-detail'));
+    await everyDrawing(page, 1280);
+    expect([await detail('.nf-part:not(.nf-small)'), await detail('.nf-small')]).toEqual(['', '0']);
+    await page.setViewportSize({ width: 360, height: 900 });
+    expect(await detail('.nf-part:not(.nf-small)')).toBe('0');
+  });
 });
 
 test.describe('daily news picks', () => {
@@ -52,7 +99,7 @@ test.describe('daily news picks', () => {
     expect((await page.goto('/news/2020-01-01/')).status()).toBe(404);
   });
 
-  test('system dark mode recolours the drawing but not its parts', async ({ page }) => {
+  test('system dark mode recolours lines, labels and the panel', async ({ page }) => {
     const colours = () => page.evaluate(() => {
       const read = (selector, name) => getComputedStyle(document.querySelector(selector))[name];
       return { line: read('.nf-arrow', 'stroke'), label: read('.nf-label', 'fill'), panel: read('.np-figure', 'backgroundColor') };

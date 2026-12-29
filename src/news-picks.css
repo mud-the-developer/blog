@@ -16,7 +16,7 @@
 
 .np-picks { margin: 0; padding: 0; list-style: none; }
 .np-picks > li { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
-.np-figure { padding: 18px 14px; border-radius: var(--radius-panel); background: color-mix(in srgb, var(--ink) 5%, var(--bg)); }
+.np-figure { container-type: inline-size; padding: 18px 14px; border-radius: var(--radius-panel); background: color-mix(in srgb, var(--ink) 5%, var(--bg)); }
 .np-meta { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; color: var(--muted); font-size: 13px; }
 .np-meta b { color: var(--ink); font-weight: 600; }
 .np-number { color: var(--accent); font: 500 18px var(--font-mono); }
@@ -59,16 +59,12 @@
 .nf { display: block; width: 100%; height: auto; overflow: visible; }
 .nf-label { fill: var(--muted); font: 500 15px var(--font-body); }
 .nf-key { fill: var(--ink); font-weight: 650; }
-.nf-icon { --nf-mark: #a9aeb3; --nf-stroke: #8d9399; }
-.nf-on { --nf-mark: #3558b8; --nf-stroke: #3558b8; }
-.nf-b { fill: url(#nf-body); stroke: #8d9399; stroke-width: 1; }
-.nf-round { fill: url(#nf-side); }
-.nf-m { fill: var(--nf-mark); }
-.nf-edge { stroke: #8d9399; stroke-width: 1; }
-.nf-l, .nf-air, .nf-tick, .nf-fork { fill: none; stroke: var(--nf-stroke, #3558b8); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.nf-air { stroke: var(--accent); }
-.nf-tick { stroke-width: 4; }
-.nf-pin { fill: none; stroke: #8d9399; stroke-width: 4; stroke-linecap: round; }
+.nf-part { --nf-ink: #7d858c; }
+.nf-on { --nf-ink: #3558b8; }
+.nf-small { --nf-detail: 0; }
+.nf-mark { fill: var(--nf-ink); }
+.nf-mark-line { fill: none; stroke: var(--nf-ink); stroke-linecap: round; stroke-linejoin: round; }
+.nf-fine { opacity: var(--nf-detail, 1); }
 .nf-line { fill: none; stroke: var(--accent); stroke-width: 2.6; }
 .nf-line.nf-quiet { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 5; }
 .nf-arrow { fill: none; stroke: var(--accent); stroke-width: 1.8; }
@@ -77,6 +73,9 @@
 .nf-new { fill: var(--accent); }
 .nf-old { fill: #8a9098; }
 .nf-ghost { fill: var(--muted); opacity: .4; }
+.nf-cargo { fill: var(--accent); stroke: color-mix(in srgb, var(--ink) 5%, var(--bg)); stroke-width: 3; paint-order: stroke; }
+.nf-lobe { fill: var(--muted); opacity: .2; }
+.nf-aimed { fill: var(--accent); opacity: .55; }
 .nf-hole { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; opacity: .6; }
 
 @media (max-width: 760px) {
@@ -86,13 +85,21 @@
   .nf-label { font-size: 19px; }
   .np-more li a { grid-template-columns: 1fr; gap: 2px; }
 }
+@container (max-width: 380px) {
+  .nf-part { --nf-detail: 0; }
+}
 @media (forced-colors: active) {
   .np-figure, .np-bar { border: 1px solid CanvasText; }
   .np-bar i, .np-bar u { background: Highlight; forced-color-adjust: none; }
   .nf-label { fill: CanvasText; }
+  .nf-part { --nf-ink: GrayText; }
+  .nf-on { --nf-ink: Highlight; }
+  .nf-hole { stroke: GrayText; opacity: 1; }
+  .nf-cargo { stroke: Canvas; }
+  .nf-ghost, .nf-lobe, .nf-aimed { opacity: 1; }
   .nf-line, .nf-arrow, .nf-trace { stroke: CanvasText; }
-  .nf-new { fill: Highlight; }
-  .nf-old { fill: GrayText; }
+  .nf-old, .nf-lobe, .nf-ghost { fill: GrayText; }
+  .nf-new, .nf-aimed, .nf-cargo { fill: Highlight; }
 }
 @media print {
   .np-more { display: none; }

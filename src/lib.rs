@@ -1677,6 +1677,12 @@ pub fn render_news_page(posts: &[Post]) -> BlogResult<String> {
     }
 }
 
+/// Every drawing on one page, for the browser tests and for looking at the parts.
+pub fn render_news_figures(path: &Path) -> BlogResult<String> {
+    let issue = news_picks::parse_unbounded(&std::fs::read_to_string(path)?)?;
+    render_news_picks(&[], &[], &issue, false)
+}
+
 fn render_news_picks(
     posts: &[Post],
     issues: &[news_picks::Issue],

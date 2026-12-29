@@ -2,6 +2,7 @@ import copy
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -11,7 +12,8 @@ from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 import news_picks as news  # noqa: E402
 
 SOURCE = (
@@ -115,12 +117,16 @@ class ClaimTests(unittest.TestCase):
             {"line": "It is 5x faster."},  # 5G does not support 5x.
             {"line": "It cuts energy by 5%."},
             {"headline": "The fastest radio processor"},
+            {"line": "It is the first to work on paths."},
+            {"line": "This is a first\u2011ever design."},
+            {"line": "It is the world\u2019s first path processor."},
             {"why": "See evil.com for more."},
             {"why": "It helps your network."},
             {"why": "Hidden\u202etext."},
             {"quotes": ["processes radio signals on physical path representations", "words that were never written there"]},
             {"figure": {"type": "reduce", "shape": "paths", "before": "Dense data", "after": "x" * 29}},
             {"figure": {"type": "reduce", "before": "a", "after": "b"}},
+            {"figure": {"type": "layers", "focus": "left", "top": "a", "middle": "b", "bottom": "c"}},
             {"figure": {"type": "route", "input": "a", "input_icon": "phone", "chooser": "b", "options": [{"label": "c", "icon": "chip"}]}},
             {"figure": {"type": "split", "left": "a", "left_icon": "dragon", "right": "b", "right_icon": "chip", "crosses": "c"}},
             {"topic": "Gossip"},
@@ -129,7 +135,33 @@ class ClaimTests(unittest.TestCase):
         ):
             with self.subTest(changes), self.assertRaises(ValueError):
                 check(**changes)
+        self.assertIsNotNone(check(method="First it finds the paths. Each one is first filtered, then used."))
+        # One harmless "first" in the source does not support a different claim.
+        source = {"1": candidate(text=news.clean_text(SOURCE + " This is the first draft."))}
+        with self.assertRaises(ValueError):
+            news.check_pick(draft(line="It is the first to work on paths."), source)
         self.assertEqual(check(line="On 5G it saves 41 to 53% beside the best fixed path.")["topic"], "Network")
+
+    def test_the_page_can_draw_whatever_the_check_accepts(self) -> None:
+        # Rust renders the same sheet, so a name that only one side knows fails on the other.
+        sheet = json.loads((ROOT / "tests/fixtures/news/every-drawing.json").read_text())
+        figures = [pick["figure"] for pick in sheet["picks"]]
+        for figure in figures:
+            self.assertEqual(news.check_figure(figure), figure)
+        self.assertEqual({figure["type"] for figure in figures}, set(news.FIGURES))
+        for kind, (name, choices) in news.VARIANTS.items():
+            self.assertEqual({figure[name] for figure in figures if figure["type"] == kind}, set(choices))
+        icons = {value for figure in figures for name, value in figure.items() if name.endswith("_icon")}
+        icons |= {option["icon"] for figure in figures for option in figure.get("options", [])}
+        self.assertEqual(icons, set(news.ICONS))
+
+    def test_labels_get_one_case(self) -> None:
+        for label, shown in (("signal paths", "Signal paths"), ("mmWave beam", "mmWave beam"), ("5G cell", "5G cell")):
+            self.assertEqual(news.check_label(label, "label"), shown)
+
+    def test_the_sprite_is_up_to_date(self) -> None:
+        script = ROOT / "scripts/news-figures/build.py"
+        self.assertEqual(subprocess.run([sys.executable, "-B", script, "--check"], check=False).returncode, 0)
 
     def test_a_doubtful_number_is_left_out_and_the_pick_stays(self) -> None:
         good = draft()["metric"]

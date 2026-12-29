@@ -73,8 +73,8 @@
         "type": "split",
         "left": "Wi-Fi access point",
         "right": "O-RAN controller",
-        "crosses": "Measurements, commands",
-        "left_icon": "antenna",
+        "crosses": "Measurements",
+        "left_icon": "router",
         "right_icon": "server"
       },
       "metric": {
@@ -106,7 +106,7 @@
         "third": "Assign radio resources",
         "first_icon": "server",
         "second_icon": "data",
-        "third_icon": "antenna"
+        "third_icon": "spectrum"
       },
       "metric": null
     },
@@ -128,7 +128,7 @@
         "first": "Memory fills up",
         "second": "Drop some weights",
         "third": "Keep generating",
-        "first_icon": "storage",
+        "first_icon": "memory",
         "second_icon": "model",
         "third_icon": "data"
       },

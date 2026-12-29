@@ -14,6 +14,8 @@ pub const DIR: &str = "data/news/picks";
 /// `/news/` returns to the collected digest when the picks fall further behind than this.
 const FRESH_DAYS: i64 = 3;
 const LABEL_LIMIT: usize = 28;
+/// Written by `scripts/news-figures/build.py`, one symbol per line.
+const SPRITE: &str = include_str!("../templates/news_figures.svg");
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -74,44 +76,51 @@ impl Topic {
     }
 }
 
-#[derive(Debug, Clone, Copy, Deserialize)]
-#[serde(rename_all = "lowercase")]
-enum Icon {
-    Antenna,
-    Battery,
-    Chip,
-    Clock,
-    Code,
-    Data,
-    Model,
-    Phone,
-    Pin,
-    Robot,
-    Satellite,
-    Sensor,
-    Server,
-    Storage,
+macro_rules! icons {
+    ($($name:ident $symbol:literal),+ $(,)?) => {
+        /// The parts a news file may name. Each is a symbol of the sprite.
+        #[derive(Debug, Clone, Copy, Deserialize)]
+        #[serde(rename_all = "lowercase")]
+        enum Icon { $($name),+ }
+
+        impl Icon {
+            #[cfg(test)]
+            const SYMBOLS: &[&str] = &[$($symbol),+];
+
+            fn symbol(self) -> &'static str {
+                match self { $(Self::$name => $symbol),+ }
+            }
+        }
+    };
 }
 
-impl Icon {
-    fn symbol(self) -> &'static str {
-        match self {
-            Self::Antenna => "nf-antenna",
-            Self::Battery => "nf-battery",
-            Self::Chip => "nf-chip",
-            Self::Clock => "nf-clock",
-            Self::Code => "nf-code",
-            Self::Data => "nf-data",
-            Self::Model => "nf-model",
-            Self::Phone => "nf-phone",
-            Self::Pin => "nf-pin",
-            Self::Robot => "nf-robot",
-            Self::Satellite => "nf-satellite",
-            Self::Sensor => "nf-sensor",
-            Self::Server => "nf-server",
-            Self::Storage => "nf-storage",
-        }
-    }
+icons! {
+    Antenna "antenna",
+    Battery "battery",
+    Car "car",
+    Chip "chip",
+    Clock "clock",
+    Cloud "cloud",
+    Code "code",
+    Data "data",
+    Drone "drone",
+    Gauge "gauge",
+    Gpu "gpu",
+    Laptop "laptop",
+    Lock "lock",
+    Memory "memory",
+    Model "model",
+    Phone "phone",
+    Pin "pin",
+    Robot "robot",
+    Router "router",
+    Satellite "satellite",
+    Sensor "sensor",
+    Server "server",
+    Spectrum "spectrum",
+    Storage "storage",
+    Tower "tower",
+    User "user",
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -133,6 +142,15 @@ enum Shape {
     Compact,
 }
 
+/// The layer a `Layers` drawing is about.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Focus {
+    Top,
+    Middle,
+    Bottom,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(tag = "type", rename_all = "lowercase", deny_unknown_fields)]
 enum Figure {
@@ -152,6 +170,26 @@ enum Figure {
         second_icon: Icon,
         third: String,
         third_icon: Icon,
+    },
+    Loop {
+        first: String,
+        first_icon: Icon,
+        second: String,
+        second_icon: Icon,
+        third: String,
+        third_icon: Icon,
+    },
+    Layers {
+        focus: Focus,
+        top: String,
+        middle: String,
+        bottom: String,
+    },
+    Beam {
+        source: String,
+        beam: String,
+        target: String,
+        target_icon: Icon,
     },
     Slots {
         before: String,
@@ -237,9 +275,18 @@ pub fn load(dir: &Path) -> BlogResult<Vec<Issue>> {
 }
 
 fn parse(raw: &str) -> BlogResult<Issue> {
+    let issue = parse_unbounded(raw)?;
+    if !(1..=5).contains(&issue.picks.len()) {
+        return Err("a day has one to five picks".into());
+    }
+    Ok(issue)
+}
+
+/// A valid issue of any length, such as the sheet that shows every drawing.
+pub fn parse_unbounded(raw: &str) -> BlogResult<Issue> {
     let issue: Issue = serde_json::from_str(raw)?;
-    if issue.version != 1 || !(1..=5).contains(&issue.picks.len()) {
-        return Err("unsupported version or number of picks".into());
+    if issue.version != 1 {
+        return Err("unsupported version".into());
     }
     for pick in &issue.picks {
         pick.validate()
@@ -275,6 +322,22 @@ impl Issue {
             1 => self.picks[0].headline.clone(),
             count => format!("{}, and {} more", self.picks[0].headline, count - 1),
         }
+    }
+
+    /// The sprite with only the parts this issue draws.
+    pub fn sprite(&self) -> String {
+        let drawn: String = self.picks.iter().map(Pick::figure_svg).collect();
+        let mut out = String::new();
+        for line in SPRITE.lines() {
+            let symbol = line
+                .strip_prefix("<symbol id=\"")
+                .and_then(|rest| rest.split('"').next());
+            if symbol.is_none_or(|id| drawn.contains(&format!("\"#{id}\""))) {
+                out.push_str(line);
+                out.push('\n');
+            }
+        }
+        out
     }
 
     /// Each topic with the positions of its picks, counted from one.
@@ -489,15 +552,23 @@ fn beside(x: f64, y: f64, label: &str, class: &str, anchor: Anchor, width: usize
     )
 }
 
-fn icon(kind: Icon, x: f64, y: f64, scale: f64, on: bool) -> String {
-    let size = 88.0 * scale;
+/// A part of the sprite in a square of `size` around a point. `on` marks the one that matters.
+fn part(symbol: &str, x: f64, y: f64, size: f64, on: bool) -> String {
+    let class = match (on, size < 90.0) {
+        (true, true) => "nf-part nf-on nf-small",
+        (true, false) => "nf-part nf-on",
+        (false, true) => "nf-part nf-small",
+        (false, false) => "nf-part",
+    };
     format!(
-        r##"<use class="nf-icon{}" href="#{}" x="{:.1}" y="{:.1}" width="{size:.1}" height="{size:.1}" filter="url(#nf-shadow)"/>"##,
-        if on { " nf-on" } else { "" },
-        kind.symbol(),
+        r##"<use class="{class}" href="#nf-{symbol}" x="{:.1}" y="{:.1}" width="{size}" height="{size}"/>"##,
         x - size / 2.0,
         y - size / 2.0,
     )
+}
+
+fn icon(kind: Icon, x: f64, y: f64, size: f64, on: bool) -> String {
+    part(kind.symbol(), x, y, size, on)
 }
 
 fn arrow(path: &str, on: bool) -> String {
@@ -506,6 +577,25 @@ fn arrow(path: &str, on: bool) -> String {
     } else {
         format!(r#"<path class="nf-line nf-quiet" d="{path}" marker-end="url(#nf-arrow-quiet)"/>"#)
     }
+}
+
+/// The outline of a rounded square, to be joined with others in one path.
+fn tile(x: f64, y: f64, size: f64) -> String {
+    let radius = size * 0.24;
+    let side = size - 2.0 * radius;
+    format!(
+        "M{:.1} {y:.1}h{side:.1}a{radius:.1} {radius:.1} 0 0 1 {radius:.1} {radius:.1}v{side:.1}a{radius:.1} {radius:.1} 0 0 1-{radius:.1} {radius:.1}h-{side:.1}a{radius:.1} {radius:.1} 0 0 1-{radius:.1}-{radius:.1}v-{side:.1}a{radius:.1} {radius:.1} 0 0 1 {radius:.1}-{radius:.1}z",
+        x + radius,
+    )
+}
+
+/// What travels along a connector.
+fn cargo(places: &[(f64, f64)]) -> String {
+    let tiles: String = places
+        .iter()
+        .map(|(x, y)| tile(x - 6.0, y - 6.0, 12.0))
+        .collect();
+    format!(r#"<path class="nf-cargo" d="{tiles}"/>"#)
 }
 
 impl Figure {
@@ -519,7 +609,25 @@ impl Figure {
                 second,
                 third,
                 ..
+            }
+            | Self::Loop {
+                first,
+                second,
+                third,
+                ..
             } => vec![first, second, third],
+            Self::Layers {
+                top,
+                middle,
+                bottom,
+                ..
+            } => vec![top, middle, bottom],
+            Self::Beam {
+                source,
+                beam,
+                target,
+                ..
+            } => vec![source, beam, target],
             Self::Slots {
                 before,
                 after,
@@ -567,16 +675,48 @@ impl Figure {
                 third,
                 third_icon,
             } => [
-                arrow("M136 106H206", true),
-                arrow("M308 106H378", true),
-                icon(*first_icon, 86.0, 106.0, 1.05, false),
-                icon(*second_icon, 258.0, 106.0, 1.05, false),
-                icon(*third_icon, 430.0, 106.0, 1.05, true),
-                text(86.0, 178.0, first, "nf-label", Anchor::Middle, 15),
-                text(258.0, 178.0, second, "nf-label", Anchor::Middle, 15),
-                text(430.0, 178.0, third, "nf-label nf-key", Anchor::Middle, 15),
+                arrow("M150 106H190", true),
+                arrow("M322 106H364", true),
+                icon(*first_icon, 86.0, 104.0, 124.0, false),
+                icon(*second_icon, 260.0, 104.0, 124.0, false),
+                icon(*third_icon, 434.0, 104.0, 124.0, true),
+                text(86.0, 200.0, first, "nf-label", Anchor::Middle, 15),
+                text(260.0, 200.0, second, "nf-label", Anchor::Middle, 15),
+                text(434.0, 200.0, third, "nf-label nf-key", Anchor::Middle, 15),
             ]
             .concat(),
+            Self::Loop {
+                first,
+                first_icon,
+                second,
+                second_icon,
+                third,
+                third_icon,
+            } => [
+                arrow("M434 50V38Q434 20 416 20H104Q86 20 86 38V48", true),
+                cargo(&[(222.0, 20.0), (260.0, 20.0), (298.0, 20.0)]),
+                arrow("M148 114H198", true),
+                arrow("M322 114H372", true),
+                icon(*first_icon, 86.0, 112.0, 112.0, false),
+                icon(*second_icon, 260.0, 112.0, 112.0, false),
+                icon(*third_icon, 434.0, 112.0, 112.0, true),
+                text(86.0, 200.0, first, "nf-label", Anchor::Middle, 15),
+                text(260.0, 200.0, second, "nf-label", Anchor::Middle, 15),
+                text(434.0, 200.0, third, "nf-label nf-key", Anchor::Middle, 15),
+            ]
+            .concat(),
+            Self::Layers {
+                focus,
+                top,
+                middle,
+                bottom,
+            } => layers(*focus, [top, middle, bottom]),
+            Self::Beam {
+                source,
+                beam,
+                target,
+                target_icon,
+            } => beams(source, beam, target, *target_icon),
             Self::Slots {
                 before,
                 after,
@@ -596,15 +736,16 @@ impl Figure {
                 feeds,
                 out,
             } => [
-                arrow("M260 182V126", true),
-                arrow("M310 76H390", true),
-                icon(*main_icon, 260.0, 76.0, 1.12, false),
-                icon(*side_icon, 260.0, 216.0, 0.86, true),
-                beside(202.0, 76.0, main, "nf-label", Anchor::End, 15),
-                beside(214.0, 216.0, side, "nf-label nf-key", Anchor::End, 15),
-                text(274.0, 172.0, feeds, "nf-label", Anchor::Start, 25),
-                r#"<g filter="url(#nf-shadow)"><circle class="nf-b" cx="424" cy="76" r="27"/><path class="nf-tick" d="M412 76L421 85L437 67"/></g>"#.into(),
-                text(424.0, 126.0, out, "nf-label nf-key", Anchor::Middle, 17),
+                arrow("M104 138V104Q104 84 124 84H176", true),
+                cargo(&[(104.0, 112.0), (118.0, 85.0), (146.0, 84.0)]),
+                arrow("M328 84H372", true),
+                icon(*main_icon, 252.0, 82.0, 142.0, false),
+                icon(*side_icon, 104.0, 200.0, 116.0, true),
+                part("check", 430.0, 84.0, 96.0, true),
+                text(94.0, 42.0, feeds, "nf-label", Anchor::Middle, 15),
+                text(252.0, 176.0, main, "nf-label", Anchor::Middle, 15),
+                beside(170.0, 230.0, side, "nf-label nf-key", Anchor::Start, 23),
+                text(430.0, 160.0, out, "nf-label nf-key", Anchor::Middle, 15),
             ]
             .concat(),
             Self::Split {
@@ -614,12 +755,13 @@ impl Figure {
                 right_icon,
                 crosses,
             } => [
-                arrow("M172 112H346", true),
-                icon(*left_icon, 112.0, 112.0, 1.3, false),
-                icon(*right_icon, 408.0, 112.0, 1.3, true),
-                text(260.0, 140.0, crosses, "nf-label", Anchor::Middle, 17),
-                text(112.0, 194.0, left, "nf-label", Anchor::Middle, 19),
-                text(408.0, 194.0, right, "nf-label nf-key", Anchor::Middle, 19),
+                arrow("M194 104H326", true),
+                cargo(&[(220.0, 104.0), (250.0, 104.0), (280.0, 104.0)]),
+                icon(*left_icon, 104.0, 102.0, 164.0, false),
+                icon(*right_icon, 416.0, 102.0, 164.0, true),
+                text(260.0, 136.0, crosses, "nf-label", Anchor::Middle, 14),
+                text(104.0, 214.0, left, "nf-label", Anchor::Middle, 19),
+                text(416.0, 214.0, right, "nf-label nf-key", Anchor::Middle, 19),
             ]
             .concat(),
         }
@@ -660,11 +802,10 @@ fn reduce(shape: Shape, before: &str, after: &str) -> String {
         &[],
         &[2, 5],
     ];
-    const BLOCK: &[usize] = &[2, 3, 4, 5, 6];
     let kept = |column: usize, row: usize| match shape {
         Shape::Paths => PATHS[column].contains(&row),
         Shape::Few => FEW[column].contains(&row),
-        Shape::Compact => (3..8).contains(&column) && BLOCK.contains(&row),
+        Shape::Compact => false,
     };
     let mut out = String::new();
     if matches!(shape, Shape::Paths) {
@@ -676,23 +817,50 @@ fn reduce(shape: Shape, before: &str, after: &str) -> String {
             );
         }
     }
-    for (side, left) in LEFT.into_iter().enumerate() {
-        for column in 0..COLUMNS {
-            for row in 0..ROWS {
-                let (class, radius) = match (side, kept(column, row)) {
-                    (0, _) => ("nf-old", "6.2"),
-                    (_, true) => ("nf-new", "6.2"),
-                    _ => ("nf-ghost", "2"),
-                };
-                let (x, y) = (left + column * STEP, TOP + row * STEP);
+    // Tiles of one colour and strength form one path. A darker tile stands for a larger value, and
+    // the cells that are kept are the dark ones.
+    let mut before_tiles = [const { String::new() }; 3];
+    let mut after_tiles = [const { String::new() }; 3];
+    let mut empty = String::new();
+    let mut noise = 7_u32;
+    for column in 0..COLUMNS {
+        for row in 0..ROWS {
+            noise = (noise * 75 + 74) % 65_537;
+            let (x, y) = ((column * STEP) as f64, (TOP + row * STEP) as f64);
+            let compact = matches!(shape, Shape::Compact);
+            let kept = kept(column, row);
+            let strength = match (kept, noise % 10) {
+                (true, _) | (_, 0..=1) if kept || compact => 2,
+                (_, 2..=5) => 1,
+                _ => 0,
+            };
+            before_tiles[strength] += &tile(LEFT[0] as f64 + x - 7.5, y - 7.5, 15.0);
+            if compact {
+                let (x, y) = (x * 0.5 + 345.5, (y - TOP as f64) * 0.5 + 68.0);
+                after_tiles[strength] += &tile(x - 3.75, y - 3.75, 7.5);
+            } else if kept {
+                after_tiles[2] += &tile(LEFT[1] as f64 + x - 7.5, y - 7.5, 15.0);
+            } else {
+                empty += &tile(LEFT[1] as f64 + x - 2.0, y - 2.0, 4.0);
+            }
+        }
+    }
+    if matches!(shape, Shape::Compact) {
+        out += r#"<rect class="nf-hole" x="288.5" y="20.5" width="209" height="171" rx="8"/>"#;
+    } else {
+        let _ = write!(out, r#"<path class="nf-ghost" d="{empty}"/>"#);
+    }
+    for (class, tiles) in [("nf-old", before_tiles), ("nf-new", after_tiles)] {
+        for (path, opacity) in tiles.iter().zip([".3", ".58", "1"]) {
+            if !path.is_empty() {
                 let _ = write!(
                     out,
-                    r#"<circle class="{class}" cx="{x}" cy="{y}" r="{radius}"/>"#
+                    r#"<path class="{class}" opacity="{opacity}" d="{path}"/>"#
                 );
             }
         }
     }
-    out + &arrow("M245 106H275", true)
+    out + &arrow("M243 106H273", true)
         + &text(127.0, 222.0, before, "nf-label", Anchor::Middle, 23)
         + &text(393.0, 222.0, after, "nf-label nf-key", Anchor::Middle, 23)
 }
@@ -709,6 +877,15 @@ fn level(before: &str, after: &str) -> String {
             let _ = write!(
                 out,
                 r#"<rect class="{class}" x="{x}" y="{y}" width="21" height="{height}" rx="5"/>"#
+            );
+        }
+        // What stood above the line stays as an outline, so the eye sees what moved.
+        if height > EVEN {
+            let (x, y) = (298 + index * 28, BASE - height);
+            let _ = write!(
+                out,
+                r#"<rect class="nf-hole" x="{x}" y="{y}" width="21" height="{}" rx="5"/>"#,
+                height - EVEN - 3
             );
         }
     }
@@ -751,52 +928,93 @@ fn slots(before: &str, after: &str, active: &str) -> String {
             );
         }
     }
-    out += r#"<rect class="nf-new" x="53" y="230" width="13" height="13" rx="3"/><rect class="nf-hole" x="318" y="230" width="13" height="13" rx="3"/>"#;
+    out += r#"<rect class="nf-new" x="53" y="230" width="13" height="13" rx="3"/><rect class="nf-hole" x="360" y="230" width="13" height="13" rx="3"/>"#;
     out += &text(73.0, 242.0, active, "nf-label", Anchor::Start, 40);
-    out += &text(338.0, 242.0, "Idle", "nf-label", Anchor::Start, 40);
-    out += &text(425.0, 242.0, "Time", "nf-label", Anchor::End, 40);
-    out + &arrow("M432 237H466", false)
+    out += &text(379.0, 242.0, "Idle", "nf-label", Anchor::Start, 40);
+    out += &text(464.0, 242.0, "Time", "nf-label", Anchor::End, 40);
+    out + &arrow("M470 237H494", false)
 }
 
 /// One input, a chooser, and the places it can send that input.
 fn route(input: &str, input_icon: Icon, chooser: &str, options: &[Choice]) -> String {
     const MIDDLE: f64 = 122.0;
-    let (rows, scale): (&[f64], f64) = match options.len() {
-        2 => (&[72.0, 188.0], 0.92),
-        3 => (&[46.0, 130.0, 214.0], 0.78),
-        _ => (&[36.0, 102.0, 168.0, 234.0], 0.6),
+    let (rows, size): (&[f64], f64) = match options.len() {
+        2 => (&[72.0, 192.0], 84.0),
+        3 => (&[44.0, 130.0, 216.0], 80.0),
+        _ => (&[34.0, 101.0, 168.0, 235.0], 64.0),
     };
-    let edge = 308.0 - 38.0 * scale;
+    let x = 356.0 - size / 2.0;
     let mut out = String::new();
     for (index, (option, y)) in options.iter().zip(rows).enumerate() {
         let first = index == 0;
         out += &arrow(
-            &format!("M226 {MIDDLE}C258 {MIDDLE} 240 {y} {:.1} {y}", edge - 6.0),
+            &format!("M238 {MIDDLE}C268 {MIDDLE} 242 {y} {:.1} {y}", 352.0 - size),
             first,
         );
-        out += &icon(option.icon, 308.0, *y, scale, first);
+        out += &icon(option.icon, x, *y, size, first);
         let class = if first { "nf-label nf-key" } else { "nf-label" };
-        out += &beside(
-            318.0 + 38.0 * scale,
-            *y,
-            &option.label,
-            class,
-            Anchor::Start,
-            15,
+        out += &beside(364.0, *y, &option.label, class, Anchor::Start, 15);
+    }
+    out += &arrow("M112 122H148", true);
+    out += &icon(input_icon, 60.0, MIDDLE - 2.0, 104.0, false);
+    out += &part("switch", 196.0, MIDDLE, 94.0, true);
+    out += &text(60.0, 200.0, input, "nf-label", Anchor::Middle, 12);
+    out + &text(196.0, 182.0, chooser, "nf-label", Anchor::Middle, 12)
+}
+
+/// A stack pulled apart, with one layer marked.
+fn layers(focus: Focus, labels: [&str; 3]) -> String {
+    const LEFT: f64 = 128.0;
+    const PITCH: f64 = 70.0;
+    let mut out = String::from(r#"<path class="nf-line nf-quiet" d="M54 62V202M202 62V202"/>"#);
+    for (index, at) in [Focus::Top, Focus::Middle, Focus::Bottom]
+        .into_iter()
+        .enumerate()
+        .rev()
+    {
+        let on = at == focus;
+        let y = 62.0 + PITCH * index as f64;
+        out += &part("layer", LEFT, y, 152.0, on);
+        let (line, label) = if on {
+            ("nf-line", "nf-label nf-key")
+        } else {
+            ("nf-line nf-quiet", "nf-label")
+        };
+        let _ = write!(
+            out,
+            r#"<path class="{line}" d="M206 {y}H262"/><circle class="{}" cx="206" cy="{y}" r="4"/>"#,
+            if on { "nf-new" } else { "nf-old" }
+        );
+        out += &beside(272.0, y, labels[index], label, Anchor::Start, 23);
+    }
+    out
+}
+
+/// An antenna that could point several ways and points one of them at a device.
+fn beams(source: &str, beam: &str, target: &str, target_icon: Icon) -> String {
+    let mut out = String::new();
+    for (angle, length) in [
+        (-34, 104.0),
+        (-13, 124.0),
+        (31, 124.0),
+        (52, 104.0),
+        (9, 232.0),
+    ] {
+        let aimed = length > 200.0;
+        let (reach, half) = (length * 0.62, if aimed { 24.0 } else { 19.0 });
+        let _ = write!(
+            out,
+            r#"<path class="{}" transform="translate(126 96) rotate({angle})" d="M0 0C{:.0}-{half} {reach:.0}-{half} {length} 0C{reach:.0} {half} {:.0} {half} 0 0Z"/>"#,
+            if aimed { "nf-lobe nf-aimed" } else { "nf-lobe" },
+            length * 0.3,
+            length * 0.3,
         );
     }
-    out += &arrow("M100 122H150", true);
-    out += &icon(input_icon, 64.0, MIDDLE, 0.8, false);
-    out += &text(64.0, MIDDLE + 56.0, input, "nf-label", Anchor::Middle, 12);
-    out += r#"<g filter="url(#nf-shadow)"><path class="nf-b" d="M190 86L226 122L190 158L154 122Z"/><path class="nf-fork" d="M178 122H190M190 122L201 112M190 122L201 132"/></g>"#;
-    out + &text(
-        190.0,
-        MIDDLE + 60.0,
-        chooser,
-        "nf-label",
-        Anchor::Middle,
-        12,
-    )
+    out += &part("array", 84.0, 98.0, 156.0, true);
+    out += &icon(target_icon, 424.0, 130.0, 128.0, false);
+    out += &text(84.0, 214.0, source, "nf-label", Anchor::Middle, 15);
+    out += &text(326.0, 40.0, beam, "nf-label nf-key", Anchor::Middle, 23);
+    out + &text(424.0, 220.0, target, "nf-label", Anchor::Middle, 15)
 }
 
 #[cfg(test)]
@@ -812,31 +1030,39 @@ mod tests {
         )
     }
 
-    fn figures(label: &str) -> [String; 7] {
-        [
-            format!(r#"{{"type":"reduce","shape":"paths","before":"{label}","after":"{label}"}}"#),
-            format!(r#"{{"type":"level","before":"{label}","after":"{label}"}}"#),
-            format!(
-                r#"{{"type":"steps","first":"{label}","first_icon":"clock","second":"{label}","second_icon":"code","third":"{label}","third_icon":"satellite"}}"#
-            ),
-            format!(
-                r#"{{"type":"slots","before":"{label}","after":"{label}","active":"{label}"}}"#
-            ),
-            format!(
-                r#"{{"type":"route","input":"{label}","input_icon":"phone","chooser":"{label}","options":[{{"label":"{label}","icon":"chip"}},{{"label":"{label}","icon":"robot"}}]}}"#
-            ),
-            format!(
-                r#"{{"type":"assist","main":"{label}","main_icon":"model","side":"{label}","side_icon":"storage","feeds":"{label}","out":"{label}"}}"#
-            ),
-            format!(
-                r#"{{"type":"split","left":"{label}","left_icon":"phone","right":"{label}","right_icon":"server","crosses":"{label}"}}"#
-            ),
-        ]
+    const EVERY_DRAWING: &str = include_str!("../tests/fixtures/news/every-drawing.json");
+
+    /// Each drawing of the fixture, with all of its labels replaced.
+    fn figures(label: &str) -> Vec<String> {
+        let sheet: serde_json::Value = serde_json::from_str(EVERY_DRAWING).unwrap();
+        let relabel = |fields: &mut serde_json::Map<String, serde_json::Value>| {
+            for (name, value) in fields {
+                if value.is_string()
+                    && !name.ends_with("icon")
+                    && !["type", "shape", "focus"].contains(&name.as_str())
+                {
+                    *value = label.into();
+                }
+            }
+        };
+        let picks = sheet["picks"].as_array().unwrap().iter();
+        picks
+            .map(|pick| {
+                let mut figure = pick["figure"].clone();
+                relabel(figure.as_object_mut().unwrap());
+                for option in figure["options"].as_array_mut().into_iter().flatten() {
+                    relabel(option.as_object_mut().unwrap());
+                }
+                if figure["options"].is_null() {
+                    figure.as_object_mut().unwrap().remove("options");
+                }
+                figure.to_string()
+            })
+            .collect()
     }
 
     #[test]
-    fn every_drawing_escapes_its_labels_and_uses_known_parts() {
-        let sprite = include_str!("../templates/news_figures.svg");
+    fn every_drawing_escapes_its_labels() {
         for figure in figures("a<i>&b") {
             let issue = parse(&issue(&figure, "null")).unwrap();
             let svg = issue.picks[0].figure_svg();
@@ -845,10 +1071,6 @@ mod tests {
                 "{svg}"
             );
             assert!(svg.contains(r#"aria-label="A &lt;b&gt; &amp; c""#));
-            for part in svg.split("#nf-").skip(1) {
-                let name = part.split(['"', ')']).next().unwrap();
-                assert!(sprite.contains(&format!(r#"id="nf-{name}""#)), "{name}");
-            }
         }
         for figure in figures(LONG) {
             assert!(parse(&issue(&figure, "null")).is_ok());
@@ -856,6 +1078,33 @@ mod tests {
         for figure in figures(&format!("{LONG}!")) {
             assert!(parse(&issue(&figure, "null")).is_err());
         }
+    }
+
+    #[test]
+    fn the_sprite_and_the_drawings_agree_on_the_parts() {
+        let names = |text: &str, before: &str| -> std::collections::BTreeSet<String> {
+            text.split(before)
+                .skip(1)
+                .map(|rest| rest.split('"').next().unwrap().to_string())
+                .collect()
+        };
+        let sheet = parse_unbounded(EVERY_DRAWING).unwrap();
+        let drawn: String = sheet.picks.iter().map(Pick::figure_svg).collect();
+        let used = names(&drawn, "href=\"#nf-");
+        // The fixture shows every part once, and nothing in the sprite is left unused.
+        assert_eq!(used, names(SPRITE, "<symbol id=\"nf-"));
+        for name in Icon::SYMBOLS {
+            assert!(used.contains(*name), "{name}");
+        }
+
+        // A page carries only what it draws.
+        let split = r#"{"type":"split","left":"a","left_icon":"phone","right":"b","right_icon":"server","crosses":"c"}"#;
+        let page = parse(&issue(split, "null")).unwrap().sprite();
+        assert_eq!(
+            names(&page, "<symbol id=\"nf-"),
+            ["phone", "server"].map(String::from).into()
+        );
+        assert!(page.contains("id=\"nf-arrow\"") && page.trim_end().ends_with("</svg>"));
     }
 
     #[test]

@@ -42,20 +42,25 @@ TEXT_LIMIT = 1700
 
 TOPICS = ("Network", "Input", "Model", "Compression", "Hardware")
 ICONS = (
-    "antenna", "battery", "chip", "clock", "code", "data", "model",
-    "phone", "pin", "robot", "satellite", "sensor", "server", "storage",
+    "antenna", "battery", "car", "chip", "clock", "cloud", "code", "data", "drone", "gauge", "gpu", "laptop", "lock",
+    "memory", "model", "phone", "pin", "robot", "router", "satellite", "sensor", "server", "spectrum", "storage",
+    "tower", "user",
 )
 # Text and icon fields of each drawing. "options" is a list of {label, icon}.
 FIGURES: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "reduce": (("before", "after"), ()),
     "level": (("before", "after"), ()),
     "steps": (("first", "second", "third"), ("first_icon", "second_icon", "third_icon")),
+    "loop": (("first", "second", "third"), ("first_icon", "second_icon", "third_icon")),
+    "layers": (("top", "middle", "bottom"), ()),
+    "beam": (("source", "beam", "target"), ("target_icon",)),
     "slots": (("before", "after", "active"), ()),
     "route": (("input", "chooser"), ("input_icon",)),
     "assist": (("main", "side", "feeds", "out"), ("main_icon", "side_icon")),
     "split": (("left", "right", "crosses"), ("left_icon", "right_icon")),
 }
-SHAPES = ("paths", "few", "compact")
+# Drawings with a fixed choice of their own.
+VARIANTS = {"reduce": ("shape", ("paths", "few", "compact")), "layers": ("focus", ("top", "middle", "bottom"))}
 LABEL_LIMIT = 28  # The prompt asks for 22; the drawings hold two lines of 14.
 PROSE_LIMITS = {"headline": 64, "line": 170, "why": 230, "method": 260, "tested": 110, "missing": 230}
 
@@ -96,9 +101,13 @@ OFFICIAL_OWNERS = {
 }
 SPAM = re.compile(r"\b(crack(ed)?|keygen|activator|license key|free download|nulled|unlimited free|airdrop)\b", re.I)
 SUPERLATIVE = re.compile(
-    r"\b(first|best|fastest|largest|smallest|biggest|most popular|state-of-the-art|breakthrough|"
+    r"\b(best|fastest|largest|smallest|biggest|most popular|state-of-the-art|breakthrough|"
     r"revolutionary|groundbreaking|unprecedented)\b",
     re.I,
+)
+# "First" alone usually starts a list of steps.
+CLAIMS_FIRST = tuple(
+    re.compile(pattern) for pattern in (r"\b(?:is|are|as|be) the first\b", r"\bworld's first\b", r"\bfirst[- ](?:to|ever)\b")
 )
 UNSAFE_PROSE = re.compile(r"[<>{}@`\\]|https?:|www\.|\b[\w-]+\.(com|io|ai|dev|org|net|app|xyz|me)\b", re.I)
 NOT_REPOS = {"about", "apps", "collections", "features", "marketplace", "orgs", "sponsors", "topics", "users"}
@@ -121,7 +130,7 @@ def clean_text(raw: str) -> str:
     text = re.sub(r"https?://\S+", " ", text)
     text = unicodedata.normalize("NFKC", text)
     text = text.replace("\\%", "%").replace("\\times", "x").replace("$", "")
-    text = re.sub("[\u2010-\u2014\u2212]", "-", text)
+    text = re.sub("[\u2010-\u2014\u2212]", "-", text).replace("\u2019", "'")
     text = re.sub(r"(?<=\d)-{2,3}(?=\d)", "-", text)
     text = "".join(" " if unicodedata.category(c) in ("Cc", "Zl", "Zp") else c for c in text)
     text = "".join(c for c in text if unicodedata.category(c) not in ("Cf", "Co", "Cn", "Cs"))
@@ -353,10 +362,13 @@ For each pick return these fields:
   {{"type":"slots","before":"","after":"","active":""}} two rows of time slots, the old way busy in most, the new way busy in few. For work about when to act. before and after name the rows, active says what a filled slot means.
   {{"type":"route","input":"","input_icon":"","chooser":"","options":[{{"label":"","icon":""}}]}} one input, a chooser, 2 to 4 options of which one is used at a time.
   {{"type":"steps","first":"","first_icon":"","second":"","second_icon":"","third":"","third_icon":""}} three things in the order they happen, or something changed on its way from first to third.
+  {{"type":"loop","first":"","first_icon":"","second":"","second_icon":"","third":"","third_icon":""}} three steps where the result of the third returns to the first: control, feedback, repeated refinement.
+  {{"type":"layers","focus":"","top":"","middle":"","bottom":""}} three layers of one stack, such as application, network and radio, or three groups of model layers in order. focus is "top", "middle" or "bottom": the layer the work changes.
+  {{"type":"beam","source":"","beam":"","target":"","target_icon":""}} an antenna that could point several ways sends one beam to a target. For work on choosing, steering or tracking radio beams, and only when the sender is an antenna panel, as at a base station or access point. beam names the chosen beam or how it is chosen.
   {{"type":"assist","main":"","main_icon":"","side":"","side_icon":"","feeds":"","out":""}} a main part that already works, a second part that feeds something into it, and the better result. Only when that supply is the new idea.
-  {{"type":"split","left":"","left_icon":"","right":"","right_icon":"","crosses":""}} work divided between two places and what passes between them.
+  {{"type":"split","left":"","left_icon":"","right":"","right_icon":"","crosses":""}} work divided between two places. The arrow runs from left to right, so left is the place that sends what crosses and right is the place that receives it.
   Labels: at most 3 short words and 22 characters, plain words a non-specialist can guess. Name only things the item text names or directly describes. When the text does not say which processor, sensor or model is meant, keep the label general. Choose the most specific drawing that is true, and use no type more than twice in the list.
-  Icons: {", ".join(ICONS)}. Pick the one closest to the label.
+  Icons: {", ".join(ICONS)}. Pick the one that shows what the label names, and repeat an icon rather than use a wrong one: gauge is a measurement, spectrum is radio frequencies, tower is a cell site, antenna is one antenna panel, router is Wi-Fi, gpu is a graphics card, chip is any other processor, memory is working memory, storage is kept data, data is a file or report, user is a person.
 - metric: the single most telling measured result, or null. Either
   {{"type":"change","label":"","low":0,"high":0,"direction":"less","tradeoff":false,"evidence":""}} for a percent change stated in the text. low equals high for a single value, direction is less or more, tradeoff is true when the change is a cost rather than a benefit. Or
   {{"type":"share","label":"","value":0,"evidence":""}} when the text gives a part of a whole, such as "recovers 87% of the loss" or "decides 67% of cases". The label completes the phrase "87% of ...". Never write a share as a change. Or
@@ -371,7 +383,7 @@ CHECK_SYSTEM = """You check short descriptions against the text they were writte
 
 Report a problem only when a reader would come away believing something the source does not support:
 - unsupported_fact: names a specific part, device, component, processor, sensor, data set or result the source does not mention or directly describe. Check every label in figure and the metric.
-- wrong_mechanism: the drawing or method shows the wrong direction, order or cause.
+- wrong_mechanism: the drawing or method shows the wrong direction, order or cause. Arrows in the drawings run this way: split, what crosses goes from left to right. steps, first to second to third. loop, the same and back to first. assist, side feeds main, and main gives out. route, input to chooser to one option. beam, from an antenna panel (source) to target. reduce, level and slots, before to after.
 - wrong_metric: number, sign, quantity or comparison differs from the source, a part of a whole is shown as a change, or a cost is shown as a benefit.
 - overclaim: a claim stated more strongly than in the source.
 Do not report: plain-language paraphrase, general labels, simplified wording, icons that are only roughly right, the why field linking the item to a topic, or the missing field saying what is absent, unless the source does state it.
@@ -447,13 +459,18 @@ def names_with_digits(text: str) -> set[str]:
     return {word for word in re.findall(r"[a-z0-9]+", flat(text)) if re.search(r"\d", word) and re.search(r"[a-z]", word)}
 
 
+def sentence_case(text: str) -> str:
+    """Raise the first letter, except in names such as "xApp" and "mmWave"."""
+    return text[0].upper() + text[1:] if text.split()[0].islower() else text
+
+
 def check_label(value: Any, name: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{name} is empty")
     value = " ".join(value.split())
     if len(value) > LABEL_LIMIT:
         raise ValueError(f"{name} is longer than {LABEL_LIMIT} characters")
-    return value
+    return sentence_case(value)
 
 
 def check_figure(raw: Any) -> dict[str, Any]:
@@ -467,10 +484,11 @@ def check_figure(raw: Any) -> dict[str, Any]:
         if raw.get(name) not in ICONS:
             raise ValueError(f"figure.{name} is not an icon")
         figure[name] = raw[name]
-    if raw["type"] == "reduce":
-        if raw.get("shape") not in SHAPES:
-            raise ValueError("reduce has no shape")
-        figure["shape"] = raw["shape"]
+    if raw["type"] in VARIANTS:
+        name, choices = VARIANTS[raw["type"]]
+        if raw.get(name) not in choices:
+            raise ValueError(f"figure has no {name}")
+        figure[name] = raw[name]
     if raw["type"] == "route":
         options = raw.get("options")
         if not isinstance(options, list) or not 2 <= len(options) <= 4:
@@ -512,7 +530,7 @@ def check_metric(raw: Any, source: str) -> dict[str, Any] | None:
         old_name = " ".join(str(raw.get("old_name", "")).split())
         if not 0 < len(old_name) <= 36 or max(values) <= 0:
             raise ValueError("metric comparison is incomplete")
-        return {"type": "pair", "label": label, "new": values[0], "old": values[1], "unit": unit, "old_name": old_name}
+        return {"type": "pair", "label": label, "new": values[0], "old": values[1], "unit": unit, "old_name": sentence_case(old_name)}
     if raw.get("direction") not in ("less", "more") or not 0 < values[0] <= values[1]:
         raise ValueError("metric change is not a range")
     if raw["direction"] == "less" and values[1] > 100:
@@ -525,8 +543,10 @@ def check_metric(raw: Any, source: str) -> dict[str, Any] | None:
 
 
 def strings(value: Any) -> list[str]:
+    """Everything the model wrote, without the names it chose from a list."""
+    chosen = {"type", *(name for name, _ in VARIANTS.values())}
     if isinstance(value, dict):
-        return [text for name, part in value.items() if name not in ("type", "shape") and "icon" not in name for text in strings(part)]
+        return [text for name, part in value.items() if name not in chosen and "icon" not in name for text in strings(part)]
     if isinstance(value, list):
         return [text for part in value for text in strings(part)]
     return [value] if isinstance(value, str) else []
@@ -566,6 +586,9 @@ def check_pick(raw: Any, candidates: dict[str, dict[str, str]]) -> dict[str, Any
             raise ValueError(f"numbers not in the source: {sorted(value for value, _ in unknown)}")
         if unknown := names_with_digits(text) - names_with_digits(source):
             raise ValueError(f"names not in the source: {sorted(unknown)}")
+        for claim in (found[0] for pattern in CLAIMS_FIRST for found in pattern.finditer(flat(text))):
+            if claim not in flat(source):
+                raise ValueError(f'"{claim}" is not in the source')
         for word in SUPERLATIVE.findall(text):
             if word.lower() not in flat(source):
                 raise ValueError(f'"{word}" is not in the source')

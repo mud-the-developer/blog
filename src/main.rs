@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use mud_blog::{
     BlogResult, build_static_site,
     cfp::{render_cfp_artifacts, update_cfp_artifacts, validate_cfp_artifacts},
-    serve,
+    render_news_figures, serve,
 };
 
 #[tokio::main]
@@ -82,9 +82,13 @@ async fn main() -> BlogResult<()> {
             }
             serve(PathBuf::from("posts"), PathBuf::from("dist"), &host, port).await?;
         }
+        "news-figures" => {
+            let path = args.next().ok_or("usage: mud-blog news-figures FILE")?;
+            print!("{}", render_news_figures(path.as_ref())?);
+        }
         other => {
             eprintln!(
-                "unknown command: {other}\nusage: mud-blog [build|cfp update|cfp render|cfp validate|serve --host 0.0.0.0 --port 4173]"
+                "unknown command: {other}\nusage: mud-blog [build|cfp update|cfp render|cfp validate|news-figures FILE|serve --host 0.0.0.0 --port 4173]"
             );
             std::process::exit(2);
         }

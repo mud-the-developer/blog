@@ -1,0 +1,585 @@
+{
+ "version": 1,
+ "date": "2026-12-29",
+ "considered": 24,
+ "picks": [
+  {
+   "url": "https://arxiv.org/abs/2612.00001",
+   "title": "Drawing 1",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "reduce with its longest labels",
+   "line": "Drawing 1: reduce.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "reduce",
+    "shape": "paths",
+    "before": "Transmission scheduling rule",
+    "after": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00002",
+   "title": "Drawing 2",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "reduce with its longest labels",
+   "line": "Drawing 2: reduce.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "reduce",
+    "shape": "few",
+    "before": "Downlink MIMO power mapping",
+    "after": "Transmission scheduling rule"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00003",
+   "title": "Drawing 3",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "reduce with its longest labels",
+   "line": "Drawing 3: reduce.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "reduce",
+    "shape": "compact",
+    "before": "Abcdefghijkl mnopqrst uvwxyz",
+    "after": "Downlink MIMO power mapping"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00004",
+   "title": "Drawing 4",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "level with its longest labels",
+   "line": "Drawing 4: level.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "level",
+    "before": "Transmission scheduling rule",
+    "after": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00005",
+   "title": "Drawing 5",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "steps with its longest labels",
+   "line": "Drawing 5: steps.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "steps",
+    "first": "Downlink MIMO power mapping",
+    "first_icon": "antenna",
+    "second": "Transmission scheduling rule",
+    "second_icon": "battery",
+    "third": "Abcdefghijkl mnopqrst uvwxyz",
+    "third_icon": "car"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00006",
+   "title": "Drawing 6",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "loop with its longest labels",
+   "line": "Drawing 6: loop.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "loop",
+    "first": "Downlink MIMO power mapping",
+    "first_icon": "chip",
+    "second": "Transmission scheduling rule",
+    "second_icon": "clock",
+    "third": "Abcdefghijkl mnopqrst uvwxyz",
+    "third_icon": "cloud"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00007",
+   "title": "Drawing 7",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "steps with its longest labels",
+   "line": "Drawing 7: steps.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "steps",
+    "first": "Downlink MIMO power mapping",
+    "first_icon": "code",
+    "second": "Transmission scheduling rule",
+    "second_icon": "data",
+    "third": "Abcdefghijkl mnopqrst uvwxyz",
+    "third_icon": "drone"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00008",
+   "title": "Drawing 8",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "loop with its longest labels",
+   "line": "Drawing 8: loop.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "loop",
+    "first": "Downlink MIMO power mapping",
+    "first_icon": "gauge",
+    "second": "Transmission scheduling rule",
+    "second_icon": "gpu",
+    "third": "Abcdefghijkl mnopqrst uvwxyz",
+    "third_icon": "laptop"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00009",
+   "title": "Drawing 9",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "layers with its longest labels",
+   "line": "Drawing 9: layers.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "layers",
+    "focus": "top",
+    "top": "Downlink MIMO power mapping",
+    "middle": "Transmission scheduling rule",
+    "bottom": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00010",
+   "title": "Drawing 10",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "layers with its longest labels",
+   "line": "Drawing 10: layers.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "layers",
+    "focus": "middle",
+    "top": "Downlink MIMO power mapping",
+    "middle": "Transmission scheduling rule",
+    "bottom": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00011",
+   "title": "Drawing 11",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "layers with its longest labels",
+   "line": "Drawing 11: layers.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "layers",
+    "focus": "bottom",
+    "top": "Downlink MIMO power mapping",
+    "middle": "Transmission scheduling rule",
+    "bottom": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00012",
+   "title": "Drawing 12",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "beam with its longest labels",
+   "line": "Drawing 12: beam.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "beam",
+    "source": "Downlink MIMO power mapping",
+    "beam": "Transmission scheduling rule",
+    "target": "Abcdefghijkl mnopqrst uvwxyz",
+    "target_icon": "phone"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00013",
+   "title": "Drawing 13",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "beam with its longest labels",
+   "line": "Drawing 13: beam.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "beam",
+    "source": "Downlink MIMO power mapping",
+    "beam": "Transmission scheduling rule",
+    "target": "Abcdefghijkl mnopqrst uvwxyz",
+    "target_icon": "car"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00014",
+   "title": "Drawing 14",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "beam with its longest labels",
+   "line": "Drawing 14: beam.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "beam",
+    "source": "Downlink MIMO power mapping",
+    "beam": "Transmission scheduling rule",
+    "target": "Abcdefghijkl mnopqrst uvwxyz",
+    "target_icon": "user"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00015",
+   "title": "Drawing 15",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "slots with its longest labels",
+   "line": "Drawing 15: slots.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "slots",
+    "before": "Downlink MIMO power mapping",
+    "after": "Transmission scheduling rule",
+    "active": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00016",
+   "title": "Drawing 16",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "route with its longest labels",
+   "line": "Drawing 16: route.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "route",
+    "input": "Downlink MIMO power mapping",
+    "input_icon": "lock",
+    "chooser": "Transmission scheduling rule",
+    "options": [
+     {
+      "label": "Abcdefghijkl mnopqrst uvwxyz",
+      "icon": "memory"
+     },
+     {
+      "label": "Downlink MIMO power mapping",
+      "icon": "model"
+     }
+    ]
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00017",
+   "title": "Drawing 17",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "route with its longest labels",
+   "line": "Drawing 17: route.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "route",
+    "input": "Transmission scheduling rule",
+    "input_icon": "phone",
+    "chooser": "Abcdefghijkl mnopqrst uvwxyz",
+    "options": [
+     {
+      "label": "Downlink MIMO power mapping",
+      "icon": "pin"
+     },
+     {
+      "label": "Transmission scheduling rule",
+      "icon": "robot"
+     },
+     {
+      "label": "Abcdefghijkl mnopqrst uvwxyz",
+      "icon": "router"
+     }
+    ]
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00018",
+   "title": "Drawing 18",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "route with its longest labels",
+   "line": "Drawing 18: route.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "route",
+    "input": "Downlink MIMO power mapping",
+    "input_icon": "satellite",
+    "chooser": "Transmission scheduling rule",
+    "options": [
+     {
+      "label": "Abcdefghijkl mnopqrst uvwxyz",
+      "icon": "sensor"
+     },
+     {
+      "label": "Downlink MIMO power mapping",
+      "icon": "server"
+     },
+     {
+      "label": "Transmission scheduling rule",
+      "icon": "spectrum"
+     },
+     {
+      "label": "Abcdefghijkl mnopqrst uvwxyz",
+      "icon": "storage"
+     }
+    ]
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00019",
+   "title": "Drawing 19",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "assist with its longest labels",
+   "line": "Drawing 19: assist.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "assist",
+    "main": "Downlink MIMO power mapping",
+    "main_icon": "model",
+    "side": "Transmission scheduling rule",
+    "side_icon": "storage",
+    "feeds": "Abcdefghijkl mnopqrst uvwxyz",
+    "out": "Downlink MIMO power mapping"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00020",
+   "title": "Drawing 20",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "assist with its longest labels",
+   "line": "Drawing 20: assist.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "assist",
+    "main": "Transmission scheduling rule",
+    "main_icon": "tower",
+    "side": "Abcdefghijkl mnopqrst uvwxyz",
+    "side_icon": "satellite",
+    "feeds": "Downlink MIMO power mapping",
+    "out": "Transmission scheduling rule"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00021",
+   "title": "Drawing 21",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "assist with its longest labels",
+   "line": "Drawing 21: assist.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "assist",
+    "main": "Abcdefghijkl mnopqrst uvwxyz",
+    "main_icon": "gpu",
+    "side": "Downlink MIMO power mapping",
+    "side_icon": "memory",
+    "feeds": "Transmission scheduling rule",
+    "out": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00022",
+   "title": "Drawing 22",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "split with its longest labels",
+   "line": "Drawing 22: split.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "split",
+    "left": "Downlink MIMO power mapping",
+    "left_icon": "phone",
+    "right": "Transmission scheduling rule",
+    "right_icon": "server",
+    "crosses": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00023",
+   "title": "Drawing 23",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "split with its longest labels",
+   "line": "Drawing 23: split.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "split",
+    "left": "Downlink MIMO power mapping",
+    "left_icon": "satellite",
+    "right": "Transmission scheduling rule",
+    "right_icon": "cloud",
+    "crosses": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00024",
+   "title": "Drawing 24",
+   "source": "arXiv",
+   "published": "2026-12-26",
+   "kind": "Paper",
+   "topic": "Network",
+   "headline": "split with its longest labels",
+   "line": "Drawing 24: split.",
+   "why": "W",
+   "method": "M",
+   "tested": "T",
+   "missing": "N",
+   "figure": {
+    "type": "split",
+    "left": "Downlink MIMO power mapping",
+    "left_icon": "laptop",
+    "right": "Transmission scheduling rule",
+    "right_icon": "gauge",
+    "crosses": "Abcdefghijkl mnopqrst uvwxyz"
+   },
+   "metric": null
+  }
+ ]
+}
