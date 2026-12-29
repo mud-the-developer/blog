@@ -554,14 +554,15 @@ fn beside(x: f64, y: f64, label: &str, class: &str, anchor: Anchor, width: usize
 
 /// A part of the sprite in a square of `size` around a point. `on` marks the one that matters.
 fn part(symbol: &str, x: f64, y: f64, size: f64, on: bool) -> String {
-    let class = match (on, size < 90.0) {
-        (true, true) => "nf-part nf-on nf-small",
-        (true, false) => "nf-part nf-on",
-        (false, true) => "nf-part nf-small",
-        (false, false) => "nf-part",
+    let state = if on { " nf-on" } else { "" };
+    // The finest detail needs room: brushed metal shows from about 48 px.
+    let room = match size {
+        ..90.0 => " nf-small",
+        138.0.. => " nf-large",
+        _ => "",
     };
     format!(
-        r##"<use class="{class}" href="#nf-{symbol}" x="{:.1}" y="{:.1}" width="{size}" height="{size}"/>"##,
+        r##"<use class="nf-part{state}{room}" href="#nf-{symbol}" x="{:.1}" y="{:.1}" width="{size}" height="{size}"/>"##,
         x - size / 2.0,
         y - size / 2.0,
     )

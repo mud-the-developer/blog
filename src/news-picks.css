@@ -62,6 +62,7 @@
 .nf-part { --nf-ink: #7d858c; }
 .nf-on { --nf-ink: #3558b8; }
 .nf-small { --nf-detail: 0; }
+.nf-grain { opacity: var(--nf-grain, 0); }
 .nf-mark { fill: var(--nf-ink); }
 .nf-mark-line { fill: none; stroke: var(--nf-ink); stroke-linecap: round; stroke-linejoin: round; }
 .nf-fine { opacity: var(--nf-detail, 1); }
@@ -84,6 +85,9 @@
   .np-figure { padding: 14px 6px; }
   .nf-label { font-size: 19px; }
   .np-more li a { grid-template-columns: 1fr; gap: 2px; }
+}
+@container (min-width: 540px) {
+  .nf-large { --nf-grain: 1; }
 }
 @container (max-width: 380px) {
   .nf-part { --nf-detail: 0; }

@@ -60,11 +60,13 @@ test.describe('news drawings', () => {
 
 test.describe('news drawing detail', () => {
   test('fine marks show on large parts and leave small ones', async ({ page }) => {
-    const detail = (name) => page.locator(name).first().evaluate((node) => getComputedStyle(node).getPropertyValue('--nf-detail'));
+    const detail = (name, mark = '--nf-detail') => page.locator(name).first().evaluate((node, property) => getComputedStyle(node).getPropertyValue(property), mark);
     await everyDrawing(page, 1280);
     expect([await detail('.nf-part:not(.nf-small)'), await detail('.nf-small')]).toEqual(['', '0']);
+    expect([await detail('.nf-large', '--nf-grain'), await detail('.nf-part:not(.nf-large)', '--nf-grain')]).toEqual(['1', '']);
     await page.setViewportSize({ width: 360, height: 900 });
     expect(await detail('.nf-part:not(.nf-small)')).toBe('0');
+    expect(await detail('.nf-large', '--nf-grain')).toBe('');
   });
 });
 
