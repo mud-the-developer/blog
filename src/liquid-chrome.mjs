@@ -25,54 +25,43 @@ uniform float time, dark, span;
 uniform vec3 press; // pointer position and strength
 out vec4 color;
 
-// Folds come from bending the coordinates, not from adding noise, so the metal stays smooth.
-float surface(vec2 p) {
+// Each turn bends the plane by the one before it, which pinches straight bands into ribbons.
+vec2 fold(vec2 p) {
   float t = time;
-  vec2 q = p;
-  q += .58 * vec2(sin(1.15 * q.y + .31 * t), cos(.95 * q.x - .23 * t));
-  q += .30 * vec2(sin(1.9 * q.y - .21 * t + 1.3), cos(1.6 * q.x + .19 * t + .4));
-  float h = sin(1.25 * q.x + .55 * q.y) + .45 * sin(1.7 * q.y - .8 * q.x + .12 * t);
   vec2 away = p - press.xy;
-  return h - press.z * exp(-dot(away, away) * 9.);
-}
-
-// Reflections thinner than a pixel widen and fade instead of breaking into dots.
-float band(float x, float centre, float width) {
-  float wide = max(width, fwidth(x) * 1.5);
-  return (1. - smoothstep(0., wide, abs(x - centre))) * width / wide;
+  p += press.z * .6 * away * exp(-dot(away, away) * 5.);
+  vec2 q = p * 1.7;
+  for (float i = 1.; i < 5.; i++) {
+    q += .78 / i * vec2(cos(i * 1.55 * q.y + .13 * t + i * 1.7), cos(i * 1.25 * q.x - .11 * t + i * .9));
+  }
+  return q;
 }
 
 void main() {
   vec2 p = page / span;
-  float e = .004;
-  float h = surface(p);
-  vec2 slope = vec2(surface(p + vec2(e, 0.)) - h, surface(p + vec2(0., e)) - h) / e;
-  vec3 n = normalize(vec3(-slope * .62, 1.));
-  vec3 r = reflect(vec3(0., 0., -1.), n);
-  float up = -r.y * .86 - r.x * .42; // the light stands at the upper left
+  vec2 q = fold(p);
+  float x = q.x * .8 + q.y * .55;
+  float w = fwidth(x);
 
-  // A studio seen in the metal: panels and gaps, each reflection narrowing where the fold turns.
-  float side = r.x * .80 - r.y * .30;
-  float light = mix(.66, .97, smoothstep(.03, .50, up));
-  light -= .34 * smoothstep(.56, .74, up) * (1. - smoothstep(.80, .97, up));
-  float floorTone = mix(.60, .20, smoothstep(.03, .34, -up));
-  floorTone = mix(floorTone, .90, smoothstep(.40, .62, -up));
-  floorTone = mix(floorTone, .48, smoothstep(.72, .96, -up));
-  light = mix(floorTone, light, smoothstep(-.012 - fwidth(up), .03 + fwidth(up), up));
-  light -= .40 * band(up, -.03, .07) * smoothstep(.1, .5, length(slope));
-  light += .26 * band(up, .30, .045);
-  light -= .20 * band(side, .46, .16) - .16 * band(side, -.34, .09);
+  // The sheet shows in places and sinks back into a quiet pool between them.
+  float open = smoothstep(-.25, .75, sin(.62 * q.x - .4 * q.y + 1.1) + .45 * sin(.9 * p.y + 1.6 * p.x));
 
-  float shade = mix(.012, .25, smoothstep(.08, .46, up));
-  shade = mix(shade, .92, smoothstep(.50, .66, up));
-  shade = mix(shade, .10, smoothstep(.70, .84, up));
-  shade = mix(shade, .50, smoothstep(.90, 1., up));
-  shade += .50 * band(up, .15, .03) + .16 * band(up, .02, .05);
-  shade = mix(shade, .36, smoothstep(.42, .60, -up) * (1. - smoothstep(.64, .90, -up)));
-  shade += .20 * band(side, -.38, .07) + .10 * band(side, .52, .20);
+  // Across a ribbon: a rounded face, a tight dark crease, a thin lit lip.
+  float u = sin(2.6 * x);
+  float soft = 2.6 * w;
+  float body = smoothstep(-.15 - soft, .65 + soft, u);
+  // Lines thinner than a pixel fade as they widen, so a tight pinch never shimmers.
+  float crease = (1. - smoothstep(0., .16 + soft, abs(u - .02))) * .16 / (.16 + soft);
+  float lip = (1. - smoothstep(0., .07 + soft, abs(u + .22))) * .07 / (.07 + soft);
+  // Along it, the reflection rolls between bright and grey.
+  float roll = smoothstep(0., 1., .5 + .5 * sin(2.1 * q.y - 1.3 * q.x + 1.6 * u) / (1. + soft));
+  float face = body * mix(.42, 1., roll);
+  float m = open * (face + .5 * lip) * (1. - .75 * crease);
+  float murk = .5 + .5 * sin(1.1 * q.x + 1.4 * q.y);
 
-  // The full studio range competes with the page. Keep its shapes, close to the paper's own tone.
-  float tone = mix(mix(.90, light, .40), .045 + .36 * shade, dark);
+  float black = .03 + .035 * murk + .62 * m;
+  float white = .93 - .05 * murk - .46 * open * (body * mix(.85, .10, roll) + .55 * crease) + .06 * open * lip;
+  float tone = mix(white, black, dark);
   vec3 warm = vec3(1.004, 1., .988), cool = vec3(.955, .985, 1.02);
   color = vec4(clamp(tone, 0., 1.) * mix(cool, warm, smoothstep(.25, .85, tone)), 1.);
 }`;
@@ -352,7 +341,8 @@ async function mount(field) {
     last = now;
     if (stale) measure();
     if (!view[2] || !view[3]) return;
-    if (moving()) time += step * 0.45;
+    // The folds turn at .13 and .11, so this is where both repeat; a growing number loses precision.
+    if (moving()) time = (time + step) % (200 * Math.PI);
     const goal = isDark() ? 1 : 0;
     dark = dark === null || !moving() ? goal : dark + (goal - dark) * Math.min(1, step * 7);
     if (Math.abs(goal - dark) < 0.004) dark = goal;
@@ -368,7 +358,7 @@ async function mount(field) {
     const follow = Math.min(1, step * 6);
     if (cursor.strength < 0.01) cursor.dent = [x, y];
     cursor.dent = [cursor.dent[0] + (x - cursor.dent[0]) * follow, cursor.dent[1] + (y - cursor.dent[1]) * follow];
-    cursor.strength += ((awake ? 0.2 : 0) - cursor.strength) * Math.min(1, step * 2.4);
+    cursor.strength += ((awake ? 0.5 : 0) - cursor.strength) * Math.min(1, step * 2.4);
     shine += ((moving() && cursor.at > 0 ? 1 : 0) - shine) * follow;
 
     scene.draw({

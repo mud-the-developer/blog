@@ -7,11 +7,11 @@ body { position: relative; display: flow-root; }
   z-index: -1;
   overflow: clip;
   pointer-events: none;
-  --chrome-still: url('/assets/media/liquid-chrome-light.webp?v=2');
+  --chrome-still: url('/assets/media/liquid-chrome-light.webp?v=3');
 }
-html[data-theme="dark"] .chrome-field { --chrome-still: url('/assets/media/liquid-chrome-dark.webp?v=2'); }
+html[data-theme="dark"] .chrome-field { --chrome-still: url('/assets/media/liquid-chrome-dark.webp?v=3'); }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .chrome-field { --chrome-still: url('/assets/media/liquid-chrome-dark.webp?v=2'); }
+  html:not([data-theme]) .chrome-field { --chrome-still: url('/assets/media/liquid-chrome-dark.webp?v=3'); }
 }
 .chrome-field::before {
   content: "";
