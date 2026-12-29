@@ -30,6 +30,7 @@ pub mod cfp;
 pub mod cv;
 pub mod highlight;
 pub mod math;
+mod news_picks;
 mod news_snapshot;
 mod project_study;
 
@@ -46,6 +47,7 @@ const ASSET_HASH_INPUTS: &[&str] = &[
     "src/project-study.css",
     "src/project-actions.css",
     "src/liquid-chrome.css",
+    "src/news-picks.css",
     "src/liquid-chrome.mjs",
     "src/ai-news-digest-system.mjs",
     "src/cfp-radar-system.mjs",
@@ -389,6 +391,19 @@ struct NewsTemplate<'a> {
     trends: Vec<NewsTrendCluster>,
     visual: NewsVisualSummary,
     issue_count: usize,
+    /// Whether this is `/news/archive/` rather than the fallback at `/news/`.
+    archive: bool,
+    command_index_json: String,
+    archive_json: &'a str,
+    asset_v: String,
+}
+#[derive(Template)]
+#[template(path = "news_picks.html")]
+struct NewsPicksTemplate<'a> {
+    issue: &'a news_picks::Issue,
+    /// Whether this is `/news/` rather than the permanent page of the day.
+    latest: bool,
+    earlier: Vec<&'a news_picks::Issue>,
     command_index_json: String,
     archive_json: &'a str,
     asset_v: String,
@@ -1345,6 +1360,8 @@ pub fn render_index_page(posts: &[Post]) -> BlogResult<String> {
     let latest_news = posts
         .iter()
         .find(|post| post.folder == "news" && post.title != "Daily AI News Archive");
+    let news_picks = load_news_picks()?;
+    let latest_picks = news_picks::current(&news_picks, newest_digest(posts));
     let command_index_json = build_command_index_json(&cv, posts)?;
     let person_json_ld = build_person_json_ld(&cv);
 
@@ -1355,11 +1372,13 @@ pub fn render_index_page(posts: &[Post]) -> BlogResult<String> {
         recent_writing,
         command_index_json,
         cfp_snapshot: load_cfp_snapshot_summary(),
-        news_latest_title: latest_news
-            .map(|post| post.title.clone())
+        news_latest_title: latest_picks
+            .map(news_picks::Issue::summary)
+            .or_else(|| latest_news.map(|post| post.title.clone()))
             .unwrap_or_else(|| "Daily AI signal brief".to_string()),
-        news_latest_date: latest_news
-            .map(|post| post.date.clone())
+        news_latest_date: latest_picks
+            .map(|issue| issue.date.to_string())
+            .or_else(|| latest_news.map(|post| post.date.clone()))
             .unwrap_or_else(|| "daily".to_string()),
         archive_json: &archive_json,
         person_json_ld,
@@ -1637,7 +1656,50 @@ fn load_news_radar() -> (Vec<NewsTrendCluster>, NewsVisualSummary) {
     (trends, visual)
 }
 
+fn load_news_picks() -> BlogResult<Vec<news_picks::Issue>> {
+    news_picks::load(Path::new(news_picks::DIR))
+}
+
+fn newest_digest(posts: &[Post]) -> Option<Date> {
+    posts
+        .iter()
+        .filter(|post| post.folder == "news" && post.title != "Daily AI News Archive")
+        .filter_map(|post| post_date(&post.date))
+        .max()
+}
+
+/// `/news/`: the latest picks, or the collected digest when there are none recent enough.
 pub fn render_news_page(posts: &[Post]) -> BlogResult<String> {
+    let issues = load_news_picks()?;
+    match news_picks::current(&issues, newest_digest(posts)) {
+        Some(issue) => render_news_picks(posts, &issues, issue, true),
+        None => render_news_collection(posts, false),
+    }
+}
+
+fn render_news_picks(
+    posts: &[Post],
+    issues: &[news_picks::Issue],
+    issue: &news_picks::Issue,
+    latest: bool,
+) -> BlogResult<String> {
+    let archive_json = archive_json(posts)?;
+    Ok(NewsPicksTemplate {
+        issue,
+        latest,
+        earlier: issues
+            .iter()
+            .filter(|other| other.date < issue.date)
+            .take(7)
+            .collect(),
+        command_index_json: build_command_index_json(&cv::load_cv_data("cv"), posts)?,
+        archive_json: &archive_json,
+        asset_v: asset_version(),
+    }
+    .render()?)
+}
+
+fn render_news_collection(posts: &[Post], archive: bool) -> BlogResult<String> {
     let cv = cv::load_cv_data("cv");
     let archive_json = archive_json(posts)?;
     let command_index_json = build_command_index_json(&cv, posts)?;
@@ -1667,6 +1729,7 @@ pub fn render_news_page(posts: &[Post]) -> BlogResult<String> {
         trends,
         visual,
         issue_count: news_issues.len(),
+        archive,
         command_index_json,
         archive_json: &archive_json,
         asset_v: asset_version(),
@@ -1741,7 +1804,11 @@ fn rfc2822_pub_date(date: &str) -> Option<String> {
         .ok()
 }
 
-pub fn render_sitemap_xml(posts: &[Post]) -> String {
+pub fn render_sitemap_xml(posts: &[Post]) -> BlogResult<String> {
+    let picks = load_news_picks()?
+        .iter()
+        .map(|issue| (issue.url(), issue.date.to_string()))
+        .collect::<Vec<_>>();
     let latest_any = posts.iter().filter_map(|p| valid_iso_date(&p.date)).max();
     let latest_projects = posts
         .iter()
@@ -1761,6 +1828,7 @@ pub fn render_sitemap_xml(posts: &[Post]) -> String {
         .filter_map(|p| valid_iso_date(&p.date))
         .max()
         .or(latest_any);
+    let latest_picks = picks.first().map(|(_, day)| day.as_str());
     let latest_cfp = posts
         .iter()
         .filter(|p| p.folder == "cfp")
@@ -1771,15 +1839,20 @@ pub fn render_sitemap_xml(posts: &[Post]) -> String {
     let mut output = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
     );
-    for (path, lastmod) in [
+    let pages = [
         ("/", latest_any),
         ("/projects/", latest_projects),
         ("/cv/", latest_any),
         ("/writing/", latest_writing),
-        ("/news/", latest_news),
+        ("/news/", latest_news.max(latest_picks)),
+        ("/news/archive/", latest_news),
         ("/news/search/", latest_news),
         ("/cfp/", latest_cfp),
-    ] {
+    ];
+    let daily = picks
+        .iter()
+        .map(|(url, day)| (url.as_str(), Some(day.as_str())));
+    for (path, lastmod) in pages.into_iter().chain(daily) {
         output.push_str("  <url>\n    <loc>");
         output.push_str(PUBLIC_SITE_URL);
         output.push_str(path);
@@ -1804,7 +1877,44 @@ pub fn render_sitemap_xml(posts: &[Post]) -> String {
         output.push_str("  </url>\n");
     }
     output.push_str("</urlset>\n");
-    output
+    Ok(output)
+}
+
+struct FeedItem {
+    title: String,
+    url: String,
+    date: String,
+    category: String,
+    description: String,
+}
+
+impl From<&Post> for FeedItem {
+    fn from(post: &Post) -> Self {
+        Self {
+            title: post.title.clone(),
+            url: post.url.clone(),
+            date: post.date.clone(),
+            category: post.folder.clone(),
+            description: post.excerpt.clone(),
+        }
+    }
+}
+
+impl From<&news_picks::Issue> for FeedItem {
+    fn from(issue: &news_picks::Issue) -> Self {
+        Self {
+            title: format!("News picks, {}", issue.day()),
+            url: issue.url(),
+            date: issue.date.to_string(),
+            category: "news".to_string(),
+            description: issue
+                .picks
+                .iter()
+                .map(|pick| format!("{}. {}", pick.headline, pick.line))
+                .collect::<Vec<_>>()
+                .join(" "),
+        }
+    }
 }
 
 fn build_rss_feed(
@@ -1812,7 +1922,7 @@ fn build_rss_feed(
     channel_link: &str,
     self_url: &str,
     channel_desc: &str,
-    items: &[&Post],
+    items: &[FeedItem],
 ) -> String {
     let mut out = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n  <channel>\n",
@@ -1855,11 +1965,11 @@ fn build_rss_feed(
         }
         out.push_str(&format!(
             "      <category>{}</category>\n",
-            xml_escape(&post.folder)
+            xml_escape(&post.category)
         ));
         out.push_str(&format!(
             "      <description>{}</description>\n",
-            xml_escape(&post.excerpt)
+            xml_escape(&post.description)
         ));
         out.push_str("    </item>\n");
     }
@@ -1868,7 +1978,11 @@ fn build_rss_feed(
 }
 
 pub fn render_rss_xml(posts: &[Post]) -> String {
-    let items: Vec<&Post> = posts.iter().filter(|p| p.folder != "news").collect();
+    let items: Vec<FeedItem> = posts
+        .iter()
+        .filter(|p| p.folder != "news")
+        .map(FeedItem::from)
+        .collect();
     build_rss_feed(
         "Jinhyuk Kim — Research & Systems",
         &format!("{PUBLIC_SITE_URL}/"),
@@ -1878,18 +1992,23 @@ pub fn render_rss_xml(posts: &[Post]) -> String {
     )
 }
 
-pub fn render_news_rss_xml(posts: &[Post]) -> String {
-    let items: Vec<&Post> = posts
-        .iter()
-        .filter(|p| p.folder == "news" && p.slug != "news-digest-archive")
-        .collect();
-    build_rss_feed(
+pub fn render_news_rss_xml(posts: &[Post]) -> BlogResult<String> {
+    let mut items: Vec<FeedItem> = load_news_picks()?.iter().map(FeedItem::from).collect();
+    items.extend(
+        posts
+            .iter()
+            .filter(|p| p.folder == "news" && p.slug != "news-digest-archive")
+            .map(FeedItem::from),
+    );
+    // Stable: on the same day the picks stay ahead of the digest.
+    items.sort_by(|a, b| b.date.cmp(&a.date));
+    Ok(build_rss_feed(
         "Jinhyuk Kim — Daily AI News Digest",
         &format!("{PUBLIC_SITE_URL}/news/"),
         &format!("{PUBLIC_SITE_URL}/news/rss.xml"),
         "Automated daily AI research and engineering signal briefs.",
         &items,
-    )
+    ))
 }
 
 pub async fn build_static_site(
@@ -1946,6 +2065,7 @@ pub async fn build_static_site(
         "project-study.css",
         "project-actions.css",
         "liquid-chrome.css",
+        "news-picks.css",
     ] {
         let css = fs::read_to_string(Path::new("src").join(name)).await?;
         fs::write(assets_dir.join(name), minify_css(&css)).await?;
@@ -2017,9 +2137,9 @@ pub async fn build_static_site(
     fs::write(out_dir.join("archive.json"), archive).await?;
     fs::write(out_dir.join("robots.txt"), render_robots_txt()).await?;
     fs::write(out_dir.join("404.html"), render_not_found_page()).await?;
-    fs::write(out_dir.join("sitemap.xml"), render_sitemap_xml(&posts)).await?;
+    fs::write(out_dir.join("sitemap.xml"), render_sitemap_xml(&posts)?).await?;
     fs::write(out_dir.join("rss.xml"), render_rss_xml(&posts)).await?;
-    fs::write(news_dir.join("rss.xml"), render_news_rss_xml(&posts)).await?;
+    fs::write(news_dir.join("rss.xml"), render_news_rss_xml(&posts)?).await?;
     fs::write(out_dir.join("index.html"), render_index_page(&posts)?).await?;
     fs::write(
         projects_dir.join("index.html"),
@@ -2029,6 +2149,21 @@ pub async fn build_static_site(
     fs::write(cv_dir.join("index.html"), render_cv_page(&posts)?).await?;
     fs::write(writing_dir.join("index.html"), render_writing_page(&posts)?).await?;
     fs::write(news_dir.join("index.html"), render_news_page(&posts)?).await?;
+    let news_picks = load_news_picks()?;
+    let daily_news = news_picks
+        .iter()
+        .map(|issue| {
+            let page = render_news_picks(&posts, &news_picks, issue, false)?;
+            Ok((issue.date.to_string(), page))
+        })
+        .chain([render_news_collection(&posts, true).map(|page| ("archive".to_string(), page))])
+        .collect::<BlogResult<Vec<_>>>()?;
+    let mut news_files = Vec::with_capacity(daily_news.len());
+    for (name, page) in daily_news {
+        fs::create_dir_all(news_dir.join(&name)).await?;
+        fs::write(news_dir.join(&name).join("index.html"), page).await?;
+        news_files.push(format!("news/{name}/index.html"));
+    }
     fs::write(cfp_dir.join("index.html"), render_cfp_page(&posts)?).await?;
     fs::write(
         news_search_dir.join("index.html"),
@@ -2053,6 +2188,7 @@ pub async fn build_static_site(
         "_headers".to_string(),
         "_redirects".to_string(),
     ];
+    files.append(&mut news_files);
     if cv_dir.join("jinhyuk-kim-cv.pdf").exists() {
         files.push("cv/jinhyuk-kim-cv.pdf".to_string());
     }
@@ -2110,6 +2246,8 @@ pub fn router(posts: Vec<Post>, assets_root: impl Into<PathBuf>) -> BlogResult<R
         .route("/news/", get(news_handler))
         .route("/cfp", get(cfp_handler))
         .route("/cfp/", get(cfp_handler))
+        .route("/news/{day}", get(news_day_handler))
+        .route("/news/{day}/", get(news_day_handler))
         .route("/news/search", get(news_search_page_handler))
         .route("/news/search/", get(news_search_page_handler))
         .route("/archive.json", get(archive_handler))
@@ -2169,9 +2307,16 @@ async fn robots_handler() -> impl IntoResponse {
     )
 }
 
+fn xml_response(kind: &'static str, body: BlogResult<String>) -> axum::response::Response {
+    match body {
+        Ok(xml) => ([(CONTENT_TYPE, kind)], xml).into_response(),
+        Err(error) => (StatusCode::INTERNAL_SERVER_ERROR, error.to_string()).into_response(),
+    }
+}
+
 async fn sitemap_handler(State(state): State<AppState>) -> impl IntoResponse {
-    (
-        [(CONTENT_TYPE, "application/xml; charset=utf-8")],
+    xml_response(
+        "application/xml; charset=utf-8",
         render_sitemap_xml(&state.posts),
     )
 }
@@ -2184,14 +2329,37 @@ async fn rss_handler(State(state): State<AppState>) -> impl IntoResponse {
 }
 
 async fn news_rss_handler(State(state): State<AppState>) -> impl IntoResponse {
-    (
-        [(CONTENT_TYPE, "application/rss+xml; charset=utf-8")],
+    xml_response(
+        "application/rss+xml; charset=utf-8",
         render_news_rss_xml(&state.posts),
     )
 }
 async fn news_handler(State(state): State<AppState>) -> impl IntoResponse {
     match render_news_page(&state.posts) {
         Ok(html) => Html(html).into_response(),
+        Err(error) => (StatusCode::INTERNAL_SERVER_ERROR, error.to_string()).into_response(),
+    }
+}
+
+/// `/news/archive/` and `/news/YYYY-MM-DD/`.
+async fn news_day_handler(
+    State(state): State<AppState>,
+    AxumPath(day): AxumPath<String>,
+) -> impl IntoResponse {
+    let page = if day == "archive" {
+        render_news_collection(&state.posts, true).map(Some)
+    } else {
+        load_news_picks().and_then(|issues| {
+            issues
+                .iter()
+                .find(|issue| issue.date.to_string() == day)
+                .map(|issue| render_news_picks(&state.posts, &issues, issue, false))
+                .transpose()
+        })
+    };
+    match page {
+        Ok(Some(html)) => Html(html).into_response(),
+        Ok(None) => (StatusCode::NOT_FOUND, Html(render_not_found_page())).into_response(),
         Err(error) => (StatusCode::INTERNAL_SERVER_ERROR, error.to_string()).into_response(),
     }
 }

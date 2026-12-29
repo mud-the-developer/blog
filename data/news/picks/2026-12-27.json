@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "date": "2026-12-27",
+  "considered": 76,
+  "picks": [
+    {
+      "url": "https://arxiv.org/abs/2612.42657",
+      "title": "LeanRAN: Toward Energy-Efficient Convergence of Wireless and AI Services on Shared 6G Infrastructure",
+      "source": "arXiv",
+      "published": "2026-12-26",
+      "kind": "Paper",
+      "topic": "Network",
+      "headline": "Processes radio signals as a few paths",
+      "line": "Base stations work directly on the few paths signals travel, skipping the dense channel data.",
+      "why": "This AI-RAN system frees shared GPU capacity, letting language models run alongside radio processing on the same hardware.",
+      "method": "LeanRAN runs radio tasks on physical path descriptions. It never rebuilds the dense channel state information (CSI), the signal measurements for every antenna and frequency.",
+      "tested": "Three GPUs with 256 antennas",
+      "missing": "The authors' claim of matching dense processing holds under the same channel model, and the abstract does not describe real radio channel tests.",
+      "figure": {
+        "type": "reduce",
+        "before": "All channel values",
+        "after": "Signal paths only",
+        "shape": "paths"
+      },
+      "metric": {
+        "type": "change",
+        "label": "GPU energy use",
+        "low": 41,
+        "high": 53,
+        "direction": "less",
+        "upto": false,
+        "tradeoff": false
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40881",
+      "title": "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs",
+      "source": "arXiv",
+      "published": "2026-12-24",
+      "kind": "Paper",
+      "topic": "Hardware",
+      "headline": "Catches changing answers on phone AI chips",
+      "line": "A proxy sends one prompt twice to catch a phone chip changing its answers.",
+      "why": "Language models running on phones can silently return different answers to identical requests on Qualcomm's neural processing unit (NPU).",
+      "method": "The authors trace the variation in llama.cpp to a timing race inside matrix multiplication and fix it in one line. NDGuard covers runtimes whose code cannot be changed.",
+      "tested": "Three Qualcomm chip generations and three runtimes, with other vendors compared",
+      "missing": "The line-level fix comes with extra latency, and the abstract does not say how often NDGuard misses a change.",
+      "figure": {
+        "type": "assist",
+        "main": "Model on phone chip",
+        "side": "Checking proxy",
+        "feeds": "Same prompt twice",
+        "out": "Changes detected",
+        "main_icon": "chip",
+        "side_icon": "code"
+      },
+      "metric": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.41804",
+      "title": "OpenWiRAN: Bringing Wi-Fi Access Points under the Control of a Standard O-RAN Near-RT RIC",
+      "source": "arXiv",
+      "published": "2026-12-25",
+      "kind": "Paper",
+      "topic": "Network",
+      "headline": "Lets an O-RAN controller manage Wi-Fi",
+      "line": "A small agent on each Wi-Fi access point reports to a standard O-RAN controller.",
+      "why": "It extends O-RAN control applications, called xApps, from cellular networks to indoor Wi-Fi without modifying the near-real-time controller.",
+      "method": "An agent on the access point maps Wi-Fi measurements into O-RAN's standard reporting format. The controller can then set channels and transmit power or steer devices.",
+      "tested": "Testbed with one access point and five Wi-Fi stations",
+      "missing": "The testbed has a single access point, so behaviour across many access points is not shown.",
+      "figure": {
+        "type": "split",
+        "left": "Wi-Fi access point",
+        "right": "O-RAN controller",
+        "crosses": "Measurements, commands",
+        "left_icon": "antenna",
+        "right_icon": "server"
+      },
+      "metric": {
+        "type": "pair",
+        "label": "Jain's fairness index",
+        "new": 0.97,
+        "old": 0.77,
+        "unit": "",
+        "old_name": "Before steering"
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40678",
+      "title": "Handover-Enabled Multi-Timescale Service Offloading in Vehicular Edge Computing",
+      "source": "arXiv",
+      "published": "2026-12-24",
+      "kind": "Paper",
+      "topic": "Network",
+      "headline": "Plans vehicle task offloading around handovers",
+      "line": "Computing is reserved early to cover handover delays, while tasks and radio adjust faster.",
+      "why": "It handles vehicle handover between cells while allocating computing and radio resources through O-RAN's layered control.",
+      "method": "Computing is allocated on a slow timescale, task splitting on a medium one and radio resources on a fast one. The plan allows for uncertain demand.",
+      "tested": "Simulations",
+      "missing": "The abstract gives no numerical results and describes a trade-off against simpler schemes, not an outright gain.",
+      "figure": {
+        "type": "steps",
+        "first": "Reserve computing",
+        "second": "Split each task",
+        "third": "Assign radio resources",
+        "first_icon": "server",
+        "second_icon": "data",
+        "third_icon": "antenna"
+      },
+      "metric": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40182",
+      "title": "Godwit: Burning Model Weights for KV Cache During a Single Generation",
+      "source": "arXiv",
+      "published": "2026-12-24",
+      "kind": "Paper",
+      "topic": "Model",
+      "headline": "Trades model weights for memory mid-answer",
+      "line": "When memory fills, the model drops some weights and keeps generating with the freed space.",
+      "why": "It changes how a model decodes under a device memory limit by switching to smaller nested versions of itself.",
+      "method": "A planned schedule permanently removes weights during one generation. The freed memory goes to the key-value cache, the model's record of earlier text.",
+      "tested": "Qwen3-8B and Gemma 3n E4B runs, some pre-registered",
+      "missing": "The authors say that on current checkpoints the benefit holds for batched serving, not for a single sequence.",
+      "figure": {
+        "type": "steps",
+        "first": "Memory fills up",
+        "second": "Drop some weights",
+        "third": "Keep generating",
+        "first_icon": "storage",
+        "second_icon": "model",
+        "third_icon": "data"
+      },
+      "metric": null
+    }
+  ]
+}

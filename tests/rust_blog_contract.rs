@@ -262,7 +262,25 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/cfp/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/posts/hwp-editor-public/</loc>"));
     assert!(!sitemap.contains("<loc>https://mud-blog.pages.dev/projects/hwp-editor/film/</loc>"));
-    assert_eq!(sitemap.matches("<url>").count(), result.posts.len() + 6);
+    let picks_days = fs::read_dir("data/news/picks")?
+        .filter_map(|entry| Some(entry.ok()?.path().file_stem()?.to_str()?.to_string()))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        sitemap.matches("<url>").count(),
+        result.posts.len() + 7 + picks_days.len()
+    );
+    let picks_rss = fs::read_to_string(out_dir.join("news/rss.xml"))?;
+    for day in &picks_days {
+        let url = format!("https://mud-blog.pages.dev/news/{day}/");
+        assert!(sitemap.contains(&format!("<loc>{url}</loc>")));
+        let page = fs::read_to_string(out_dir.join(format!("news/{day}/index.html")))?;
+        assert!(page.contains(&format!("rel=\"canonical\" href=\"{url}\"")));
+        assert!(page.contains("href=\"/news/archive/\""));
+    }
+    if let Some(newest) = picks_days.iter().max() {
+        assert!(picks_rss.contains(&format!("/news/{newest}/</link>")));
+        assert!(!fs::read_to_string(out_dir.join("rss.xml"))?.contains("/news/"));
+    }
     assert_eq!(sitemap.matches("/cfp/</loc>").count(), 1);
     let redirects = fs::read_to_string(out_dir.join("_redirects"))?;
     assert!(redirects.contains("/posts/cfp-radar/ /cfp/ 301\n"));
@@ -536,7 +554,8 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     let archive = fs::read_to_string(out_dir.join("archive.json"))?;
     assert!(archive.len() <= 26_000);
 
-    let news = fs::read_to_string(out_dir.join("news/index.html"))?;
+    let news = fs::read_to_string(out_dir.join("news/archive/index.html"))?;
+    assert!(news.contains("rel=\"canonical\" href=\"https://mud-blog.pages.dev/news/archive/\""));
     assert!(news.contains("data-askama-template=\"news\""));
     assert!(news.contains("data-layout=\"news-index\""));
     assert!(news.contains("aria-current=\"page\""));

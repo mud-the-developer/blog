@@ -1,0 +1,12 @@
+[Unit]
+Description=Publish the daily news picks early in the Korean morning
+
+[Timer]
+# Well after the GitHub jobs that push to main at 00:20 and 00:30 KST.
+OnCalendar=*-*-* 04:30:00 Asia/Seoul
+# A computer that was off catches up on the current day only.
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

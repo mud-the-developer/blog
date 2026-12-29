@@ -196,10 +196,10 @@ test('local preview serves focused issue API and a dedicated news page', async (
   expect(payload.issue.title).toContain('open RAN');
   expect(payload.sources.length).toBeGreaterThan(0);
 
-  await page.goto('/news/');
+  await page.goto('/news/archive/');
   await expect(page.locator('html')).toHaveAttribute('data-askama-template', 'news');
   await expect(page.locator('body')).toHaveAttribute('data-layout', 'news-index');
-  await expect(page.getByRole('heading', { name: 'News', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'News archive', exact: true })).toBeVisible();
   await expect(page.locator('.site-header nav a[href="/news/"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('a[href="/news/search/"]').first()).toBeVisible();
   await expect(page.locator('[data-focused-issue-lab]')).toHaveCount(0);
@@ -261,7 +261,7 @@ test('preview searches only the selected snapshot source and rejects an empty se
 
 test('mobile news digest shows complete titles for all visible stories', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/news/');
+  await page.goto('/news/archive/');
   const latestHref = await page.locator('[data-news-featured] a.news-feature-card').first().getAttribute('href');
   expect(latestHref).toMatch(/^\/posts\/\d{4}-\d{2}-\d{2}-ai-news-digest\/$/);
   await page.goto(latestHref);

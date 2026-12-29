@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "date": "2026-12-28",
+  "considered": 47,
+  "picks": [
+    {
+      "url": "https://arxiv.org/abs/2612.43934",
+      "title": "RAvEES: RU-Aware Energy Efficient Scheduler",
+      "source": "arXiv",
+      "published": "2026-12-27",
+      "kind": "Paper",
+      "topic": "Network",
+      "headline": "Scheduler saves energy by waking radios less",
+      "line": "Scheduling around each radio unit's power habits lets it switch on fewer downlink time slots.",
+      "why": "It runs as an O-RAN dApp, an application inside the radio access network, and schedules traffic to cut radio-unit energy.",
+      "method": "A profiler measures each radio unit's power use over the air. The scheduler then uses that model to allocate traffic while meeting service-quality deadlines.",
+      "tested": "Over-the-air experiments and a 24-hour operator trace.",
+      "missing": "The abstract reports profiling three commercial radio units, and daily savings vary widely, from 3% to 14%.",
+      "figure": {
+        "type": "slots",
+        "before": "Baseline scheduler",
+        "after": "RAvEES",
+        "active": "Radio slot switched on"
+      },
+      "metric": {
+        "type": "change",
+        "label": "Daily radio-unit energy",
+        "low": 3,
+        "high": 14,
+        "direction": "less",
+        "upto": false,
+        "tradeoff": false
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44512",
+      "title": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference",
+      "source": "arXiv",
+      "published": "2026-12-28",
+      "kind": "Paper",
+      "topic": "Hardware",
+      "headline": "Uses device storage to repair compressed models",
+      "line": "Correction data kept in storage is fetched during spare time to recover accuracy lost to compression.",
+      "why": "It targets on-device language models squeezed into limited memory by quantization, which stores weights using fewer bits.",
+      "method": "QUESO keeps residuals, the differences lost in quantization, in storage. It reads them ahead when processing several tokens leaves slack in memory use.",
+      "tested": "Not stated in the abstract",
+      "missing": "The abstract says much of the lost accuracy returns but gives no accuracy figures or test devices.",
+      "figure": {
+        "type": "assist",
+        "main": "Low-bit model",
+        "side": "Stored corrections",
+        "feeds": "Lost detail",
+        "out": "Better accuracy",
+        "main_icon": "model",
+        "side_icon": "storage"
+      },
+      "metric": {
+        "type": "change",
+        "label": "Speculative decoding throughput",
+        "low": 5,
+        "high": 5,
+        "direction": "less",
+        "upto": false,
+        "tradeoff": true
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44505",
+      "title": "Dynamic Multimodal Sensing-Aided Beam Prediction via Deep Reinforcement Learning",
+      "source": "arXiv",
+      "published": "2026-12-28",
+      "kind": "Paper",
+      "topic": "Network",
+      "headline": "Chooses when to sense for beam prediction",
+      "line": "A learned agent picks position data, full sensing or old data to steer radio beams.",
+      "why": "It reduces the sensing cost of beam prediction, choosing the radio beam direction, in highly mobile millimetre-wave links.",
+      "method": "A deep Q-network, which learns decisions by reward, chooses when to sense and which sensors to use. A virtual queue enforces the average sensing budget.",
+      "tested": "Experiments; the abstract does not describe the setup.",
+      "missing": "The abstract does not say what data or hardware the experiments used.",
+      "figure": {
+        "type": "route",
+        "input": "Moving radio link",
+        "chooser": "Learned agent",
+        "input_icon": "antenna",
+        "options": [
+          {
+            "label": "Position only",
+            "icon": "pin"
+          },
+          {
+            "label": "Many sensors",
+            "icon": "sensor"
+          },
+          {
+            "label": "Reuse old data",
+            "icon": "storage"
+          }
+        ]
+      },
+      "metric": {
+        "type": "change",
+        "label": "Sensing cost",
+        "low": 50,
+        "high": 50,
+        "direction": "less",
+        "upto": false,
+        "tradeoff": false
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.43177",
+      "title": "Bits Are Cheap, Dimensions Are Not: Compression Hurts Language Models by Erasing Their Own Signal",
+      "source": "arXiv",
+      "published": "2026-12-27",
+      "kind": "Paper",
+      "topic": "Compression",
+      "headline": "Restores signal that model compression fades",
+      "line": "Compression hurts mostly by weakening a model's own signal, so rescaling faded values helps.",
+      "why": "It explains why quantization and dimension removal harm language models, and improves heavily compressed KV caches, the stored memory of earlier text.",
+      "method": "The authors split compression error into faded signal and unrelated noise. Their cache fix penalizes dropped blocks and scales weakened values back up.",
+      "tested": "23 compressors on five models; cache tests on GSM8K, HumanEval.",
+      "missing": "Even with the fix, the reported 1-bit and 1.5-bit accuracy stays below the uncompressed model.",
+      "figure": {
+        "type": "steps",
+        "first": "Compressed memory",
+        "second": "Rescale faded values",
+        "third": "Better accuracy",
+        "first_icon": "storage",
+        "second_icon": "code",
+        "third_icon": "model"
+      },
+      "metric": {
+        "type": "pair",
+        "label": "1-bit cache accuracy",
+        "new": 48.4,
+        "old": 28.3,
+        "unit": "%",
+        "old_name": "Before the fix"
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.44947",
+      "title": "TreeStack: Bounded-State Tree Verification for Language Models with Recurrent Layers",
+      "source": "arXiv",
+      "published": "2026-12-28",
+      "kind": "Paper",
+      "topic": "Model",
+      "headline": "Checks branching word guesses using less memory",
+      "line": "Sharing a small stack of saved states replaces copying memory for every guessed branch.",
+      "why": "It speeds up speculative decoding, where guessed continuations are checked together, in language models with recurrent layers that carry a running state.",
+      "method": "TreeStack orders branches so few earlier states must be kept at once. All recurrent layers share this stack, avoiding a full snapshot at every branch point.",
+      "tested": "SGLang, four hybrid models; code, math and long-context tasks.",
+      "missing": "The abstract covers models with recurrent layers and does not name the hardware used.",
+      "figure": {
+        "type": "reduce",
+        "before": "State copy per branch",
+        "after": "Shared state stack",
+        "shape": "compact"
+      },
+      "metric": null
+    }
+  ]
+}

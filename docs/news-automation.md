@@ -29,6 +29,40 @@ The function uses selected searched candidates first, adds deployed blog assets 
 - PDF export uses the browser print dialog; choose **Save as PDF**. The printout separates the generated draft from its selected source cards. Those cards are evidence to review, not verification of the draft's claims.
 - Generated Markdown/JSON/cache text is read and written as UTF-8 on all platforms. Raw `mempalace_context` is never included in public hub JSON; local memory may still be sent intentionally to the configured AI provider as editorial context. Use `--no-mempalace` to disable that enrichment.
 
+## Daily picks
+
+`/news/` shows up to five new papers or repositories, each explained by one drawing. Every day keeps its own page at `/news/YYYY-MM-DD/`. The collected digest described below stays at `/news/archive/`, and `/news/` shows it again when the newest picks are more than three days older than the newest digest.
+
+`scripts/news_picks.py` makes one file, `data/news/picks/YYYY-MM-DD.json`:
+
+1. It collects recent papers from two arXiv queries and Hugging Face, and repositories created within 14 days.
+2. It drops papers and repositories picked before, repositories any retained digest listed, and copies of known projects.
+3. It sends at most 24 items to Claude through TimelyAI, which picks some and fills in the labels of a drawing.
+4. Code checks the reply: quotes, numbers and names must occur in the source text. A second request looks for claims the source does not support. A pick that fails is left out, never repaired. If only its number fails, the pick stays without one.
+
+A run makes two paid requests and does not retry them. An existing file for the day ends the run before any request. The key comes from `TIMELY_API_KEY` or `~/.config/mud-blog/timely.env` (mode 600).
+
+```bash
+python3 scripts/news_picks.py --collect-only --save-candidates /tmp/candidates.json  # free
+python3 scripts/news_picks.py --candidates /tmp/candidates.json                       # paid
+```
+
+The drawings use a fixed set of parts in `templates/news_figures.svg`; `src/news_picks.rs` lays them out. To add an icon, add a `nf-` symbol there and its name to `Icon` and to `ICONS` in the script. To add a drawing, extend `Figure`, `FIGURES` and the prompt.
+
+### Publishing from a workstation
+
+TimelyAI refuses GitHub's runners, so `scripts/publish-news-picks.sh` runs locally. It works in its own clone under `~/.local/share/mud-blog/news-publisher`, builds the site, and pushes the one new file. If the push fails, the next run reuses the paid result. The timer is not installed by default:
+
+```bash
+scripts/publish-news-picks.sh   # first run: creates the clone and publishes today
+install -Dm644 -t ~/.config/systemd/user ops/news-picks.service ops/news-picks.timer
+systemctl --user daemon-reload
+systemctl --user enable --now news-picks.timer
+loginctl enable-linger          # also run while logged out
+```
+
+Check it with `systemctl --user status news-picks` and stop it with `systemctl --user disable --now news-picks.timer`. A computer that was off publishes the current day only.
+
 ## Daily issue
 
 GitHub Actions runs `.github/workflows/update-news-digest.yml` every day at `20 15 * * *` UTC, which is 00:20 KST. The scheduled run:

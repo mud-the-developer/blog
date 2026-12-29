@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-runtime="tokio" data-askama-template="news-picks">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {% include "favicon.html" %}
+  <meta name="description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.day() }}: {{ issue.summary() }}." />
+  <link rel="canonical" href="https://mud-blog.pages.dev{% if latest %}/news/{% else %}{{ issue.url() }}{% endif %}" />
+  <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Daily AI News Digest RSS" href="/news/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Research &amp; Systems RSS" href="/rss.xml" />
+  <meta property="og:site_name" content="mud blog" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{% if latest %}News{% else %}News, {{ issue.day() }}{% endif %} — Jinhyuk Kim" />
+  <meta property="og:description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.day() }}: {{ issue.summary() }}." />
+  <meta property="og:url" content="https://mud-blog.pages.dev{% if latest %}/news/{% else %}{{ issue.url() }}{% endif %}" />
+  <meta property="og:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{% if latest %}News{% else %}News, {{ issue.day() }}{% endif %} — Jinhyuk Kim" />
+  <meta name="twitter:description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.day() }}: {{ issue.summary() }}." />
+  <meta name="twitter:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
+  <title>{% if latest %}News{% else %}News, {{ issue.day() }}{% endif %} — Jinhyuk Kim</title>
+  <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/assets/style.css?v={{ asset_v }}" />
+  <link rel="stylesheet" href="/assets/news-picks.css?v={{ asset_v }}" />
+</head>
+<body data-layout="news-picks" data-palette="pair-07">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header v3-glass-bar">
+    <a class="brand" href="/" aria-label="mud blog home">
+      {% include "brand-mark.html" %}
+      <span>mud blog</span>
+    </a>
+    <div class="site-header-actions">
+      <nav aria-label="Primary">
+        <a href="/" data-nav-key="h"><span class="ui-icon nav-icon" data-icon="home" aria-hidden="true"></span><kbd>h</kbd><span>home</span></a>
+        <a href="/projects/" data-nav-key="p"><span class="ui-icon nav-icon" data-icon="layers" aria-hidden="true"></span><kbd>p</kbd><span>projects</span></a>
+        <a href="/cv/" data-nav-key="c"><span class="ui-icon nav-icon" data-icon="file-text" aria-hidden="true"></span><kbd>c</kbd><span>cv</span></a>
+        <a href="/writing/" data-nav-key="w"><span class="ui-icon nav-icon" data-icon="pen-line" aria-hidden="true"></span><kbd>w</kbd><span>writing</span></a>
+        <a href="/cfp/" data-nav-key="r"><span class="ui-icon nav-icon" data-icon="calendar-days" aria-hidden="true"></span><kbd>r</kbd><span>cfp</span></a>
+        <a href="/news/" aria-current="page" data-nav-key="n"><span class="ui-icon nav-icon" data-icon="newspaper" aria-hidden="true"></span><kbd>n</kbd><span>news</span></a>
+      </nav>
+      <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command palette (Command K)">
+        <span class="ui-icon" data-icon="search" aria-hidden="true"></span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme: System" aria-pressed="false">
+        <span class="ui-icon theme-icon theme-icon-sun" data-icon="sun" aria-hidden="true"></span>
+        <span class="ui-icon theme-icon theme-icon-moon" data-icon="moon" aria-hidden="true"></span>
+        <span class="theme-toggle-label">System</span>
+      </button>
+    </div>
+  </header>
+
+  {% include "news_figures.svg" %}
+  <main id="main" tabindex="-1" class="np-shell">
+    <header class="np-head">
+      <p class="np-date"><time datetime="{{ issue.date }}">{{ issue.day() }}</time></p>
+      <h1>News</h1>
+    </header>
+
+    <ul class="np-topics" aria-label="Picks by topic">
+      {% for (topic, numbers) in issue.topics() %}
+      <li{% if !numbers.is_empty() %} class="np-has"{% endif %}><span>{{ topic }}</span>
+        {% if numbers.is_empty() %}<b>none</b>{% else %}<b>{% for number in numbers %}<a href="#pick-{{ number }}" aria-label="Pick {{ number }}">{{ number }}</a>{% endfor %}</b>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+
+    <ol class="np-picks">
+      {% for pick in issue.picks %}
+      <li id="pick-{{ loop.index }}">
+        <div class="np-figure">{{ pick.figure_svg()|safe }}</div>
+        <article>
+          <p class="np-meta"><span class="np-number" aria-hidden="true">{{ loop.index }}</span><b>{{ pick.topic.name() }}</b><span>{{ pick.kind }}</span></p>
+          <h2><a href="{{ pick.url }}">{{ pick.headline }}</a></h2>
+          <p class="np-line">{{ pick.line }}</p>
+          {{ pick.metric_html()|safe }}
+          <details>
+            <summary>Details</summary>
+            <dl>
+              <dt>Why it matters</dt><dd>{{ pick.why }}</dd>
+              <dt>Method</dt><dd>{{ pick.method }}</dd>
+              <dt>Tested on</dt><dd>{{ pick.tested }}</dd>
+              <dt>Not covered</dt><dd>{{ pick.missing }}</dd>
+              <dt>Source</dt><dd><a href="{{ pick.url }}">{{ pick.title }}</a>, {{ pick.source }}, <time datetime="{{ pick.published }}">{{ pick.published }}</time></dd>
+            </dl>
+          </details>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <p class="np-note">Chosen from {{ issue.considered }} new papers and repositories. Drawings are schematic, not to scale. Results are as reported by the authors. Text is AI-generated from abstracts and READMEs.</p>
+
+    <nav class="np-more" aria-label="More news">
+      {% if !earlier.is_empty() %}
+      <h2>Earlier picks</h2>
+      <ul>
+        {% for day in earlier %}
+        <li><a href="{{ day.url() }}"><time datetime="{{ day.date }}">{{ day.date }}</time><span>{{ day.summary() }}</span></a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <p>{% if !latest %}<a href="/news/">Latest picks</a>{% endif %}<a href="/news/archive/">All collected items</a><a href="/news/search/">Search sources</a></p>
+    </nav>
+  </main>
+
+  <footer class="v3-footer">
+    <span>Jinhyuk Kim</span>
+    <span class="v3-footer-links">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/cv/">CV</a>
+      <a href="/writing/">Writing</a>
+      <a href="/cfp/">CFP</a>
+      <a href="/news/rss.xml">News RSS</a>
+      <a href="/rss.xml">RSS</a>
+    </span>
+  </footer>
+
+  <div class="v3-cmd-backdrop" data-cmd-backdrop hidden>
+    <div class="v3-cmd-dialog v3-glass-panel" role="dialog" aria-modal="true" aria-labelledby="cmd-dialog-title">
+      <div class="v3-cmd-input-row">
+        <span class="ui-icon" data-icon="search" aria-hidden="true"></span>
+        <label id="cmd-dialog-title" class="sr-only" for="v3-cmd-input">Jump to page, paper, project, or note</label>
+        <input id="v3-cmd-input" class="v3-cmd-input" type="search" data-cmd-input placeholder="Jump to page, paper, project, or note…" autocomplete="off" />
+        <button class="v3-cmd-close" type="button" data-cmd-close aria-label="Close command palette">Esc</button>
+      </div>
+      <div class="v3-cmd-results" data-cmd-results role="listbox" aria-label="Search results"></div>
+      <div class="v3-cmd-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <script id="archive-data" type="application/json">{{ archive_json|safe }}</script>
+  <script id="command-index-data" type="application/json">{{ command_index_json|safe }}</script>
+  <script type="module" src="/assets/site-chrome.mjs?v={{ asset_v }}"></script>
+  <script type="module" src="/assets/pretext-stage.mjs?v={{ asset_v }}"></script>
+  <script src="/assets/web-vitals-rum.js?v={{ asset_v }}"></script>
+</body>
+</html>

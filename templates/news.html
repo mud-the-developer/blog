@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {% include "favicon.html" %}
   <meta name="description" content="Archived and generated AI news digests by Jinhyuk Kim." />
-  <link rel="canonical" href="https://mud-blog.pages.dev/news/" />
+  <link rel="canonical" href="https://mud-blog.pages.dev/news/{% if archive %}archive/{% endif %}" />
   <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Daily AI News Digest RSS" href="/news/rss.xml" />
   <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Research &amp; Systems RSS" href="/rss.xml" />
   <meta property="og:site_name" content="mud blog" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="News — Jinhyuk Kim" />
+  <meta property="og:title" content="News{% if archive %} archive{% endif %} — Jinhyuk Kim" />
   <meta property="og:description" content="Automated daily AI research and engineering signal briefs by Jinhyuk Kim." />
-  <meta property="og:url" content="https://mud-blog.pages.dev/news/" />
+  <meta property="og:url" content="https://mud-blog.pages.dev/news/{% if archive %}archive/{% endif %}" />
   <meta property="og:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="News — Jinhyuk Kim" />
+  <meta name="twitter:title" content="News{% if archive %} archive{% endif %} — Jinhyuk Kim" />
   <meta name="twitter:description" content="Automated daily AI research and engineering signal briefs." />
   <meta name="twitter:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
-  <title>News — Jinhyuk Kim</title>
+  <title>News{% if archive %} archive{% endif %} — Jinhyuk Kim</title>
   <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,7 +56,7 @@
   <main id="main" tabindex="-1" class="news-shell">
     <section class="news-hero v3-desk-hero" aria-labelledby="news-title">
       <div class="v3-desk-hero-copy">
-        <h1 id="news-title">News</h1>
+        <h1 id="news-title">News{% if archive %} archive{% endif %}</h1>
       </div>
       <div class="cfp-actions">
         <a class="cfp-sync-link cfp-sync-link-primary" href="/news/search/">
