@@ -1,7 +1,7 @@
 ---
 title: "Daily AI News Archive"
 description: "Monthly archive of every daily AI news issue."
-date: 2026-12-28
+date: 2026-12-29
 tags: [news, news-digest, ai, archive]
 publish: true
 content-classes: [news-digest-note, news-digest-archive-note]
@@ -13,22 +13,22 @@ content-classes: [news-digest-note, news-digest-archive-note]
       <h1>Daily AI News Archive</h1>
       <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>
       <div class="news-digest-actions" role="group" aria-label="Archive actions">
-        <a class="post-cta-link" href="/posts/2026-12-28-ai-news-digest/">Latest issue</a>
+        <a class="post-cta-link" href="/posts/2026-12-29-ai-news-digest/">Latest issue</a>
         <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>
       </div>
     </div>
     <div class="news-digest-meta-grid">
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Updated</span>
-        <strong><time datetime="2026-12-28T04:48:42.604026+09:00">Dec 28, 2026 · 4:48 AM KST</time></strong>
+        <strong><time datetime="2026-12-29T09:12:54.462271+09:00">Dec 29, 2026 · 9:12 AM KST</time></strong>
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Issues</span>
-        <strong>56</strong>
+        <strong>57</strong>
       </div>
       <div class="news-digest-meta-card">
         <span class="news-digest-meta-label">Latest issue</span>
-        <strong><time datetime="2026-12-28">Dec 28, 2026</time></strong>
+        <strong><time datetime="2026-12-29">Dec 29, 2026</time></strong>
       </div>
     </div>
   </section>
@@ -36,12 +36,17 @@ content-classes: [news-digest-note, news-digest-archive-note]
     <header class="news-digest-section-head">
       <p class="section-kicker">Monthly View</p>
       <h2>Digest archive</h2>
-      <p class="news-digest-section-description">Repository pick: rtk-ai/rtk; paper pick: BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representati…; community pick: Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
+      <p class="news-digest-section-description">Repository pick: langgenius/dify; paper pick: One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction; community pick: Fraude - ‘Hall of Shame’ that records the Anthropic controversy. 10 repo picks, 10 paper picks, and 10 community items made this issue.</p>
     </header>
     <div class="news-digest-month-groups">
       <details class="news-digest-month-group" open>
-        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">27 digests</span></summary>
+        <summary class="news-digest-month-summary"><span>December 2026</span><span class="news-digest-month-count">28 digests</span></summary>
         <div class="news-digest-month-list">
+          <a class="news-digest-archive-item" href="/posts/2026-12-29-ai-news-digest/">
+            <span class="news-digest-archive-date">2026-12-29</span>
+            <strong>AI News Brief — 2026-12-29</strong>
+            <span>A look at today&#x27;s releases spanning agentic infrastructure, multimodal models, and hardware stack interoperability.</span>
+          </a>
           <a class="news-digest-archive-item" href="/posts/2026-12-28-ai-news-digest/">
             <span class="news-digest-archive-date">2026-12-28</span>
             <strong>AI News Brief — 2026-12-28</strong>

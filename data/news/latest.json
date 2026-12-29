@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-28T04:48:42.604026+09:00",
-  "generated_label": "Dec 28, 2026 · 4:48 AM KST",
-  "issue_date": "2026-12-28",
-  "issue_label": "Dec 28, 2026",
-  "summary": "Repository pick: rtk-ai/rtk; paper pick: BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representati…; community pick: Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로. 10 repo picks, 10 paper picks, and 10 community items made this issue.",
+  "generated_at": "2026-12-29T09:12:54.462271+09:00",
+  "generated_label": "Dec 29, 2026 · 9:12 AM KST",
+  "issue_date": "2026-12-29",
+  "issue_label": "Dec 29, 2026",
+  "summary": "Repository pick: langgenius/dify; paper pick: One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction; community pick: Fraude - ‘Hall of Shame’ that records the Anthropic controversy. 10 repo picks, 10 paper picks, and 10 community items made this issue.",
   "keywords": [],
   "trends": [
     {
       "slug": "agents",
       "label": "Agentic Systems",
-      "count": 69,
-      "fresh_count": 42,
+      "count": 62,
+      "fresh_count": 39,
       "sources": [
         "Cloudflare Blog AI",
         "GitHub",
@@ -20,21 +20,21 @@
         "X",
         "arXiv"
       ],
-      "burst_ratio": 1.69,
-      "burst_label": "7 feeds · 1.7× share ratio",
-      "score": 33.3,
-      "lead_title": "NousResearch/hermes-agent",
-      "lead_url": "https://github.com/NousResearch/hermes-agent",
+      "burst_ratio": 1.46,
+      "burst_label": "7 feeds · 1.5× share ratio",
+      "score": 32.92,
+      "lead_title": "langgenius/dify",
+      "lead_url": "https://github.com/langgenius/dify",
       "lead_source": "GitHub",
       "items": [
         {
-          "title": "NousResearch/hermes-agent",
-          "url": "https://github.com/NousResearch/hermes-agent",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
           "source": "GitHub"
         },
         {
-          "title": "Nesterov Policy Optimization",
-          "url": "https://huggingface.co/papers/2612.41057",
+          "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+          "url": "https://huggingface.co/papers/2612.41334",
           "source": "HF Papers"
         }
       ]
@@ -42,8 +42,8 @@
     {
       "slug": "models",
       "label": "Frontier Models",
-      "count": 41,
-      "fresh_count": 23,
+      "count": 49,
+      "fresh_count": 29,
       "sources": [
         "GeekNews",
         "GitHub",
@@ -52,21 +52,21 @@
         "OpenAI Blog",
         "X"
       ],
-      "burst_ratio": 0.93,
+      "burst_ratio": 1.06,
       "burst_label": "6 feeds",
-      "score": 29.24,
-      "lead_title": "rtk-ai/rtk",
-      "lead_url": "https://github.com/rtk-ai/rtk",
+      "score": 29.46,
+      "lead_title": "langgenius/dify",
+      "lead_url": "https://github.com/langgenius/dify",
       "lead_source": "GitHub",
       "items": [
         {
-          "title": "rtk-ai/rtk",
-          "url": "https://github.com/rtk-ai/rtk",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
           "source": "GitHub"
         },
         {
-          "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
-          "url": "https://huggingface.co/papers/2612.40532",
+          "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+          "url": "https://huggingface.co/papers/2612.41456",
           "source": "HF Papers"
         }
       ]
@@ -74,292 +74,290 @@
     {
       "slug": "coding",
       "label": "AI Coding & Dev",
-      "count": 41,
-      "fresh_count": 21,
+      "count": 37,
+      "fresh_count": 25,
       "sources": [
+        "GeekNews",
         "GitHub",
         "HF Papers",
         "Hugging Face Blog",
         "X",
         "arXiv"
       ],
-      "burst_ratio": 1.13,
-      "burst_label": "5 feeds",
-      "score": 26.77,
-      "lead_title": "lidge-jun/opencodex",
-      "lead_url": "https://github.com/lidge-jun/opencodex",
+      "burst_ratio": 0.98,
+      "burst_label": "6 feeds",
+      "score": 29.33,
+      "lead_title": "addyosmani/agent-skills",
+      "lead_url": "https://github.com/addyosmani/agent-skills",
       "lead_source": "GitHub",
       "items": [
         {
-          "title": "lidge-jun/opencodex",
-          "url": "https://github.com/lidge-jun/opencodex",
+          "title": "addyosmani/agent-skills",
+          "url": "https://github.com/addyosmani/agent-skills",
           "source": "GitHub"
         },
         {
-          "title": "R^2: Geometric Regressors Are Effective Point Cloud Registration Learners",
-          "url": "https://huggingface.co/papers/2612.37025",
+          "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+          "url": "https://huggingface.co/papers/2612.41456",
           "source": "HF Papers"
         }
       ]
     },
     {
-      "slug": "rag",
-      "label": "Retrieval & Memory",
-      "count": 14,
-      "fresh_count": 9,
+      "slug": "inference",
+      "label": "Inference & Systems",
+      "count": 9,
+      "fresh_count": 7,
       "sources": [
+        "GeekNews",
         "GitHub",
         "HF Papers",
-        "LinkedIn",
-        "X",
-        "arXiv"
+        "OpenAI Blog"
       ],
       "burst_ratio": 0.84,
-      "burst_label": "5 feeds",
-      "score": 26.3,
-      "lead_title": "NousResearch/hermes-agent",
-      "lead_url": "https://github.com/NousResearch/hermes-agent",
+      "burst_label": "4 feeds",
+      "score": 21.13,
+      "lead_title": "ashhart/TensorFold",
+      "lead_url": "https://github.com/ashhart/TensorFold",
       "lead_source": "GitHub",
       "items": [
         {
-          "title": "NousResearch/hermes-agent",
-          "url": "https://github.com/NousResearch/hermes-agent",
+          "title": "ashhart/TensorFold",
+          "url": "https://github.com/ashhart/TensorFold",
           "source": "GitHub"
         },
         {
-          "title": "OpenAI is sitting on AI solutions to many more big open problems, with a Fields medalist board…",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE80VGQzUURDcE1FQUplMXpxVjFrQndhWG1ndXFxY1hvXzBYT0sxbGtydEEtZk0yTUQ3RFZkbU96d0tTdlZCdE1fUHlhNTJPb3VlQzVkcWVrd3F0VUY2VkZzYzctTQ?oc=5",
-          "source": "X"
+          "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+          "url": "https://huggingface.co/papers/2612.35525",
+          "source": "HF Papers"
         }
       ]
     }
   ],
   "top_cards": [
     {
-      "headline": "rtk-ai/rtk",
-      "title": "rtk-ai/rtk — CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
-      "url": "https://github.com/rtk-ai/rtk",
+      "headline": "langgenius/dify",
+      "title": "langgenius/dify — Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+      "url": "https://github.com/langgenius/dify",
       "source": "github.com",
       "tags": [
         "AI"
       ],
-      "score": 17.975,
-      "raw_score": 13.04,
-      "published_hours_ago": 3825,
-      "stars": 72291,
-      "image_url": "https://opengraph.githubassets.com/1/rtk-ai/rtk",
+      "score": 19.97,
+      "raw_score": 17.373,
+      "published_hours_ago": 4064,
+      "stars": 148584,
+      "image_url": "https://opengraph.githubassets.com/1/langgenius/dify",
       "badge": "Repo",
-      "deck": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 159d ago. 72291 stars, +800/7d, created 339d ago.",
-      "meta": "GitHub · 72291 stars · +800/7d · created 339d ago · updated 159d ago · down 2 · signal 17.98",
-      "rank": 12,
-      "rank_delta": -2
+      "deck": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production…",
+      "meta": "GitHub · 148584 stars · +800/7d · created 1357d ago · updated 169d ago · signal 19.97",
+      "rank": 2,
+      "rank_delta": null
     },
     {
-      "headline": "BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representati…",
-      "title": "BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representation",
-      "url": "https://huggingface.co/papers/2612.31909",
+      "headline": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "url": "https://huggingface.co/papers/2612.41456",
       "source": "huggingface.co",
       "tags": [
         "AI"
       ],
-      "score": 4.581,
-      "raw_score": 2.782,
-      "published_hours_ago": 67,
+      "score": 6.612,
+      "raw_score": 3.99,
+      "published_hours_ago": 23,
       "stars": 0,
-      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.31909.png",
+      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41456.png",
       "badge": "Paper",
-      "deck": "Dark matter direct-detection experiments reconstruct rare particle interactions from faint optical signals. In the PandaX-4T detector, the transverse position of an interaction is encoded i…",
-      "meta": "HF Papers · 3d ago · signal 4.58",
-      "rank": 222,
+      "deck": "Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction by decoding per-frame depth and camera pose from hidden states while answer…",
+      "meta": "HF Papers · 23h ago · signal 6.61",
+      "rank": 162,
       "rank_delta": null
     },
     {
-      "headline": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
-      "title": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
-      "url": "https://news.hada.io/topic?id=39803&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "headline": "Fraude - ‘Hall of Shame’ that records the Anthropic controversy",
+      "title": "Fraude - ‘Hall of Shame’ that records the Anthropic controversy",
+      "url": "https://news.hada.io/topic?id=39897&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
       "source": "geeknews",
       "tags": [
         "social"
       ],
-      "score": 4.082,
-      "raw_score": 2.233,
+      "score": 4.657,
+      "raw_score": 2.644,
       "published_hours_ago": 1,
       "stars": 0,
       "image_url": "/assets/news/thumb-ai.svg",
       "badge": "Social",
       "deck": "Community signal picked up on GeekNews 1h ago.",
-      "meta": "GeekNews · 1h ago · signal 4.08",
-      "rank": 999,
+      "meta": "GeekNews · 1h ago · signal 4.66",
+      "rank": 231,
       "rank_delta": null
     },
     {
-      "headline": "Manicraft: Agentic Manipulation of Articulated Objects",
-      "title": "Manicraft: Agentic Manipulation of Articulated Objects",
-      "url": "http://arxiv.org/abs/2612.41040v1",
-      "source": "arxiv.org",
-      "tags": [
-        "AI"
-      ],
-      "score": 3.165,
-      "raw_score": 2.435,
-      "published_hours_ago": 76,
-      "stars": 0,
-      "image_url": "/assets/news/thumb-paper.svg",
-      "badge": "Paper",
-      "deck": "Fresh arXiv paper from the ai cluster, posted 3d ago.",
-      "meta": "arXiv · 3d ago · down 161 · signal 3.17",
-      "rank": 233,
-      "rank_delta": -161
+      "headline": "rohitg00/ai-engineering-from-scratch",
+      "title": "rohitg00/ai-engineering-from-scratch — Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "source": "github.com",
+      "tags": [],
+      "score": 12.726,
+      "raw_score": 8.518,
+      "published_hours_ago": 7,
+      "stars": 84516,
+      "image_url": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
+      "badge": "Repo",
+      "deck": "Learn AI Engineering! Learn it. Build it. Ship it for others. Updated 7h ago. 84516 stars, avg 296.3/day, created 285d ago.",
+      "meta": "GitHub · 84516 stars · avg 296.3/day · created 285d ago · updated 7h ago · signal 12.73",
+      "rank": 44,
+      "rank_delta": null
     }
   ],
   "repo_scoreboard": [
     {
-      "headline": "rtk-ai/rtk",
-      "title": "rtk-ai/rtk — CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
-      "url": "https://github.com/rtk-ai/rtk",
+      "headline": "langgenius/dify",
+      "title": "langgenius/dify — Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+      "url": "https://github.com/langgenius/dify",
       "source": "github.com",
       "tags": [
         "AI"
       ],
-      "score": 17.975,
-      "raw_score": 13.04,
-      "published_hours_ago": 3825,
-      "stars": 72291,
-      "image_url": "https://opengraph.githubassets.com/1/rtk-ai/rtk",
+      "score": 19.97,
+      "raw_score": 17.373,
+      "published_hours_ago": 4064,
+      "stars": 148584,
+      "image_url": "https://opengraph.githubassets.com/1/langgenius/dify",
       "badge": "Repo",
-      "deck": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 159d ago. 72291 stars, +800/7d, created 339d ago.",
-      "meta": "GitHub · 72291 stars · +800/7d · created 339d ago · updated 159d ago · down 2 · signal 17.98",
+      "deck": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production…",
+      "meta": "GitHub · 148584 stars · +800/7d · created 1357d ago · updated 169d ago · signal 19.97",
+      "rank": 2,
+      "rank_delta": null
+    },
+    {
+      "headline": "rohitg00/ai-engineering-from-scratch",
+      "title": "rohitg00/ai-engineering-from-scratch — Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "source": "github.com",
+      "tags": [],
+      "score": 12.726,
+      "raw_score": 8.518,
+      "published_hours_ago": 7,
+      "stars": 84516,
+      "image_url": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
+      "badge": "Repo",
+      "deck": "Learn AI Engineering! Learn it. Build it. Ship it for others. Updated 7h ago. 84516 stars, avg 296.3/day, created 285d ago.",
+      "meta": "GitHub · 84516 stars · avg 296.3/day · created 285d ago · updated 7h ago · signal 12.73",
+      "rank": 44,
+      "rank_delta": null
+    },
+    {
+      "headline": "addyosmani/agent-skills",
+      "title": "addyosmani/agent-skills — Production-grade engineering skills for AI coding agents.",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "source": "github.com",
+      "tags": [
+        "AI"
+      ],
+      "score": 17.976,
+      "raw_score": 13.025,
+      "published_hours_ago": 3922,
+      "stars": 79637,
+      "image_url": "https://opengraph.githubassets.com/1/addyosmani/agent-skills",
+      "badge": "Repo",
+      "deck": "Production-grade engineering skills for AI coding agents. Updated 163d ago. 79637 stars, +800/7d, created 316d ago.",
+      "meta": "GitHub · 79637 stars · +800/7d · created 316d ago · updated 163d ago · up 1 · signal 17.98",
       "rank": 12,
-      "rank_delta": -2
+      "rank_delta": 1
     },
     {
-      "headline": "ZhuLinsen/daily_stock_analysis",
-      "title": "ZhuLinsen/daily_stock_analysis — LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
-      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+      "headline": "mattpocock/skills",
+      "title": "mattpocock/skills — Skills for Real Engineers. Straight from my .agents directory.",
+      "url": "https://github.com/mattpocock/skills",
       "source": "github.com",
       "tags": [
         "AI"
       ],
-      "score": 17.762,
-      "raw_score": 12.867,
-      "published_hours_ago": 3844,
-      "stars": 58009,
-      "image_url": "https://opengraph.githubassets.com/1/ZhuLinsen/daily_stock_analysis",
+      "score": 17.578,
+      "raw_score": 12.978,
+      "published_hours_ago": 3853,
+      "stars": 180105,
+      "image_url": "https://opengraph.githubassets.com/1/mattpocock/skills",
       "badge": "Repo",
-      "deck": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications,…",
-      "meta": "GitHub · 58009 stars · +800/7d · created 352d ago · updated 160d ago · down 2 · signal 17.76",
-      "rank": 15,
-      "rank_delta": -2
+      "deck": "Skills for Real Engineers. Straight from my .agents directory. Updated 161d ago. 180105 stars, +800/7d, created 328d ago.",
+      "meta": "GitHub · 180105 stars · +800/7d · created 328d ago · updated 161d ago · up 1 · signal 17.58",
+      "rank": 13,
+      "rank_delta": 1
     },
     {
-      "headline": "NousResearch/hermes-agent",
-      "title": "NousResearch/hermes-agent — The agent that grows with you",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "source": "github.com",
-      "tags": [],
-      "score": 20.9,
-      "raw_score": 19.056,
-      "published_hours_ago": 3819,
-      "stars": 218250,
-      "image_url": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
-      "badge": "Repo",
-      "deck": "The agent that grows with you. Updated 159d ago. 218250 stars, +800/7d, created 523d ago.",
-      "meta": "GitHub · 218250 stars · +800/7d · created 523d ago · updated 159d ago · signal 20.90",
-      "rank": 1,
-      "rank_delta": null
-    },
-    {
-      "headline": "alibaba/open-code-review",
-      "title": "alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
-      "url": "https://github.com/alibaba/open-code-review",
+      "headline": "DietrichGebert/ponytail",
+      "title": "DietrichGebert/ponytail — Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "url": "https://github.com/DietrichGebert/ponytail",
       "source": "github.com",
       "tags": [
         "AI"
       ],
-      "score": 15.13,
-      "raw_score": 9.332,
-      "published_hours_ago": 6,
-      "stars": 62125,
-      "image_url": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
+      "score": 15.692,
+      "raw_score": 10.925,
+      "published_hours_ago": 3986,
+      "stars": 87146,
+      "image_url": "https://opengraph.githubassets.com/1/DietrichGebert/ponytail",
       "badge": "Repo",
-      "deck": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ru…",
-      "meta": "GitHub · 62125 stars · avg 277.7/day · created 224d ago · updated 6h ago · up 39 · signal 15.13",
-      "rank": 25,
-      "rank_delta": 39
-    },
-    {
-      "headline": "paperclipai/paperclip",
-      "title": "paperclipai/paperclip — The open-source app everyone uses to manage agents at work",
-      "url": "https://github.com/paperclipai/paperclip",
-      "source": "github.com",
-      "tags": [
-        "AI"
-      ],
-      "score": 20.597,
-      "raw_score": 15.47,
-      "published_hours_ago": 3819,
-      "stars": 74369,
-      "image_url": "https://opengraph.githubassets.com/1/paperclipai/paperclip",
-      "badge": "Repo",
-      "deck": "The open-source app everyone uses to manage agents at work. Updated 159d ago. 74369 stars, +789/7d, created 300d ago.",
-      "meta": "GitHub · 74369 stars · +789/7d · created 300d ago · updated 159d ago · down 2 · signal 20.60",
-      "rank": 7,
-      "rank_delta": -2
-    },
-    {
-      "headline": "lidge-jun/opencodex",
-      "title": "lidge-jun/opencodex — Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code",
-      "url": "https://github.com/lidge-jun/opencodex",
-      "source": "github.com",
-      "tags": [
-        "AI"
-      ],
-      "score": 13.619,
-      "raw_score": 9.12,
-      "published_hours_ago": 0,
-      "stars": 19225,
-      "image_url": "https://opengraph.githubassets.com/1/lidge-jun/opencodex",
-      "badge": "Repo",
-      "deck": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code. Updated <1h ago. 19225 stars, avg…",
-      "meta": "GitHub · 19225 stars · avg 100.2/day · created 192d ago · updated <1h ago · signal 13.62",
-      "rank": 30,
-      "rank_delta": null
-    },
-    {
-      "headline": "ccch1mneyyy/dsh-Go",
-      "title": "ccch1mneyyy/dsh-Go — dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
-      "url": "https://github.com/ccch1mneyyy/dsh-Go",
-      "source": "github.com",
-      "tags": [],
-      "score": 14.01,
-      "raw_score": 8.098,
-      "published_hours_ago": 2,
-      "stars": 81643,
-      "image_url": "https://opengraph.githubassets.com/1/ccch1mneyyy/dsh-Go",
-      "badge": "Repo",
-      "deck": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。. Updated 2h ago. 81643 stars, avg 1286.6/day, created 64d ago.",
-      "meta": "GitHub · 81643 stars · avg 1286.6/day · created 64d ago · updated 2h ago · signal 14.01",
-      "rank": 59,
+      "deck": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote. Updated 166d ago. 87146 stars, +800/7d, created 200d ago.",
+      "meta": "GitHub · 87146 stars · +800/7d · created 200d ago · updated 166d ago · signal 15.69",
+      "rank": 18,
       "rank_delta": 0
     },
     {
-      "headline": "vitali87/code-graph-rag",
-      "title": "vitali87/code-graph-rag — The ultimate RAG for your monorepo. Query, understand, and edit multi-language codebases with the power of AI and knowledge graphs",
-      "url": "https://github.com/vitali87/code-graph-rag",
+      "headline": "FalkorDB/FalkorDB",
+      "title": "FalkorDB/FalkorDB — A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).",
+      "url": "https://github.com/FalkorDB/FalkorDB",
       "source": "github.com",
       "tags": [
         "AI"
       ],
-      "score": 12.08,
-      "raw_score": 8.375,
+      "score": 12.174,
+      "raw_score": 8.499,
       "published_hours_ago": 0,
-      "stars": 5491,
-      "image_url": "https://opengraph.githubassets.com/1/vitali87/code-graph-rag",
+      "stars": 10588,
+      "image_url": "https://opengraph.githubassets.com/1/FalkorDB/FalkorDB",
       "badge": "Repo",
-      "deck": "The ultimate RAG for your monorepo. Query, understand, and edit multi-language codebases with the power of AI and knowledge graphs. Updated <1h ago. 5491 stars, avg 9.8/day, created 559d ag…",
-      "meta": "GitHub · 5491 stars · avg 9.8/day · created 559d ago · updated <1h ago · signal 12.08",
-      "rank": 53,
+      "deck": "A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG). Updated <…",
+      "meta": "GitHub · 10588 stars · avg 8.4/day · created 1258d ago · updated <1h ago · signal 12.17",
+      "rank": 47,
       "rank_delta": null
+    },
+    {
+      "headline": "Twigpine/openclaude",
+      "title": "Twigpine/openclaude — Open terminal for any LLM",
+      "url": "https://github.com/Twigpine/openclaude",
+      "source": "github.com",
+      "tags": [],
+      "score": 12.598,
+      "raw_score": 8.629,
+      "published_hours_ago": 0,
+      "stars": 34898,
+      "image_url": "https://opengraph.githubassets.com/1/Twigpine/openclaude",
+      "badge": "Repo",
+      "deck": "Open terminal for any LLM. Updated <1h ago. 34898 stars, avg 128.4/day, created 272d ago.",
+      "meta": "GitHub · 34898 stars · avg 128.4/day · created 272d ago · updated <1h ago · up 2 · signal 12.60",
+      "rank": 41,
+      "rank_delta": 2
+    },
+    {
+      "headline": "ashhart/TensorFold",
+      "title": "ashhart/TensorFold — LLM Inference Engine for Metal, CUDA and Vulkan.",
+      "url": "https://github.com/ashhart/TensorFold",
+      "source": "github.com",
+      "tags": [
+        "AI"
+      ],
+      "score": 12.44,
+      "raw_score": 8.277,
+      "published_hours_ago": 0,
+      "stars": 2897,
+      "image_url": "https://opengraph.githubassets.com/1/ashhart/TensorFold",
+      "badge": "Repo",
+      "deck": "LLM Inference Engine for Metal, CUDA and Vulkan. Updated <1h ago. 2897 stars, avg 15.1/day, created 192d ago.",
+      "meta": "GitHub · 2897 stars · avg 15.1/day · created 192d ago · updated <1h ago · up 6 · signal 12.44",
+      "rank": 55,
+      "rank_delta": 6
     }
   ],
   "sections": [
@@ -369,76 +367,76 @@
       "description": "Editorial picks across repos, papers, and community discussion.",
       "items": [
         {
-          "headline": "rtk-ai/rtk",
-          "title": "rtk-ai/rtk — CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
-          "url": "https://github.com/rtk-ai/rtk",
+          "headline": "langgenius/dify",
+          "title": "langgenius/dify — Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "url": "https://github.com/langgenius/dify",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 17.975,
-          "raw_score": 13.04,
-          "published_hours_ago": 3825,
-          "stars": 72291,
-          "image_url": "https://opengraph.githubassets.com/1/rtk-ai/rtk",
+          "score": 19.97,
+          "raw_score": 17.373,
+          "published_hours_ago": 4064,
+          "stars": 148584,
+          "image_url": "https://opengraph.githubassets.com/1/langgenius/dify",
           "badge": "Repo",
-          "deck": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 159d ago. 72291 stars, +800/7d, created 339d ago.",
-          "meta": "GitHub · 72291 stars · +800/7d · created 339d ago · updated 159d ago · down 2 · signal 17.98",
-          "rank": 12,
-          "rank_delta": -2
+          "deck": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production…",
+          "meta": "GitHub · 148584 stars · +800/7d · created 1357d ago · updated 169d ago · signal 19.97",
+          "rank": 2,
+          "rank_delta": null
         },
         {
-          "headline": "alibaba/open-code-review",
-          "title": "alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
-          "url": "https://github.com/alibaba/open-code-review",
-          "source": "github.com",
-          "tags": [
-            "AI"
-          ],
-          "score": 15.13,
-          "raw_score": 9.332,
-          "published_hours_ago": 6,
-          "stars": 62125,
-          "image_url": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
-          "badge": "Repo",
-          "deck": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ru…",
-          "meta": "GitHub · 62125 stars · avg 277.7/day · created 224d ago · updated 6h ago · up 39 · signal 15.13",
-          "rank": 25,
-          "rank_delta": 39
-        },
-        {
-          "headline": "ccch1mneyyy/dsh-Go",
-          "title": "ccch1mneyyy/dsh-Go — dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
-          "url": "https://github.com/ccch1mneyyy/dsh-Go",
+          "headline": "rohitg00/ai-engineering-from-scratch",
+          "title": "rohitg00/ai-engineering-from-scratch — Learn AI Engineering! Learn it. Build it. Ship it for others.",
+          "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
           "source": "github.com",
           "tags": [],
-          "score": 14.01,
-          "raw_score": 8.098,
-          "published_hours_ago": 2,
-          "stars": 81643,
-          "image_url": "https://opengraph.githubassets.com/1/ccch1mneyyy/dsh-Go",
+          "score": 12.726,
+          "raw_score": 8.518,
+          "published_hours_ago": 7,
+          "stars": 84516,
+          "image_url": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
           "badge": "Repo",
-          "deck": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。. Updated 2h ago. 81643 stars, avg 1286.6/day, created 64d ago.",
-          "meta": "GitHub · 81643 stars · avg 1286.6/day · created 64d ago · updated 2h ago · signal 14.01",
-          "rank": 59,
-          "rank_delta": 0
+          "deck": "Learn AI Engineering! Learn it. Build it. Ship it for others. Updated 7h ago. 84516 stars, avg 296.3/day, created 285d ago.",
+          "meta": "GitHub · 84516 stars · avg 296.3/day · created 285d ago · updated 7h ago · signal 12.73",
+          "rank": 44,
+          "rank_delta": null
         },
         {
-          "headline": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
-          "title": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
-          "url": "https://news.hada.io/topic?id=39803&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "Fraude - ‘Hall of Shame’ that records the Anthropic controversy",
+          "title": "Fraude - ‘Hall of Shame’ that records the Anthropic controversy",
+          "url": "https://news.hada.io/topic?id=39897&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
           ],
-          "score": 4.082,
+          "score": 4.657,
+          "raw_score": 2.644,
+          "published_hours_ago": 1,
+          "stars": 0,
+          "image_url": "/assets/news/thumb-ai.svg",
+          "badge": "Social",
+          "deck": "Community signal picked up on GeekNews 1h ago.",
+          "meta": "GeekNews · 1h ago · signal 4.66",
+          "rank": 231,
+          "rank_delta": null
+        },
+        {
+          "headline": "Added FastMCP-based MCP server function to FastAPI",
+          "title": "Added FastMCP-based MCP server function to FastAPI",
+          "url": "https://news.hada.io/topic?id=39898&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "source": "geeknews",
+          "tags": [
+            "social"
+          ],
+          "score": 4.182,
           "raw_score": 2.233,
           "published_hours_ago": 1,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
           "deck": "Community signal picked up on GeekNews 1h ago.",
-          "meta": "GeekNews · 1h ago · signal 4.08",
+          "meta": "GeekNews · 1h ago · signal 4.18",
           "rank": 999,
           "rank_delta": null
         }
@@ -450,151 +448,115 @@
       "description": "GitHub projects selected for this issue.",
       "items": [
         {
-          "headline": "rtk-ai/rtk",
-          "title": "rtk-ai/rtk — CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
-          "url": "https://github.com/rtk-ai/rtk",
+          "headline": "langgenius/dify",
+          "title": "langgenius/dify — Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+          "url": "https://github.com/langgenius/dify",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 17.975,
-          "raw_score": 13.04,
-          "published_hours_ago": 3825,
-          "stars": 72291,
-          "image_url": "https://opengraph.githubassets.com/1/rtk-ai/rtk",
+          "score": 19.97,
+          "raw_score": 17.373,
+          "published_hours_ago": 4064,
+          "stars": 148584,
+          "image_url": "https://opengraph.githubassets.com/1/langgenius/dify",
           "badge": "Repo",
-          "deck": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies. Updated 159d ago. 72291 stars, +800/7d, created 339d ago.",
-          "meta": "GitHub · 72291 stars · +800/7d · created 339d ago · updated 159d ago · down 2 · signal 17.98",
+          "deck": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production…",
+          "meta": "GitHub · 148584 stars · +800/7d · created 1357d ago · updated 169d ago · signal 19.97",
+          "rank": 2,
+          "rank_delta": null
+        },
+        {
+          "headline": "rohitg00/ai-engineering-from-scratch",
+          "title": "rohitg00/ai-engineering-from-scratch — Learn AI Engineering! Learn it. Build it. Ship it for others.",
+          "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+          "source": "github.com",
+          "tags": [],
+          "score": 12.726,
+          "raw_score": 8.518,
+          "published_hours_ago": 7,
+          "stars": 84516,
+          "image_url": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
+          "badge": "Repo",
+          "deck": "Learn AI Engineering! Learn it. Build it. Ship it for others. Updated 7h ago. 84516 stars, avg 296.3/day, created 285d ago.",
+          "meta": "GitHub · 84516 stars · avg 296.3/day · created 285d ago · updated 7h ago · signal 12.73",
+          "rank": 44,
+          "rank_delta": null
+        },
+        {
+          "headline": "addyosmani/agent-skills",
+          "title": "addyosmani/agent-skills — Production-grade engineering skills for AI coding agents.",
+          "url": "https://github.com/addyosmani/agent-skills",
+          "source": "github.com",
+          "tags": [
+            "AI"
+          ],
+          "score": 17.976,
+          "raw_score": 13.025,
+          "published_hours_ago": 3922,
+          "stars": 79637,
+          "image_url": "https://opengraph.githubassets.com/1/addyosmani/agent-skills",
+          "badge": "Repo",
+          "deck": "Production-grade engineering skills for AI coding agents. Updated 163d ago. 79637 stars, +800/7d, created 316d ago.",
+          "meta": "GitHub · 79637 stars · +800/7d · created 316d ago · updated 163d ago · up 1 · signal 17.98",
           "rank": 12,
-          "rank_delta": -2
+          "rank_delta": 1
         },
         {
-          "headline": "ZhuLinsen/daily_stock_analysis",
-          "title": "ZhuLinsen/daily_stock_analysis — LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
-          "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+          "headline": "mattpocock/skills",
+          "title": "mattpocock/skills — Skills for Real Engineers. Straight from my .agents directory.",
+          "url": "https://github.com/mattpocock/skills",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 17.762,
-          "raw_score": 12.867,
-          "published_hours_ago": 3844,
-          "stars": 58009,
-          "image_url": "https://opengraph.githubassets.com/1/ZhuLinsen/daily_stock_analysis",
+          "score": 17.578,
+          "raw_score": 12.978,
+          "published_hours_ago": 3853,
+          "stars": 180105,
+          "image_url": "https://opengraph.githubassets.com/1/mattpocock/skills",
           "badge": "Repo",
-          "deck": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications,…",
-          "meta": "GitHub · 58009 stars · +800/7d · created 352d ago · updated 160d ago · down 2 · signal 17.76",
-          "rank": 15,
-          "rank_delta": -2
+          "deck": "Skills for Real Engineers. Straight from my .agents directory. Updated 161d ago. 180105 stars, +800/7d, created 328d ago.",
+          "meta": "GitHub · 180105 stars · +800/7d · created 328d ago · updated 161d ago · up 1 · signal 17.58",
+          "rank": 13,
+          "rank_delta": 1
         },
         {
-          "headline": "NousResearch/hermes-agent",
-          "title": "NousResearch/hermes-agent — The agent that grows with you",
-          "url": "https://github.com/NousResearch/hermes-agent",
-          "source": "github.com",
-          "tags": [],
-          "score": 20.9,
-          "raw_score": 19.056,
-          "published_hours_ago": 3819,
-          "stars": 218250,
-          "image_url": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
-          "badge": "Repo",
-          "deck": "The agent that grows with you. Updated 159d ago. 218250 stars, +800/7d, created 523d ago.",
-          "meta": "GitHub · 218250 stars · +800/7d · created 523d ago · updated 159d ago · signal 20.90",
-          "rank": 1,
-          "rank_delta": null
-        },
-        {
-          "headline": "alibaba/open-code-review",
-          "title": "alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
-          "url": "https://github.com/alibaba/open-code-review",
+          "headline": "DietrichGebert/ponytail",
+          "title": "DietrichGebert/ponytail — Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+          "url": "https://github.com/DietrichGebert/ponytail",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 15.13,
-          "raw_score": 9.332,
-          "published_hours_ago": 6,
-          "stars": 62125,
-          "image_url": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
+          "score": 15.692,
+          "raw_score": 10.925,
+          "published_hours_ago": 3986,
+          "stars": 87146,
+          "image_url": "https://opengraph.githubassets.com/1/DietrichGebert/ponytail",
           "badge": "Repo",
-          "deck": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ru…",
-          "meta": "GitHub · 62125 stars · avg 277.7/day · created 224d ago · updated 6h ago · up 39 · signal 15.13",
-          "rank": 25,
-          "rank_delta": 39
-        },
-        {
-          "headline": "paperclipai/paperclip",
-          "title": "paperclipai/paperclip — The open-source app everyone uses to manage agents at work",
-          "url": "https://github.com/paperclipai/paperclip",
-          "source": "github.com",
-          "tags": [
-            "AI"
-          ],
-          "score": 20.597,
-          "raw_score": 15.47,
-          "published_hours_ago": 3819,
-          "stars": 74369,
-          "image_url": "https://opengraph.githubassets.com/1/paperclipai/paperclip",
-          "badge": "Repo",
-          "deck": "The open-source app everyone uses to manage agents at work. Updated 159d ago. 74369 stars, +789/7d, created 300d ago.",
-          "meta": "GitHub · 74369 stars · +789/7d · created 300d ago · updated 159d ago · down 2 · signal 20.60",
-          "rank": 7,
-          "rank_delta": -2
-        },
-        {
-          "headline": "lidge-jun/opencodex",
-          "title": "lidge-jun/opencodex — Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code",
-          "url": "https://github.com/lidge-jun/opencodex",
-          "source": "github.com",
-          "tags": [
-            "AI"
-          ],
-          "score": 13.619,
-          "raw_score": 9.12,
-          "published_hours_ago": 0,
-          "stars": 19225,
-          "image_url": "https://opengraph.githubassets.com/1/lidge-jun/opencodex",
-          "badge": "Repo",
-          "deck": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, and Claude Code. Updated <1h ago. 19225 stars, avg…",
-          "meta": "GitHub · 19225 stars · avg 100.2/day · created 192d ago · updated <1h ago · signal 13.62",
-          "rank": 30,
-          "rank_delta": null
-        },
-        {
-          "headline": "ccch1mneyyy/dsh-Go",
-          "title": "ccch1mneyyy/dsh-Go — dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
-          "url": "https://github.com/ccch1mneyyy/dsh-Go",
-          "source": "github.com",
-          "tags": [],
-          "score": 14.01,
-          "raw_score": 8.098,
-          "published_hours_ago": 2,
-          "stars": 81643,
-          "image_url": "https://opengraph.githubassets.com/1/ccch1mneyyy/dsh-Go",
-          "badge": "Repo",
-          "deck": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。. Updated 2h ago. 81643 stars, avg 1286.6/day, created 64d ago.",
-          "meta": "GitHub · 81643 stars · avg 1286.6/day · created 64d ago · updated 2h ago · signal 14.01",
-          "rank": 59,
+          "deck": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote. Updated 166d ago. 87146 stars, +800/7d, created 200d ago.",
+          "meta": "GitHub · 87146 stars · +800/7d · created 200d ago · updated 166d ago · signal 15.69",
+          "rank": 18,
           "rank_delta": 0
         },
         {
-          "headline": "vitali87/code-graph-rag",
-          "title": "vitali87/code-graph-rag — The ultimate RAG for your monorepo. Query, understand, and edit multi-language codebases with the power of AI and knowledge graphs",
-          "url": "https://github.com/vitali87/code-graph-rag",
+          "headline": "FalkorDB/FalkorDB",
+          "title": "FalkorDB/FalkorDB — A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).",
+          "url": "https://github.com/FalkorDB/FalkorDB",
           "source": "github.com",
           "tags": [
             "AI"
           ],
-          "score": 12.08,
-          "raw_score": 8.375,
+          "score": 12.174,
+          "raw_score": 8.499,
           "published_hours_ago": 0,
-          "stars": 5491,
-          "image_url": "https://opengraph.githubassets.com/1/vitali87/code-graph-rag",
+          "stars": 10588,
+          "image_url": "https://opengraph.githubassets.com/1/FalkorDB/FalkorDB",
           "badge": "Repo",
-          "deck": "The ultimate RAG for your monorepo. Query, understand, and edit multi-language codebases with the power of AI and knowledge graphs. Updated <1h ago. 5491 stars, avg 9.8/day, created 559d ag…",
-          "meta": "GitHub · 5491 stars · avg 9.8/day · created 559d ago · updated <1h ago · signal 12.08",
-          "rank": 53,
+          "deck": "A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG). Updated <…",
+          "meta": "GitHub · 10588 stars · avg 8.4/day · created 1258d ago · updated <1h ago · signal 12.17",
+          "rank": 47,
           "rank_delta": null
         },
         {
@@ -603,16 +565,54 @@
           "url": "https://github.com/Twigpine/openclaude",
           "source": "github.com",
           "tags": [],
-          "score": 13.154,
+          "score": 12.598,
           "raw_score": 8.629,
           "published_hours_ago": 0,
-          "stars": 34891,
+          "stars": 34898,
           "image_url": "https://opengraph.githubassets.com/1/Twigpine/openclaude",
           "badge": "Repo",
-          "deck": "Open terminal for any LLM. Updated <1h ago. 34891 stars, avg 128.9/day, created 271d ago.",
-          "meta": "GitHub · 34891 stars · avg 128.9/day · created 271d ago · updated <1h ago · signal 13.15",
-          "rank": 42,
-          "rank_delta": null
+          "deck": "Open terminal for any LLM. Updated <1h ago. 34898 stars, avg 128.4/day, created 272d ago.",
+          "meta": "GitHub · 34898 stars · avg 128.4/day · created 272d ago · updated <1h ago · up 2 · signal 12.60",
+          "rank": 41,
+          "rank_delta": 2
+        },
+        {
+          "headline": "ashhart/TensorFold",
+          "title": "ashhart/TensorFold — LLM Inference Engine for Metal, CUDA and Vulkan.",
+          "url": "https://github.com/ashhart/TensorFold",
+          "source": "github.com",
+          "tags": [
+            "AI"
+          ],
+          "score": 12.44,
+          "raw_score": 8.277,
+          "published_hours_ago": 0,
+          "stars": 2897,
+          "image_url": "https://opengraph.githubassets.com/1/ashhart/TensorFold",
+          "badge": "Repo",
+          "deck": "LLM Inference Engine for Metal, CUDA and Vulkan. Updated <1h ago. 2897 stars, avg 15.1/day, created 192d ago.",
+          "meta": "GitHub · 2897 stars · avg 15.1/day · created 192d ago · updated <1h ago · up 6 · signal 12.44",
+          "rank": 55,
+          "rank_delta": 6
+        },
+        {
+          "headline": "unslothai/unsloth",
+          "title": "unslothai/unsloth — Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+          "url": "https://github.com/unslothai/unsloth",
+          "source": "github.com",
+          "tags": [
+            "AI"
+          ],
+          "score": 16.984,
+          "raw_score": 14.877,
+          "published_hours_ago": 3896,
+          "stars": 68408,
+          "image_url": "https://opengraph.githubassets.com/1/unslothai/unsloth",
+          "badge": "Repo",
+          "deck": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more. Updated 162d ago. 68408 stars, +392/7d, created 1125d ago.",
+          "meta": "GitHub · 68408 stars · +392/7d · created 1125d ago · updated 162d ago · up 1 · signal 16.98",
+          "rank": 9,
+          "rank_delta": 1
         },
         {
           "headline": "tashfeenahmed/freellmapi",
@@ -622,16 +622,16 @@
           "tags": [
             "AI"
           ],
-          "score": 14.204,
-          "raw_score": 9.38,
-          "published_hours_ago": 7,
-          "stars": 69653,
+          "score": 14.764,
+          "raw_score": 9.755,
+          "published_hours_ago": 2,
+          "stars": 70098,
           "image_url": "https://opengraph.githubassets.com/1/tashfeenahmed/freellmapi",
           "badge": "Repo",
           "deck": "10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compatible endpoint. Smart routing, automatic failover,…",
-          "meta": "GitHub · 69653 stars · avg 278.4/day · created 250d ago · updated 7h ago · up 1 · signal 14.20",
+          "meta": "GitHub · 70098 stars · avg 278.8/day · created 251d ago · updated 2h ago · signal 14.76",
           "rank": 24,
-          "rank_delta": 1
+          "rank_delta": 0
         }
       ]
     },
@@ -641,173 +641,171 @@
       "description": "Research worth bookmarking for a deeper read.",
       "items": [
         {
-          "headline": "BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representati…",
-          "title": "BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representation",
-          "url": "https://huggingface.co/papers/2612.31909",
+          "headline": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+          "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+          "url": "https://huggingface.co/papers/2612.41456",
           "source": "huggingface.co",
           "tags": [
             "AI"
           ],
-          "score": 4.581,
-          "raw_score": 2.782,
-          "published_hours_ago": 67,
+          "score": 6.612,
+          "raw_score": 3.99,
+          "published_hours_ago": 23,
           "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.31909.png",
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41456.png",
           "badge": "Paper",
-          "deck": "Dark matter direct-detection experiments reconstruct rare particle interactions from faint optical signals. In the PandaX-4T detector, the transverse position of an interaction is encoded i…",
-          "meta": "HF Papers · 3d ago · signal 4.58",
-          "rank": 222,
+          "deck": "Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction by decoding per-frame depth and camera pose from hidden states while answer…",
+          "meta": "HF Papers · 23h ago · signal 6.61",
+          "rank": 162,
           "rank_delta": null
         },
         {
-          "headline": "R^2: Geometric Regressors Are Effective Point Cloud Registration Learners",
-          "title": "R^2: Geometric Regressors Are Effective Point Cloud Registration Learners",
-          "url": "https://huggingface.co/papers/2612.37025",
+          "headline": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodali…",
+          "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+          "url": "https://huggingface.co/papers/2612.27098",
           "source": "huggingface.co",
           "tags": [
             "AI"
           ],
-          "score": 4.18,
-          "raw_score": 2.603,
-          "published_hours_ago": 67,
+          "score": 6.382,
+          "raw_score": 3.861,
+          "published_hours_ago": 23,
           "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.37025.png",
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.27098.png",
           "badge": "Paper",
-          "deck": "We propose R^2, a point cloud registration framework that recasts registration as one-shot shared geometry regression. Instead of learning explicit correspondences or descriptors, R^2 predi…",
-          "meta": "HF Papers · 3d ago · signal 4.18",
-          "rank": 229,
+          "deck": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence.…",
+          "meta": "HF Papers · 23h ago · signal 6.38",
+          "rank": 171,
           "rank_delta": null
         },
         {
-          "headline": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
-          "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
-          "url": "https://huggingface.co/papers/2612.40532",
+          "headline": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+          "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+          "url": "https://huggingface.co/papers/2612.35525",
           "source": "huggingface.co",
           "tags": [
             "AI"
           ],
-          "score": 4.786,
-          "raw_score": 3.014,
-          "published_hours_ago": 67,
+          "score": 5.652,
+          "raw_score": 3.421,
+          "published_hours_ago": 23,
           "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40532.png",
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.35525.png",
           "badge": "Paper",
-          "deck": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three ca…",
-          "meta": "HF Papers · 3d ago · down 141 · signal 4.79",
-          "rank": 210,
-          "rank_delta": -141
+          "deck": "TRACER, a post-quantization K/V calibration method guided by causal attention sensitivity, reduces temporal error in quantized causal world models, improving visual quality while lowering l…",
+          "meta": "HF Papers · 23h ago · signal 5.65",
+          "rank": 186,
+          "rank_delta": null
         },
         {
-          "headline": "Omni-Agent: Harnessing Agents for Any Modality",
-          "title": "Omni-Agent: Harnessing Agents for Any Modality",
-          "url": "https://huggingface.co/papers/2612.35524",
+          "headline": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+          "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+          "url": "https://huggingface.co/papers/2612.40750",
           "source": "huggingface.co",
           "tags": [
             "AI"
           ],
-          "score": 4.777,
-          "raw_score": 3.075,
-          "published_hours_ago": 67,
+          "score": 5.509,
+          "raw_score": 3.112,
+          "published_hours_ago": 23,
           "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.35524.png",
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40750.png",
           "badge": "Paper",
-          "deck": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Na…",
-          "meta": "HF Papers · 3d ago · down 124 · signal 4.78",
-          "rank": 198,
-          "rank_delta": -124
+          "deck": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-spac…",
+          "meta": "HF Papers · 23h ago · signal 5.51",
+          "rank": 195,
+          "rank_delta": null
         },
         {
-          "headline": "Nesterov Policy Optimization",
-          "title": "Nesterov Policy Optimization",
-          "url": "https://huggingface.co/papers/2612.41057",
-          "source": "huggingface.co",
-          "tags": [
-            "AI"
-          ],
-          "score": 4.766,
-          "raw_score": 3.046,
-          "published_hours_ago": 67,
-          "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41057.png",
-          "badge": "Paper",
-          "deck": "Nesterov Policy Optimization, an off-policy reinforcement learning algorithm using a Nesterov-updated anchor policy, stabilizes training from stale and mismatched rollouts, improving task a…",
-          "meta": "HF Papers · 3d ago · down 141 · signal 4.77",
-          "rank": 203,
-          "rank_delta": -141
-        },
-        {
-          "headline": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
-          "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
-          "url": "https://huggingface.co/papers/2612.41443",
+          "headline": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
+          "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
+          "url": "https://huggingface.co/papers/2612.40471",
           "source": "huggingface.co",
           "tags": [],
-          "score": 4.045,
-          "raw_score": 2.673,
-          "published_hours_ago": 67,
+          "score": 5.448,
+          "raw_score": 3.224,
+          "published_hours_ago": 23,
           "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41443.png",
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40471.png",
           "badge": "Paper",
-          "deck": "PixRenderer is a VAE-free streaming generative renderer that uses structure conditioning and direct feature-to-pixel decoding to achieve faster, lower-memory, controllable photorealistic re…",
-          "meta": "HF Papers · 3d ago · signal 4.04",
-          "rank": 227,
+          "deck": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific da…",
+          "meta": "HF Papers · 23h ago · signal 5.45",
+          "rank": 191,
           "rank_delta": null
         },
         {
-          "headline": "Semantically-guided Dynamic Metric Learning for Zero-Shot Urban Traffic State Inference: Levera…",
-          "title": "Semantically-guided Dynamic Metric Learning for Zero-Shot Urban Traffic State Inference: Leveraging LLM-Augmented Knowledge Graphs",
-          "url": "http://arxiv.org/abs/2612.41272v1",
+          "headline": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+          "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+          "url": "https://huggingface.co/papers/2612.41334",
+          "source": "huggingface.co",
+          "tags": [
+            "AI"
+          ],
+          "score": 5.95,
+          "raw_score": 3.596,
+          "published_hours_ago": 23,
+          "stars": 0,
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41334.png",
+          "badge": "Paper",
+          "deck": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing the…",
+          "meta": "HF Papers · 23h ago · signal 5.95",
+          "rank": 179,
+          "rank_delta": null
+        },
+        {
+          "headline": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+          "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+          "url": "https://huggingface.co/papers/2612.37545",
+          "source": "huggingface.co",
+          "tags": [
+            "AI"
+          ],
+          "score": 5.927,
+          "raw_score": 3.575,
+          "published_hours_ago": 23,
+          "stars": 0,
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.37545.png",
+          "badge": "Paper",
+          "deck": "Basil 1B is a compute-efficient block diffusion language model that matches larger diffusion models and outperforms same-size autoregressive models on reasoning tasks while generating token…",
+          "meta": "HF Papers · 23h ago · signal 5.93",
+          "rank": 180,
+          "rank_delta": null
+        },
+        {
+          "headline": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+          "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+          "url": "https://huggingface.co/papers/2612.34357",
+          "source": "huggingface.co",
+          "tags": [],
+          "score": 4.958,
+          "raw_score": 2.896,
+          "published_hours_ago": 23,
+          "stars": 0,
+          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.34357.png",
+          "badge": "Paper",
+          "deck": "Angle-Scheduled Muon replaces Muon's implicit step decay with an explicit angular-step schedule that scales updates relative to current weight norms, improving language modeling and image c…",
+          "meta": "HF Papers · 23h ago · signal 4.96",
+          "rank": 223,
+          "rank_delta": null
+        },
+        {
+          "headline": "Shrinking the Exposure Envelope: Headless Data Mediation for Agentic Access in the Post-Quantum…",
+          "title": "Shrinking the Exposure Envelope: Headless Data Mediation for Agentic Access in the Post-Quantum Era",
+          "url": "http://arxiv.org/abs/2612.41280v1",
           "source": "arxiv.org",
           "tags": [
             "AI"
           ],
-          "score": 3.602,
-          "raw_score": 2.564,
-          "published_hours_ago": 73,
+          "score": 3.079,
+          "raw_score": 2.347,
+          "published_hours_ago": 102,
           "stars": 0,
           "image_url": "/assets/news/thumb-paper.svg",
           "badge": "Paper",
-          "deck": "Fresh arXiv paper from the ai cluster, posted 3d ago.",
-          "meta": "arXiv · 3d ago · down 167 · signal 3.60",
-          "rank": 230,
-          "rank_delta": -167
-        },
-        {
-          "headline": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-          "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-          "url": "https://huggingface.co/papers/2612.40749",
-          "source": "huggingface.co",
-          "tags": [
-            "AI"
-          ],
-          "score": 4.495,
-          "raw_score": 3.049,
-          "published_hours_ago": 67,
-          "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40749.png",
-          "badge": "Paper",
-          "deck": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solution…",
-          "meta": "HF Papers · 3d ago · down 143 · signal 4.50",
-          "rank": 201,
-          "rank_delta": -143
-        },
-        {
-          "headline": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
-          "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
-          "url": "https://huggingface.co/papers/2612.38888",
-          "source": "huggingface.co",
-          "tags": [
-            "AI"
-          ],
-          "score": 4.368,
-          "raw_score": 2.797,
-          "published_hours_ago": 91,
-          "stars": 0,
-          "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.38888.png",
-          "badge": "Paper",
-          "deck": "Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. While post-training rarely teaches model…",
-          "meta": "HF Papers · 4d ago · signal 4.37",
-          "rank": 221,
-          "rank_delta": null
+          "deck": "Fresh arXiv paper from the ai cluster, posted 4d ago.",
+          "meta": "arXiv · 4d ago · down 174 · signal 3.08",
+          "rank": 241,
+          "rank_delta": -174
         },
         {
           "headline": "Manicraft: Agentic Manipulation of Articulated Objects",
@@ -817,16 +815,16 @@
           "tags": [
             "AI"
           ],
-          "score": 3.165,
-          "raw_score": 2.435,
-          "published_hours_ago": 76,
+          "score": 3.067,
+          "raw_score": 2.336,
+          "published_hours_ago": 105,
           "stars": 0,
           "image_url": "/assets/news/thumb-paper.svg",
           "badge": "Paper",
-          "deck": "Fresh arXiv paper from the ai cluster, posted 3d ago.",
-          "meta": "arXiv · 3d ago · down 161 · signal 3.17",
-          "rank": 233,
-          "rank_delta": -161
+          "deck": "Fresh arXiv paper from the ai cluster, posted 4d ago.",
+          "meta": "arXiv · 4d ago · down 171 · signal 3.07",
+          "rank": 243,
+          "rank_delta": -171
         }
       ]
     },
@@ -836,9 +834,47 @@
       "description": "Directional signals from discussion-heavy sources.",
       "items": [
         {
-          "headline": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
-          "title": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
-          "url": "https://news.hada.io/topic?id=39803&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "Fraude - ‘Hall of Shame’ that records the Anthropic controversy",
+          "title": "Fraude - ‘Hall of Shame’ that records the Anthropic controversy",
+          "url": "https://news.hada.io/topic?id=39897&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "source": "geeknews",
+          "tags": [
+            "social"
+          ],
+          "score": 4.657,
+          "raw_score": 2.644,
+          "published_hours_ago": 1,
+          "stars": 0,
+          "image_url": "/assets/news/thumb-ai.svg",
+          "badge": "Social",
+          "deck": "Community signal picked up on GeekNews 1h ago.",
+          "meta": "GeekNews · 1h ago · signal 4.66",
+          "rank": 231,
+          "rank_delta": null
+        },
+        {
+          "headline": "Added FastMCP-based MCP server function to FastAPI",
+          "title": "Added FastMCP-based MCP server function to FastAPI",
+          "url": "https://news.hada.io/topic?id=39898&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "source": "geeknews",
+          "tags": [
+            "social"
+          ],
+          "score": 4.182,
+          "raw_score": 2.233,
+          "published_hours_ago": 1,
+          "stars": 0,
+          "image_url": "/assets/news/thumb-ai.svg",
+          "badge": "Social",
+          "deck": "Community signal picked up on GeekNews 1h ago.",
+          "meta": "GeekNews · 1h ago · signal 4.18",
+          "rank": 999,
+          "rank_delta": null
+        },
+        {
+          "headline": "After playing five rounds of chess, Astra won two and Fable lost all.",
+          "title": "After playing five rounds of chess, Astra won two and Fable lost all.",
+          "url": "https://news.hada.io/topic?id=39894&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
@@ -855,9 +891,9 @@
           "rank_delta": null
         },
         {
-          "headline": "세계적인 수배범이 된 마약상은 시에라리온을 통째로 ‘샀다’",
-          "title": "세계적인 수배범이 된 마약상은 시에라리온을 통째로 ‘샀다’",
-          "url": "https://news.hada.io/topic?id=39802&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "Prevent duplicate requests by only changing the UPDATE location without SELECT FOR UPDATE",
+          "title": "Prevent duplicate requests by only changing the UPDATE location without SELECT FOR UPDATE",
+          "url": "https://news.hada.io/topic?id=39895&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
@@ -874,158 +910,120 @@
           "rank_delta": null
         },
         {
-          "headline": "Dither - 셰이더로도 컴파일할 수 있는 크리에이티브 코딩 언어",
-          "title": "Dither - 셰이더로도 컴파일할 수 있는 크리에이티브 코딩 언어",
-          "url": "https://news.hada.io/topic?id=39799&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "What works will enter the public domain in 2027?",
+          "title": "What works will enter the public domain in 2027?",
+          "url": "https://news.hada.io/topic?id=39893&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
           ],
-          "score": 4.025,
-          "raw_score": 2.181,
-          "published_hours_ago": 2,
+          "score": 4.082,
+          "raw_score": 2.233,
+          "published_hours_ago": 1,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 2h ago.",
-          "meta": "GeekNews · 2h ago · signal 4.03",
+          "deck": "Community signal picked up on GeekNews 1h ago.",
+          "meta": "GeekNews · 1h ago · signal 4.08",
           "rank": 999,
           "rank_delta": null
         },
         {
-          "headline": "범죄나 폭력을 줄인다는 근거가 강한 11가지 전략",
-          "title": "범죄나 폭력을 줄인다는 근거가 강한 11가지 전략",
-          "url": "https://news.hada.io/topic?id=39798&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "headline": "Show GN: 3 Korean data APIs used in AI (keyword trends, cosmetics ranking, shopping ranking)",
+          "title": "Show GN: 3 Korean data APIs used in AI (keyword trends, cosmetics ranking, shopping ranking)",
+          "url": "https://news.hada.io/topic?id=39883&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
           "source": "geeknews",
           "tags": [
             "social"
           ],
-          "score": 3.97,
-          "raw_score": 2.13,
-          "published_hours_ago": 3,
+          "score": 3.967,
+          "raw_score": 2.034,
+          "published_hours_ago": 5,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 3h ago.",
-          "meta": "GeekNews · 3h ago · signal 3.97",
+          "deck": "Community signal picked up on GeekNews 5h ago.",
+          "meta": "GeekNews · 5h ago · signal 3.97",
           "rank": 999,
           "rank_delta": null
         },
         {
-          "headline": "CosyAI, 조합원이 GPU 서버를 공동 소유하는 AI 셀프 호스팅",
-          "title": "CosyAI, 조합원이 GPU 서버를 공동 소유하는 AI 셀프 호스팅",
-          "url": "https://news.hada.io/topic?id=39796&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-          "source": "geeknews",
+          "headline": "2026 was a great year for local AI models and I expect 2027 to be even more exciting.",
+          "title": "2026 was a great year for local AI models and I expect 2027 to be even more exciting. We now have LLMs that fit on a 32 GB MacBook (under 40B params) that are almost on par with Claude Opus 4.6 in coding and agentic tasks. If the pace of progress continu - X",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5xaDhlZWhKTEZmTmZFNEotRlpXa0NGQXhNZGhrNjZjVFR1NXBubk10ODVaMWppd3U0NXRzWloxV2FXVlNzUUt4c1JJNHhXWGtmS2dCY3dlLUotWHFhTGlV?oc=5",
+          "source": "x.com",
           "tags": [
+            "AI",
             "social"
           ],
-          "score": 3.97,
-          "raw_score": 2.13,
-          "published_hours_ago": 3,
+          "score": 3.502,
+          "raw_score": 2.001,
+          "published_hours_ago": 72,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
-          "deck": "Community signal picked up on GeekNews 3h ago.",
-          "meta": "GeekNews · 3h ago · signal 3.97",
+          "deck": "Community signal picked up on X 3d ago.",
+          "meta": "X · 3d ago · signal 3.50",
           "rank": 999,
           "rank_delta": null
         },
         {
-          "headline": "LLM vs RAG vs AI Agent vs Agentic AI. Confused about the difference?",
-          "title": "LLM vs RAG vs AI Agent vs Agentic AI. Confused about the difference? These four concepts are shaping how modern AI applications are built. But understanding when to use each one is more important than knowing the terminology. Here's a simple breakdow",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYTc5RkEtQ253SUducnZ4emR1TGtTZzcyWFVnN0xEeUtZaHVvOHNqbjBNQ1ZoalNPQld0SHBMMFRCT0hTaG1WVzBWdFFlb1FjLXQxVU42RHl5OE1fcEJZX1k1WGJXZ0lPS0pjbTV4VmpMNEFHTm1BZFRwVGJkTkZERzdrSmZ0aUZqVGcxbzNJZVloZ0NLUDZTdmVTREpRZjlWUGcwUjA5blhUSjZ4OGozZ0lGZ2xZQXJGZ3hUQ3p0Zw?oc=5",
+          "headline": "How CIOs can rescue ‘stranded’ agentic ROI https://t.co/KdHpmVsE4v - X",
+          "title": "How CIOs can rescue ‘stranded’ agentic ROI https://t.co/KdHpmVsE4v - X",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5FUGQ5YWw5aDJOMFdpUkJOQm9vTFhsRWZuS3lLdV9UNjJsVEFpNGRLeDNCeUczNDBqREQyQnhUcm45S2M1NzZrbnZEcC1FMHQ3cEFNQVFIUUlGaGJ1aHRZ?oc=5",
+          "source": "x.com",
+          "tags": [
+            "AI",
+            "social"
+          ],
+          "score": 3.442,
+          "raw_score": 2.001,
+          "published_hours_ago": 72,
+          "stars": 0,
+          "image_url": "/assets/news/thumb-ai.svg",
+          "badge": "Social",
+          "deck": "Community signal picked up on X 3d ago.",
+          "meta": "X · 3d ago · signal 3.44",
+          "rank": 999,
+          "rank_delta": null
+        },
+        {
+          "headline": "Swiggy might just be winning the agentic era of quick commerce because of it's unified app with…",
+          "title": "Swiggy might just be winning the agentic era of quick commerce because of it's unified app with Instamart and a single MCP for agents like Muse. I just got food and an HDMI cable home delivered from a single prompt (with just one more tap for approval to use - X",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9la2hHak1vTlBtV294YmhJbjVMeFdHRXJzRXBnQll4QlJ1NmpNdE1FOXBpd0JackZqWVdqMmhfT3QzTW0zMlJSdVYtOWw1WUtLNjh2WVU5ckpLTURlWnpwSA?oc=5",
+          "source": "x.com",
+          "tags": [
+            "AI",
+            "social"
+          ],
+          "score": 3.302,
+          "raw_score": 2.001,
+          "published_hours_ago": 72,
+          "stars": 0,
+          "image_url": "/assets/news/thumb-ai.svg",
+          "badge": "Social",
+          "deck": "Community signal picked up on X 3d ago.",
+          "meta": "X · 3d ago · signal 3.30",
+          "rank": 999,
+          "rank_delta": null
+        },
+        {
+          "headline": "Agentic AI Reads Your Website the Way a Screen Reader Does",
+          "title": "Agentic AI Reads Your Website the Way a Screen Reader Does",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxORmpZS2hONmk0V19DTnF3M3N4NWFsdHpLbGx5Q2lnekxKRGJ1b1kxMjhLTENPMzcySHZfcVJ3Z2MzWk9RcTBVclQ3Y0oteHp1cTM5dnZQbnNXc3FZbUo3ZS02NXBaN3ltRkVJbTYxajd6anVORlZ0eWFKazZyeU9pbHlGM20xZ1NtaDhURDMtdzhMNUM1OHMyQ3ZjNFAwTWJqamhWNWV0emZTNjZhUkxBanAzeXBRZ3hrRlA1aUNVME44d25sT3c?oc=5",
           "source": "linkedin.com",
           "tags": [
             "AI",
             "social"
           ],
-          "score": 3.531,
-          "raw_score": 2.125,
+          "score": 3.153,
+          "raw_score": 1.918,
           "published_hours_ago": 72,
           "stars": 0,
           "image_url": "/assets/news/thumb-ai.svg",
           "badge": "Social",
           "deck": "Community signal picked up on LinkedIn 3d ago.",
-          "meta": "LinkedIn · 3d ago · signal 3.53",
-          "rank": 999,
-          "rank_delta": null
-        },
-        {
-          "headline": "@serenawilliams Serena: from incredible serves to agentic servers. - X",
-          "title": "@serenawilliams Serena: from incredible serves to agentic servers. - X",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE50Z1FXSHVUcENqZnFLMkI4dVAtblV2QmRUSzNqOEI4LVpTeXdmZFVfVkF0Y042NWVFZjNnOVM2LVRCMW5QM1A2TGN4cUpHb3EwaTNKX1pCb2dYUS1RV1VtbHRn?oc=5",
-          "source": "x.com",
-          "tags": [
-            "AI",
-            "social"
-          ],
-          "score": 3.256,
-          "raw_score": 1.95,
-          "published_hours_ago": 72,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-ai.svg",
-          "badge": "Social",
-          "deck": "Community signal picked up on X 3d ago.",
-          "meta": "X · 3d ago · signal 3.26",
-          "rank": 999,
-          "rank_delta": null
-        },
-        {
-          "headline": "I’ve seen two agentic video editing tools launch in the last few scrolls. Bubble. - X",
-          "title": "I’ve seen two agentic video editing tools launch in the last few scrolls. Bubble. - X",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE85UW5ydkNNaVUxS0NuSkpWVHRsejBEWTlJeEJuc2Vzck9nMEFCWVJxSkRfQ0hUcjd0d2FSVkNGLVQxRXdCUGk4Qk92dXlUY29JWHIwdnU0R0ViXzU0Vmc?oc=5",
-          "source": "x.com",
-          "tags": [
-            "AI",
-            "social"
-          ],
-          "score": 3.256,
-          "raw_score": 1.95,
-          "published_hours_ago": 72,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-ai.svg",
-          "badge": "Social",
-          "deck": "Community signal picked up on X 3d ago.",
-          "meta": "X · 3d ago · signal 3.26",
-          "rank": 999,
-          "rank_delta": null
-        },
-        {
-          "headline": "This is the solve for making compile times good enough for agentic development.",
-          "title": "This is the solve for making compile times good enough for agentic development. To make it great, you have to replace the linker stage, and hope you aren’t on a Mac. - X",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBlRDIwek9VV3FEdXlhaVVkMVd6VzZrMnU2V1h4MHAtVUhpMnNFWHIyN3EyUF9tcGVGdFRJSUNybHVYMXNDZVd4VENFdk5FcU11TThmZGFsWUY?oc=5",
-          "source": "x.com",
-          "tags": [
-            "AI",
-            "social"
-          ],
-          "score": 3.116,
-          "raw_score": 1.95,
-          "published_hours_ago": 72,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-ai.svg",
-          "badge": "Social",
-          "deck": "Community signal picked up on X 3d ago.",
-          "meta": "X · 3d ago · signal 3.12",
-          "rank": 999,
-          "rank_delta": null
-        },
-        {
-          "headline": "JUST IN: Jensen Huang says NVIDIA, $NVDA, will become a frontier AI model company.",
-          "title": "JUST IN: Jensen Huang says NVIDIA, $NVDA, will become a frontier AI model company. In a new interview, Huang outlined NVIDIA's ambition to compete at the highest level of AI research, taking on OpenAI, Anthropic, Google and xAI. The company plans to b - X",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1zWEVhd2x6ZFdIZFhQUzJrMFMzbzM4MFliQ2ZLbl9NQkpJdXI5aThfTjl4OWdCYUtUcUtFZmNZN3VlYVNIN2gxZjZCdHRpZ2M1dlU5c0VZR1dlSzhoNHNuSA?oc=5",
-          "source": "x.com",
-          "tags": [
-            "social"
-          ],
-          "score": 2.984,
-          "raw_score": 1.794,
-          "published_hours_ago": 72,
-          "stars": 0,
-          "image_url": "/assets/news/thumb-ai.svg",
-          "badge": "Social",
-          "deck": "Community signal picked up on X 3d ago.",
-          "meta": "X · 3d ago · signal 2.98",
+          "meta": "LinkedIn · 3d ago · signal 3.15",
           "rank": 999,
           "rank_delta": null
         }
@@ -1043,11 +1041,11 @@
     },
     {
       "label": "GeekNews",
-      "value": 5
+      "value": 6
     },
     {
       "label": "X",
-      "value": 4
+      "value": 3
     },
     {
       "label": "arXiv",
@@ -1059,18 +1057,24 @@
     }
   ],
   "digest": {
-    "title": "AI News Brief — 2026-12-28",
-    "url": "/posts/2026-12-28-ai-news-digest/",
-    "description": "Repository pick: rtk-ai/rtk; paper pick: BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representati…; community pick: Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로. 10 repo picks, 10 paper picks, and 10 community items made this issue."
+    "title": "AI News Brief — 2026-12-29",
+    "url": "/posts/2026-12-29-ai-news-digest/",
+    "description": "Repository pick: langgenius/dify; paper pick: One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction; community pick: Fraude - ‘Hall of Shame’ that records the Anthropic controversy. 10 repo picks, 10 paper picks, and 10 community items made this issue."
   },
   "structured_digest": {
-    "title": "AI News Brief — 2026-12-28",
-    "url": "/posts/2026-12-28-ai-news-digest/",
-    "description": "Repository pick: rtk-ai/rtk; paper pick: BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representati…; community pick: Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로. 10 repo picks, 10 paper picks, and 10 community items made this issue."
+    "title": "AI News Brief — 2026-12-29",
+    "url": "/posts/2026-12-29-ai-news-digest/",
+    "description": "Repository pick: langgenius/dify; paper pick: One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction; community pick: Fraude - ‘Hall of Shame’ that records the Anthropic controversy. 10 repo picks, 10 paper picks, and 10 community items made this issue."
   },
   "beta_digest": null,
   "archive_url": "/posts/news-digest-archive/",
   "archives": [
+    {
+      "title": "AI News Brief — 2026-12-29",
+      "url": "/posts/2026-12-29-ai-news-digest/",
+      "date_label": "2026-12-29",
+      "description": "A look at today's releases spanning agentic infrastructure, multimodal models, and hardware stack interoperability."
+    },
     {
       "title": "AI News Brief — 2026-12-28",
       "url": "/posts/2026-12-28-ai-news-digest/",
@@ -1112,12 +1116,6 @@
       "url": "/posts/2026-12-22-ai-news-digest/",
       "date_label": "2026-12-22",
       "description": "Recent releases highlight ongoing advancements in AI agent tooling, multimodal processing, and foundational research papers."
-    },
-    {
-      "title": "AI News Brief — 2026-12-21",
-      "url": "/posts/2026-12-21-ai-news-digest/",
-      "date_label": "2026-12-21",
-      "description": "Recent releases highlight production-grade engineering skills for AI agents and new frameworks for diffusion-based robot policies."
     }
   ]
 }
