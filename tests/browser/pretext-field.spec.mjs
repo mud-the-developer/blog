@@ -481,7 +481,7 @@ test('global blog chrome is glass over space black with an inverted light mode a
   // CSS glass is what the home page shows without a graphics card.
   await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
   await page.goto('/');
-  const homeDark = await auditTheme(['.site-header', '.v3-work-tile-live']);
+  const homeDark = await auditTheme(['.site-header', '[data-glass]']);
   expect(homeDark.glass.every((item) => item.present && item.backdrop.includes('blur'))).toBe(true);
   expect(homeDark.hasPatterns).toBe(false);
   expect(homeDark.scrollWidth).toBeLessThanOrEqual(homeDark.clientWidth + 1);

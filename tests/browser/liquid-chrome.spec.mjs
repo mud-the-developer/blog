@@ -86,4 +86,7 @@ test('more contrast replaces the scene with opaque blocks', async ({ page }) => 
   await live(page);
   await page.emulateMedia({ contrast: 'more' });
   await expect(page.locator('html')).not.toHaveClass(/chrome-live/);
+  await page.emulateMedia({ contrast: 'no-preference' });
+  await live(page);
+  await expect(page.locator('[data-chrome-motion]')).toBeVisible();
 });

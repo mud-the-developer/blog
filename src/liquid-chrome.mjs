@@ -29,10 +29,9 @@ out vec4 color;
 float surface(vec2 p) {
   float t = time;
   vec2 q = p;
-  q += .62 * vec2(sin(1.15 * q.y + .31 * t), cos(.95 * q.x - .23 * t));
-  q += .40 * vec2(sin(1.9 * q.y - .21 * t + 1.3), cos(1.6 * q.x + .19 * t + .4));
-  q += .20 * vec2(sin(3.3 * q.y + .17 * t + 4.), cos(2.8 * q.x - .15 * t + 2.));
-  float h = sin(1.25 * q.x + .55 * q.y) + .55 * sin(1.7 * q.y - .8 * q.x + .12 * t) + .12 * sin(3.4 * q.x + 2.2 * q.y - .2 * t);
+  q += .58 * vec2(sin(1.15 * q.y + .31 * t), cos(.95 * q.x - .23 * t));
+  q += .30 * vec2(sin(1.9 * q.y - .21 * t + 1.3), cos(1.6 * q.x + .19 * t + .4));
+  float h = sin(1.25 * q.x + .55 * q.y) + .45 * sin(1.7 * q.y - .8 * q.x + .12 * t);
   vec2 away = p - press.xy;
   return h - press.z * exp(-dot(away, away) * 9.);
 }
@@ -72,7 +71,8 @@ void main() {
   shade = mix(shade, .36, smoothstep(.42, .60, -up) * (1. - smoothstep(.64, .90, -up)));
   shade += .20 * band(side, -.38, .07) + .10 * band(side, .52, .20);
 
-  float tone = mix(light, shade, dark);
+  // The full studio range competes with the page. Keep its shapes, close to the paper's own tone.
+  float tone = mix(mix(.90, light, .40), .045 + .36 * shade, dark);
   vec3 warm = vec3(1.004, 1., .988), cool = vec3(.955, .985, 1.02);
   color = vec4(clamp(tone, 0., 1.) * mix(cool, warm, smoothstep(.25, .85, tone)), 1.);
 }`;
@@ -118,7 +118,7 @@ void main() {
   // Contact and ambient shadow, down and to the right of the light.
   float near = exp(-max(edge(p - vec2(2., 5.), b), 0.) / 7.);
   float far = exp(-max(edge(p - vec2(5., 16.), b), 0.) / 17.);
-  float shadow = mix(.20 * near + .16 * far, .42 * near + .34 * far, dark);
+  float shadow = mix(.09 * near + .08 * far, .26 * near + .22 * far, dark);
   shadow *= 1. - smoothstep(${SHADOW - 14}., ${SHADOW}., d);
   if (inside <= 0.) { color = vec4(0., 0., 0., shadow); return; }
 
@@ -130,7 +130,7 @@ void main() {
 
   float s = clamp(-d / lip, 0., 1.), turn = 1. - s;
   float bend = turn * turn * (1. + turn);
-  vec2 at = page - n * bend * lip * 2.1;
+  vec2 at = page - n * bend * lip * 1.8;
 
   // Clear lip, frosted face. The face blur gathers a ring of samples from a small level.
   float frost = smoothstep(.55, 1., s) * smoothstep(0., lip * 1.15, -d);
@@ -142,8 +142,8 @@ void main() {
   face /= 8.;
   vec3 veil = mix(vec3(.985, .992, 1.), vec3(.075, .080, .092), dark);
   float across = clamp(dot(p / b, vec2(.35, .65)) * .5 + .5, 0., 1.);
-  // Thick enough for 4.5:1 secondary text over pure black (light) or pure white (dark) metal.
-  face = mix(face, veil, mix(mix(.88, .80, across), mix(.85, .88, across), dark));
+  // Thick enough for 4.5:1 secondary text over the darkest (light) or brightest (dark) metal.
+  face = mix(face, veil, mix(mix(.78, .68, across), mix(.72, .78, across), dark));
 
   vec3 clear = behind(at, 0.);
   clear = mix(clear, mix(vec3(1.), vec3(.16, .18, .21), dark), mix(.12, .18, dark));
@@ -156,15 +156,15 @@ void main() {
   float lit = dot(n, toLight);
   float fine = 1. - smoothstep(0., 1.1 + pixel, abs(d + 1.4));
   float sheen = exp(-square((s - .22) / .16));
-  c += fine * (.95 * pow(max(lit, 0.), 1.6) + .42 * pow(max(-lit, 0.), 4.)) * mix(1., .85, dark);
-  c += sheen * (.34 * pow(max(lit, 0.), 3.) + .10 * pow(max(-lit, 0.), 3.));
+  c += fine * (.80 * pow(max(lit, 0.), 1.6) + .30 * pow(max(-lit, 0.), 4.)) * mix(1., .55, dark);
+  c += sheen * (.20 * pow(max(lit, 0.), 3.) + .06 * pow(max(-lit, 0.), 3.)) * mix(1., .5, dark);
   float caustic = exp(-square((s - .80) / .10));
-  c += caustic * mix(.30, .20, dark) * pow(max(-lit, 0.), 2.);
-  c -= mix(.16, .10, dark) * exp(-square((s - .52) / .20)) * pow(max(-lit, 0.), 1.5);
+  c += caustic * mix(.16, .08, dark) * pow(max(-lit, 0.), 2.);
+  c -= mix(.08, .05, dark) * exp(-square((s - .52) / .20)) * pow(max(-lit, 0.), 1.5);
 
   // The pointer carries a small lamp along the rim.
   vec2 lamp = page - pointer.xy;
-  c += pointer.z * exp(-dot(lamp, lamp) / 26000.) * (fine * .8 + sheen * .28 + caustic * .12);
+  c += pointer.z * exp(-dot(lamp, lamp) / 26000.) * (fine * .4 + sheen * .12);
 
   // A thin cool contour keeps the block's boundary visible on bright metal.
   c = mix(c, mix(vec3(.37, .49, .57), vec3(.56, .66, .74), dark), .38 * (1. - smoothstep(0., .9 + pixel, abs(d + .5))) * (1. - max(lit, 0.)));
@@ -331,7 +331,7 @@ async function mount(field) {
     blocks = Array.from(document.querySelectorAll('[data-glass]'), (element) => {
       const { left, top: y, width, height } = element.getBoundingClientRect();
       const radius = Math.min(parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0, width / 2, height / 2);
-      return { box: [left + window.scrollX, y + top, width, height], radius, lip: Math.min(20, 10 + width / 48, height / 4) };
+      return { box: [left + window.scrollX, y + top, width, height], radius, lip: Math.min(12, 7 + width / 160, height / 5) };
     }).filter(({ box }) => box[2] > 0 && box[3] > 0);
     const width = root.clientWidth;
     if (width !== view[2]) tallest = 0;
@@ -352,7 +352,7 @@ async function mount(field) {
     last = now;
     if (stale) measure();
     if (!view[2] || !view[3]) return;
-    if (moving()) time += step;
+    if (moving()) time += step * 0.45;
     const goal = isDark() ? 1 : 0;
     dark = dark === null || !moving() ? goal : dark + (goal - dark) * Math.min(1, step * 7);
     if (Math.abs(goal - dark) < 0.004) dark = goal;
@@ -368,16 +368,19 @@ async function mount(field) {
     const follow = Math.min(1, step * 6);
     if (cursor.strength < 0.01) cursor.dent = [x, y];
     cursor.dent = [cursor.dent[0] + (x - cursor.dent[0]) * follow, cursor.dent[1] + (y - cursor.dent[1]) * follow];
-    cursor.strength += ((awake ? 0.42 : 0) - cursor.strength) * Math.min(1, step * 2.4);
+    cursor.strength += ((awake ? 0.2 : 0) - cursor.strength) * Math.min(1, step * 2.4);
     shine += ((moving() && cursor.at > 0 ? 1 : 0) - shine) * follow;
 
     scene.draw({
       view, ratio, time, dark, blocks,
-      span: Math.max(230, Math.min(400, 150 + view[2] * 0.19)),
+      span: Math.max(280, Math.min(560, 200 + view[2] * 0.25)),
       press: [...cursor.dent, cursor.strength],
       pointer: [x, y, shine],
     });
-    if (!root.classList.contains('chrome-live')) root.classList.add('chrome-live');
+    if (!root.classList.contains('chrome-live')) {
+      root.classList.add('chrome-live');
+      label();
+    }
   }
 
   // Two steps down when a device cannot keep up: fewer pixels, then a still picture.
@@ -397,7 +400,13 @@ async function mount(field) {
   let previous = 0;
   function tick(now) {
     request = 0;
-    if (lost || document.hidden || plain.matches) return;
+    if (lost || document.hidden) return;
+    // Reading `matches` here can use up the change event, so this path must finish the job itself.
+    if (plain.matches) {
+      root.classList.remove('chrome-live');
+      label();
+      return;
+    }
     if (previous && moving()) pace(now - previous);
     previous = moving() ? now : 0;
     if (urgent || now - last >= FRAME - 4) {

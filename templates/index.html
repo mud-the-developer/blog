@@ -126,15 +126,15 @@
       </div>
     </section>
     {% endif %}
-    <section class="v3-section" aria-labelledby="section-work">
-      <div class="v3-section-head" data-glass>
+    <section class="v3-section" data-glass aria-labelledby="section-work">
+      <div class="v3-section-head">
         <h2 id="section-work">Selected Work</h2>
         <a class="v3-section-more" href="/projects/">All projects ({{ project_count }}) →</a>
       </div>
       <div class="v3-work-grid">
         {% for project in featured_projects %}
         {% if project.category != "system" %}
-        <article class="v3-work-tile v3-work-card" data-work-item data-glass>
+        <article class="v3-work-tile v3-work-card" data-work-item>
           {% include "project-preview.html" %}
           <div class="v3-tile-meta">
             <span class="v3-tile-tag">{% if project.category == "demo" %}MWC demo{% else %}Open source{% endif %}</span>
@@ -153,7 +153,7 @@
         </article>
         {% endif %}
         {% endfor %}
-        <article class="v3-work-tile v3-work-tile-live v3-glass-panel v3-work-card" data-work-item data-glass>
+        <article class="v3-work-tile v3-work-tile-live v3-work-card" data-work-item>
           <h3 class="v3-tile-title"><a href="/cfp/">Call for Papers</a></h3>
           {% match cfp_snapshot %}
           {% when Some with (snapshot) %}
@@ -166,7 +166,7 @@
             <a class="v3-tile-link-muted" href="/posts/cfp-radar-system/">How I track deadlines</a>
           </div>
         </article>
-        <article class="v3-work-tile v3-work-tile-live v3-glass-panel v3-work-card" data-work-item data-glass>
+        <article class="v3-work-tile v3-work-tile-live v3-work-card" data-work-item>
           <h3 class="v3-tile-title"><a href="/news/">AI News Digest</a></h3>
           <p class="v3-tile-desc">{{ news_latest_date }} · {{ news_latest_title }}</p>
           <div class="v3-tile-foot">
