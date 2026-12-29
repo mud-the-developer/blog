@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "date": "2026-12-28",
+  "considered": 305,
+  "picks": [
+    {
+      "url": "https://arxiv.org/abs/2612.42657",
+      "title": "LeanRAN: Toward Energy-Efficient Convergence of Wireless and AI Services on Shared 6G Infrastructure",
+      "source": "arXiv",
+      "published": "2026-12-26",
+      "kind": "Paper",
+      "topic": "Hardware",
+      "headline": "Processes radio signals as physical paths",
+      "line": "Base stations work on the few paths signals travel instead of dense channel data.",
+      "why": "It targets AI-RAN, where radio processing and language models share GPUs at the base station.",
+      "method": "LeanRAN runs radio processing directly on path descriptions of the channel state information (measurements of the radio link), without rebuilding the dense data.",
+      "tested": "Measured across three GPUs with 256 antennas.",
+      "missing": "The abstract states outputs match dense processing only under the same channel model.",
+      "figure": {
+        "type": "reduce",
+        "before": "Dense channel data",
+        "after": "Signal paths only",
+        "shape": "paths"
+      },
+      "metric": {
+        "type": "change",
+        "label": "GPU energy use",
+        "low": 41,
+        "high": 53,
+        "direction": "less",
+        "upto": false,
+        "tradeoff": false
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.33777",
+      "title": "Compressed KV Cache Migration for Low-Latency Edge LLM Handover",
+      "source": "arXiv",
+      "published": "2026-12-21",
+      "kind": "Paper",
+      "topic": "Network",
+      "headline": "Moves only key model memory during handover",
+      "line": "The old base station sends selected cache entries so the new one resumes generating sooner.",
+      "why": "It links handover control with language models served at base stations.",
+      "method": "The source station uses attention weights (the model's own importance scores) to choose which key-value cache entries, its working memory, to transfer.",
+      "tested": "Llama-3.1 models with measured attention scores and delay parameters.",
+      "missing": "The abstract does not say the delays were measured during live handovers.",
+      "figure": {
+        "type": "split",
+        "left": "Old base station",
+        "right": "New base station",
+        "crosses": "Key cache entries",
+        "left_icon": "tower",
+        "right_icon": "tower"
+      },
+      "metric": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.41804",
+      "title": "OpenWiRAN: Bringing Wi-Fi Access Points under the Control of a Standard O-RAN Near-RT RIC",
+      "source": "arXiv",
+      "published": "2026-12-25",
+      "kind": "Paper",
+      "topic": "Network",
+      "headline": "Puts Wi-Fi under an O-RAN controller",
+      "line": "Access points report measurements to a standard O-RAN controller, which sends back control actions.",
+      "why": "It extends O-RAN control applications, called xApps, to observe and act on Wi-Fi networks.",
+      "method": "A lightweight agent on the access point connects it to an unmodified near-real-time controller, mapping Wi-Fi measurements and actions onto O-RAN interfaces.",
+      "tested": "Testbed with one access point and five Wi-Fi stations.",
+      "missing": "The testbed is small, so behaviour with many access points or stations is not shown.",
+      "figure": {
+        "type": "loop",
+        "first": "Access point reports",
+        "second": "O-RAN controller",
+        "third": "Adjust Wi-Fi",
+        "first_icon": "router",
+        "second_icon": "server",
+        "third_icon": "router"
+      },
+      "metric": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.31103",
+      "title": "Joint Runtime Optimization of Expert Count and Precision for Efficient On-Device MoE Inference",
+      "source": "arXiv",
+      "published": "2026-12-18",
+      "kind": "Paper",
+      "topic": "Model",
+      "headline": "Picks experts and precision for each token",
+      "line": "For each token, the system trades the number of experts used against their numerical precision.",
+      "why": "It concerns running compressed language models on phones and edge hardware.",
+      "method": "In a mixture-of-experts model (many specialist sub-networks), the system predicts the error of each setting and chooses one within a shared average bit budget.",
+      "tested": "Qwen3-30B-A3B on Jetson Orin Nano and Google Pixel 11.",
+      "missing": "Average accuracy still falls by 1.31 to 3.02 percentage points relative to the BF16 reference.",
+      "figure": {
+        "type": "route",
+        "input": "Each token",
+        "chooser": "Bit budget choice",
+        "input_icon": "data",
+        "options": [
+          {
+            "label": "More experts, coarser",
+            "icon": "model"
+          },
+          {
+            "label": "Fewer experts, finer",
+            "icon": "model"
+          }
+        ]
+      },
+      "metric": {
+        "type": "change",
+        "label": "decoding energy per token",
+        "low": 49.9,
+        "high": 73.8,
+        "direction": "less",
+        "upto": false,
+        "tradeoff": false
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.40881",
+      "title": "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs",
+      "source": "arXiv",
+      "published": "2026-12-24",
+      "kind": "Paper",
+      "topic": "Hardware",
+      "headline": "Catches phone AI chips changing answers",
+      "line": "Sending one prompt twice reveals when a phone's AI processor starts giving different answers.",
+      "why": "It affects the reliability of language models running on phones, specifically on Qualcomm neural processors.",
+      "method": "The authors trace the variation to a timing race in llama.cpp and fix it. For unchangeable runtimes, a proxy detects changes by repeating a prompt.",
+      "tested": "Qualcomm chips across three generations, compared with other processors.",
+      "missing": "The abstract ties the cause to llama.cpp, not to the other runtimes that also showed variation.",
+      "figure": {
+        "type": "steps",
+        "first": "Send prompt twice",
+        "second": "Spot changed answer",
+        "third": "Apply a remedy",
+        "first_icon": "phone",
+        "second_icon": "data",
+        "third_icon": "chip"
+      },
+      "metric": {
+        "type": "change",
+        "label": "typical fix latency",
+        "low": 6,
+        "high": 10,
+        "direction": "more",
+        "upto": false,
+        "tradeoff": true
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.43177",
+      "title": "Bits Are Cheap, Dimensions Are Not: Compression Hurts Language Models by Erasing Their Own Signal",
+      "source": "arXiv",
+      "published": "2026-12-27",
+      "kind": "Paper",
+      "topic": "Compression",
+      "headline": "Repairs signal lost in heavy compression",
+      "line": "Rescaling weakened values and penalizing dropped blocks keeps a heavily compressed model cache more accurate.",
+      "why": "It addresses model compression, including very low-bit storage of the key-value cache, a model's working memory.",
+      "method": "Error is split into random noise and erasure of the original signal. Models tolerate noise far better, so the fix counters erasure.",
+      "tested": "Five language models, two domains; cache accuracy on GSM8K and HumanEval.",
+      "missing": "At 1 bit, accuracy remains well below the uncompressed result.",
+      "figure": {
+        "type": "steps",
+        "first": "Compressed memory",
+        "second": "Rescale weak values",
+        "third": "Better answers",
+        "first_icon": "memory",
+        "second_icon": "gauge",
+        "third_icon": "model"
+      },
+      "metric": {
+        "type": "pair",
+        "label": "accuracy at 1 bit",
+        "new": 48.4,
+        "old": 28.3,
+        "unit": "%",
+        "old_name": "Without fix"
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.34918",
+      "title": "Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU",
+      "source": "arXiv",
+      "published": "2026-12-21",
+      "kind": "Paper",
+      "topic": "Compression",
+      "headline": "Shares one memory cache across model loops",
+      "line": "A model that reuses its layers keeps one shared cache instead of one per loop.",
+      "why": "It cuts memory and energy needs for language models decoding on an edge GPU.",
+      "method": "Fine-tuning lets looped transformers, which reuse one stack of layers, share a key-value cache. A controller also limits draft tokens that waste energy.",
+      "tested": "Four looped transformers on a Jetson AGX Thor.",
+      "missing": "The comparison is for single-user decoding, and mean accuracy falls slightly against the original models.",
+      "figure": {
+        "type": "reduce",
+        "before": "Cache for every loop",
+        "after": "One shared cache",
+        "shape": "compact"
+      },
+      "metric": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.32276",
+      "title": "Resilience in 6G MIMO Beamforming Systems",
+      "source": "arXiv",
+      "published": "2026-12-19",
+      "kind": "Paper",
+      "topic": "Network",
+      "headline": "Predicts beam trouble before service drops",
+      "line": "A learned predictor manages beams early, so moving users are less likely to lose alignment.",
+      "why": "It covers beam management and self-healing beamforming, and discusses how both fit the O-RAN architecture.",
+      "method": "A recurrent neural network guides proactive beam management. A separate self-healing step restores beam quality when some antenna elements fail.",
+      "tested": "Simulation.",
+      "missing": "The abstract gives no size for the efficiency gain over other methods.",
+      "figure": {
+        "type": "beam",
+        "source": "Antenna array",
+        "beam": "Beam chosen early",
+        "target": "Moving user",
+        "target_icon": "user"
+      },
+      "metric": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.35758",
+      "title": "Just-in-Time Speculative Decoding",
+      "source": "arXiv",
+      "published": "2026-12-21",
+      "kind": "Paper",
+      "topic": "Model",
+      "headline": "Learns a draft model while generating",
+      "line": "A simple drafter learns from each checked result, speeding up the large model without prior training.",
+      "why": "It speeds up language-model decoding through speculative decoding, where a cheap drafter proposes text for the main model to verify.",
+      "method": "A kernel regression model, a lightweight similarity-based predictor, is fitted on the main model's internal states and updated after each verification step.",
+      "tested": "Seven language models from 0.6B to 70B parameters.",
+      "missing": "It is only described as competitive with trained drafters, and the hardware used is not stated.",
+      "figure": {
+        "type": "loop",
+        "first": "Draft next words",
+        "second": "Main model checks",
+        "third": "Update the drafter",
+        "first_icon": "model",
+        "second_icon": "model",
+        "third_icon": "data"
+      },
+      "metric": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.36899",
+      "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+      "source": "arXiv",
+      "published": "2026-12-21",
+      "kind": "Paper",
+      "topic": "Input",
+      "headline": "Splits assistant work between laptop and cloud",
+      "line": "Each turn goes to an on-device or cloud model based on difficulty and tool needs.",
+      "why": "It divides language-model work between a user's device and a server.",
+      "method": "A desktop agent selects a model at every turn and keeps a separate working context for each, built from a shared history.",
+      "tested": "Nine simulated multi-turn conversations, plus separate on-device speed tests.",
+      "missing": "The mean quality score drops from 95.53 to 86.44 compared with using only the cloud.",
+      "figure": {
+        "type": "route",
+        "input": "User request",
+        "chooser": "Difficulty and tools",
+        "input_icon": "user",
+        "options": [
+          {
+            "label": "On-device model",
+            "icon": "laptop"
+          },
+          {
+            "label": "Cloud model",
+            "icon": "cloud"
+          }
+        ]
+      },
+      "metric": {
+        "type": "change",
+        "label": "cloud token use",
+        "low": 42.61,
+        "high": 42.61,
+        "direction": "less",
+        "upto": false,
+        "tradeoff": false
+      }
+    }
+  ]
+}
