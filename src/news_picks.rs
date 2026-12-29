@@ -1,6 +1,6 @@
-//! Daily news picks: a few items, each explained by a drawing assembled from reusable parts.
+//! Weekly news picks: a few items, each explained by a drawing assembled from reusable parts.
 //!
-//! `scripts/news_picks.py` writes one JSON file per day. The parts live in
+//! `scripts/news_picks.py` writes one JSON file per week, dated on the Monday after it. The parts live in
 //! `templates/news_figures.svg`; this module validates a file and lays the parts out.
 
 use std::{fmt::Write, fs, path::Path};
@@ -12,7 +12,8 @@ use crate::{BlogResult, issue_day, xml_escape};
 
 pub const DIR: &str = "data/news/picks";
 /// `/news/` returns to the collected digest when the picks fall further behind than this.
-const FRESH_DAYS: i64 = 3;
+/// Both appear on Mondays, so one missed week is tolerated.
+const FRESH_DAYS: i64 = 10;
 const LABEL_LIMIT: usize = 28;
 /// Written by `scripts/news-figures/build.py`, one symbol per line.
 const SPRITE: &str = include_str!("../templates/news_figures.svg");
@@ -276,8 +277,8 @@ pub fn load(dir: &Path) -> BlogResult<Vec<Issue>> {
 
 fn parse(raw: &str) -> BlogResult<Issue> {
     let issue = parse_unbounded(raw)?;
-    if !(1..=5).contains(&issue.picks.len()) {
-        return Err("a day has one to five picks".into());
+    if !(1..=10).contains(&issue.picks.len()) {
+        return Err("an issue has one to ten picks".into());
     }
     Ok(issue)
 }
@@ -307,13 +308,20 @@ impl Issue {
         format!("/news/{}/", self.date)
     }
 
-    pub fn day(&self) -> String {
-        format!(
-            "{} {} {}",
-            self.date.day(),
-            self.date.month(),
-            self.date.year()
-        )
+    /// The seven days before the issue came out, such as "21–27 December 2026".
+    pub fn week(&self) -> String {
+        let (first, last) = (
+            self.date - time::Duration::days(7),
+            self.date - time::Duration::days(1),
+        );
+        let end = format!("{} {} {}", last.day(), last.month(), last.year());
+        if first.year() != last.year() {
+            format!("{} {} {} – {end}", first.day(), first.month(), first.year())
+        } else if first.month() != last.month() {
+            format!("{} {} – {end}", first.day(), first.month())
+        } else {
+            format!("{}–{end}", first.day())
+        }
     }
 
     /// One line for the home page and feed.
@@ -1180,11 +1188,23 @@ mod tests {
     #[test]
     fn picks_give_way_to_the_digest_only_when_they_fall_behind() {
         let issues = [parse(&issue(&figures("a")[0], "null")).unwrap()];
-        assert!(current(&issues, Some(date!(2027 - 01 - 01))).is_some());
-        assert!(current(&issues, Some(date!(2027 - 01 - 02))).is_none());
+        assert!(current(&issues, Some(date!(2027 - 01 - 08))).is_some());
+        assert!(current(&issues, Some(date!(2027 - 01 - 09))).is_none());
         assert!(current(&issues, Some(date!(2026 - 12 - 20))).is_some());
         assert!(current(&issues, None).is_some());
         assert!(current(&[], None).is_none());
+    }
+
+    #[test]
+    fn an_issue_names_the_week_before_its_monday() {
+        for (date, week) in [
+            ("2026-12-28", "21–27 December 2026"),
+            ("2026-12-07", "30 November – 6 December 2026"),
+            ("2027-01-04", "28 December 2026 – 3 January 2027"),
+        ] {
+            let raw = issue(&figures("a")[0], "null").replace("2026-12-29", date);
+            assert_eq!(parse(&raw).unwrap().week(), week);
+        }
     }
 
     #[test]

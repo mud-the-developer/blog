@@ -2,7 +2,7 @@ name: Update News Digest
 
 on:
   schedule:
-    - cron: "20 15 * * *"
+    - cron: "20 15 * * 0" # Monday 00:20 KST
   workflow_dispatch:
     inputs:
       date:
@@ -166,7 +166,7 @@ jobs:
 
           git add -A -- "${paths[@]}"
           issue_date="$(date +%F)"
-          git commit -m "Refresh the daily news digest for ${issue_date}"
+          git commit -m "Refresh the news digest for ${issue_date}"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Push news artifacts

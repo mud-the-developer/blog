@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {% include "favicon.html" %}
-  <meta name="description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.day() }}: {{ issue.summary() }}." />
+  <meta name="description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.week() }}: {{ issue.summary() }}." />
   <link rel="canonical" href="https://mud-blog.pages.dev{% if latest %}/news/{% else %}{{ issue.url() }}{% endif %}" />
-  <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Daily AI News Digest RSS" href="/news/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — News RSS" href="/news/rss.xml" />
   <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Research &amp; Systems RSS" href="/rss.xml" />
   <meta property="og:site_name" content="mud blog" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="{% if latest %}News{% else %}News, {{ issue.day() }}{% endif %} — Jinhyuk Kim" />
-  <meta property="og:description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.day() }}: {{ issue.summary() }}." />
+  <meta property="og:title" content="{% if latest %}News{% else %}News, {{ issue.week() }}{% endif %} — Jinhyuk Kim" />
+  <meta property="og:description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.week() }}: {{ issue.summary() }}." />
   <meta property="og:url" content="https://mud-blog.pages.dev{% if latest %}/news/{% else %}{{ issue.url() }}{% endif %}" />
   <meta property="og:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{% if latest %}News{% else %}News, {{ issue.day() }}{% endif %} — Jinhyuk Kim" />
-  <meta name="twitter:description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.day() }}: {{ issue.summary() }}." />
+  <meta name="twitter:title" content="{% if latest %}News{% else %}News, {{ issue.week() }}{% endif %} — Jinhyuk Kim" />
+  <meta name="twitter:description" content="New papers and code on radio networks and on-device AI, each explained by one drawing. {{ issue.week() }}: {{ issue.summary() }}." />
   <meta name="twitter:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
-  <title>{% if latest %}News{% else %}News, {{ issue.day() }}{% endif %} — Jinhyuk Kim</title>
+  <title>{% if latest %}News{% else %}News, {{ issue.week() }}{% endif %} — Jinhyuk Kim</title>
   <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,7 +57,7 @@
   {{ issue.sprite()|safe }}
   <main id="main" tabindex="-1" class="np-shell">
     <header class="np-head">
-      <p class="np-date"><time datetime="{{ issue.date }}">{{ issue.day() }}</time></p>
+      <p class="np-date">{{ issue.week() }}</p>
       <h1>News</h1>
     </header>
 
@@ -99,8 +99,8 @@
       {% if !earlier.is_empty() %}
       <h2>Earlier picks</h2>
       <ul>
-        {% for day in earlier %}
-        <li><a href="{{ day.url() }}"><time datetime="{{ day.date }}">{{ day.date }}</time><span>{{ day.summary() }}</span></a></li>
+        {% for past in earlier %}
+        <li><a href="{{ past.url() }}"><b>{{ past.week() }}</b><span>{{ past.summary() }}</span></a></li>
         {% endfor %}
       </ul>
       {% endif %}

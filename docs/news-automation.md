@@ -1,6 +1,6 @@
 # News automation
 
-The blog keeps a daily AI news digest and supports keyword-focused manual issues.
+The blog publishes weekly news picks and a weekly digest of collected items, and supports keyword-focused manual issues.
 
 ## Interactive search-backed issue drafting
 
@@ -29,18 +29,18 @@ The function uses selected searched candidates first, adds deployed blog assets 
 - PDF export uses the browser print dialog; choose **Save as PDF**. The printout separates the generated draft from its selected source cards. Those cards are evidence to review, not verification of the draft's claims.
 - Generated Markdown/JSON/cache text is read and written as UTF-8 on all platforms. Raw `mempalace_context` is never included in public hub JSON; local memory may still be sent intentionally to the configured AI provider as editorial context. Use `--no-mempalace` to disable that enrichment.
 
-## Daily picks
+## Weekly picks
 
-`/news/` shows up to five new papers or repositories, each explained by one drawing. Every day keeps its own page at `/news/YYYY-MM-DD/`. The collected digest described below stays at `/news/archive/`, and `/news/` shows it again when the newest picks are more than three days older than the newest digest.
+`/news/` shows up to ten new papers or repositories from one week, each explained by one drawing. An issue is dated on the Monday after its week (KST) and keeps its own page at `/news/YYYY-MM-DD/`. The collected digest described below stays at `/news/archive/`, and `/news/` shows it again when the newest picks are more than ten days older than the newest digest.
 
 `scripts/news_picks.py` makes one file, `data/news/picks/YYYY-MM-DD.json`:
 
-1. It collects recent papers from two arXiv queries and Hugging Face, and repositories created within 14 days.
-2. It drops papers and repositories picked before, repositories any retained digest listed, and copies of known projects.
-3. It sends at most 24 items to Claude through TimelyAI, which picks some and fills in the labels of a drawing.
+1. It collects papers of the last ten days from two arXiv queries and Hugging Face, and repositories created within 14 days. The window ends on Monday at 00:00, also when the run is late.
+2. It drops papers and repositories picked before, repositories an earlier retained digest listed, and copies of known projects.
+3. It sends at most 40 items to Claude through TimelyAI, which picks some and fills in the labels of a drawing.
 4. Code checks the reply: quotes, numbers and names must occur in the source text. A second request looks for claims the source does not support. A pick that fails is left out, never repaired. If only its number fails, the pick stays without one.
 
-A run makes two paid requests and does not retry them. An existing file for the day ends the run before any request. The key comes from `TIMELY_API_KEY` or `~/.config/mud-blog/timely.env` (mode 600).
+A run makes two paid requests and does not retry them. An existing file for the week ends the run before any request. The key comes from `TIMELY_API_KEY` or `~/.config/mud-blog/timely.env` (mode 600).
 
 ```bash
 python3 scripts/news_picks.py --collect-only --save-candidates /tmp/candidates.json  # free
@@ -55,21 +55,21 @@ The drawings use a fixed set of parts. `scripts/news-figures/build.py` builds ea
 
 ### Publishing from a workstation
 
-TimelyAI refuses GitHub's runners, so `scripts/publish-news-picks.sh` runs locally. It works in its own clone under `~/.local/share/mud-blog/news-publisher`, builds the site, and pushes the one new file. If the push fails, the next run reuses the paid result. The timer is not installed by default:
+TimelyAI refuses GitHub's runners, so `scripts/publish-news-picks.sh` runs locally. It works in its own clone under `~/.local/share/mud-blog/news-publisher`, builds the site, and pushes the one new file. If the push fails, the next run reuses the paid result. Run it once by hand, then install the timer:
 
 ```bash
-scripts/publish-news-picks.sh   # first run: creates the clone and publishes today
+scripts/publish-news-picks.sh   # first run: creates the clone and publishes this week's issue
 install -Dm644 -t ~/.config/systemd/user ops/news-picks.service ops/news-picks.timer
 systemctl --user daemon-reload
 systemctl --user enable --now news-picks.timer
 loginctl enable-linger          # also run while logged out
 ```
 
-Check it with `systemctl --user status news-picks` and stop it with `systemctl --user disable --now news-picks.timer`. A computer that was off publishes the current day only.
+Check it with `systemctl --user status news-picks` and stop it with `systemctl --user disable --now news-picks.timer`. The timer fires on Monday at 04:30 and tries again on Monday at 12:30 and Tuesday at 04:30; a run ends at once when the issue is already published. A computer that was off catches up within the same week. Each attempt that fails after the first request has spent its credits.
 
-## Daily issue
+## Collected digest
 
-GitHub Actions runs `.github/workflows/update-news-digest.yml` every day at `20 15 * * *` UTC, which is 00:20 KST. The scheduled run:
+GitHub Actions runs `.github/workflows/update-news-digest.yml` every Sunday at `20 15 * * 0` UTC, which is Monday 00:20 KST. It lists the feed as captured at that time, not everything published during the week. The scheduled run:
 
 1. refreshes the private `blog_news` source when `NEWS_REPO_TOKEN` is available,
 2. validates source freshness and coverage,
@@ -81,13 +81,13 @@ The freshness/coverage gate is intentionally kept before generation: source data
 
 Each issue links to `/news/data/snapshots/<sha256>.json`, using the hash of the exact public bytes. The link shows when the feed was captured in KST; that can be earlier than the issue date. These snapshots are the published, trimmed feed, not the full vendor candidate pool, model drafts, private memory, or caches. The archive and landing page label their rolling feed **Latest source snapshot**.
 
-The topic radar counts memberships in the issue’s candidate pool, not articles published during a time window. Each candidate can match up to two topics, so summing the displayed topics can count an item twice. In the hub data, `count` is the membership total for that topic. `fresh_count` is the subset whose item did not match a link or canonical item key in available daily issues dated one to seven calendar days earlier (KST). It does not measure when the item was published, and zero means no unmatched memberships. The separately charted source mix counts curated items, not topic memberships.
+The topic radar counts memberships in the issue’s candidate pool, not articles published during a time window. Each candidate can match up to two topics, so summing the displayed topics can count an item twice. In the hub data, `count` is the membership total for that topic. `fresh_count` is the subset whose item did not match a link or canonical item key in available issues dated one to 28 calendar days earlier (KST). It does not measure when the item was published, and zero means no unmatched memberships. The separately charted source mix counts curated items, not topic memberships.
 
-`burst_ratio` is a bounded heuristic: the topic’s share of the current candidate pool divided by a smoothed reference share from those prior issues, or a default share when no history is available. The two pools are not identical samples; this ratio is not an engagement rate, a growth measurement, or a rolling seven-day total.
+`burst_ratio` is a bounded heuristic: the topic’s share of the current candidate pool divided by a smoothed reference share from those prior issues, or a default share when no history is available. The two pools are not identical samples; this ratio is not an engagement rate, a growth measurement, or a rolling total.
 
 Editorial picks account for relevance, diversity, and prior appearances. Their order is distinct from the raw feed’s rank and score, and neither proves which repository grew fastest or gained the most attention in 24 hours. The overview and hub count the curated repository, paper, and community lists, not the model’s samples or the source snapshot. Model prompts describe the cards as editorial selections and leave counts to the renderer. The generator uses deterministic copy when a model overview (including cached text) contains a recognized selection count, unsupported ranking, or short-window traction claim. Historical wording corrections leave the source snapshots, source links, and capture times unchanged.
 
-Daily and beta issues older than the 60-calendar-day window are pruned, along with old snapshots no remaining issue links to. The archive and `Recent issues` cards link only to retained, published daily issues; retention removes expired cards without regenerating earlier issues. The monthly archive is the stable entry point. A snapshot shared by multiple issues stays available while any of them links to it. Regenerating an issue with different bytes creates a different snapshot URL. `--prune-only` applies retention without loading a feed.
+Issues older than the 60-calendar-day window are pruned, along with old snapshots no remaining issue links to. The archive and `Recent issues` cards link only to retained, published issues; retention removes expired cards without regenerating earlier issues. The monthly archive is the stable entry point. A snapshot shared by multiple issues stays available while any of them links to it. Regenerating an issue with different bytes creates a different snapshot URL. `--prune-only` applies retention without loading a feed.
 
 The initial archive contains 54 issues (October 3–December 1, 2026) and 53 exact public snapshots recovered from the commits that created the issues. October 26 used the October 25, 02:38 KST capture; the Oct 26 commit `a5165208` retained the same blob and its hub records match that capture. November 29, November 30, and December 1 come from the public commits `bafacad524b6`, `dfbe0c963959`, and `d2f6e319b997`, respectively.
 
@@ -101,7 +101,7 @@ python scripts/generate_news_digest.py
 
 ## Keyword + date issue
 
-Use this when you want a focused issue without replacing the daily hub or rolling source feed. A past KST date uses the immutable snapshot linked by that day's retained daily issue; if no such snapshot exists, generation stops rather than borrowing a newer feed. Historical generation cannot necessarily reproduce the original editorial output from the trimmed public snapshot.
+Use this when you want a focused issue without replacing the hub or rolling source feed. A past KST date uses the immutable snapshot linked by that day's retained issue; if no such snapshot exists, generation stops rather than borrowing a newer feed. Historical generation cannot necessarily reproduce the original editorial output from the trimmed public snapshot.
 
 ```bash
 npm run news:keyword -- --date 2026-11-29 --keywords "open RAN, Gemma 4"
@@ -114,7 +114,7 @@ This writes:
 - `posts/news/2026-11-29-open-ran-gemma-4-<focus-id>-news-digest.md`
 - `data/news/2026-11-29-open-ran-gemma-4-<focus-id>-news-digest.json`
 
-The focus ID distinguishes keyword lists that format to the same slug, including `ai`, which would otherwise collide with the daily issue. Keyword and historical runs leave the rolling feed, daily hub, and monthly archive untouched.
+The focus ID distinguishes keyword lists that format to the same slug, including `ai`, which would otherwise collide with the regular issue. Keyword and historical runs leave the rolling feed, hub, and monthly archive untouched.
 
 ## NVIDIA NIM with Gemini fallback
 
@@ -142,7 +142,7 @@ export GEMMA_REQUEST_TIMEOUT_SECONDS=45
 export GEMMA_REQUEST_ATTEMPTS=2
 ```
 
-If no key is available, the generator falls back to deterministic editorial text so the daily automation still produces a post.
+If no key is available, the generator falls back to deterministic editorial text so the automation still produces a post.
 
 ## MemPalace context
 

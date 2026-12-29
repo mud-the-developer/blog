@@ -6,17 +6,17 @@
   {% include "favicon.html" %}
   <meta name="description" content="Archived and generated AI news digests by Jinhyuk Kim." />
   <link rel="canonical" href="https://mud-blog.pages.dev/news/{% if archive %}archive/{% endif %}" />
-  <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Daily AI News Digest RSS" href="/news/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — News RSS" href="/news/rss.xml" />
   <link rel="alternate" type="application/rss+xml" title="Jinhyuk Kim — Research &amp; Systems RSS" href="/rss.xml" />
   <meta property="og:site_name" content="mud blog" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="News{% if archive %} archive{% endif %} — Jinhyuk Kim" />
-  <meta property="og:description" content="Automated daily AI research and engineering signal briefs by Jinhyuk Kim." />
+  <meta property="og:description" content="Automated weekly AI research and engineering signal briefs by Jinhyuk Kim." />
   <meta property="og:url" content="https://mud-blog.pages.dev/news/{% if archive %}archive/{% endif %}" />
   <meta property="og:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="News{% if archive %} archive{% endif %} — Jinhyuk Kim" />
-  <meta name="twitter:description" content="Automated daily AI research and engineering signal briefs." />
+  <meta name="twitter:description" content="Automated weekly AI research and engineering signal briefs." />
   <meta name="twitter:image" content="https://mud-blog.pages.dev/assets/media/og-card.png" />
   <title>News{% if archive %} archive{% endif %} — Jinhyuk Kim</title>
   <script>(()=>{try{const t=localStorage.getItem('mud-blog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}})();</script>
@@ -127,7 +127,7 @@
           <dd>{{ bar.count }} total · {{ bar.fresh }} new · {{ bar.meta }}</dd>
           {% endfor %}
         </dl>
-        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. New items<span class="chart-key"> (solid bars)</span> did not appear in the previous seven days of issues. The multiplier compares each topic’s share with its reference share.</small></p>
+        <p class="news-visual-caption" id="news-topic-chart-caption"><small>Items can count under two topics. New items<span class="chart-key"> (solid bars)</span> did not appear in recent issues. The multiplier compares each topic’s share with its reference share.</small></p>
       </article>
       {% endif %}
 

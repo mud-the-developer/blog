@@ -1,5 +1,5 @@
 [Unit]
-Description=Publish the daily news picks
+Description=Publish the weekly news picks
 Wants=network-online.target
 After=network-online.target
 
@@ -8,5 +8,6 @@ Type=oneshot
 # The clone the first manual run makes. See docs/news-automation.md.
 ExecStart=%h/.local/share/mud-blog/news-publisher/site/scripts/publish-news-picks.sh
 Environment=PATH=%h/.cargo/bin:/usr/local/bin:/usr/bin:/bin
-TimeoutStartSec=30min
+# Killing a run after its first request would waste the credits.
+TimeoutStartSec=150min
 Nice=10

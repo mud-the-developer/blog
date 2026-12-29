@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generate today's news picks in a clone of its own and push the one new file to main.
+# Generate this week's news picks in a clone of its own and push the one new file to main.
 # TimelyAI refuses GitHub's runners, so this runs on a workstation. See docs/news-automation.md.
 set -euo pipefail
 
@@ -21,7 +21,8 @@ main() {
   cd "$site"
 
   local day file paid
-  day="$(date +%F)"
+  # The issue is dated on Monday, so a later run in the week still publishes the same one.
+  day="$(date -d "-$(($(date +%u) - 1)) days" +%F)"
   file="data/news/picks/$day.json"
   paid="$state/$day.json" # Survives a failed push, so a rerun spends no credits.
 

@@ -191,7 +191,7 @@ class GenerateNewsDigestCardRenderingTests(unittest.TestCase):
         html = "\n".join(MODULE.render_digest_visual_summary(context, "2026-12-01", 0, 0, 0))
         self.assertIn("7 topic memberships · 3 not seen in prior issues", html)
         self.assertIn("Items can count under two topics.", html)
-        self.assertIn("not seen in issues from the previous seven days", html)
+        self.assertIn("not seen in issues from the previous four weeks", html)
         self.assertIn('aria-describedby="news-topic-chart-caption"', html)
         self.assertIn('y="40" width="0.0" height="18" rx="4" fill="var(--accent)"', html)
         self.assertIn("All memberships", html)
@@ -455,7 +455,7 @@ class GenerateNewsDigestAutomationTests(unittest.TestCase):
                     brief = MODULE.generate_gemma_beta_digest(issue, context)
                 self.assertIsNotNone(brief)
                 html, _ = MODULE.render_markdown(issue, issue, context, brief, [], source)
-                overview = html.split("The day in one pass", 1)[1].split("</section>", 1)[0]
+                overview = html.split("The issue in one pass", 1)[1].split("</section>", 1)[0]
                 self.assertIn(totals, overview)
                 if draft is safe:
                     self.assertIn(safe["dek"], html)
@@ -698,8 +698,24 @@ class GenerateNewsDigestRetentionTests(unittest.TestCase):
             with patch.object(MODULE, "RECENT_DIGEST_MEMORY", memory):
                 self.assertGreater(MODULE.recent_digest_penalty(repeated), 10.0)
                 self.assertLessEqual(MODULE.recent_digest_penalty(fresh), 0.0)
-                picked = MODULE.prefer_fresh_candidates([repeated, fresh], cooldown_days=3)
+                picked = MODULE.prefer_fresh_candidates([repeated, fresh])
                 self.assertEqual([item["url"] for item in picked], [fresh["url"]])
+
+    def test_a_repeat_costs_less_for_every_week_that_passed(self) -> None:
+        item = {"title": "acme/repeat", "url": "https://github.com/acme/repeat", "source": "github_hot", "type": "repo"}
+        fresh = {"title": "acme/fresh", "url": "https://github.com/acme/fresh", "source": "github_hot", "type": "repo"}
+        issue = datetime(2026, 11, 30, tzinfo=MODULE.KST)
+        penalties, repeated = [], []
+        for days in (7, 14, 21, 28):
+            with tempfile.TemporaryDirectory() as directory, patch.object(MODULE, "POSTS_DIR", Path(directory)):
+                day = (issue - timedelta(days=days)).date()
+                (Path(directory) / f"{day}-ai-news-digest.md").write_text(f'<a href="{item["url"]}"><h3>{item["title"]}</h3></a>', encoding="utf-8")
+                memory = MODULE.load_recent_digest_memory(issue)
+            with patch.object(MODULE, "RECENT_DIGEST_MEMORY", memory):
+                penalties.append(MODULE.recent_digest_penalty(item))
+                repeated.append(item in MODULE.prefer_fresh_candidates([item, fresh]))
+        self.assertEqual(penalties, sorted(set(penalties), reverse=True))
+        self.assertEqual(repeated, [False, True, True, True])
 
     def test_repo_velocity_prefers_emerging_breakout_over_stagnant_incumbent(self) -> None:
         emerging = {
@@ -755,14 +771,14 @@ class GenerateNewsDigestRetentionTests(unittest.TestCase):
         self.assertEqual(len({item["source"] for item in top["items"]}), 2)
         self.assertLessEqual(top["burst_ratio"], 4.5)
 
-    def test_topic_memberships_overlap_and_check_only_seven_prior_dates(self) -> None:
+    def test_topic_memberships_overlap_and_check_only_four_prior_weeks(self) -> None:
         issue = datetime(2026, 12, 1, tzinfo=MODULE.KST)
         items = [
             {"title": "KV cache serving with vLLM for coding", "source": "arxiv.org", "url": "https://arxiv.org/abs/2611.00111", "publishedHoursAgo": 1},
             {"title": "Quantized inference on Blackwell for coding", "source": "arxiv.org", "url": "https://arxiv.org/abs/2611.00222", "publishedHoursAgo": 400},
         ]
         with tempfile.TemporaryDirectory() as directory, patch.object(MODULE, "POSTS_DIR", Path(directory)):
-            for offset, item in [(0, items[1]), (7, items[0]), (8, items[1])]:
+            for offset, item in [(0, items[1]), (28, items[0]), (29, items[1])]:
                 day = (issue - timedelta(days=offset)).date()
                 (Path(directory) / f"{day}-ai-news-digest.md").write_text(
                     f'<a href="{item["url"]}"><h3>{item["title"]}</h3></a>', encoding="utf-8"

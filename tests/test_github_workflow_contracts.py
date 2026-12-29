@@ -15,10 +15,10 @@ class GithubWorkflowContractTests(unittest.TestCase):
     def read_cfp_workflow(self) -> str:
         return CFP_WORKFLOW.read_text()
 
-    def test_news_workflow_keeps_daily_and_manual_generation_contracts(self) -> None:
+    def test_news_workflow_keeps_weekly_and_manual_generation_contracts(self) -> None:
         update, _deploy = self.read_workflows()
 
-        self.assertIn('cron: "20 15 * * *"', update)
+        self.assertIn('cron: "20 15 * * 0"', update)
         self.assertIn("workflow_dispatch:", update)
         self.assertIn("date:", update)
         self.assertIn("keywords:", update)

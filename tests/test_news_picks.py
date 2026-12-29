@@ -205,7 +205,7 @@ class RunTests(unittest.TestCase):
         saved.write_text(json.dumps({"considered": 40, "candidates": [candidate(n) for n in range(1, 10)]}))
         output = io.StringIO()
         with redirect_stdout(output), redirect_stderr(output), patch.object(news, "choose", ask):
-            code = news.main(["--root", str(root), "--date", "2026-12-20", "--candidates", str(saved), *extra])
+            code = news.main(["--root", str(root), "--date", "2026-12-21", "--candidates", str(saved), *extra])
         return code, output.getvalue()
 
     def test_writes_once_and_never_pays_twice(self) -> None:
@@ -220,12 +220,42 @@ class RunTests(unittest.TestCase):
             self.assertEqual(self.run_main(root, choose)[0], 0)
             self.assertEqual(self.run_main(root, choose)[0], 0)
             files = [path.name for path in (root / "data/news/picks").iterdir()]
-        self.assertEqual((len(calls), files), (1, ["2026-12-20.json"]))
+        self.assertEqual((len(calls), files), (1, ["2026-12-21.json"]))
 
-    def test_a_day_without_picks_writes_nothing(self) -> None:
+    def test_a_week_without_picks_writes_nothing(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(self.run_main(Path(folder), lambda _: [])[0], 0)
             self.assertFalse((Path(folder) / "data").exists())
+
+    def test_an_issue_belongs_to_a_monday(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(self.run_main(Path(folder), lambda _: self.fail("paid"), "--date", "2026-12-22")[0], 1)
+
+    def test_a_late_run_covers_the_same_week(self) -> None:
+        windows = []
+
+        def papers(_: str, start: datetime, end: datetime) -> list[dict[str, str]]:
+            windows.append((start, end))
+            return []
+
+        with (
+            patch.object(news, "arxiv_papers", papers), patch.object(news, "hugging_face_papers", lambda *_: []),
+            patch.object(news, "github_repositories", lambda *_: []), patch.object(news.time, "sleep"),
+            redirect_stderr(io.StringIO()),
+        ):
+            for now in (datetime(2026, 12, 28, 4, 30, tzinfo=news.KST), datetime(2026, 12, 31, 9, tzinfo=news.KST)):
+                news.collect(date(2026, 12, 28), now)
+        self.assertEqual(set(windows), {(datetime(2026, 12, 18, tzinfo=news.KST), datetime(2026, 12, 28, tzinfo=news.KST))})
+
+    def test_repositories_of_the_next_week_wait(self) -> None:
+        def row(name: str, created: str) -> dict[str, object]:
+            return {"full_name": name, "created_at": created, "description": "", "archived": False, "disabled": False}
+
+        found = {"items": [row("a/sunday", "2026-12-27T14:59:00Z"), row("a/monday", "2026-12-27T15:01:00Z")]}
+        end = datetime(2026, 12, 28, tzinfo=news.KST)
+        with patch.object(news, "fetch", lambda _: json.dumps(found)):
+            rows = news.github_repositories("llm", 30, datetime(2026, 12, 14, tzinfo=news.KST), end)
+        self.assertEqual([item["title"] for item in rows], ["a/sunday"])
 
     def test_a_refused_request_does_not_reveal_the_key(self) -> None:
         requests = []

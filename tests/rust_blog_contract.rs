@@ -262,7 +262,9 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/cfp/</loc>"));
     assert!(sitemap.contains("<loc>https://mud-blog.pages.dev/posts/hwp-editor-public/</loc>"));
     assert!(!sitemap.contains("<loc>https://mud-blog.pages.dev/projects/hwp-editor/film/</loc>"));
-    let picks_days = fs::read_dir("data/news/picks")?
+    let picks_days = fs::read_dir("data/news/picks")
+        .into_iter()
+        .flatten()
         .filter_map(|entry| Some(entry.ok()?.path().file_stem()?.to_str()?.to_string()))
         .collect::<Vec<_>>();
     assert_eq!(
@@ -820,7 +822,7 @@ async fn restores_news_digest_pipeline_for_the_new_posts_folder()
         script
             .contains("SNAPSHOT_PATH = ROOT / \"static\" / \"news\" / \"data\" / \"latest.json\"")
     );
-    assert!(workflow.contains("cron: \"20 15 * * *\""));
+    assert!(workflow.contains("cron: \"20 15 * * 0\""));
     assert!(workflow.contains("workflow_dispatch:"));
     assert!(workflow.contains("mempalace_limit:"));
     assert!(workflow.contains("scripts/generate_news_digest.py"));

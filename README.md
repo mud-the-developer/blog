@@ -1,6 +1,6 @@
 # Jinhyuk Kim — Personal Site & Research Blog (v3)
 
-Static-first personal site, research showcase, CV, CFP radar, and daily AI news digest built with Rust.
+Static-first personal site, research showcase, CV, CFP radar, and weekly AI news built with Rust.
 
 ## Stack
 
@@ -17,7 +17,7 @@ Static-first personal site, research showcase, CV, CFP radar, and daily AI news 
 - `/cv/` — Structured CV page and printable PDF (`/cv/jinhyuk-kim-cv.pdf`).
 - `/writing/` — Engineering and paper notes in publication order; project case studies and automated feeds have separate directories.
 - `/cfp/` — Automated wireless/networking Call-for-Papers radar + `.ics` calendar feed.
-- `/news/` & `/news/search/` — Daily AI News Brief (rolling 60-day archive) and focused-issue search lab.
+- `/news/` & `/news/search/` — Weekly news picks, the collected digest (rolling 60-day archive), and focused-issue search lab.
 - `/posts/<slug>/` — Individual Markdown posts and digests.
 
 ## Commands
@@ -32,7 +32,8 @@ npm run dev           # serves 0.0.0.0:4173
 
 ## Automation
 
-- **Daily AI News Digest** (`.github/workflows/update-news-digest.yml`): generates dated briefs, refreshes the archive and latest feeds, and keeps a 60-day rolling window. Each issue links to an immutable public source snapshot.
+- **Weekly news picks** (`scripts/publish-news-picks.sh`, on a workstation timer): publishes up to ten papers and repositories, each with a drawing. See [news automation](docs/news-automation.md).
+- **Weekly AI News Digest** (`.github/workflows/update-news-digest.yml`): generates dated briefs, refreshes the archive and latest feeds, and keeps a 60-day rolling window. Each issue links to an immutable public source snapshot.
 - **Daily CFP Radar** (`.github/workflows/update-cfp-radar.yml`): validates and refreshes tracked wireless/networking conference deadlines (`config/cfp_sources.json`), updates `posts/cfp/cfp-radar.md`, JSON feeds, and `static/cfp/radar.ics`. See [CFP automation](docs/cfp-automation.md).
   The [standalone CFP Radar package](cfp-radar/) includes the collector, calendar exporter and browser filters. Its [MIT License](cfp-radar/LICENSE) covers that package only, not the rest of this site, its watchlist, snapshots or third-party excerpts.
 - **Cloudflare Pages Deploy** (`.github/workflows/deploy-cloudflare-pages.yml`): runs build/test/lint, publishes `dist/`, and smoke-tests live v3 routes.

@@ -4,7 +4,7 @@
 Pipeline:
 1. Read ranked raw feed data from vendor/blog_news/data/latest.json
 2. Curate the sections used by the native /news/ page
-3. Generate one daily markdown digest post under posts/news/
+3. Generate one markdown digest post under posts/news/
 4. Generate one JSON payload for the native /news/ hub under data/news/
 """
 
@@ -52,7 +52,7 @@ RECENT_ARCHIVE_CARD_RE = re.compile(
 NEWS_ASSET_DIR = ROOT / "static" / "news" / "assets"
 DEFAULT_GEMMA_REQUEST_TIMEOUT_SECONDS = 35.0
 DEFAULT_GEMMA_REQUEST_ATTEMPTS = 2
-RECENT_DIGEST_LOOKBACK_DAYS = 7
+RECENT_DIGEST_LOOKBACK_DAYS = 28  # Four weekly issues.
 DEFAULT_MEMPALACE_PATH = Path.home() / ".mempalace" / "palace"
 DEFAULT_MEMPALACE_LIMIT = 6
 DEFAULT_RETENTION_DAYS = 60
@@ -113,7 +113,7 @@ MODEL_SELECTION_COUNT = re.compile(
     re.IGNORECASE,
 )
 TOPIC_CHART_CAPTION = (
-    "Items can count under two topics. Solid bars show memberships not seen in issues from the previous seven days. "
+    "Items can count under two topics. Solid bars show memberships not seen in issues from the previous four weeks. "
     "Share ratios compare the current candidate pool with a reference share."
 )
 PAPER_SOURCES = {"arxiv.org", "openreview.net", "paperswithcode.com", "huggingface.co"}
@@ -275,8 +275,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--keywords", default="", help="Comma-separated keyword focus list for manual issue generation.")
     parser.add_argument("--mempalace-limit", type=int, default=DEFAULT_MEMPALACE_LIMIT, help="Maximum MemPalace drawers to pass into the Gemma planning payload.")
     parser.add_argument("--no-mempalace", action="store_true", help="Disable local MemPalace context enrichment for this run.")
-    parser.add_argument("--retention-days", type=int, default=DEFAULT_RETENTION_DAYS, help="Number of recent calendar days of daily digest posts and unused snapshots to keep (0 disables pruning).")
-    parser.add_argument("--prune-only", action="store_true", help="Prune old daily digest posts, unused snapshots, and caches, and refresh metadata without fetching feeds.")
+    parser.add_argument("--retention-days", type=int, default=DEFAULT_RETENTION_DAYS, help="Number of recent calendar days of digest posts and unused snapshots to keep (0 disables pruning).")
+    parser.add_argument("--prune-only", action="store_true", help="Prune old digest posts, unused snapshots, and caches, and refresh metadata without fetching feeds.")
     return parser.parse_args()
 
 
@@ -1257,11 +1257,11 @@ def recent_digest_penalty(item: dict[str, Any]) -> float:
 
     penalty = 0.0
     if hits > 0:
-        if last_seen is not None and last_seen <= 1:
+        if last_seen is not None and last_seen <= 7:
             penalty += 16.0
-        elif last_seen is not None and last_seen <= 3:
+        elif last_seen is not None and last_seen <= 14:
             penalty += 11.5
-        elif last_seen is not None and last_seen <= 5:
+        elif last_seen is not None and last_seen <= 21:
             penalty += 7.5
         else:
             penalty += 4.8
@@ -1721,7 +1721,7 @@ def detect_trend_clusters(items: list[dict[str, Any]], *, limit: int = 4) -> lis
         if len(cluster_items) < 2:
             continue
         cluster_items.sort(key=sort_key)
-        fresh_cluster = prefer_fresh_candidates(cluster_items, cooldown_days=3)
+        fresh_cluster = prefer_fresh_candidates(cluster_items)
         sources = sorted({source_label(str(x.get("source") or "")) for x in cluster_items if x.get("source")})
         fresh_count = sum(1 for x in cluster_items if recent_repeat_count(x) == 0)
         today_share = len(cluster_items) / total_today
@@ -1783,7 +1783,7 @@ def detect_trend_clusters(items: list[dict[str, Any]], *, limit: int = 4) -> lis
     ranked.sort(key=lambda pair: (-pair[0], -pair[1]["count"], pair[1]["label"]))
     return [entry for _, entry in ranked[:limit]]
 
-def prefer_fresh_candidates(items: list[dict[str, Any]], *, cooldown_days: int = 3) -> list[dict[str, Any]]:
+def prefer_fresh_candidates(items: list[dict[str, Any]], *, cooldown_days: int = 7) -> list[dict[str, Any]]:
     fresh = [
         item
         for item in items
@@ -2163,7 +2163,7 @@ def editorial_card_payload(card: NewsItem) -> dict[str, Any]:
 
 def gemma_overview_payload(issue_dt: datetime, context: DigestContext) -> dict[str, Any]:
     return {
-        "task": "Write the front matter for a newsroom-style daily AI beta brief in JSON.",
+        "task": "Write the front matter for a newsroom-style weekly AI beta brief in JSON.",
         "date": issue_dt.strftime("%Y-%m-%d"),
         "keyword_focus": context.keywords,
         "mempalace_context": context.mempalace_context[:6],
@@ -2182,7 +2182,7 @@ def gemma_overview_payload(issue_dt: datetime, context: DigestContext) -> dict[s
             "title": "short editorial title",
             "dek": "1 sentence overview",
             "lead": "2-4 sentence opening brief",
-            "article_body": ["3-5 fuller article paragraphs that explain the day end-to-end"],
+            "article_body": ["3-5 fuller article paragraphs that explain this issue end-to-end"],
             "takeaways": ["3-4 sharp takeaway lines"],
             "closing": "short closing note",
         },
@@ -2213,7 +2213,7 @@ def gemma_section_payload(
     overview: BetaDigest,
 ) -> dict[str, Any]:
     return {
-        "task": "Write one short newsroom section for a daily AI beta brief in JSON.",
+        "task": "Write one short newsroom section for a weekly AI beta brief in JSON.",
         "date": issue_dt.strftime("%Y-%m-%d"),
         "section": slug,
         "constraints": [
@@ -2508,7 +2508,7 @@ def render_beta_signal_map(context: DigestContext) -> list[str]:
         '  <section class="news-digest-section news-digest-beta-signal-map">',
         '    <header class="news-digest-section-head">',
         '      <p class="section-kicker">Signal map</p>',
-        '      <h2>How today breaks down</h2>',
+        '      <h2>How this issue breaks down</h2>',
         '    </header>',
         '    <div class="news-digest-beta-visual-grid">',
         *render_beta_source_mix(context.source_counts),
@@ -2718,8 +2718,8 @@ def render_beta_markdown(
             [
                 '  <section class="news-digest-section news-digest-beta-overview">',
                 '    <header class="news-digest-section-head">',
-                '      <p class="section-kicker">Today in AI</p>',
-                '      <h2>The day in one pass</h2>',
+                '      <p class="section-kicker">This week in AI</p>',
+                '      <h2>The issue in one pass</h2>',
                 '    </header>',
                 '    <div class="note-flow-layout news-digest-beta-overview-layout" data-note-flow>',
                 '      <div class="note-flow-body news-digest-beta-story-body" data-note-flow-body>',
@@ -3019,7 +3019,7 @@ def render_signal_lead_strip(context: DigestContext, brief: BetaDigest) -> list[
         lines.extend(
             [
                 '        <p class="section-kicker">Trend radar</p>',
-                '        <h3 data-pretext-target>Cross-source clusters today</h3>',
+                '        <h3 data-pretext-target>Cross-source clusters</h3>',
                 '        <ul class="news-trend-inline-list">',
             ]
         )
@@ -3038,7 +3038,7 @@ def render_signal_lead_strip(context: DigestContext, brief: BetaDigest) -> list[
         lines.extend(
             [
                 '        <p class="section-kicker">Key takeaways</p>',
-                f'        <h3 data-pretext-target>{safe_text(brief.title or "Today’s signal brief")}</h3>',
+                f'        <h3 data-pretext-target>{safe_text(brief.title or "Signal brief")}</h3>',
             ]
         )
         if takeaways:
@@ -3227,7 +3227,7 @@ def render_digest_visual_summary(
                 '          <span>Source mix &amp; pipeline</span>',
                 f'          <strong>{curated_total} curated · {len(source_rows)} feeds</strong>',
                 '        </div>',
-                '        <svg class="news-visual-svg" viewBox="0 0 380 220" role="img" aria-label="Curated source mix donut chart and daily news pipeline">',
+                '        <svg class="news-visual-svg" viewBox="0 0 380 220" role="img" aria-label="Curated source mix donut chart and news pipeline">',
                 '          <circle cx="68" cy="74" r="44" fill="none" stroke="var(--line)" stroke-width="15" />',
             ]
         )
@@ -3282,8 +3282,8 @@ def render_digest_visual_summary(
                 '            <line x1="245" y1="183" x2="261" y2="183" stroke="var(--muted)" stroke-width="1.2" />',
                 '            <polygon points="265,183 259,179.5 259,186.5" fill="var(--muted)" />',
                 '            <rect x="268" y="160" width="104" height="46" rx="9" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4" />',
-                '            <text x="320" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent)">DAILY BRIEF</text>',
-                f'            <text x="320" y="195" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">{safe_text(issue_date or "Daily")}</text>',
+                '            <text x="320" y="179" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent)">WEEKLY BRIEF</text>',
+                f'            <text x="320" y="195" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--muted)">{safe_text(issue_date or "Weekly")}</text>',
                 '          </g>',
                 '        </svg>',
                 '      </article>',
@@ -3308,10 +3308,10 @@ def render_signal_brief_section(
     total_signals = len(repo_cards) + len(paper_cards) + len(social_cards)
     note = brief.takeaways[0] if brief.takeaways else context.summary
     lines = [
-        '  <section class="news-digest-signal-brief" data-digest-layout="editorial-signal" aria-label="Daily signal brief">',
+        '  <section class="news-digest-signal-brief" data-digest-layout="editorial-signal" aria-label="Signal brief">',
         '    <header class="news-digest-section-head">',
-        '      <p class="section-kicker">Daily Brief</p>',
-        '      <h2 data-pretext-target>Today’s read list</h2>',
+        '      <p class="section-kicker">Weekly Brief</p>',
+        '      <h2 data-pretext-target>Read list</h2>',
         '    </header>',
         *render_digest_visual_summary(context, issue_date, len(repo_cards), len(paper_cards), len(social_cards)),
         *render_signal_lead_strip(context, brief),
@@ -3332,7 +3332,7 @@ def render_signal_brief_section(
         '    <div class="news-digest-interrupt-note">',
         '      <p class="section-kicker">Editor note</p>',
         f'      <strong data-pretext-target>{safe_text(note)}</strong>',
-        f'      <span>{total_signals} curated items made this issue; the source mix below shows where today’s brief came from.</span>',
+        f'      <span>{total_signals} curated items made this issue; the source mix below shows where this issue came from.</span>',
         '    </div>',
         *render_source_ledger(context.source_counts),
         '  </section>',
@@ -3377,7 +3377,7 @@ def render_markdown(
         '<div class="news-digest-shell">',
         '  <section class="news-digest-hero">',
         '    <div class="news-digest-hero-copy">',
-        '      <p class="section-kicker">Daily Signal Brief</p>',
+        '      <p class="section-kicker">Weekly Signal Brief</p>',
         f'      <h1 data-pretext-target>{safe_text(title)}</h1>',
         f'      <p class="news-digest-lead" data-pretext-target>{safe_text(brief.dek or brief.lead or context.summary)}</p>',
         '      <div class="news-digest-actions" role="group" aria-label="News actions">',
@@ -3424,8 +3424,8 @@ def render_markdown(
         [
             '  <section class="news-digest-section news-digest-beta-overview">',
             '    <header class="news-digest-section-head">',
-            '      <p class="section-kicker">Today in AI</p>',
-            '      <h2>The day in one pass</h2>',
+            '      <p class="section-kicker">This week in AI</p>',
+            '      <h2>The issue in one pass</h2>',
             '    </header>',
             f'    <p class="news-digest-section-description" data-pretext-target>{safe_text(selection)}</p>',
         ]
@@ -3490,7 +3490,7 @@ def render_markdown(
             f'    <a class="post-cta-link news-digest-archive-link" href="{safe_text(ARCHIVE_URL)}">Browse the monthly archive</a>',
             "  </section>",
             "",
-            f'  <p class="news-digest-footnote">Generated from the curated feed for {safe_text(issue_label)} as one daily issue.</p>',
+            f'  <p class="news-digest-footnote">Generated from the curated feed for {safe_text(issue_label)} as one issue.</p>',
             "</div>",
             "",
         ]
@@ -3513,7 +3513,7 @@ def render_archive_markdown(
         [
             "---",
             f"title: {yaml_quote(title)}",
-            f"description: {yaml_quote('Monthly archive of every daily AI news issue.')}",
+            f"description: {yaml_quote('Monthly archive of every retained AI news issue.')}",
             f"date: {issue_dt.strftime('%Y-%m-%d')}",
             "tags: [news, news-digest, ai, archive]",
             "publish: true",
@@ -3528,7 +3528,7 @@ def render_archive_markdown(
         '    <div class="news-digest-hero-copy">',
         '      <p class="section-kicker">News Archive</p>',
         f"      <h1>{safe_text(title)}</h1>",
-        '      <p class="news-digest-lead">Every daily AI news issue, grouped by month so older runs stay skimmable.</p>',
+        '      <p class="news-digest-lead">Every retained AI news issue, grouped by month so older runs stay skimmable.</p>',
         '      <div class="news-digest-actions" role="group" aria-label="Archive actions">',
         latest_action,
         '        <a class="post-cta-link" href="/news/data/latest.json" target="_blank" rel="noreferrer">Latest source snapshot</a>',
@@ -3660,7 +3660,7 @@ def main() -> None:
         removed_snapshots = prune_old_snapshots(issue_dt, args.retention_days)
         entries = archive_entries(POSTS_DIR)
         latest_issue_dt = issue_date_from_args(entries[0]["date_label"]) if entries else issue_dt
-        latest_summary = entries[0]["description"] if entries else "No daily issues are retained."
+        latest_summary = entries[0]["description"] if entries else "No issues are retained."
         write_archive_post(latest_issue_dt, generated_dt, latest_summary, entries)
         hub_path = GENERATED_DIR / "latest.json"
         if hub_path.exists():
@@ -3703,7 +3703,7 @@ def main() -> None:
         if args.retention_days > 0:
             prune_caches_to_retained_digests()
         print(f"Pruned {len(removed_posts)} news digest post(s) and {len(removed_snapshots)} source snapshot(s).")
-        print(f"Updated daily archive: posts/news/{ARCHIVE_STEM}.md")
+        print(f"Updated archive: posts/news/{ARCHIVE_STEM}.md")
         print("Updated latest hub data and source snapshot: data/news/latest.json and static/news/data/latest.json")
     save_translation_cache()
     save_beta_digest_cache()

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
 
-const days = fs.readdirSync('data/news/picks').filter((name) => name.endsWith('.json')).map((name) => name.slice(0, -5)).sort();
+const days = (fs.existsSync('data/news/picks') ? fs.readdirSync('data/news/picks') : []).filter((name) => name.endsWith('.json')).map((name) => name.slice(0, -5)).sort();
 
 // Labels that leave the drawing or cover each other.
 const collisions = (page) => page.evaluate(() => {

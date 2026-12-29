@@ -1375,11 +1375,11 @@ pub fn render_index_page(posts: &[Post]) -> BlogResult<String> {
         news_latest_title: latest_picks
             .map(news_picks::Issue::summary)
             .or_else(|| latest_news.map(|post| post.title.clone()))
-            .unwrap_or_else(|| "Daily AI signal brief".to_string()),
+            .unwrap_or_else(|| "New papers and code".to_string()),
         news_latest_date: latest_picks
             .map(|issue| issue.date.to_string())
             .or_else(|| latest_news.map(|post| post.date.clone()))
-            .unwrap_or_else(|| "daily".to_string()),
+            .unwrap_or_else(|| "weekly".to_string()),
         archive_json: &archive_json,
         person_json_ld,
         asset_v: asset_version(),
@@ -1909,7 +1909,7 @@ impl From<&Post> for FeedItem {
 impl From<&news_picks::Issue> for FeedItem {
     fn from(issue: &news_picks::Issue) -> Self {
         Self {
-            title: format!("News picks, {}", issue.day()),
+            title: format!("News picks, {}", issue.week()),
             url: issue.url(),
             date: issue.date.to_string(),
             category: "news".to_string(),
@@ -2009,10 +2009,10 @@ pub fn render_news_rss_xml(posts: &[Post]) -> BlogResult<String> {
     // Stable: on the same day the picks stay ahead of the digest.
     items.sort_by(|a, b| b.date.cmp(&a.date));
     Ok(build_rss_feed(
-        "Jinhyuk Kim — Daily AI News Digest",
+        "Jinhyuk Kim — News",
         &format!("{PUBLIC_SITE_URL}/news/"),
         &format!("{PUBLIC_SITE_URL}/news/rss.xml"),
-        "Automated daily AI research and engineering signal briefs.",
+        "Weekly picks and collected items on radio networks and on-device AI.",
         &items,
     ))
 }
