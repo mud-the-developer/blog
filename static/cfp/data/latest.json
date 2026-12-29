@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-29T00:17:55Z",
+  "generatedAt": "2026-12-29T04:35:17Z",
   "issueDate": "2026-12-29",
   "sourceCount": 67,
-  "activeCount": 46,
-  "conferenceCount": 46,
-  "workshopCount": 11,
-  "journalCount": 83,
-  "withConfiguredDeadlineCount": 131,
-  "fetchedCount": 65,
+  "activeCount": 47,
+  "conferenceCount": 28,
+  "workshopCount": 3,
+  "journalCount": 39,
+  "withConfiguredDeadlineCount": 61,
+  "fetchedCount": 64,
   "tracks": {
     "AI / ML": 4,
     "AI / ML for Communications": 1,
@@ -46,2399 +46,6 @@
   },
   "items": [
     {
-      "title": "IEEE Internet of Things Journal — Tiny Machine Learning in Internet of Unmanned Aerial Vehicles",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2023/06/Tiny_Machine_Learning.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Tiny Machine Learning in Internet of Unmanned Aerial Vehicles. Manuscript submission deadline: 2023-12-01. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2023-12-01",
-      "daysUntilDeadline": -1124,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Tiny Machine Learning in Internet of Unmanned Aerial Vehicles. Manuscript submission deadline: 2023-12-01. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2023/06/Tiny_Machine_Learning.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Energy Internet: A Cyber-Physical-Social Perspective",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2023/06/Energy_Internet.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Energy Internet: A Cyber-Physical-Social Perspective. Manuscript submission deadline: 2024-01-01. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-01-01",
-      "daysUntilDeadline": -1093,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Energy Internet: A Cyber-Physical-Social Perspective. Manuscript submission deadline: 2024-01-01. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2023/06/Energy_Internet.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Positioning and Sensing for Near Field (NF)-driven Internet-of-Everything",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/01/Positioning_Sensing_Near_Field_Updated.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Positioning and Sensing for Near Field (NF)-driven Internet-of-Everything. Manuscript submission deadline: 2024-01-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-01-15",
-      "daysUntilDeadline": -1079,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Positioning and Sensing for Near Field (NF)-driven Internet-of-Everything. Manuscript submission deadline: 2024-01-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/01/Positioning_Sensing_Near_Field_Updated.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Prognostics and Health Management using the Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2023/12/Prognostics_Health_New.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Prognostics and Health Management using the Internet of Things. Manuscript submission deadline: 2024-01-31. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-01-31",
-      "daysUntilDeadline": -1063,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Prognostics and Health Management using the Internet of Things. Manuscript submission deadline: 2024-01-31. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2023/12/Prognostics_Health_New.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Data Management and Security in Resource-constrained Intelligent IoT Systems",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2023/06/Data_Management_Security.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Data Management and Security in Resource-constrained Intelligent IoT Systems. Manuscript submission deadline: 2024-02-01. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-02-01",
-      "daysUntilDeadline": -1062,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Data Management and Security in Resource-constrained Intelligent IoT Systems. Manuscript submission deadline: 2024-02-01. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2023/06/Data_Management_Security.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Current Research Trend and Open Challenge for Industrial Internet-of-Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2023/06/Open_Challenges_Industrial.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Current Research Trend and Open Challenge for Industrial Internet-of-Things. Manuscript submission deadline: 2024-02-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-02-15",
-      "daysUntilDeadline": -1048,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Current Research Trend and Open Challenge for Industrial Internet-of-Things. Manuscript submission deadline: 2024-02-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2023/06/Open_Challenges_Industrial.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Next Generation Multiple Access for Internet-of-Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/02/IEEE-IoTJ-CFP-Next-Gen-Mult-Access.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Next Generation Multiple Access for Internet-of-Things. Manuscript submission deadline: 2024-03-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-03-15",
-      "daysUntilDeadline": -1019,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Next Generation Multiple Access for Internet-of-Things. Manuscript submission deadline: 2024-03-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/02/IEEE-IoTJ-CFP-Next-Gen-Mult-Access.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Integrated Sensing and Communications (ISAC) for 6G IoE",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/03/ISAC_IoE_CFP.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Integrated Sensing and Communications (ISAC) for 6G IoE. Manuscript submission deadline: 2024-04-01. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-04-01",
-      "daysUntilDeadline": -1002,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Integrated Sensing and Communications (ISAC) for 6G IoE. Manuscript submission deadline: 2024-04-01. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/03/ISAC_IoE_CFP.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Edge Learning in B5G IoT Systems",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/03/Edge_Learning_Updated.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Edge Learning in B5G IoT Systems. Manuscript submission deadline: 2024-04-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-04-15",
-      "daysUntilDeadline": -988,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Edge Learning in B5G IoT Systems. Manuscript submission deadline: 2024-04-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/03/Edge_Learning_Updated.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Integrated Sensing, Computing and Communication for Internet of Robotic Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/04/Integrated_Sensing_Computing_Updated.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Integrated Sensing, Computing and Communication for Internet of Robotic Things. Manuscript submission deadline: 2024-04-22. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-04-22",
-      "daysUntilDeadline": -981,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Integrated Sensing, Computing and Communication for Internet of Robotic Things. Manuscript submission deadline: 2024-04-22. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/04/Integrated_Sensing_Computing_Updated.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Efficient, Effective, and Explicable Artificial Intelligence Inspired IoT over Non-Terrestrial Networks",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/05/3EAI_Non_Terrestrial_New.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Efficient, Effective, and Explicable Artificial Intelligence Inspired IoT over Non-Terrestrial Networks. Manuscript submission deadline: 2024-06-01. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-06-01",
-      "daysUntilDeadline": -941,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Efficient, Effective, and Explicable Artificial Intelligence Inspired IoT over Non-Terrestrial Networks. Manuscript submission deadline: 2024-06-01. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/05/3EAI_Non_Terrestrial_New.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Augmented Intelligence of Things for Vehicle Road Cooperation Systems",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/06/Vehicle_Road_Cooperation_New.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Augmented Intelligence of Things for Vehicle Road Cooperation Systems. Manuscript submission deadline: 2024-06-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-06-15",
-      "daysUntilDeadline": -927,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Augmented Intelligence of Things for Vehicle Road Cooperation Systems. Manuscript submission deadline: 2024-06-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/06/Vehicle_Road_Cooperation_New.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Low-Carbon Sustainable Computing Enabled Artificial Intelligence of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/05/Low-Carbon_Sustainable_New.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Low-Carbon Sustainable Computing Enabled Artificial Intelligence of Things. Manuscript submission deadline: 2024-08-01. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-08-01",
-      "daysUntilDeadline": -880,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Low-Carbon Sustainable Computing Enabled Artificial Intelligence of Things. Manuscript submission deadline: 2024-08-01. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/05/Low-Carbon_Sustainable_New.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Graph-Powered Intelligent Computing for the Internet of Everything",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/02/Graph_Powered_Computing.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Graph-Powered Intelligent Computing for the Internet of Everything. Manuscript submission deadline: 2024-08-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-08-15",
-      "daysUntilDeadline": -866,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Graph-Powered Intelligent Computing for the Internet of Everything. Manuscript submission deadline: 2024-08-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/02/Graph_Powered_Computing.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Distributed Edge Intelligence empowered Internet-of-Vehicles",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/02/Distributed_Edge_Intelligence.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Distributed Edge Intelligence empowered Internet-of-Vehicles. Manuscript submission deadline: 2024-08-31. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-08-31",
-      "daysUntilDeadline": -850,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Distributed Edge Intelligence empowered Internet-of-Vehicles. Manuscript submission deadline: 2024-08-31. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/02/Distributed_Edge_Intelligence.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Security and Privacy of Intelligent Vehicles",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/02/Security_Privacy_Vehicles.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Security and Privacy of Intelligent Vehicles. Manuscript submission deadline: 2024-09-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-09-15",
-      "daysUntilDeadline": -835,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Security and Privacy of Intelligent Vehicles. Manuscript submission deadline: 2024-09-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/02/Security_Privacy_Vehicles.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Large Language Models for Intelligent Network Operation and Optimization in the Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/07/Large_Language_Models.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Large Language Models for Intelligent Network Operation and Optimization in the Internet of Things. Manuscript submission deadline: 2024-09-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-09-15",
-      "daysUntilDeadline": -835,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Large Language Models for Intelligent Network Operation and Optimization in the Internet of Things. Manuscript submission deadline: 2024-09-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/07/Large_Language_Models.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — UAV Networks for Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/03/UAV_Networks_IoT.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: UAV Networks for Internet of Things. Manuscript submission deadline: 2024-09-30. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-09-30",
-      "daysUntilDeadline": -820,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: UAV Networks for Internet of Things. Manuscript submission deadline: 2024-09-30. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/03/UAV_Networks_IoT.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Integrating Cognitive IoT Sensors with UAVs in Aerial Computing &#8211; Next Generation Industrial Systems",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/04/Integrating_Cognitive.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Integrating Cognitive IoT Sensors with UAVs in Aerial Computing &#8211; Next Generation Industrial Systems. Manuscript submission deadline: 2024-10-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-10-15",
-      "daysUntilDeadline": -805,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Integrating Cognitive IoT Sensors with UAVs in Aerial Computing &#8211; Next Generation Industrial Systems. Manuscript submission deadline: 2024-10-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/04/Integrating_Cognitive.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Collaborative Intelligence via Meta-Computing in the Industrial Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/05/Collaborative_Intelligence_Meta.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Collaborative Intelligence via Meta-Computing in the Industrial Internet of Things. Manuscript submission deadline: 2024-11-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-11-15",
-      "daysUntilDeadline": -774,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Collaborative Intelligence via Meta-Computing in the Industrial Internet of Things. Manuscript submission deadline: 2024-11-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/05/Collaborative_Intelligence_Meta.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Integration of Generative AI and Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/10/Extension-Integration-of-Generative-AI-and-Internet-of-Things.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Integration of Generative AI and Internet of Things. Manuscript submission deadline: 2024-11-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-11-15",
-      "daysUntilDeadline": -774,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Integration of Generative AI and Internet of Things. Manuscript submission deadline: 2024-11-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/10/Extension-Integration-of-Generative-AI-and-Internet-of-Things.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — 6G Near-Field Technologies for The Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/01/6G_Near_Field_Updated.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: 6G Near-Field Technologies for The Internet of Things. Manuscript submission deadline: 2024-12-30. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2024-12-30",
-      "daysUntilDeadline": -729,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: 6G Near-Field Technologies for The Internet of Things. Manuscript submission deadline: 2024-12-30. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/01/6G_Near_Field_Updated.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Near-Field Communications (NFC) in Internet-of-Everything",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/01/Near_Field_Communications_Updated.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Near-Field Communications (NFC) in Internet-of-Everything. Manuscript submission deadline: 2025-01-01. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-01-01",
-      "daysUntilDeadline": -727,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Near-Field Communications (NFC) in Internet-of-Everything. Manuscript submission deadline: 2025-01-01. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/01/Near_Field_Communications_Updated.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Digital Twin for 6G Internet of Everything",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/06/Digital_Twin_6G.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Digital Twin for 6G Internet of Everything. Manuscript submission deadline: 2025-01-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-01-15",
-      "daysUntilDeadline": -713,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Digital Twin for 6G Internet of Everything. Manuscript submission deadline: 2025-01-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/06/Digital_Twin_6G.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Human Machine Interaction in Industrial IoT Flexible Manufacturing with Advanced AI Tools: Emerging Application and Challenges",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/06/Human_Machine_Interaction.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Human Machine Interaction in Industrial IoT Flexible Manufacturing with Advanced AI Tools: Emerging Application and Challenges. Manuscript submission deadline: 2025-01-31. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-01-31",
-      "daysUntilDeadline": -697,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Human Machine Interaction in Industrial IoT Flexible Manufacturing with Advanced AI Tools: Emerging Application and Challenges. Manuscript submission deadline: 2025-01-31. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/06/Human_Machine_Interaction.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Carbon Intelligent Industrial Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/06/Carbon_Intelligent_Industrial.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Carbon Intelligent Industrial Internet of Things. Manuscript submission deadline: 2025-02-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-02-15",
-      "daysUntilDeadline": -682,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Carbon Intelligent Industrial Internet of Things. Manuscript submission deadline: 2025-02-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/06/Carbon_Intelligent_Industrial.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Edge AI Models for Social Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/06/Edge_AI_Models.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Edge AI Models for Social Internet of Things. Manuscript submission deadline: 2025-02-28. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-02-28",
-      "daysUntilDeadline": -669,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Edge AI Models for Social Internet of Things. Manuscript submission deadline: 2025-02-28. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/06/Edge_AI_Models.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Responsible and Federated Foundation Models for IIoT",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/06/Responsible_Federated_Foundation.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Responsible and Federated Foundation Models for IIoT. Manuscript submission deadline: 2025-03-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-03-15",
-      "daysUntilDeadline": -654,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Responsible and Federated Foundation Models for IIoT. Manuscript submission deadline: 2025-03-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/06/Responsible_Federated_Foundation.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Symbiotic Internet-of-Things for Giant AI in the 6G Era",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/06/Symbiotic_IoT_Giant.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Symbiotic Internet-of-Things for Giant AI in the 6G Era. Manuscript submission deadline: 2025-04-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-04-15",
-      "daysUntilDeadline": -623,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Symbiotic Internet-of-Things for Giant AI in the 6G Era. Manuscript submission deadline: 2025-04-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/06/Symbiotic_IoT_Giant.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Data and Knowledge-Empowered Distributed Learning for Internet of Unmanned Agents",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/06/Data_Knowledge_Empowered.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Data and Knowledge-Empowered Distributed Learning for Internet of Unmanned Agents. Manuscript submission deadline: 2025-04-30. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-04-30",
-      "daysUntilDeadline": -608,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Data and Knowledge-Empowered Distributed Learning for Internet of Unmanned Agents. Manuscript submission deadline: 2025-04-30. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/06/Data_Knowledge_Empowered.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Challenges and Opportunities of IoT-based Healthcare Industry 5.0",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2024/07/Challenges_Opportunities_Healthcare.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Challenges and Opportunities of IoT-based Healthcare Industry 5.0. Manuscript submission deadline: 2025-05-31. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-05-31",
-      "daysUntilDeadline": -577,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Challenges and Opportunities of IoT-based Healthcare Industry 5.0. Manuscript submission deadline: 2025-05-31. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2024/07/Challenges_Opportunities_Healthcare.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Ultra-Reliable and Low-Latency Satellite Communications for Ubiquitous Internet of Everything (IoE)",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/05/UltraReliable_LowLatency_Satellite.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Ultra-Reliable and Low-Latency Satellite Communications for Ubiquitous Internet of Everything (IoE). Manuscript submission deadline: 2025-05-31. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-05-31",
-      "daysUntilDeadline": -577,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Ultra-Reliable and Low-Latency Satellite Communications for Ubiquitous Internet of Everything (IoE). Manuscript submission deadline: 2025-05-31. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/05/UltraReliable_LowLatency_Satellite.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Augmented Edge Sensing Intelligence for Low-Altitude IoT Systems",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/01/Augmented_Edge_Sensing.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Augmented Edge Sensing Intelligence for Low-Altitude IoT Systems. Manuscript submission deadline: 2025-06-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-06-15",
-      "daysUntilDeadline": -562,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Augmented Edge Sensing Intelligence for Low-Altitude IoT Systems. Manuscript submission deadline: 2025-06-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/01/Augmented_Edge_Sensing.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Integrated Transmissions and Computations for Non-Terrestrial Network-Assisted Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/05/Integrated_Transmissions_Computations.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Integrated Transmissions and Computations for Non-Terrestrial Network-Assisted Internet of Things. Manuscript submission deadline: 2025-06-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-06-15",
-      "daysUntilDeadline": -562,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Integrated Transmissions and Computations for Non-Terrestrial Network-Assisted Internet of Things. Manuscript submission deadline: 2025-06-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/05/Integrated_Transmissions_Computations.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Responsible and Trustworthy AI for 6G Internet of Things (6G-IoT)",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/07/Responsible_Trustworthy_AI_Updated.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Responsible and Trustworthy AI for 6G Internet of Things (6G-IoT). Manuscript submission deadline: 2025-07-30. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-07-30",
-      "daysUntilDeadline": -517,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Responsible and Trustworthy AI for 6G Internet of Things (6G-IoT). Manuscript submission deadline: 2025-07-30. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/07/Responsible_Trustworthy_AI_Updated.pdf"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Intelligent IoT for Sustainable Agriculture and Food Industries",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/04/Intelligent_Sustainable_Agriculture.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Intelligent IoT for Sustainable Agriculture and Food Industries. Manuscript submission deadline: 2025-07-31. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-07-31",
-      "daysUntilDeadline": -516,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Intelligent IoT for Sustainable Agriculture and Food Industries. Manuscript submission deadline: 2025-07-31. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/04/Intelligent_Sustainable_Agriculture.pdf"
-    },
-    {
-      "title": "IEEE Consumer Communications & Networking Conference",
-      "acronym": "CCNC",
-      "venueType": "Conference",
-      "track": "Wireless / Consumer Networking",
-      "url": "https://ccnc2026.ieee-ccnc.org/call-technical-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use indexing/reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Consumer communications and networking CFP source; useful for IoT, edge, wireless, and consumer network systems.",
-      "tags": [
-        "communications",
-        "wireless",
-        "iot",
-        "edge"
-      ],
-      "configuredDeadline": "2025-08-31",
-      "daysUntilDeadline": -485,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission Deadline 31 August 2025 Firm Deadline"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ccnc2026.ieee-ccnc.org/call-technical-papers"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Intent-based Networking for AI powered IoT Communications",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/12/Intent_Networking_AI_New.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Intent-based Networking for AI powered IoT Communications. Manuscript submission deadline: 2025-09-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2025-09-15",
-      "daysUntilDeadline": -470,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Intent-based Networking for AI powered IoT Communications. Manuscript submission deadline: 2025-09-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/12/Intent_Networking_AI_New.pdf"
-    },
-    {
-      "title": "USENIX Symposium on Networked Systems Design and Implementation",
-      "acronym": "NSDI",
-      "venueType": "Conference",
-      "track": "Networking / Systems",
-      "url": "https://www.usenix.org/conference/nsdi26/call-for-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Networked systems CFP source; useful for systems/networking submission windows.",
-      "tags": [
-        "systems",
-        "networking"
-      ],
-      "configuredDeadline": "2025-09-18",
-      "daysUntilDeadline": -467,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Full paper submissions due: Thursday, September 18, 2025, 11:59 pm US PDT",
-        "Full paper submissions due: Friday, April 25, 2025, 11:59 pm US PDT"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://www.usenix.org/conference/nsdi26/call-for-papers"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Effective, Efficient, and Trustworthy AI Agents for the Internet of Things",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/12/Effective_Efficient_Trustworthy_AI_Agents_New.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Effective, Efficient, and Trustworthy AI Agents for the Internet of Things. Manuscript submission deadline: 2026-01-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2026-01-15",
-      "daysUntilDeadline": -348,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Effective, Efficient, and Trustworthy AI Agents for the Internet of Things. Manuscript submission deadline: 2026-01-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/12/Effective_Efficient_Trustworthy_AI_Agents_New.pdf"
-    },
-    {
-      "title": "IEEE International Conference on Communications Workshops",
-      "acronym": "ICC Workshops",
-      "venueType": "Workshop",
-      "track": "Wireless / Workshops",
-      "url": "https://icc2026.ieee-icc.org/program/workshops",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent conference context instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "Workshop CFP source for specialized RAN, AI-native communications, edge, and 6G topics. Official ICC 2026 workshop-paper page lists an extended firm workshop paper deadline of 2026-01-31.",
-      "tags": [
-        "communications",
-        "wireless",
-        "workshops",
-        "6g",
-        "ran"
-      ],
-      "configuredDeadline": "2026-01-31",
-      "daysUntilDeadline": -332,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Call for Workshop Papers Deadline: Extended to 31 January 2026 (FIRM)"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://icc2026.ieee-icc.org/program/workshops"
-    },
-    {
-      "title": "IEEE International Black Sea Conference on Communications and Networking",
-      "acronym": "BlackSeaCom",
-      "venueType": "Conference",
-      "track": "Wireless / Communications",
-      "url": "https://blackseacom2026.ieee-blackseacom.org/call-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "IEEE ComSoc regional communications/networking venue; useful for 5G/6G, wireless, satellite, IoT, and network applications.",
-      "tags": [
-        "communications",
-        "wireless",
-        "networking",
-        "satellite",
-        "iot"
-      ],
-      "configuredDeadline": "2026-03-01",
-      "daysUntilDeadline": -303,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission Deadline 1 March 2026 Final Deadline"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://blackseacom2026.ieee-blackseacom.org/call-papers"
-    },
-    {
-      "title": "IEEE International Symposium on Local and Metropolitan Area Networks",
-      "acronym": "LANMAN",
-      "venueType": "Conference",
-      "track": "Networking / Communications",
-      "url": "https://lanman2026.ieee-lanman.org/call-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "LAN/MAN, edge networking, programmable networks, and metro-access systems CFP source.",
-      "tags": [
-        "networking",
-        "communications",
-        "edge",
-        "sdn"
-      ],
-      "configuredDeadline": "2026-03-31",
-      "daysUntilDeadline": -273,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission Deadline 31 March 2026 (Firm Deadline)"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://lanman2026.ieee-lanman.org/call-papers"
-    },
-    {
-      "title": "European Conference on Networks and Communications & 6G Summit Workshops",
-      "acronym": "EuCNC Workshops",
-      "venueType": "Workshop",
-      "track": "Wireless / 6G Workshops",
-      "url": "https://www.eucnc.eu/authors/call-for-workshops/",
-      "conferenceDates": "Workshop schedule via official EuCNC & 6G Summit page",
-      "location": "Málaga, Spain / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent conference context instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "Official EuCNC & 6G Summit workshop page; tracks 6G workshop proposal and workshop paper submission deadlines.",
-      "tags": [
-        "wireless",
-        "6g",
-        "workshops",
-        "communications",
-        "ran"
-      ],
-      "configuredDeadline": "2026-04-10",
-      "daysUntilDeadline": -263,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [],
-      "edition": null,
-      "deadlineVerified": false,
-      "lastVerifiedAt": null,
-      "evidenceUrl": ""
-    },
-    {
-      "title": "ACM Conference on Computer and Communications Security",
-      "acronym": "CCS",
-      "venueType": "Conference",
-      "track": "Security",
-      "url": "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Security CFP source; monitored for main-track and artifact deadline signals.",
-      "tags": [
-        "security",
-        "privacy",
-        "systems"
-      ],
-      "configuredDeadline": "2026-04-29",
-      "daysUntilDeadline": -244,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Full paper submission deadline Apr 29, 2026",
-        "Full paper submission deadline Jan 14, 2026"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html"
-    },
-    {
-      "title": "IEEE Global Communications Conference",
-      "acronym": "GLOBECOM",
-      "venueType": "Conference",
-      "track": "Wireless / Communications",
-      "url": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE ComSoc flagship status instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Communications and networking CFP source; relevant to 5G/6G, RAN, and edge networking tracks.",
-      "tags": [
-        "communications",
-        "wireless",
-        "6g"
-      ],
-      "configuredDeadline": "2026-05-03",
-      "daysUntilDeadline": -240,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Deadline for Paper Submission 3 May 2026 Firm Deadline!"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
-      "evidenceUrl": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers"
-    },
-    {
-      "title": "Neural Information Processing Systems",
-      "acronym": "NeurIPS",
-      "venueType": "Conference",
-      "track": "AI / ML",
-      "url": "https://neurips.cc/Conferences/2026/CallForPapers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Primary machine-learning conference CFP page; use this source for main-track deadline verification.",
-      "tags": [
-        "ml",
-        "ai",
-        "workshops"
-      ],
-      "configuredDeadline": "2026-05-06",
-      "daysUntilDeadline": -237,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Full paper submission deadline, including all supplementary materials: May 6, 2026 AOE"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:43Z",
-      "evidenceUrl": "https://neurips.cc/Conferences/2026/CallForPapers"
-    },
-    {
-      "title": "SUN 2026: The 1st International Workshop on Scale-Up Networking",
-      "acronym": "SUN @ IWQoS",
-      "venueType": "Workshop",
-      "track": "Networking / Workshops",
-      "url": "https://iwqos2026.ieee-iwqos.org/call-for-papers/sun-2026-1st-international-workshop-scale-networking",
-      "conferenceDates": "Workshop date via official IWQoS page",
-      "location": "Co-located with IEEE/ACM IWQoS 2026 / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent symposium/workshop context instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "Official IWQoS 2026 workshop CFP with an explicit submission deadline; replaces the previous SPAWC placeholder because its 2026 site is not resolving from the crawler.",
-      "tags": [
-        "networking",
-        "workshops",
-        "datacenter",
-        "ai-infrastructure",
-        "qos"
-      ],
-      "configuredDeadline": "2026-05-10",
-      "daysUntilDeadline": -233,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Submission Deadline: May 10, 2026"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://iwqos2026.ieee-iwqos.org/call-for-papers/sun-2026-1st-international-workshop-scale-networking"
-    },
-    {
-      "title": "IEEE Conference on Communications and Network Security",
-      "acronym": "CNS",
-      "venueType": "Conference",
-      "track": "Security / Communications",
-      "url": "https://cns2026.ieee-cns.org/authors/call-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Security-focused communications/networking CFP source for secure wireless, network security, privacy, and critical infrastructure.",
-      "tags": [
-        "communications",
-        "networking",
-        "security",
-        "privacy"
-      ],
-      "configuredDeadline": "2026-05-18",
-      "daysUntilDeadline": -225,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission Deadline 18 May 2026 Deadline Extended"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://cns2026.ieee-cns.org/authors/call-papers"
-    },
-    {
-      "title": "IEEE Vehicular Technology Conference Fall Workshops",
-      "acronym": "VTC-Fall Workshops",
-      "venueType": "Workshop",
-      "track": "Wireless / Vehicular Workshops",
-      "url": "https://events.vtsociety.org/vtc2026-fall/conference-sessions/current-workshops-available/",
-      "conferenceDates": "Workshop schedule via official VTC-Fall 2026 page",
-      "location": "Boston, MA, USA / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent conference context instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "Official VTC-Fall 2026 current workshops page; includes paper submission deadline for generative-AI air-ground collaborative robotics networks workshop.",
-      "tags": [
-        "wireless",
-        "vehicular",
-        "air-ground",
-        "workshops",
-        "6g"
-      ],
-      "configuredDeadline": "2026-05-19",
-      "daysUntilDeadline": -224,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper submission deadline Extended: 19 May 2026 Acceptance notification: 3 July 2026 Final paper submission deadline: 15 July 2026"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:55Z",
-      "evidenceUrl": "https://events.vtsociety.org/vtc2026-fall/conference-sessions/current-workshops-available/"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — AI at the Edge for Vehicular and Low-Altitude IoT Networks",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/12/AI_Edge_Vehicular.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: AI at the Edge for Vehicular and Low-Altitude IoT Networks. Manuscript submission deadline: 2026-05-31. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2026-05-31",
-      "daysUntilDeadline": -212,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: AI at the Edge for Vehicular and Low-Altitude IoT Networks. Manuscript submission deadline: 2026-05-31. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/12/AI_Edge_Vehicular.pdf"
-    },
-    {
-      "title": "IEEE Military Communications Conference",
-      "acronym": "MILCOM",
-      "venueType": "Conference",
-      "track": "Wireless / Communications",
-      "url": "https://milcom2026.ieee-milcom.org/call-for-papers/call-unclassified-technical-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Military, tactical, resilient, satellite, spectrum, and wireless communications CFP source. Official current-year site may reject automated fetches; keep as manual official source until CFP text is crawlable.",
-      "tags": [
-        "communications",
-        "wireless",
-        "spectrum",
-        "satellite"
-      ],
-      "configuredDeadline": "2026-05-31",
-      "daysUntilDeadline": -212,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Unclassified Paper Submission Deadline: 31 May 2026 (!!! FIRM DEADLINE !!!)"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://milcom2026.ieee-milcom.org/call-for-papers/call-unclassified-technical-papers"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Integrated Sensing, Memory, Communication, and Computation for Large-Scale AI Based IoT Systems",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2026/05/Integrated_Sensing_Memory_Updated.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Integrated Sensing, Memory, Communication, and Computation for Large-Scale AI Based IoT Systems. Manuscript submission deadline: 2026-06-05. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2026-06-05",
-      "daysUntilDeadline": -207,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Integrated Sensing, Memory, Communication, and Computation for Large-Scale AI Based IoT Systems. Manuscript submission deadline: 2026-06-05. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/05/Integrated_Sensing_Memory_Updated.pdf"
-    },
-    {
-      "title": "ACM MobiCom Workshops and Tutorials",
-      "acronym": "MobiCom Workshops",
-      "venueType": "Workshop",
-      "track": "Wireless / Mobile Workshops",
-      "url": "https://www.sigmobile.org/mobicom/2026/workshop_cfp.html",
-      "conferenceDates": "2026-10-30 / official page",
-      "location": "Austin, Texas, USA / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent conference context instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "Official MobiCom 2026 workshop/tutorial CFP page; includes workshop paper submission date for mobile/wireless/networking workshops.",
-      "tags": [
-        "wireless",
-        "mobile",
-        "workshops",
-        "networking",
-        "systems"
-      ],
-      "configuredDeadline": "2026-06-05",
-      "daysUntilDeadline": -207,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Workshop Paper Submissions June 5, 2026"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
-      "evidenceUrl": "https://www.sigmobile.org/mobicom/2026/workshop_cfp.html"
-    },
-    {
-      "title": "IEEE International Workshop on Computer Aided Modeling and Design of Communication Links and Networks",
-      "acronym": "CAMAD",
-      "venueType": "Workshop",
-      "track": "Wireless / Communications",
-      "url": "https://camad2026.ieee-camad.org/authors/call-symposia-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use IEEE ComSoc workshop relevance instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "The symposium paper deadline was extended to June 6, 2026. July 10 is the notification date.",
-      "tags": [
-        "communications",
-        "wireless",
-        "6g",
-        "modeling",
-        "workshops"
-      ],
-      "configuredDeadline": "2026-06-06",
-      "daysUntilDeadline": -206,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission Deadline 6 June 2026 Deadline Extended",
-        "Paper Submission Deadline (Extended): 06 June 2026"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://camad2026.ieee-camad.org/authors/call-symposia-papers"
-    },
-    {
-      "title": "IEEE International Conference on Wireless and Mobile Computing, Networking and Communications",
-      "acronym": "WiMob",
-      "venueType": "Conference",
-      "track": "Wireless / Mobile",
-      "url": "http://wimob.org/wimob2026/cfp.php",
-      "conferenceDates": "October 14-16, 2026",
-      "location": "Avignon, France",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Main conference papers only. The call lists the firm deadline in New York time.",
-      "tags": [
-        "wireless",
-        "mobile",
-        "networking",
-        "iot"
-      ],
-      "configuredDeadline": "2026-06-28",
-      "daysUntilDeadline": -184,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission Date : June 28, 2026 (23:59 New York time - firm)"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
-      "evidenceUrl": "http://wimob.org/wimob2026/cfp.php"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — IoT Empowered AI4Science: Data Acquisition, System Modeling, and Knowledge Discovery",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2025/12/IoT_Enpowered_AI4Science.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: IoT Empowered AI4Science: Data Acquisition, System Modeling, and Knowledge Discovery. Manuscript submission deadline: 2026-06-30. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2026-06-30",
-      "daysUntilDeadline": -182,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: IoT Empowered AI4Science: Data Acquisition, System Modeling, and Knowledge Discovery. Manuscript submission deadline: 2026-06-30. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2025/12/IoT_Enpowered_AI4Science.pdf"
-    },
-    {
-      "title": "IEEE International Conference on Advanced Networks and Telecommunications Systems",
-      "acronym": "ANTS",
-      "venueType": "Conference",
-      "track": "Networking / Communications",
-      "url": "https://ants2026.ieee-ants.org/call-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Advanced networks, telecommunications systems, optical/wireless networks, SDN/NFV, and 5G/6G CFP source. Official current-year site may reject automated fetches; keep as manual official source until CFP text is crawlable.",
-      "tags": [
-        "communications",
-        "networking",
-        "telecom",
-        "wireless",
-        "6g",
-        "sdn"
-      ],
-      "configuredDeadline": "2026-07-08",
-      "daysUntilDeadline": -174,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Main Conference Paper Submissions Due 8 July 2026 (Firm)"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
-      "evidenceUrl": "https://ants2026.ieee-ants.org/call-papers"
-    },
-    {
-      "title": "IEEE International Conference on Cloud Networking",
-      "acronym": "CloudNet",
-      "venueType": "Conference",
-      "track": "Networking / Cloud",
-      "url": "https://cloudnet2026.ieee-cloudnet.org/authors/call-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Cloud networking, edge/cloud systems, network softwarization, and telecom cloud CFP source.",
-      "tags": [
-        "networking",
-        "cloud",
-        "edge",
-        "telecom",
-        "sdn"
-      ],
-      "configuredDeadline": "2026-07-10",
-      "daysUntilDeadline": -172,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission Deadline 10 July 2026"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://cloudnet2026.ieee-cloudnet.org/authors/call-papers"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Large Model-Driven Intelligent Computing Optimization in the Artificial Intelligence of Things (AIoT)",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2026/07/Large_Model_Driven_Updated.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Large Model-Driven Intelligent Computing Optimization in the Artificial Intelligence of Things (AIoT). Manuscript submission deadline: 2026-07-15. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2026-07-15",
-      "daysUntilDeadline": -167,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Large Model-Driven Intelligent Computing Optimization in the Artificial Intelligence of Things (AIoT). Manuscript submission deadline: 2026-07-15. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/07/Large_Model_Driven_Updated.pdf"
-    },
-    {
-      "title": "IEEE Conference on Standards for Communications and Networking",
-      "acronym": "CSCN",
-      "venueType": "Conference",
-      "track": "Wireless / Standards",
-      "url": "https://cscn2026.ieee-cscn.org/authors/call-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use standards/ComSoc relevance instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Communications standards CFP source; relevant to 3GPP, O-RAN, 5G/6G, and networking standards.",
-      "tags": [
-        "communications",
-        "standards",
-        "ran",
-        "6g"
-      ],
-      "configuredDeadline": "2026-07-15",
-      "daysUntilDeadline": -167,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Download the CFP Flyer Important Dates Submission (Long/Short/ECSU papers) 15 July 2026 Deadline extended, firm Submission (Special Session on Research Projects) 15 July 2026 Deadline extended, firm Submission (Workshop/Special Session papers) 15 July 2026 Deadline extended, firm Paper acceptance notification: 27 July 2026 Camera-Ready papers and registration: 10 August 2026 Technical Tracks Track 1 Emerging Wireless Communications towards 6G Moving towards 6G era, mobile services are expected to be support the following key services: mobile broadband reliable low latency communication (MBRLLC), massive ultra-reliable, low latency communications (MURLLC), human-centric services (HCS), and multi-purpose Communications, Computing,",
-        "2026 Deadline extended, firm Submission (Special Session on Research Projects) 15 July 2026 Deadline extended, firm Submission (Workshop/Special Session papers) 15 July 2026 Deadline extended, firm Paper acceptance notification: 27 July 2026 Camera-Ready papers and registration: 10 August 2026 Technical Tracks Track 1 Emerging Wireless Communications towards 6G Moving towards 6G era, mobile services are expected to be support the following key services: mobile broadband reliable low latency communication (MBRLLC), massive ultra-reliable, low latency communications (MURLLC), human-centric services (HCS), and multi-purpose Communications, Computing, Control, Localization, and Sensing (3CLS) and energy services (MPS). To enable these s",
-        "July 2026 Deadline extended, firm Submission (Workshop/Special Session papers) 15 July 2026 Deadline extended, firm Paper acceptance notification: 27 July 2026 Camera-Ready papers and registration: 10 August 2026 Technical Tracks Track 1 Emerging Wireless Communications towards 6G Moving towards 6G era, mobile services are expected to be support the following key services: mobile broadband reliable low latency communication (MBRLLC), massive ultra-reliable, low latency communications (MURLLC), human-centric services (HCS), and multi-purpose Communications, Computing, Control, Localization, and Sensing (3CLS) and energy services (MPS). To enable these services that have challenging requirements that current networks are not designed",
-        "challenges for 6G are also welcome. Submit a Paper Download the CFP Flyer Important Dates Submission (Long/Short/ECSU papers) 15 July 2026 Deadline extended, firm Submission (Special Session on Research Projects) 15 July 2026 Deadline extended, firm Submission (Workshop/Special Session papers) 15 July 2026 Deadline extended, firm Paper acceptance notification: 27 July 2026 Camera-Ready papers and registration: 10 August 2026 Technical Tracks Track 1 Emerging Wireless Communications towards 6G Moving towards 6G era, mobile services are expected to be support the following key services: mobile broadband reliable low latency communication (MBRLLC), massive ultra-reliable, low latency communications (MURLLC), human-centric services (H",
-        "Flyer Important Dates Submission (Long/Short/ECSU papers) 15 July 2026 Deadline extended, firm Submission (Special Session on Research Projects) 15 July 2026 Deadline extended, firm Submission (Workshop/Special Session papers) 15 July 2026 Deadline extended, firm Paper acceptance notification: 27 July 2026 Camera-Ready papers and registration: 10 August 2026 Technical Tracks Track 1 Emerging Wireless Communications towards 6G Moving towards 6G era, mobile services are expected to be support the following key services: mobile broadband reliable low latency communication (MBRLLC), massive ultra-reliable, low latency communications (MURLLC), human-centric services (HCS), and multi-purpose Communications, Computing, Control, Localization,",
-        "firm Submission (Special Session on Research Projects) 15 July 2026 Deadline extended, firm Submission (Workshop/Special Session papers) 15 July 2026 Deadline extended, firm Paper acceptance notification: 27 July 2026 Camera-Ready papers and registration: 10 August 2026 Technical Tracks Track 1 Emerging Wireless Communications towards 6G Moving towards 6G era, mobile services are expected to be support the following key services: mobile broadband reliable low latency communication (MBRLLC), massive ultra-reliable, low latency communications (MURLLC), human-centric services (HCS), and multi-purpose Communications, Computing, Control, Localization, and Sensing (3CLS) and energy services (MPS). To enable these services that have challe",
-        "Important Dates Submission (Long/Short/ECSU papers) 15 July 2026 Deadline extended, firm Submission (Special Session on Research Projects) 15 July 2026 Deadline extended, firm Submission (Workshop/Special Session papers) 15 July 2026 Deadline extended, firm Paper acceptance notification: 27 July 2026 Camera-Ready papers and registration: 10 August 2026 Technical Tracks Track 1 Emerging Wireless Communications towards 6G Moving towards 6G era, mobile services are expected to be support the following key services: mobile broadband reliable low latency communication (MBRLLC), massive ultra-reliable, low latency communications (MURLLC), human-cen",
-        "CFP Flyer Important Dates Submission (Long/Short/ECSU papers) 15 July 2026 Deadline extended, firm Submission (Special Session on Research Projects) 15 July 2026 Deadline extended, firm Submission (Workshop/Special Session papers) 15 July 2026 Deadline extended, firm Paper acceptance notification: 27 July 2026 Camera-Ready papers and registration: 10 August 2026 Technical Tracks Track 1 Emerging Wireless Communications towards 6G Moving towards 6G era, mobile services are expected to be support the following key services: mobile broadband reliable low latency communication (MBRLLC), massive ultra-reliable, low latency communications (MURLLC),"
-      ],
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://cscn2026.ieee-cscn.org/authors/call-papers"
-    },
-    {
-      "title": "AAAI Conference on Artificial Intelligence",
-      "acronym": "AAAI",
-      "venueType": "Conference",
-      "track": "AI / ML",
-      "url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
-      "conferenceDates": "February 16-23, 2027",
-      "location": "Montréal, Canada",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "TBD / official page",
-      "impactFactorYear": "",
-      "publicNote": "Official AAAI-27 main technical track CFP; full papers due July 28, 2026 after abstracts on July 21.",
-      "tags": [
-        "ai",
-        "ml",
-        "agents"
-      ],
-      "configuredDeadline": "2026-07-28",
-      "daysUntilDeadline": -154,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "July 28, 2026 Full papers due at 11:59 PM UTC-12"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/"
-    },
-    {
-      "title": "IEEE International Conference on Computer Communications",
-      "acronym": "INFOCOM",
-      "venueType": "Conference",
-      "track": "Networking / Systems",
-      "url": "https://infocom2027.ieee-infocom.org/call-papers",
-      "conferenceDates": "2027-05-24 to 2027-05-27",
-      "location": "Hawaii, USA",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Official IEEE INFOCOM 2027 CFP page (Hawaii, May 24–27, 2027); full paper deadline was July 31, 2026.",
-      "tags": [
-        "networking",
-        "wireless",
-        "edge"
-      ],
-      "configuredDeadline": "2026-07-31",
-      "deadlineCutoff": "2026-07-31T23:59:00-12:00",
-      "daysUntilDeadline": -150,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Full Paper Due: Friday, 31 July 2026 (11:59 p.m. AOE)",
-        "Full Paper Due 31 July 2026"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:43Z",
-      "evidenceUrl": "https://infocom2027.ieee-infocom.org/call-papers"
-    },
-    {
-      "title": "IEEE Latin-American Conference on Communications",
-      "acronym": "LATINCOM",
-      "venueType": "Conference",
-      "track": "Wireless / Communications",
-      "url": "https://latincom2026.ieee-latincom.org/authors/call-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use IEEE/ACM/society reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "IEEE ComSoc regional communications conference for wireless, optical, networking, IoT, and communication theory topics.",
-      "tags": [
-        "communications",
-        "wireless",
-        "networking",
-        "iot"
-      ],
-      "configuredDeadline": "2026-08-09",
-      "daysUntilDeadline": -142,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission 9 August 2026 Deadline Extended"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
-      "evidenceUrl": "https://latincom2026.ieee-latincom.org/authors/call-papers"
-    },
-    {
-      "title": "IEEE Global Communications Conference Workshops",
-      "acronym": "GLOBECOM Workshops",
-      "venueType": "Workshop",
-      "track": "Wireless / Workshops",
-      "url": "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent conference context instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "Workshop paper submissions, not proposals to organize workshops.",
-      "tags": [
-        "communications",
-        "wireless",
-        "workshops",
-        "6g",
-        "ran"
-      ],
-      "configuredDeadline": "2026-08-19",
-      "daysUntilDeadline": -132,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Extended Submission Deadline: 19 August 2026"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2026,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
-      "evidenceUrl": "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers"
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Smart Radio Environments for the Internet of Everything",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2026/03/Smart_Radio_Environments.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Smart Radio Environments for the Internet of Everything. Manuscript submission deadline: 2026-08-31. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2026-08-31",
-      "daysUntilDeadline": -120,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Smart Radio Environments for the Internet of Everything. Manuscript submission deadline: 2026-08-31. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/03/Smart_Radio_Environments.pdf"
-    },
-    {
-      "title": "MobiHoc Workshop on AI for Radio Access Networks",
-      "acronym": "MobiHoc AI-RAN",
-      "venueType": "Workshop",
-      "track": "Wireless / AI-RAN Workshops",
-      "url": "https://www.sigmobile.org/mobihoc/2026/workshop-ai-ran.html",
-      "conferenceDates": "2026-11-26 / official workshop page",
-      "location": "Houston, Texas, USA / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent conference/workshop context instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "Official MobiHoc 2026 AI-RAN workshop page with explicit workshop paper submission deadline; highly relevant to AI-native RAN work.",
-      "tags": [
-        "wireless",
-        "ai-ran",
-        "ran",
-        "workshops",
-        "mobile"
-      ],
-      "configuredDeadline": "2026-08-31",
-      "daysUntilDeadline": -120,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [],
-      "edition": 2026,
-      "deadlineVerified": false,
-      "lastVerifiedAt": null,
-      "evidenceUrl": ""
-    },
-    {
-      "title": "MobiHoc Workshop on Machine Learning for NextG Networks",
-      "acronym": "MobiHoc ML4NxtGNet",
-      "venueType": "Workshop",
-      "track": "Wireless / NextG Workshops",
-      "url": "https://www.sigmobile.org/mobihoc/2026/workshop-ml4nxtgnet.html",
-      "conferenceDates": "2026-11-26 / official workshop page",
-      "location": "Houston, Texas, USA / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — workshop; use parent conference/workshop context instead",
-      "impactFactorYear": "N/A for workshops",
-      "publicNote": "Official MobiHoc 2026 ML4NxtGNet workshop page with explicit workshop paper submission deadline; relevant to ML for wireless and next-generation networks.",
-      "tags": [
-        "wireless",
-        "machine-learning",
-        "nextg",
-        "workshops",
-        "mobile"
-      ],
-      "configuredDeadline": "2026-08-31",
-      "daysUntilDeadline": -120,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [],
-      "edition": 2026,
-      "deadlineVerified": false,
-      "lastVerifiedAt": null,
-      "evidenceUrl": ""
-    },
-    {
-      "title": "IEEE Internet of Things Journal — Multimodal Integrated Sensing and Communication for IoT Networking in 6G and Beyond",
-      "acronym": "IEEE IoT-J SI",
-      "venueType": "Journal special issue",
-      "track": "Journal Special Issues / IoT and Edge",
-      "url": "https://ieee-iotj.org/wp-content/uploads/2026/08/Multimodal_Integrated_Sensing.pdf",
-      "conferenceDates": "Special issue schedule / official CFP page",
-      "location": "Journal / online submission",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "Journal Impact Factor: update from latest JCR or official publisher metrics",
-      "impactFactorYear": "annual refresh required",
-      "publicNote": "Special issue: Multimodal Integrated Sensing and Communication for IoT Networking in 6G and Beyond. Manuscript submission deadline: 2026-09-01. Source hub: https://ieee-iotj.org/special-issues/",
-      "tags": [
-        "journal",
-        "special-issue",
-        "iot",
-        "edge",
-        "wireless",
-        "communications"
-      ],
-      "configuredDeadline": "2026-09-01",
-      "daysUntilDeadline": -119,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Special issue: Multimodal Integrated Sensing and Communication for IoT Networking in 6G and Beyond. Manuscript submission deadline: 2026-09-01. Source hub: https://ieee-iotj.org/special-issues/"
-      ],
-      "edition": null,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
-      "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Multimodal_Integrated_Sensing.pdf"
-    },
-    {
-      "title": "ACM International Conference on Mobile Computing and Networking",
-      "acronym": "MobiCom",
-      "venueType": "Conference",
-      "track": "Wireless / Mobile",
-      "url": "https://www.sigmobile.org/mobicom/2027/cfp.html",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Official MobiCom 2027 submission call. Automatically resolved from https://www.sigmobile.org/mobicom/2026/cfp.html.",
-      "tags": [
-        "wireless",
-        "mobile",
-        "networking"
-      ],
-      "configuredDeadline": "2026-09-02",
-      "daysUntilDeadline": -118,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper Submission September 2, 2026 23:59 AoE TBD"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:43Z",
-      "evidenceUrl": "https://www.sigmobile.org/mobicom/2027/cfp.html"
-    },
-    {
-      "title": "International Conference on Learning Representations",
-      "acronym": "ICLR",
-      "venueType": "Conference",
-      "track": "AI / ML",
-      "url": "https://iclr.cc/Conferences/2027/CallForPapers",
-      "conferenceDates": "TBD / official page",
-      "location": "TBD / official page",
-      "verifiedRank": "",
-      "verifiedRankSource": "",
-      "verifiedRankYear": "",
-      "impactFactor": "N/A — conference; use CORE/field reputation instead",
-      "impactFactorYear": "N/A for conferences",
-      "publicNote": "Official ICLR 2027 submission call. Automatically resolved from https://iclr.cc/Conferences/2026/CallForPapers.",
-      "tags": [
-        "ml",
-        "ai",
-        "openreview"
-      ],
-      "configuredDeadline": "2026-09-25",
-      "daysUntilDeadline": -95,
-      "deadlineStatus": "closed",
-      "fetchStatus": "fetched",
-      "deadlineSignals": [
-        "Paper deadline Sep 25, 2026 AOE"
-      ],
-      "structuredDeadlineSignals": true,
-      "edition": 2027,
-      "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:43Z",
-      "evidenceUrl": "https://iclr.cc/Conferences/2027/CallForPapers"
-    },
-    {
       "title": "IEEE Vehicular Technology Conference Spring",
       "acronym": "VTC-Spring",
       "venueType": "Conference",
@@ -2468,7 +75,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:01Z",
       "evidenceUrl": "https://events.vtsociety.org/vtc2027-spring/call-for-papers-2/"
     },
     {
@@ -2501,7 +108,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
+      "lastVerifiedAt": "2026-12-29T04:35:06Z",
       "evidenceUrl": "https://www.conf-icnc.org/2027/cfp.html"
     },
     {
@@ -2533,7 +140,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:01Z",
       "evidenceUrl": "https://icc2027.ieee-icc.org/authors/call-symposium-papers"
     },
     {
@@ -2567,7 +174,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
+      "lastVerifiedAt": "2026-12-29T04:35:09Z",
       "evidenceUrl": "https://sensys.acm.org/2027/cfp.html"
     },
     {
@@ -2602,7 +209,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
+      "lastVerifiedAt": "2026-12-29T04:35:09Z",
       "evidenceUrl": "https://hscc-iccps2027.taylortjohnson.com/call-for-papers/"
     },
     {
@@ -2635,7 +242,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:01Z",
       "evidenceUrl": "https://wcnc2027.ieee-wcnc.org/authors/call-papers"
     },
     {
@@ -2669,7 +276,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/AI_Driven_Network.pdf"
     },
     {
@@ -2701,7 +308,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://www.ieee-security.org/TC/SP2027/cfpapers.html"
     },
     {
@@ -2734,7 +341,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://noms2027.ieee-noms.org/authors/call-technical-session-paper"
     },
     {
@@ -2768,7 +375,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:48Z",
+      "lastVerifiedAt": "2026-12-29T04:35:11Z",
       "evidenceUrl": "https://wcnc2027.ieee-wcnc.org/call-workshop-papers-0"
     },
     {
@@ -2802,7 +409,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:43Z",
+      "lastVerifiedAt": "2026-12-29T04:35:00Z",
       "evidenceUrl": "https://www.sigmobile.org/mobisys/2027/"
     },
     {
@@ -2836,7 +443,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
+      "lastVerifiedAt": "2026-12-29T04:35:06Z",
       "evidenceUrl": "https://hpsr2027.ieee-hpsr.org/call-papers"
     },
     {
@@ -2870,7 +477,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:46Z",
+      "lastVerifiedAt": "2026-12-29T04:35:06Z",
       "evidenceUrl": "https://secon2027.ieee-secon.org/call-papers"
     },
     {
@@ -2904,7 +511,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Graph_Representation_Learning.pdf"
     },
     {
@@ -2938,7 +545,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/07/Fluid_Antenna_Systems.pdf"
     },
     {
@@ -2972,7 +579,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/AI_Agent_Enabled.pdf"
     },
     {
@@ -3006,7 +613,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge"
     },
     {
@@ -3038,7 +645,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:02Z",
       "evidenceUrl": "https://dyspan2027.ieee-dyspan.org/call-papers"
     },
     {
@@ -3072,7 +679,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/security-and-privacy-multimodal-embodied-iot"
     },
     {
@@ -3106,7 +713,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/edge-and-network-computing-underwater-communication"
     },
     {
@@ -3140,7 +747,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/07/Causal_AI_Counterfactual.pdf"
     },
     {
@@ -3174,7 +781,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches"
     },
     {
@@ -3208,7 +815,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:02Z",
       "evidenceUrl": "https://netsoft2027.ieee-netsoft.org/authors/call-papers"
     },
     {
@@ -3242,7 +849,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
+      "lastVerifiedAt": "2026-12-29T04:35:09Z",
       "evidenceUrl": "https://icmlcn2027.ieee-icmlcn.org/call-papers"
     },
     {
@@ -3275,8 +882,42 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:01Z",
       "evidenceUrl": "https://2027.ieee-isit.org/call-papers"
+    },
+    {
+      "title": "IEEE International Conference on Communications Workshops",
+      "acronym": "ICC Workshops",
+      "venueType": "Workshop",
+      "track": "Wireless / Workshops",
+      "url": "https://icc2027.ieee-icc.org/authors/call-workshop-papers",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "N/A — workshop; use parent conference context instead",
+      "impactFactorYear": "N/A for workshops",
+      "publicNote": "Official ICC Workshops 2027 submission call. Automatically resolved from https://icc2026.ieee-icc.org/program/workshops.",
+      "tags": [
+        "communications",
+        "wireless",
+        "workshops",
+        "6g",
+        "ran"
+      ],
+      "configuredDeadline": "2027-01-17",
+      "daysUntilDeadline": 19,
+      "deadlineStatus": "upcoming in 19 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Submission deadline 17 January 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-29T04:35:02Z",
+      "evidenceUrl": "https://icc2027.ieee-icc.org/authors/call-workshop-papers"
     },
     {
       "title": "IFIP Networking Conference",
@@ -3307,7 +948,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:43Z",
+      "lastVerifiedAt": "2026-12-29T04:34:59Z",
       "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-papers"
     },
     {
@@ -3339,7 +980,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:43Z",
+      "lastVerifiedAt": "2026-12-29T04:34:59Z",
       "evidenceUrl": "https://icml.cc/Conferences/2027/CallForPapers"
     },
     {
@@ -3373,7 +1014,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Embodied_Active_Sensing.pdf"
     },
     {
@@ -3407,7 +1048,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/internet-agents-communications-and-networking-architectures-protocols-and-orchestration"
     },
     {
@@ -3440,7 +1081,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
+      "lastVerifiedAt": "2026-12-29T04:35:09Z",
       "evidenceUrl": "https://iwqos2027.ieee-iwqos.org/call-papers"
     },
     {
@@ -3473,7 +1114,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:01Z",
       "evidenceUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/"
     },
     {
@@ -3535,7 +1176,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/agent-gateways-enabling-secure-scalable-and-autonomous-interoperability-agentic-ai-environment"
     },
     {
@@ -3569,7 +1210,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/post-quantum-cryptography-real-world-deployment"
     },
     {
@@ -3603,7 +1244,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Ambient_Intelligence_AI.pdf"
     },
     {
@@ -3637,7 +1278,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:05Z",
       "evidenceUrl": "https://meditcom2027.ieee-meditcom.org/authors/call-papers"
     },
     {
@@ -3671,7 +1312,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Distributed_Communication_Aware.pdf"
     },
     {
@@ -3705,7 +1346,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/atomic-network-quantum-radio-front-ends-6g-wireless-communications-and-sensing"
     },
     {
@@ -3738,7 +1379,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:44Z",
+      "lastVerifiedAt": "2026-12-29T04:35:01Z",
       "evidenceUrl": "https://pimrc2027.ieee-pimrc.org/authors/call-papers"
     },
     {
@@ -3772,7 +1413,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/memory-poisoning-across-networked-learning-enabled-agents-threats-detection-and-defense"
     },
     {
@@ -3806,7 +1447,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/upper-mid-band-fr3-6g-technologies-systems-and-deployment"
     },
     {
@@ -3840,7 +1481,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/09/Federated_Unlearning_Model.pdf"
     },
     {
@@ -3874,7 +1515,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks"
     },
     {
@@ -3908,7 +1549,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
+      "lastVerifiedAt": "2026-12-29T04:35:11Z",
       "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-workshops"
     },
     {
@@ -3942,7 +1583,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-underwater-acoustic-communication-systems"
     },
     {
@@ -3976,7 +1617,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/09/Industrial_Internet_Things.pdf"
     },
     {
@@ -4010,7 +1651,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/intelligent-electromagnetic-environments-and-adaptive-transceiver-design-6g-and-beyond"
     },
     {
@@ -4044,7 +1685,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/sovereign-ai-6g-networks"
     },
     {
@@ -4078,7 +1719,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Living_Internet_Things.pdf"
     },
     {
@@ -4112,7 +1753,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing"
     },
     {
@@ -4146,7 +1787,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/From_Sensing_Collaborative.pdf"
     },
     {
@@ -4180,7 +1821,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:03Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation"
     },
     {
@@ -4212,7 +1853,7 @@
       "structuredDeadlineSignals": true,
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:47Z",
+      "lastVerifiedAt": "2026-12-29T04:35:08Z",
       "evidenceUrl": "https://www.ieeelcn.org/Author_CfP.html"
     },
     {
@@ -4246,7 +1887,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Kind_Computing_IoT.pdf"
     },
     {
@@ -4280,7 +1921,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks"
     },
     {
@@ -4314,7 +1955,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Energy_Self_Sustainable.pdf"
     },
     {
@@ -4347,7 +1988,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:43Z",
+      "lastVerifiedAt": "2026-12-29T04:34:59Z",
       "evidenceUrl": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html"
     },
     {
@@ -4381,7 +2022,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/11/In_Orbit_IoT.pdf"
     },
     {
@@ -4415,7 +2056,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Human_Centric_IoT.pdf"
     },
     {
@@ -4449,7 +2090,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T00:17:45Z",
+      "lastVerifiedAt": "2026-12-29T04:35:04Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Sovereign_AIoT_Architectures.pdf"
     },
     {
