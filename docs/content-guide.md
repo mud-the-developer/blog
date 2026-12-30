@@ -110,7 +110,7 @@ The featured comparison above the directory uses smaller copies of the mudplot f
 
 ## 2. Writing Notes, Code & Math
 
-- **Writing archive (`/writing/`)**: Put engineering essays in `posts/blog/*.md` and paper notes in `posts/papers/*.md`. Each published note appears once, newest first, and links to its own sources. Keep project case studies in `/projects/` daily deadline updates in `/cfp/` and weekly news in `/news/`; the home page links to the five latest independent notes.
+- **Writing archive (`/writing/`)**: Put engineering essays in `posts/blog/*.md` and paper notes in `posts/papers/*.md`. Each published note appears once, newest first, and links to its own sources. Keep project case studies in `/projects/`, daily deadline updates in `/cfp/` and weekly news in `/news/`; the home page links to the five latest independent notes.
 - **Syntax highlighting**: Fenced code blocks (`rust`, `python`, `js`/`ts`, `bash`, `powershell`, `go`, `cpp`, `json`, `yaml`, `toml`, `latex`, `html`, `css`) are highlighted at build time with a copy button and zero client-side highlighter payload.
 - **LaTeX math**: Inline (`$...$`) and display (`$$...$$`) equations are rendered to static MathML Core at build time (zero CDN dependencies, CSP-safe).
 - **RSS feeds**: `/rss.xml` syndicates projects, writing, and CFP updates; `/news/rss.xml` syndicates the weekly news picks and digest.

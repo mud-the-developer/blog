@@ -576,6 +576,13 @@ fn is_weekday(word: &str) -> bool {
 }
 
 fn date_label_value_prefix(value: &str) -> bool {
+    // "Paper submission (including …)" is still the paper row. Other remarks may limit it to a side track.
+    let value = value
+        .trim_start()
+        .strip_prefix('(')
+        .and_then(|rest| rest.split_once(')'))
+        .filter(|(remark, _)| remark.starts_with("including"))
+        .map_or(value, |(_, rest)| rest);
     value
         .split(|ch: char| !ch.is_ascii_alphabetic())
         .filter(|word| !word.is_empty())
@@ -661,6 +668,7 @@ fn candidate_deadline_dates_from_signal(signal: &str) -> Vec<Date> {
                     "poster",
                     "demo",
                     "tutorial",
+                    "artifact",
                     "proposal",
                     "revision",
                     "rebuttal",
@@ -1391,6 +1399,10 @@ fn validate_source_quality(items: &[CfpItem]) -> RadarResult<()> {
 }
 
 fn element_text(element: scraper::ElementRef<'_>) -> String {
+    visible_text(element, false)
+}
+
+fn visible_text(element: scraper::ElementRef<'_>, struck: bool) -> String {
     let text = element
         .descendants()
         .filter_map(|node| {
@@ -1398,11 +1410,10 @@ fn element_text(element: scraper::ElementRef<'_>) -> String {
             let excluded = node
                 .ancestors()
                 .filter_map(scraper::ElementRef::wrap)
-                .any(|parent| {
-                    matches!(
-                        parent.value().name(),
-                        "script" | "style" | "noscript" | "del" | "s" | "strike"
-                    )
+                .any(|parent| match parent.value().name() {
+                    "script" | "style" | "noscript" => true,
+                    "del" | "s" | "strike" => !struck,
+                    _ => false,
                 });
             (!excluded).then_some(value.text.as_ref())
         })
@@ -1428,6 +1439,23 @@ impl From<Vec<String>> for DeadlineEvidence {
 }
 
 fn deadline_evidence_from_html(html: &str, issue_date: &str) -> DeadlineEvidence {
+    evidence_from_html(html, issue_date, false)
+}
+
+/// The evidence every step must use for a source. A conference's co-located workshops
+/// have their own deadlines, which are not the conference's.
+fn source_evidence(source: &CfpSource, html: &str, issue_date: &str) -> DeadlineEvidence {
+    evidence_from_html(html, issue_date, source.venue_type == "Conference")
+}
+
+fn evidence_from_html(html: &str, issue_date: &str, main_only: bool) -> DeadlineEvidence {
+    let own = |text: String| {
+        if main_only {
+            without_workshop_rounds(&text)
+        } else {
+            text
+        }
+    };
     let document = scraper::Html::parse_document(html);
     let blocks = scraper::Selector::parse("tr, li, p, dd, .paragraph--type--cfp-date")
         .expect("static selector");
@@ -1487,24 +1515,17 @@ fn deadline_evidence_from_html(html: &str, issue_date: &str) -> DeadlineEvidence
         {
             text.insert_str(0, "Paper ");
         }
+        let text = own(text);
         if !candidate_deadline_dates_from_signal(&text).is_empty() || has_pending_submission(&text)
         {
             parsed_records.insert(element.id());
             if !signals.contains(&text) {
                 signals.push(text);
             }
-        } else if element.value().name() == "tr"
-            && text
-                .get(.."paper submission deadline".len())
-                .is_some_and(|label| label.eq_ignore_ascii_case("paper submission deadline"))
-            && element
-                .descendants()
-                .filter_map(scraper::ElementRef::wrap)
-                .any(|node| {
-                    matches!(node.value().name(), "del" | "s" | "strike")
-                        && node.text().any(|s| date_mentions(s).next().is_some())
-                })
+        } else if !candidate_deadline_dates_from_signal(&own(visible_text(element, true)))
+            .is_empty()
         {
+            // The record had a submission date, and the venue struck it out.
             withdrawn = true;
         }
     }
@@ -1517,7 +1538,7 @@ fn deadline_evidence_from_html(html: &str, issue_date: &str) -> DeadlineEvidence
                 withdrawn,
             };
         }
-        return deadline_signals_from_text(&element_text(document.root_element()), issue_date)
+        return deadline_signals_from_text(&own(element_text(document.root_element())), issue_date)
             .into();
     }
     if let Ok(issue) = parse_date(issue_date) {
@@ -1529,6 +1550,46 @@ fn deadline_evidence_from_html(html: &str, issue_date: &str) -> DeadlineEvidence
         from_records: true,
         withdrawn,
     }
+}
+
+/// Cuts each clause such as "Workshop paper submission: June 28", up to the next
+/// submission label that is not a workshop's.
+fn without_workshop_rounds(text: &str) -> String {
+    let lowered = text.to_ascii_lowercase();
+    let mut labels = SUBMISSION_LABELS
+        .iter()
+        .flat_map(|label| lowered.match_indices(label))
+        .map(|(start, _)| {
+            let owner = lowered[..start]
+                .trim_end_matches(|ch: char| !ch.is_ascii_alphabetic())
+                .trim_end_matches("paper")
+                .trim_end_matches("full ")
+                .trim_end();
+            let owner = owner.strip_suffix('s').unwrap_or(owner);
+            (start, owner.strip_suffix("workshop").map(str::len))
+        })
+        .collect::<Vec<_>>();
+    labels.sort_unstable();
+    let mut output = String::with_capacity(text.len());
+    let mut from = 0;
+    let mut skipping = false;
+    for (start, workshop) in labels {
+        match workshop {
+            Some(owner) if !skipping => {
+                output.push_str(&text[from..owner.max(from)]);
+                skipping = true;
+            }
+            None if skipping => {
+                from = start;
+                skipping = false;
+            }
+            _ => {}
+        }
+    }
+    if !skipping {
+        output.push_str(&text[from..]);
+    }
+    output
 }
 
 /// Select a planning date from a saved official schedule, without a network request.
@@ -1871,6 +1932,7 @@ async fn moved_edition_page(
 }
 
 fn confirms_edition(
+    source: &CfpSource,
     page: &CfpPage,
     year: i32,
     issue_date: &str,
@@ -1884,12 +1946,15 @@ fn confirms_edition(
     page.status == "fetched"
         && names_edition(&heading, year)
         && edition_in_url(&page.url).is_none_or(|edition| edition == year)
-        && submission_date(&page.html, issue_date)
-            .and_then(|deadline| parse_date(&deadline).ok())
-            .is_some_and(|date| {
-                (year - 1..=year).contains(&date.year())
-                    && previous_deadline.is_none_or(|previous| date.to_string().as_str() > previous)
-            })
+        && inferred_deadline_from_signals(
+            &source_evidence(source, &page.html, issue_date).signals,
+            issue_date,
+        )
+        .and_then(|deadline| parse_date(&deadline).ok())
+        .is_some_and(|date| {
+            (year - 1..=year).contains(&date.year())
+                && previous_deadline.is_none_or(|previous| date.to_string().as_str() > previous)
+        })
 }
 
 fn is_cfp_document_url(value: &str) -> bool {
@@ -1964,6 +2029,37 @@ fn official_cfp_link(source: &CfpSource, page: &CfpPage) -> Option<String> {
         .map(|(_, url)| url)
 }
 
+fn same_host(a: &str, b: &str) -> bool {
+    let host = |url: &str| {
+        reqwest::Url::parse(url)
+            .ok()
+            .and_then(|url| url.host_str().map(str::to_string))
+    };
+    host(a).is_some_and(|name| host(b) == Some(name))
+}
+
+/// Whether a call page has the last word: a date, a pending date or a struck-out one.
+fn states_submission(source: &CfpSource, page: &CfpPage, issue_date: &str) -> bool {
+    let evidence = source_evidence(source, &page.html, issue_date);
+    evidence.withdrawn
+        || inferred_deadline_from_signals(&evidence.signals, issue_date).is_some()
+        || evidence
+            .signals
+            .iter()
+            .any(|signal| has_pending_submission(signal))
+}
+
+fn has_edition_date(source: &CfpSource, page: &CfpPage, issue_date: &str) -> bool {
+    let signals = source_evidence(source, &page.html, issue_date).signals;
+    inferred_deadline_from_signals(&signals, issue_date)
+        .and_then(|date| parse_iso_date_token(&date))
+        .is_some_and(|date| {
+            source
+                .edition
+                .is_none_or(|year| (year - 1..=year).contains(&date.year()))
+        })
+}
+
 async fn resolve_primary_cfp_page(
     client: &CfpHttpClient,
     source: &CfpSource,
@@ -2000,13 +2096,20 @@ async fn resolve_primary_cfp_page(
             page.html.clear();
             break;
         }
+        // Some venues keep the dates on their front page and only the topics on the call page.
+        if same_host(&page.url, &next.url)
+            && has_edition_date(source, &page, issue_date)
+            && !states_submission(source, &next, issue_date)
+        {
+            break;
+        }
         page = next;
     }
     if is_cfp_document_url(&page.url)
         && page.status == "fetched"
         && let Some(year) = source.edition
     {
-        let evidence = deadline_evidence_from_html(&page.html, issue_date);
+        let evidence = source_evidence(source, &page.html, issue_date);
         let signals = evidence.signals;
         let dated = inferred_deadline_from_signals(&signals, issue_date)
             .and_then(|date| parse_iso_date_token(&date));
@@ -2085,7 +2188,13 @@ async fn resolve_source_page(
         let previous_deadline = previous
             .and_then(|item| item.configured_deadline.as_deref())
             .or(source.deadline.as_deref());
-        if confirms_edition(&page, next_year, issue_date, previous_deadline) {
+        if confirms_edition(
+            &next_source,
+            &page,
+            next_year,
+            issue_date,
+            previous_deadline,
+        ) {
             source.public_note = edition_note(&source, next_year);
             source.url = page.url.clone();
             source.edition = Some(next_year);
@@ -2357,7 +2466,9 @@ fn item_from_source(
     let (deadline, deadline_cutoff) = if let Some(date) = detected {
         (Some(date), current_cutoff)
     } else if withdrawn {
-        (None, None)
+        // Venues also strike out dates that have simply passed. Those may still age out.
+        let past = source.deadline.filter(|date| date.as_str() < issue_date);
+        (past, None)
     } else if let Some((date, cutoff)) =
         cached.and_then(|item| cached_submission(item, issue_date, now))
     {
@@ -3324,7 +3435,7 @@ pub async fn collect(
                 continue;
             }
         }
-        let mut evidence = deadline_evidence_from_html(&page.html, &issue_date);
+        let mut evidence = source_evidence(&source, &page.html, &issue_date);
         let mut detected = None;
         if ai_requests_remaining > 0
             && page.status != OVERSIZED
@@ -4854,23 +4965,43 @@ mod tests {
                 .to_string(),
         };
         assert!(confirms_edition(
+            &quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp"),
             &page,
             2027,
             "2026-10-15",
             Some("2025-11-10")
         ));
         assert!(!confirms_edition(
+            &quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp"),
             &page,
             2027,
             "2026-10-15",
             Some("2026-10-02")
         ));
         page.html = "<title>IEEE ICC 2027</title><p>Conference May 30, 2027</p>".to_string();
-        assert!(!confirms_edition(&page, 2027, "2026-10-15", None));
+        assert!(!confirms_edition(
+            &quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp"),
+            &page,
+            2027,
+            "2026-10-15",
+            None
+        ));
         page.html = "<title>IEEE ICC 2026</title><a href='/2027'>Next year</a><p>Paper submission deadline: October 2, 2025</p>".to_string();
-        assert!(!confirms_edition(&page, 2027, "2026-10-15", None));
+        assert!(!confirms_edition(
+            &quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp"),
+            &page,
+            2027,
+            "2026-10-15",
+            None
+        ));
         page.status = "http 404 Not Found".to_string();
-        assert!(!confirms_edition(&page, 2027, "2026-10-15", None));
+        assert!(!confirms_edition(
+            &quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp"),
+            &page,
+            2027,
+            "2026-10-15",
+            None
+        ));
     }
 
     #[test]
@@ -5102,6 +5233,184 @@ mod tests {
             assert_eq!(page.status, OVERSIZED);
             assert!(page.html.is_empty());
             assert_eq!(source.edition, Some(2026));
+        }
+    }
+
+    #[tokio::test]
+    async fn a_dated_front_page_outlives_a_call_page_without_dates() {
+        let front = "<title>ICC 2027</title><li>Paper submission deadline: 27 January 2027</li><a href='/authors/call-papers'>Call for Papers</a>";
+        for (call, expected) in [
+            ("<p>Topics of interest</p>", Some("2027-01-27")),
+            (
+                "<li>Paper submission deadline: 3 February 2027</li>",
+                Some("2027-02-03"),
+            ),
+            ("<li>Paper submission deadline: TBA</li>", None),
+            (
+                "<li>Paper submission deadline: <s>January 27, 2027</s></li>",
+                None,
+            ),
+            (
+                "<li>Workshop Paper Submission Deadline: 28 June 2027</li>",
+                Some("2027-01-27"),
+            ),
+            (
+                "<li>Workshop Paper Submission Deadline: TBA</li>",
+                Some("2027-01-27"),
+            ),
+            (
+                "<p>Paper submission instructions</p><p>Notification: March 28, 2027</p>",
+                Some("2027-01-27"),
+            ),
+            (
+                "<table><tr><td>Paper submission deadline</td><td><s>27 January 2027</s></td></tr></table>",
+                None,
+            ),
+        ] {
+            let (client, root, server) =
+                mock_icc_pages(vec![(200, front.into()), (200, call.into())]).await;
+            let mut source = quality_test_source("ICC", &root);
+            source.edition = Some(2027);
+            let mut remaining = SOURCE_LIMIT;
+            let (_, page) =
+                resolve_source_page(&client, source, "2026-12-30", None, &mut remaining).await;
+            server.await.unwrap();
+            assert_eq!(
+                submission_date(&page.html, "2026-12-30").as_deref(),
+                expected,
+                "{call}"
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn a_call_for_another_edition_discredits_the_front_page() {
+        let front = "<title>ICC 2027</title><li>Paper submission deadline: 27 January 2027</li><a href='/authors/call-papers'>Call for Papers</a>";
+        let (client, root, server) = mock_icc_responses(vec![
+            format!("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{front}"),
+            "HTTP/1.1 302 Found\r\nLocation: /2028/call-papers\r\nConnection: close\r\n\r\n".into(),
+            "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\nTopics".into(),
+        ])
+        .await;
+        let mut source = quality_test_source("ICC", &root);
+        source.edition = Some(2027);
+        let mut remaining = SOURCE_LIMIT;
+        let (_, page) =
+            resolve_source_page(&client, source, "2026-12-30", None, &mut remaining).await;
+        server.await.unwrap();
+        assert!(page.status.starts_with("primary CFP unavailable"));
+        assert!(page.html.is_empty());
+    }
+
+    #[test]
+    fn many_workshop_rounds_cannot_hide_or_stand_in_for_the_main_deadline() {
+        let source = quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp");
+        let workshops = (1..=9)
+            .map(|day| format!("<li>Workshop paper submission deadline: June {day}, 2027</li>"))
+            .collect::<String>();
+        let page = CfpPage {
+            status: "fetched".into(),
+            url: source.url.clone(),
+            html: format!(
+                "<title>ICC 2027</title><li>Paper submission deadline: November 9, 2026</li>{workshops}"
+            ),
+        };
+        let evidence = source_evidence(&source, &page.html, "2026-12-30");
+        assert_eq!(
+            inferred_deadline_from_signals(&evidence.signals, "2026-12-30").as_deref(),
+            Some("2026-11-09")
+        );
+        let confirms = |previous| confirms_edition(&source, &page, 2027, "2026-12-30", previous);
+        assert!(confirms(Some("2025-11-09")));
+        assert!(!confirms(Some("2026-11-09")));
+    }
+
+    #[test]
+    fn a_struck_deadline_keeps_only_a_past_configured_date() {
+        let html = "<li>Paper submission: <s>August 31, 2026</s></li>";
+        for (configured, expected) in [("2026-08-31", Some("2026-08-31")), ("2027-08-31", None)] {
+            let mut source = quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp");
+            source.deadline = Some(configured.into());
+            let evidence = source_evidence(&source, html, "2026-12-30");
+            assert!(evidence.withdrawn);
+            let item =
+                item_from_source(source, "fetched".into(), evidence, "2026-12-30", None, None);
+            assert_eq!(item.configured_deadline.as_deref(), expected);
+            assert!(!item.deadline_verified);
+        }
+    }
+
+    #[test]
+    fn a_remark_after_the_label_keeps_the_round_but_revisions_do_not() {
+        let html = "<table><tr><td>Paper submission</td><td>November 17, 2026</td></tr>\
+            <tr><td>Paper submission (one-shot-revision papers from IMC’2026)</td><td>December 2, 2026</td></tr>\
+            <tr><td>Paper submission (including invited papers to Replicability Track)</td><td>April 7, 2027</td></tr>\
+            <tr><td>Paper submission (one-shot-revision papers from Cycle 1)</td><td>April 28, 2027</td></tr></table>";
+        for (date, expected) in [("2026-11-20", "2027-04-07"), ("2027-04-08", "2027-04-07")] {
+            assert_eq!(
+                submission_date(html, date).as_deref(),
+                Some(expected),
+                "{date}"
+            );
+        }
+    }
+
+    #[test]
+    fn artifact_and_workshop_rounds_are_not_conference_paper_deadlines() {
+        let html = "<li>Artifact submission deadline: Monday, February 8, 2027</li>\
+            <li>Paper Submission Deadline: 12 April 2027</li>\
+            <li>Workshop Paper Submission Deadline: 28 June 2027</li>";
+        for (kind, date, expected) in [
+            ("Conference", "2026-12-30", "2027-04-12"),
+            ("Conference", "2027-05-01", "2027-04-12"),
+            ("Workshop", "2027-05-01", "2027-06-28"),
+        ] {
+            let mut source = quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp");
+            source.venue_type = kind.into();
+            let evidence = source_evidence(&source, html, date);
+            assert_eq!(
+                inferred_deadline_from_signals(&evidence.signals, date).as_deref(),
+                Some(expected),
+                "{kind} {date}"
+            );
+        }
+    }
+
+    #[test]
+    fn only_workshop_labels_are_dropped_from_mixed_records() {
+        let source = quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp");
+        for (html, expected) in [
+            (
+                "<p>Workshop information is available separately. Main conference paper submission deadline: April 12, 2027</p>",
+                Some("2027-04-12"),
+            ),
+            (
+                "<li>June 28, 2027 Workshop Paper Submission Deadline</li>",
+                None,
+            ),
+            (
+                "<p>Paper submission deadline: April 12, 2027; Workshop paper submission deadline: March 1, 2027</p>",
+                Some("2027-04-12"),
+            ),
+            (
+                "<p>Workshops paper submission deadline: March 1, 2027. Full paper submission deadline: April 12, 2027</p>",
+                Some("2027-04-12"),
+            ),
+            (
+                "<li>Paper submission (workshop papers only): June 28, 2027</li>",
+                None,
+            ),
+            (
+                "<li>Paper submission deadline: <s>January 27, 2027</s></li><li>February 3, 2027 Notification</li>",
+                None,
+            ),
+        ] {
+            let evidence = source_evidence(&source, html, "2026-12-30");
+            assert_eq!(
+                inferred_deadline_from_signals(&evidence.signals, "2026-12-30").as_deref(),
+                expected,
+                "{html}"
+            );
         }
     }
 
@@ -5576,6 +5885,7 @@ mod tests {
             html: include_str!("../tests/fixtures/cfp/iclr2027-dates.html").into(),
         };
         assert!(confirms_edition(
+            &quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp"),
             &page,
             2027,
             "2026-10-17",

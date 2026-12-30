@@ -1416,6 +1416,547 @@
       "rankingSource": "Workshop proxy: specialized workshop track; use parent conference/society context and field relevance, not journal Q1/Q2.",
       "rankingYear": "2026 watchlist metadata; review yearly",
       "impactFactorYear": "N/A for workshops"
+    },
+    {
+      "title": "International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks",
+      "acronym": "WiOpt",
+      "track": "Wireless / Communications",
+      "url": "https://wiopt2027.github.io/cfp.html",
+      "conferenceDates": "2027-04-19 to 2027-04-23",
+      "location": "Sophia Antipolis, France",
+      "publicNote": "Official WiOpt call for papers.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE International Workshop on Signal Processing and Artificial Intelligence for Wireless Communications",
+      "acronym": "SPAWC",
+      "track": "Communications / Signal Processing",
+      "url": "https://signalprocessingsociety.org/event-names/spawc",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Series page of the IEEE Signal Processing Society. It lists the paper deadline of each edition.",
+      "tags": [
+        "signal-processing",
+        "wireless"
+      ],
+      "venueType": "Workshop"
+    },
+    {
+      "title": "IEEE/CIC International Conference on Communications in China",
+      "acronym": "ICCC",
+      "track": "Wireless / Communications",
+      "url": "https://iccc2026.ieee-iccc.org/authors/call-papers",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official ICCC call for papers.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE International Symposium on Joint Communications and Sensing",
+      "acronym": "JC&S",
+      "track": "Wireless / Sensing",
+      "url": "https://jcns-symposium.org/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "JC&S 2027 paper submission closed November 2, 2026 after an extension.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference",
+      "deadline": "2026-11-02"
+    },
+    {
+      "title": "IEEE VTS Asia Pacific Wireless Communications Symposium",
+      "acronym": "APWCS",
+      "track": "Wireless / Communications",
+      "url": "https://apwcs2027.org/",
+      "conferenceDates": "2027-08-18 to 2027-08-20",
+      "location": "Taoyuan, Taiwan",
+      "publicNote": "Submission dates are not announced yet.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "International Conference on ICT Convergence",
+      "acronym": "ICTC",
+      "track": "Wireless / Communications",
+      "url": "https://ictc.org/authors_cfp",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official ICTC call for papers.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE Future Networks World Forum",
+      "acronym": "FNWF",
+      "track": "Wireless / 6G",
+      "url": "https://fnwf2026.ieee.org/authors/call-technical-track-papers-0",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official FNWF call for papers.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "European Conference on Antennas and Propagation",
+      "acronym": "EuCAP",
+      "track": "Wireless / Antennas",
+      "url": "https://www.eucap2027.org/call-papers",
+      "conferenceDates": "2027-04-18 to 2027-04-23",
+      "location": "Düsseldorf, Germany",
+      "publicNote": "Official EuCAP call for papers.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE International Conference on Pervasive Computing and Communications",
+      "acronym": "PerCom",
+      "track": "Wireless / Mobile",
+      "url": "https://www.computer.org/conferences/cfp-ieee-percom",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "PerCom 2027 paper submission closed September 18, 2026. Call: https://percom.org/call-for-papers",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference",
+      "deadline": "2026-09-18"
+    },
+    {
+      "title": "IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks",
+      "acronym": "WoWMoM",
+      "track": "Wireless / Mobile",
+      "url": "https://wowmom2027.dii.unipi.it/call-for-papers.html",
+      "conferenceDates": "2027-06-21 to 2027-06-24",
+      "location": "Irvine, California, USA",
+      "publicNote": "Paper submission closed December 15, 2026 after an extension. The dates on the venue site are filled in by a script, so check the site itself.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference",
+      "deadline": "2026-12-15"
+    },
+    {
+      "title": "IEEE International Conference on Mobile Ad Hoc and Smart Systems",
+      "acronym": "MASS",
+      "track": "Wireless / Mobile",
+      "url": "https://mass-conf.github.io/2026/callforpapers.html",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official MASS call for papers.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "ACM International Workshop on Mobile Computing Systems and Applications",
+      "acronym": "HotMobile",
+      "track": "Wireless / Mobile Workshops",
+      "url": "https://hotmobile.org/2027/",
+      "conferenceDates": "2027-02-24 to 2027-02-25",
+      "location": "Tucson, Arizona, USA",
+      "publicNote": "HotMobile 2027 paper submission closed October 9, 2026.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "venueType": "Workshop",
+      "edition": 2027,
+      "deadline": "2026-10-09"
+    },
+    {
+      "title": "International Conference on Embedded Wireless Systems and Networks",
+      "acronym": "EWSN",
+      "track": "IoT / Edge / Sensing",
+      "url": "https://ewsn27.diag.uniroma1.it/home",
+      "conferenceDates": "2027-09-27 to 2027-09-30",
+      "location": "Thessaloniki, Greece",
+      "publicNote": "Official EWSN call for papers.",
+      "tags": [
+        "iot",
+        "edge"
+      ],
+      "venueType": "Conference",
+      "edition": 2027
+    },
+    {
+      "title": "International Conference on Distributed Computing in Smart Systems and the Internet of Things",
+      "acronym": "DCOSS-IoT",
+      "track": "IoT / Edge / Sensing",
+      "url": "https://dcoss.org/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Abstract registration is due a week before the paper.",
+      "tags": [
+        "iot",
+        "edge"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE World Forum on Internet of Things",
+      "acronym": "WF-IoT",
+      "track": "IoT / Edge / Sensing",
+      "url": "https://wfiot2027.iot.ieee.org/call-papers",
+      "conferenceDates": "2027-07-26 to 2027-07-29",
+      "location": "Calgary, Canada",
+      "publicNote": "Official WF-IoT call for papers.",
+      "tags": [
+        "iot",
+        "edge"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids",
+      "acronym": "SmartGridComm",
+      "track": "Cyber-Physical / Edge Systems",
+      "url": "https://sgc2027.ieee-smartgridcomm.org/call-papers",
+      "conferenceDates": "2027-10-25 to 2027-10-28",
+      "location": "Tokyo, Japan",
+      "publicNote": "Official SmartGridComm call for papers.",
+      "tags": [
+        "smart-grid",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
+      "acronym": "WiSec",
+      "track": "Security / Communications",
+      "url": "https://ntu-dtc.github.io/wisec2027/",
+      "conferenceDates": "2027-06-29 to 2027-07-02",
+      "location": "Singapore",
+      "publicNote": "Second-cycle paper submission: February 15, 2027 AoE. First cycle closed November 30, 2026.",
+      "tags": [
+        "security"
+      ],
+      "venueType": "Conference",
+      "deadline": "2027-02-15"
+    },
+    {
+      "title": "IEEE International Conference on Acoustics, Speech, and Signal Processing",
+      "acronym": "ICASSP",
+      "track": "Communications / Signal Processing",
+      "url": "https://2027.ieeeicassp.org/call-for-papers/",
+      "conferenceDates": "2027-05-16 to 2027-05-21",
+      "location": "Toronto, Canada",
+      "publicNote": "Official ICASSP call for papers.",
+      "tags": [
+        "signal-processing",
+        "wireless"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "European Signal Processing Conference",
+      "acronym": "EUSIPCO",
+      "track": "Communications / Signal Processing",
+      "url": "https://eusipco2027.de/calls",
+      "conferenceDates": "2027-08-30 to 2027-09-03",
+      "location": "Darmstadt, Germany",
+      "publicNote": "Official EUSIPCO call for papers.",
+      "tags": [
+        "signal-processing",
+        "wireless"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "Asilomar Conference on Signals, Systems, and Computers",
+      "acronym": "Asilomar",
+      "track": "Communications / Signal Processing",
+      "url": "https://www.asilomarssc.org/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "The call usually appears as a PDF in spring. Check the official site.",
+      "tags": [
+        "signal-processing",
+        "wireless"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE Information Theory Workshop",
+      "acronym": "ITW",
+      "track": "Communications / Information Theory",
+      "url": "https://2027.ieee-itw.org/call-papers",
+      "conferenceDates": "2027-04-05 to 2027-04-08",
+      "location": "Munich, Germany",
+      "publicNote": "Official ITW call for papers.",
+      "tags": [
+        "information-theory",
+        "communications"
+      ],
+      "venueType": "Workshop"
+    },
+    {
+      "title": "International Symposium on Topics in Coding",
+      "acronym": "ISTC",
+      "track": "Communications / Information Theory",
+      "url": "https://2027.istc-conf.org/",
+      "conferenceDates": "2027-08-23 to 2027-08-27",
+      "location": "Lausanne, Switzerland",
+      "publicNote": "Official ISTC call for papers.",
+      "tags": [
+        "information-theory",
+        "communications"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "ACM Workshop on Hot Topics in Networks",
+      "acronym": "HotNets",
+      "track": "Networking / Workshops",
+      "url": "https://conferences.sigcomm.org/hotnets/2026/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official HotNets call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Workshop"
+    },
+    {
+      "title": "ACM Internet Measurement Conference",
+      "acronym": "IMC",
+      "track": "Networking / Systems",
+      "url": "https://conferences.sigcomm.org/imc/2027/",
+      "conferenceDates": "2027-10-25 to 2027-10-29",
+      "location": "Atlanta, Georgia, USA",
+      "publicNote": "Official IMC call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE International Conference on Network Protocols",
+      "acronym": "ICNP",
+      "track": "Networking / Systems",
+      "url": "https://icnp26.cs.ucr.edu/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official ICNP call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE International Conference on Distributed Computing Systems",
+      "acronym": "ICDCS",
+      "track": "Networking / Systems",
+      "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official ICDCS call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "ACM SIGMETRICS",
+      "acronym": "SIGMETRICS",
+      "track": "Networking / Systems",
+      "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
+      "conferenceDates": "2027-06-07 to 2027-06-10",
+      "location": "Atlanta, Georgia, USA",
+      "publicNote": "Three submission rounds a year; abstracts are due a week before the paper.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "Passive and Active Measurement Conference",
+      "acronym": "PAM",
+      "track": "Networking / Systems",
+      "url": "https://pam2027.furg.br/cfp",
+      "conferenceDates": "2027-03-22 to 2027-03-24",
+      "location": "TBD / official page",
+      "publicNote": "Official PAM call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "Network Traffic Measurement and Analysis Conference",
+      "acronym": "TMA",
+      "track": "Networking / Systems",
+      "url": "https://tma.ifip.org/2026/call-for-papers",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official TMA call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "IEEE Symposium on Computers and Communications",
+      "acronym": "ISCC",
+      "track": "Networking / Communications",
+      "url": "https://ieee-iscc.computer.org/2027/",
+      "conferenceDates": "2027-06-22 to 2027-06-25",
+      "location": "Argostoli, Greece",
+      "publicNote": "Official ISCC call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "International Conference on Network and Service Management",
+      "acronym": "CNSM",
+      "track": "Networking / Management",
+      "url": "https://www.cnsm-conf.org/2026/cfp.html",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Official CNSM call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "Asia-Pacific Network Operations and Management Symposium",
+      "acronym": "APNOMS",
+      "track": "Networking / Management",
+      "url": "https://apnoms.org/2027/call-for-papers.html",
+      "conferenceDates": "2027-09-29 to 2027-10-01",
+      "location": "Jeju, Korea",
+      "publicNote": "Official APNOMS call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "USENIX Symposium on Operating Systems Design and Implementation",
+      "acronym": "OSDI",
+      "track": "Networking / Systems",
+      "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
+      "conferenceDates": "2027-07-07 to 2027-07-09",
+      "location": "Baltimore, USA",
+      "publicNote": "Official OSDI call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "venueType": "Conference",
+      "edition": 2027
+    },
+    {
+      "title": "Conference on Machine Learning and Systems",
+      "acronym": "MLSys",
+      "track": "AI / ML",
+      "url": "https://mlsys.org/2027",
+      "conferenceDates": "2027-06-21 to 2027-06-25",
+      "location": "Bellevue, USA",
+      "publicNote": "MLSys 2027 paper submission closed October 30, 2026.",
+      "tags": [
+        "ml",
+        "ai"
+      ],
+      "venueType": "Conference",
+      "deadline": "2026-10-30"
+    },
+    {
+      "title": "Conference on Language Modeling",
+      "acronym": "COLM",
+      "track": "AI / ML",
+      "url": "https://colm.cc/Conferences/2026/CallForPapers",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "publicNote": "Follows the current COLM call.",
+      "tags": [
+        "ml",
+        "ai"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "Annual Meeting of the Association for Computational Linguistics",
+      "acronym": "ACL",
+      "track": "AI / ML",
+      "url": "https://2027.aclweb.org/calls/main",
+      "conferenceDates": "2027-08-17 to 2027-08-22",
+      "location": "Kyoto, Japan",
+      "publicNote": "Submission runs through ACL Rolling Review (ARR); the date is the ARR deadline.",
+      "tags": [
+        "ml",
+        "ai"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "Conference on Empirical Methods in Natural Language Processing",
+      "acronym": "EMNLP",
+      "track": "AI / ML",
+      "url": "https://2027.emnlp.org/",
+      "conferenceDates": "2027-11-02 to 2027-11-07",
+      "location": "TBD / official page",
+      "publicNote": "Submission runs through ACL Rolling Review (ARR); the date is the ARR deadline.",
+      "tags": [
+        "ml",
+        "ai"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "Network and Distributed System Security Symposium",
+      "acronym": "NDSS",
+      "track": "Security",
+      "url": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+      "conferenceDates": "2027-03-22 to 2027-03-26",
+      "location": "Seoul, Korea",
+      "publicNote": "Official NDSS call for papers.",
+      "tags": [
+        "security"
+      ],
+      "venueType": "Conference"
+    },
+    {
+      "title": "USENIX Security Symposium",
+      "acronym": "USENIX Security",
+      "track": "Security",
+      "url": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+      "conferenceDates": "2027-08-11 to 2027-08-13",
+      "location": "Denver, USA",
+      "publicNote": "Official USENIX Security call for papers.",
+      "tags": [
+        "security"
+      ],
+      "venueType": "Conference"
     }
   ]
 }
