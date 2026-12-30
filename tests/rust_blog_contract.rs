@@ -285,7 +285,11 @@ async fn builds_v3_personal_site_with_cv_projects_writing_and_functional_pretext
     }
     assert_eq!(sitemap.matches("/cfp/</loc>").count(), 1);
     let redirects = fs::read_to_string(out_dir.join("_redirects"))?;
-    assert!(redirects.contains("/posts/cfp-radar/ /cfp/ 301\n"));
+    assert!(
+        redirects
+            .lines()
+            .any(|line| line == "/posts/cfp-radar/ /cfp/ 301")
+    );
 
     assert!(index.contains("href=\"/projects/\""));
     assert!(index.contains("href=\"/cv/\""));
