@@ -1,43 +1,46 @@
 {
-  "generatedAt": "2026-12-30T05:42:56Z",
+  "generatedAt": "2026-12-30T07:11:11Z",
   "issueDate": "2026-12-30",
-  "sourceCount": 67,
-  "activeCount": 47,
-  "conferenceCount": 28,
-  "workshopCount": 3,
+  "sourceCount": 106,
+  "activeCount": 62,
+  "conferenceCount": 52,
+  "workshopCount": 5,
   "journalCount": 39,
-  "withConfiguredDeadlineCount": 61,
-  "fetchedCount": 65,
+  "withConfiguredDeadlineCount": 85,
+  "fetchedCount": 103,
   "tracks": {
-    "AI / ML": 4,
+    "AI / ML": 8,
     "AI / ML for Communications": 1,
     "Cloud / Edge": 1,
-    "Communications / Information Theory": 1,
-    "Cyber-Physical / Edge Systems": 1,
+    "Communications / Information Theory": 3,
+    "Communications / Signal Processing": 4,
+    "Cyber-Physical / Edge Systems": 2,
     "Edge / Cloud / Systems": 1,
-    "IoT / Edge / Sensing": 1,
+    "IoT / Edge / Sensing": 4,
     "Journal Special Issues / Communications": 2,
     "Journal Special Issues / IoT and Edge": 1,
     "Journal Special Issues / Network Management": 1,
     "Journal Special Issues / Networking": 2,
     "Journal Special Issues / Wireless": 4,
     "Networking / Cloud": 1,
-    "Networking / Communications": 4,
-    "Networking / Management": 1,
+    "Networking / Communications": 5,
+    "Networking / Management": 3,
     "Networking / QoS": 1,
     "Networking / Softwarization": 1,
-    "Networking / Systems": 6,
-    "Networking / Workshops": 2,
-    "Security": 2,
-    "Security / Communications": 1,
-    "Wireless / 6G": 1,
+    "Networking / Systems": 13,
+    "Networking / Workshops": 3,
+    "Security": 4,
+    "Security / Communications": 2,
+    "Wireless / 6G": 2,
     "Wireless / 6G Workshops": 1,
     "Wireless / AI-RAN Workshops": 1,
-    "Wireless / Communications": 9,
+    "Wireless / Antennas": 1,
+    "Wireless / Communications": 13,
     "Wireless / Consumer Networking": 1,
-    "Wireless / Mobile": 5,
-    "Wireless / Mobile Workshops": 1,
+    "Wireless / Mobile": 8,
+    "Wireless / Mobile Workshops": 2,
     "Wireless / NextG Workshops": 1,
+    "Wireless / Sensing": 1,
     "Wireless / Spectrum": 1,
     "Wireless / Standards": 1,
     "Wireless / Vehicular": 2,
@@ -45,6 +48,65 @@
     "Wireless / Workshops": 3
   },
   "items": [
+    {
+      "title": "ACM International Workshop on Mobile Computing Systems and Applications",
+      "acronym": "HotMobile",
+      "venueType": "Workshop",
+      "track": "Wireless / Mobile Workshops",
+      "url": "https://hotmobile.org/2027/",
+      "conferenceDates": "2027-02-24 to 2027-02-25",
+      "location": "Tucson, Arizona, USA",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "HotMobile 2027 paper submission closed October 9, 2026.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "configuredDeadline": "2026-10-09",
+      "daysUntilDeadline": -82,
+      "deadlineStatus": "closed",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [],
+      "edition": 2027,
+      "deadlineVerified": false,
+      "lastVerifiedAt": null,
+      "evidenceUrl": ""
+    },
+    {
+      "title": "IEEE Information Theory Workshop",
+      "acronym": "ITW",
+      "venueType": "Workshop",
+      "track": "Communications / Information Theory",
+      "url": "https://2027.ieee-itw.org/call-papers",
+      "conferenceDates": "2027-04-05 to 2027-04-08",
+      "location": "Munich, Germany",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official ITW call for papers.",
+      "tags": [
+        "information-theory",
+        "communications"
+      ],
+      "configuredDeadline": "2026-10-11",
+      "daysUntilDeadline": -80,
+      "deadlineStatus": "closed",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submission deadline: October 11, 2026 (extended) , 11:59 PM AoE (UTC-12) Acceptance notification: December 15, 2026 Camera-ready submission: January 31, 2027, 11:59 PM AoE (UTC-12)"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:10:59Z",
+      "evidenceUrl": "https://2027.ieee-itw.org/call-papers"
+    },
     {
       "title": "IEEE Vehicular Technology Conference Spring",
       "acronym": "VTC-Spring",
@@ -75,8 +137,40 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:54Z",
       "evidenceUrl": "https://events.vtsociety.org/vtc2027-spring/call-for-papers-2/"
+    },
+    {
+      "title": "European Conference on Antennas and Propagation",
+      "acronym": "EuCAP",
+      "venueType": "Conference",
+      "track": "Wireless / Antennas",
+      "url": "https://www.eucap2027.org/call-papers",
+      "conferenceDates": "2027-04-18 to 2027-04-23",
+      "location": "Düsseldorf, Germany",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official EuCAP call for papers.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "configuredDeadline": "2026-10-16",
+      "daysUntilDeadline": -75,
+      "deadlineStatus": "closed",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Please recall the EurAAP policy for EuCAP: there will be no extension of the paper submission deadline; late or updated submissions will not be accommodated after October 16, 2026 .",
+        "Please note that the author list as entered in EDAS® is final after the submission deadline of October 16, 2026 , and cannot be changed at any time afterwards. It is your responsibility that the authors’ names and the abstract in EDAS and in the pdf file match exactly."
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:10:59Z",
+      "evidenceUrl": "https://www.eucap2027.org/call-papers"
     },
     {
       "title": "International Conference on Computing, Networking and Communications",
@@ -108,8 +202,36 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:54Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://www.conf-icnc.org/2027/cfp.html"
+    },
+    {
+      "title": "Conference on Machine Learning and Systems",
+      "acronym": "MLSys",
+      "venueType": "Conference",
+      "track": "AI / ML",
+      "url": "https://mlsys.org/2027",
+      "conferenceDates": "2027-06-21 to 2027-06-25",
+      "location": "Bellevue, USA",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "MLSys 2027 paper submission closed October 30, 2026.",
+      "tags": [
+        "ml",
+        "ai"
+      ],
+      "configuredDeadline": "2026-10-30",
+      "daysUntilDeadline": -61,
+      "deadlineStatus": "closed",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [],
+      "edition": 2027,
+      "deadlineVerified": false,
+      "lastVerifiedAt": null,
+      "evidenceUrl": ""
     },
     {
       "title": "IEEE International Conference on Communications",
@@ -140,8 +262,36 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:54Z",
       "evidenceUrl": "https://icc2027.ieee-icc.org/authors/call-symposium-papers"
+    },
+    {
+      "title": "IEEE International Symposium on Joint Communications and Sensing",
+      "acronym": "JC&S",
+      "venueType": "Conference",
+      "track": "Wireless / Sensing",
+      "url": "https://jcns-symposium.org/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "JC&S 2027 paper submission closed November 2, 2026 after an extension.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "configuredDeadline": "2026-11-02",
+      "daysUntilDeadline": -58,
+      "deadlineStatus": "closed",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [],
+      "edition": null,
+      "deadlineVerified": false,
+      "lastVerifiedAt": null,
+      "evidenceUrl": ""
     },
     {
       "title": "ACM Conference on Embedded Networked Sensor Systems",
@@ -174,7 +324,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:54Z",
+      "lastVerifiedAt": "2026-12-30T07:10:57Z",
       "evidenceUrl": "https://sensys.acm.org/2027/cfp.html"
     },
     {
@@ -209,7 +359,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:54Z",
+      "lastVerifiedAt": "2026-12-30T07:10:57Z",
       "evidenceUrl": "https://hscc-iccps2027.taylortjohnson.com/call-for-papers/"
     },
     {
@@ -242,8 +392,38 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:54Z",
       "evidenceUrl": "https://wcnc2027.ieee-wcnc.org/authors/call-papers"
+    },
+    {
+      "title": "Passive and Active Measurement Conference",
+      "acronym": "PAM",
+      "venueType": "Conference",
+      "track": "Networking / Systems",
+      "url": "https://pam2027.furg.br/cfp/",
+      "conferenceDates": "2027-03-22 to 2027-03-24",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official PAM call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "configuredDeadline": "2026-11-13",
+      "daysUntilDeadline": -47,
+      "deadlineStatus": "closed",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submission November 13th, 2026"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:00Z",
+      "evidenceUrl": "https://pam2027.furg.br/cfp/"
     },
     {
       "title": "IEEE Internet of Things Journal — AI-Driven Network Forensics for Edge-Intelligent Internet of Things",
@@ -276,7 +456,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/AI_Driven_Network.pdf"
     },
     {
@@ -308,7 +488,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.ieee-security.org/TC/SP2027/cfpapers.html"
     },
     {
@@ -341,7 +521,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://noms2027.ieee-noms.org/authors/call-technical-session-paper"
     },
     {
@@ -375,7 +555,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:54Z",
+      "lastVerifiedAt": "2026-12-30T07:10:57Z",
       "evidenceUrl": "https://wcnc2027.ieee-wcnc.org/call-workshop-papers-0"
     },
     {
@@ -409,8 +589,66 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:54Z",
       "evidenceUrl": "https://www.sigmobile.org/mobisys/2027/"
+    },
+    {
+      "title": "USENIX Symposium on Operating Systems Design and Implementation",
+      "acronym": "OSDI",
+      "venueType": "Conference",
+      "track": "Networking / Systems",
+      "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
+      "conferenceDates": "2027-07-07 to 2027-07-09",
+      "location": "Baltimore, USA",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official OSDI call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "configuredDeadline": "2026-12-08",
+      "daysUntilDeadline": -22,
+      "deadlineStatus": "closed",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Complete paper submissions due: Tuesday, December 8, 2026, 5:59 pm EST (10:59 pm UTC)"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:01Z",
+      "evidenceUrl": "https://www.usenix.org/conference/osdi27/call-for-papers"
+    },
+    {
+      "title": "IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks",
+      "acronym": "WoWMoM",
+      "venueType": "Conference",
+      "track": "Wireless / Mobile",
+      "url": "https://wowmom2027.dii.unipi.it/call-for-papers.html",
+      "conferenceDates": "2027-06-21 to 2027-06-24",
+      "location": "Irvine, California, USA",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Paper submission closed December 15, 2026 after an extension. The dates on the venue site are filled in by a script, so check the site itself.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "configuredDeadline": "2026-12-15",
+      "daysUntilDeadline": -15,
+      "deadlineStatus": "closed",
+      "fetchStatus": "primary CFP has no verified submission date",
+      "deadlineSignals": [],
+      "edition": 2027,
+      "deadlineVerified": false,
+      "lastVerifiedAt": null,
+      "evidenceUrl": ""
     },
     {
       "title": "IEEE International Conference on High Performance Switching and Routing",
@@ -443,7 +681,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://hpsr2027.ieee-hpsr.org/call-papers"
     },
     {
@@ -477,7 +715,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://secon2027.ieee-secon.org/call-papers"
     },
     {
@@ -511,7 +749,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Graph_Representation_Learning.pdf"
     },
     {
@@ -545,7 +783,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/07/Fluid_Antenna_Systems.pdf"
     },
     {
@@ -579,7 +817,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/AI_Agent_Enabled.pdf"
     },
     {
@@ -613,7 +851,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge"
     },
     {
@@ -645,8 +883,39 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://dyspan2027.ieee-dyspan.org/call-papers"
+    },
+    {
+      "title": "Annual Meeting of the Association for Computational Linguistics",
+      "acronym": "ACL",
+      "venueType": "Conference",
+      "track": "AI / ML",
+      "url": "https://2027.aclweb.org/calls/main/",
+      "conferenceDates": "2027-08-17 to 2027-08-22",
+      "location": "Kyoto, Japan",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Submission runs through ACL Rolling Review (ARR); the date is the ARR deadline.",
+      "tags": [
+        "ml",
+        "ai"
+      ],
+      "configuredDeadline": "2027-01-04",
+      "daysUntilDeadline": 5,
+      "deadlineStatus": "due in 5 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "ARR submission deadline (long & short papers) Jan 4, 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:01Z",
+      "evidenceUrl": "https://2027.aclweb.org/calls/main/"
     },
     {
       "title": "IEEE Communications Magazine — Security and Privacy of Multimodal Embodied IoT",
@@ -679,8 +948,106 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/security-and-privacy-multimodal-embodied-iot"
+    },
+    {
+      "title": "ACM SIGMETRICS",
+      "acronym": "SIGMETRICS",
+      "venueType": "Conference",
+      "track": "Networking / Systems",
+      "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
+      "conferenceDates": "2027-06-07 to 2027-06-10",
+      "location": "Atlanta, Georgia, USA",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Three submission rounds a year; abstracts are due a week before the paper.",
+      "tags": [
+        "networking"
+      ],
+      "configuredDeadline": "2027-01-11",
+      "daysUntilDeadline": 12,
+      "deadlineStatus": "due in 12 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Important Dates There are three submission opportunities over the course of the year. Summer deadline: sigmetrics27summer.hotcrp.com Past Abstract registration + 🗓 July 3, 2026 23:59 AoE Past Paper submission + 🗓 July 10, 2026 23:59 AoE Upcoming Notification + 🗓 September 9, 2026 Fall deadline: sigmetrics27fall.hotcrp.com Upcoming Abstract registration + 🗓 October 2, 2026 23:59 AoE Upcoming Paper submission + 🗓 October 9, 2026 23:59 AoE Upcoming Notification + 🗓 December 9, 2026 Winter deadline: sigmetrics27winter.hotcrp.com Upcoming Abstract registration + 🗓 January 4, 2027 23:59 AoE Upcoming Paper submission + 🗓 January 11, 2027 23:59 AoE Upcoming Notification + 🗓 March 10, 2027 Deadlines are hard and at",
+        "submission + 🗓 July 10, 2026 23:59 AoE Upcoming Notification + 🗓 September 9, 2026 Fall deadline: sigmetrics27fall.hotcrp.com Upcoming Abstract registration + 🗓 October 2, 2026 23:59 AoE Upcoming Paper submission + 🗓 October 9, 2026 23:59 AoE Upcoming Notification + 🗓 December 9, 2026 Winter deadline: sigmetrics27winter.hotcrp.com Upcoming Abstract registration + 🗓 January 4, 2027 23:59 AoE Upcoming Paper submission + 🗓 January 11, 2027 23:59 AoE Upcoming Notification + 🗓 March 10, 2027 Deadlines are hard and at 23:59 pm AoE (Anywhere on Earth). Papers may be submitted to any deadline and, upon acceptance, papers will be scheduled for publication in the Proceedings of the ACM on Measurement and Analysis of Comp",
+        "submission + 🗓 October 9, 2026 23:59 AoE Upcoming Notification + 🗓 December 9, 2026 Winter deadline: sigmetrics27winter.hotcrp.com Upcoming Abstract registration + 🗓 January 4, 2027 23:59 AoE Upcoming Paper submission + 🗓 January 11, 2027 23:59 AoE Upcoming Notification + 🗓 March 10, 2027 Deadlines are hard and at 23:59 pm AoE (Anywhere on Earth). Papers may be submitted to any deadline and, upon acceptance, papers will be scheduled for publication in the Proceedings of the ACM on Measurement and Analysis of Computing Systems (POMACS) and presentation at the ACM SIGMETRICS conference. The journal publication of accepted papers will appear in the issue of POMACS immediately following acceptance; i.e., papers that are accept",
+        "Paper submission + 🗓 January 11, 2027 23:59 AoE Upcoming Notification + 🗓 March 10, 2027 Deadlines are hard and at 23:59 pm AoE (Anywhere on Earth). Papers may be submitted to any deadline and, upon acceptance, papers will be scheduled for publication in the Proceedings of the ACM on Measurement and Analysis of Computing Systems (POMACS) and presentation at the ACM SIGMETRICS conference. The journal publication of accepted papers will appear in the issue of POMACS immediately following acceptance; i.e., papers that are accepted for the Summer and Fall deadlines will appear in POMACS before the conference. Submission Instructions Papers must be submitted electronically in printable pdf form via the submission site posted on this p",
+        "systems, Web services Sustainability and power management Important Dates There are three submission opportunities over the course of the year. Summer deadline: sigmetrics27summer.hotcrp.com Past Abstract registration + 🗓 July 3, 2026 23:59 AoE Past Paper submission + 🗓 July 10, 2026 23:59 AoE Upcoming Notification + 🗓 September 9, 2026 Fall deadline: sigmetrics27fall.hotcrp.com Upcoming Abstract registration + 🗓 October 2, 2026 23:59 AoE Upcoming Paper submission + 🗓 October 9, 2026 23:59 AoE Upcoming Notification + 🗓 December 9, 2026 Winter deadline: sigmetrics27winter.hotcrp.com Upcoming Abstract registration + 🗓 January 4, 2027 23:59 AoE Upcoming Paper submission + 🗓 January 11, 2027 23:59 AoE Upcoming",
+        "sigmetrics27summer.hotcrp.com Past Abstract registration + 🗓 July 3, 2026 23:59 AoE Past Paper submission + 🗓 July 10, 2026 23:59 AoE Upcoming Notification + 🗓 September 9, 2026 Fall deadline: sigmetrics27fall.hotcrp.com Upcoming Abstract registration + 🗓 October 2, 2026 23:59 AoE Upcoming Paper submission + 🗓 October 9, 2026 23:59 AoE Upcoming Notification + 🗓 December 9, 2026 Winter deadline: sigmetrics27winter.hotcrp.com Upcoming Abstract registration + 🗓 January 4, 2027 23:59 AoE Upcoming Paper submission + 🗓 January 11, 2027 23:59 AoE Upcoming Notification + 🗓 March 10, 2027 Deadlines are hard and at 23:59 pm AoE (Anywhere on Earth). Papers may be submitted to any deadline and, upon acceptance, papers will",
+        "sigmetrics27fall.hotcrp.com Upcoming Abstract registration + 🗓 October 2, 2026 23:59 AoE Upcoming Paper submission + 🗓 October 9, 2026 23:59 AoE Upcoming Notification + 🗓 December 9, 2026 Winter deadline: sigmetrics27winter.hotcrp.com Upcoming Abstract registration + 🗓 January 4, 2027 23:59 AoE Upcoming Paper submission + 🗓 January 11, 2027 23:59 AoE Upcoming Notification + 🗓 March 10, 2027 Deadlines are hard and at 23:59 pm AoE (Anywhere on Earth). Papers may be submitted to any deadline and, upon acceptance, papers will be scheduled for publication in the Proceedings of the ACM on Measurement and Analysis of Computing Systems (POMACS) and presentation at the ACM SIGMETRICS conference. The journal publication of accepted papers",
+        "sigmetrics27winter.hotcrp.com Upcoming Abstract registration + 🗓 January 4, 2027 23:59 AoE Upcoming Paper submission + 🗓 January 11, 2027 23:59 AoE Upcoming Notification + 🗓 March 10, 2027 Deadlines are hard and at 23:59 pm AoE (Anywhere on Earth). Papers may be submitted to any deadline and, upon acceptance, papers will be scheduled for publication in the Proceedings of the ACM on Measurement and Analysis of Computing Systems (POMACS) and presentation at the ACM SIGMETRICS conference. The journal publication of accepted papers will appear in the issue of POMACS immediately following acceptance; i.e., papers that are accepted for the Summer and Fall deadlines will appear in POMACS before the conference. Submission Instructions Papers must b"
+      ],
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:00Z",
+      "evidenceUrl": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html"
+    },
+    {
+      "title": "International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks",
+      "acronym": "WiOpt",
+      "venueType": "Conference",
+      "track": "Wireless / Communications",
+      "url": "https://wiopt2027.github.io/cfp.html",
+      "conferenceDates": "2027-04-19 to 2027-04-23",
+      "location": "Sophia Antipolis, France",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official WiOpt call for papers.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "configuredDeadline": "2027-01-11",
+      "daysUntilDeadline": 12,
+      "deadlineStatus": "due in 12 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "reviews and to allow enough time for accepted authors to apply for visa, the paper submission deadline is *strict* and deadline extensions will *not* be granted . Important Dates January 11, 2027, 23:59 AoE (Firm) Paper Registration and Submission February 28, 2027, 23:59 AoE Notification of acceptance March 15, 2027, 23:59 AoE Author Registration March 15, 2027, 23:59 AoE Camera ready submission April 9, 2027, 23:59 AoE Early Registration April 20-23, 2027 Main Conference April 19, 2027 Workshops © 2027 WiOPT Organizing Committee. All rights reserved. Banner photo credit: Spike, CC BY-SA 4.0, via Wikimedia Commons.",
+        "time for accepted authors to apply for visa, the paper submission deadline is *strict* and deadline extensions will *not* be granted . Important Dates January 11, 2027, 23:59 AoE (Firm) Paper Registration and Submission February 28, 2027, 23:59 AoE Notification of acceptance March 15, 2027, 23:59 AoE Author Registration March 15, 2027, 23:59 AoE Camera ready submission April 9, 2027, 23:59 AoE Early Registration April 20-23, 2027 Main Conference April 19, 2027 Workshops © 2027 WiOPT Organizing Committee. All rights reserved. Banner photo credit: Spike, CC BY-SA 4.0, via Wikimedia Commons.",
+        "conduct paper reviews and to allow enough time for accepted authors to apply for visa, the paper submission deadline is *strict* and deadline extensions will *not* be granted . Important Dates January 11, 2027, 23:59 AoE (Firm) Paper Registration and Submission February 28, 2027, 23:59 AoE Notification of acceptance March 15, 2027, 23:59 AoE Author Registration March 15, 2027, 23:59 AoE Camera ready submission April 9, 2027, 23:59 AoE Early Registration April 20-23, 2027 Main Conference April 19, 2027 Workshops © 2027 WiOPT Organizing Committee. All rights reserved. Banner photo credit: Spike, CC BY-SA 4.0, via Wikimedia Commons."
+      ],
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:10:57Z",
+      "evidenceUrl": "https://wiopt2027.github.io/cfp.html"
+    },
+    {
+      "title": "IEEE International Conference on Distributed Computing Systems",
+      "acronym": "ICDCS",
+      "venueType": "Conference",
+      "track": "Networking / Systems",
+      "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official ICDCS call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "configuredDeadline": "2027-01-13",
+      "daysUntilDeadline": 14,
+      "deadlineStatus": "due in 14 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submission deadline (no extension): 13 January 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:00Z",
+      "evidenceUrl": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/"
     },
     {
       "title": "IEEE Communications Magazine — Edge and In-Network Computing for Underwater Communication",
@@ -713,7 +1080,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/edge-and-network-computing-underwater-communication"
     },
     {
@@ -747,7 +1114,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/07/Causal_AI_Counterfactual.pdf"
     },
     {
@@ -781,7 +1148,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches"
     },
     {
@@ -815,7 +1182,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://netsoft2027.ieee-netsoft.org/authors/call-papers"
     },
     {
@@ -849,7 +1216,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:54Z",
+      "lastVerifiedAt": "2026-12-30T07:10:57Z",
       "evidenceUrl": "https://icmlcn2027.ieee-icmlcn.org/call-papers"
     },
     {
@@ -882,7 +1249,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:54Z",
       "evidenceUrl": "https://2027.ieee-isit.org/call-papers"
     },
     {
@@ -916,7 +1283,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://icc2027.ieee-icc.org/authors/call-workshop-papers"
     },
     {
@@ -948,7 +1315,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:54Z",
       "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-papers"
     },
     {
@@ -980,8 +1347,70 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:54Z",
       "evidenceUrl": "https://icml.cc/Conferences/2027/CallForPapers"
+    },
+    {
+      "title": "USENIX Security Symposium",
+      "acronym": "USENIX Security",
+      "venueType": "Conference",
+      "track": "Security",
+      "url": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+      "conferenceDates": "2027-08-11 to 2027-08-13",
+      "location": "Denver, USA",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official USENIX Security call for papers.",
+      "tags": [
+        "security"
+      ],
+      "configuredDeadline": "2027-01-26",
+      "daysUntilDeadline": 27,
+      "deadlineStatus": "upcoming in 27 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submissions due: Tuesday, January 26, 2027",
+        "Paper submissions due: Tuesday, August 25, 2026"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:04Z",
+      "evidenceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+    },
+    {
+      "title": "International Conference on Distributed Computing in Smart Systems and the Internet of Things",
+      "acronym": "DCOSS-IoT",
+      "venueType": "Conference",
+      "track": "IoT / Edge / Sensing",
+      "url": "https://dcoss.org/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Abstract registration is due a week before the paper.",
+      "tags": [
+        "iot",
+        "edge"
+      ],
+      "configuredDeadline": "2027-01-27",
+      "daysUntilDeadline": 28,
+      "deadlineStatus": "upcoming in 28 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper Submission Deadline: January 27, 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": null,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:00Z",
+      "evidenceUrl": "https://dcoss.org/"
     },
     {
       "title": "IEEE Internet of Things Journal — Embodied Active Sensing and Environment-Aware IoT Systems in 6G",
@@ -1014,7 +1443,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Embodied_Active_Sensing.pdf"
     },
     {
@@ -1048,8 +1477,38 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/internet-agents-communications-and-networking-architectures-protocols-and-orchestration"
+    },
+    {
+      "title": "IEEE Symposium on Computers and Communications",
+      "acronym": "ISCC",
+      "venueType": "Conference",
+      "track": "Networking / Communications",
+      "url": "https://ieee-iscc.computer.org/2027/",
+      "conferenceDates": "2027-06-22 to 2027-06-25",
+      "location": "Argostoli, Greece",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official ISCC call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "configuredDeadline": "2027-02-01",
+      "daysUntilDeadline": 33,
+      "deadlineStatus": "upcoming in 33 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submission deadline: February 1, 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:01Z",
+      "evidenceUrl": "https://ieee-iscc.computer.org/2027/"
     },
     {
       "title": "IEEE/ACM International Symposium on Quality of Service",
@@ -1081,7 +1540,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:54Z",
+      "lastVerifiedAt": "2026-12-30T07:10:57Z",
       "evidenceUrl": "https://iwqos2027.ieee-iwqos.org/call-papers"
     },
     {
@@ -1114,7 +1573,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/"
     },
     {
@@ -1144,6 +1603,37 @@
       "deadlineVerified": false,
       "lastVerifiedAt": null,
       "evidenceUrl": ""
+    },
+    {
+      "title": "European Signal Processing Conference",
+      "acronym": "EUSIPCO",
+      "venueType": "Conference",
+      "track": "Communications / Signal Processing",
+      "url": "https://eusipco2027.de/calls/",
+      "conferenceDates": "2027-08-30 to 2027-09-03",
+      "location": "Darmstadt, Germany",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official EUSIPCO call for papers.",
+      "tags": [
+        "signal-processing",
+        "wireless"
+      ],
+      "configuredDeadline": "2027-02-06",
+      "daysUntilDeadline": 38,
+      "deadlineStatus": "upcoming in 38 days",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Submission deadline: 6 February 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:01Z",
+      "evidenceUrl": "https://eusipco2027.de/calls/"
     },
     {
       "title": "IEEE Communications Magazine — Agent Gateways: Enabling Secure, Scalable, and Autonomous Interoperability in Agentic AI Environment",
@@ -1176,7 +1666,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/agent-gateways-enabling-secure-scalable-and-autonomous-interoperability-agentic-ai-environment"
     },
     {
@@ -1210,7 +1700,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/post-quantum-cryptography-real-world-deployment"
     },
     {
@@ -1244,8 +1734,35 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Ambient_Intelligence_AI.pdf"
+    },
+    {
+      "title": "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
+      "acronym": "WiSec",
+      "venueType": "Conference",
+      "track": "Security / Communications",
+      "url": "https://ntu-dtc.github.io/wisec2027/",
+      "conferenceDates": "2027-06-29 to 2027-07-02",
+      "location": "Singapore",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Second-cycle paper submission: February 15, 2027 AoE. First cycle closed November 30, 2026.",
+      "tags": [
+        "security"
+      ],
+      "configuredDeadline": "2027-02-15",
+      "daysUntilDeadline": 47,
+      "deadlineStatus": "watching: 47 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [],
+      "edition": 2027,
+      "deadlineVerified": false,
+      "lastVerifiedAt": null,
+      "evidenceUrl": ""
     },
     {
       "title": "IEEE International Mediterranean Conference on Communications and Networking",
@@ -1278,7 +1795,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://meditcom2027.ieee-meditcom.org/authors/call-papers"
     },
     {
@@ -1312,8 +1829,39 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Distributed_Communication_Aware.pdf"
+    },
+    {
+      "title": "IEEE World Forum on Internet of Things",
+      "acronym": "WF-IoT",
+      "venueType": "Conference",
+      "track": "IoT / Edge / Sensing",
+      "url": "https://wfiot2027.iot.ieee.org/call-papers",
+      "conferenceDates": "2027-07-26 to 2027-07-29",
+      "location": "Calgary, Canada",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official WF-IoT call for papers.",
+      "tags": [
+        "iot",
+        "edge"
+      ],
+      "configuredDeadline": "2027-03-01",
+      "daysUntilDeadline": 61,
+      "deadlineStatus": "watching: 61 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper Submission Deadline: March 1, 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:10:58Z",
+      "evidenceUrl": "https://wfiot2027.iot.ieee.org/call-papers"
     },
     {
       "title": "IEEE Wireless Communications — Atomic-to-Network: Quantum Radio Front-Ends for 6G Wireless Communications and Sensing",
@@ -1346,7 +1894,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/atomic-network-quantum-radio-front-ends-6g-wireless-communications-and-sensing"
     },
     {
@@ -1379,7 +1927,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:52Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://pimrc2027.ieee-pimrc.org/authors/call-papers"
     },
     {
@@ -1413,7 +1961,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/memory-poisoning-across-networked-learning-enabled-agents-threats-detection-and-defense"
     },
     {
@@ -1447,7 +1995,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/upper-mid-band-fr3-6g-technologies-systems-and-deployment"
     },
     {
@@ -1481,7 +2029,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/09/Federated_Unlearning_Model.pdf"
     },
     {
@@ -1515,7 +2063,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks"
     },
     {
@@ -1549,8 +2097,40 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:54Z",
+      "lastVerifiedAt": "2026-12-30T07:10:57Z",
       "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-workshops"
+    },
+    {
+      "title": "International Conference on Embedded Wireless Systems and Networks",
+      "acronym": "EWSN",
+      "venueType": "Conference",
+      "track": "IoT / Edge / Sensing",
+      "url": "https://ewsn27.diag.uniroma1.it/home",
+      "conferenceDates": "2027-09-27 to 2027-09-30",
+      "location": "Thessaloniki, Greece",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official EWSN call for papers.",
+      "tags": [
+        "iot",
+        "edge"
+      ],
+      "configuredDeadline": "2027-03-25",
+      "daysUntilDeadline": 85,
+      "deadlineStatus": "watching: 85 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Full Paper Submission: Friday, March 25, 2027",
+        "Full Paper Submission: Thursday, December 10, 2026 Thursday, December 1 7 , 2026"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:10:59Z",
+      "evidenceUrl": "https://ewsn27.diag.uniroma1.it/home"
     },
     {
       "title": "IEEE Journal on Selected Areas in Communications — Next-Generation Underwater Acoustic Communication Systems",
@@ -1583,7 +2163,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-underwater-acoustic-communication-systems"
     },
     {
@@ -1617,8 +2197,132 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/09/Industrial_Internet_Things.pdf"
+    },
+    {
+      "title": "Conference on Empirical Methods in Natural Language Processing",
+      "acronym": "EMNLP",
+      "venueType": "Conference",
+      "track": "AI / ML",
+      "url": "https://2027.emnlp.org/",
+      "conferenceDates": "2027-11-02 to 2027-11-07",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Submission runs through ACL Rolling Review (ARR); the date is the ARR deadline.",
+      "tags": [
+        "ml",
+        "ai"
+      ],
+      "configuredDeadline": "2027-04-05",
+      "daysUntilDeadline": 96,
+      "deadlineStatus": "watching: 96 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "ARR submission deadline (long & short papers) April 5, 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:01Z",
+      "evidenceUrl": "https://2027.emnlp.org/"
+    },
+    {
+      "title": "International Symposium on Topics in Coding",
+      "acronym": "ISTC",
+      "venueType": "Conference",
+      "track": "Communications / Information Theory",
+      "url": "https://2027.istc-conf.org/call-for-papers/",
+      "conferenceDates": "2027-08-23 to 2027-08-27",
+      "location": "Lausanne, Switzerland",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official ISTC call for papers.",
+      "tags": [
+        "information-theory",
+        "communications"
+      ],
+      "configuredDeadline": "2027-04-05",
+      "daysUntilDeadline": 96,
+      "deadlineStatus": "watching: 96 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submission deadline Monday, April 5, 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:01Z",
+      "evidenceUrl": "https://2027.istc-conf.org/call-for-papers/"
+    },
+    {
+      "title": "ACM Internet Measurement Conference",
+      "acronym": "IMC",
+      "venueType": "Conference",
+      "track": "Networking / Systems",
+      "url": "https://conferences.sigcomm.org/imc/2027/cfp/",
+      "conferenceDates": "2027-10-25 to 2027-10-29",
+      "location": "Atlanta, Georgia, USA",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official IMC call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "configuredDeadline": "2027-04-07",
+      "daysUntilDeadline": 98,
+      "deadlineStatus": "watching: 98 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submission (including invited papers to Replicability Track) April 7, 2027",
+        "Paper submission November 17, 2026"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:10:59Z",
+      "evidenceUrl": "https://conferences.sigcomm.org/imc/2027/cfp/"
+    },
+    {
+      "title": "IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids",
+      "acronym": "SmartGridComm",
+      "venueType": "Conference",
+      "track": "Cyber-Physical / Edge Systems",
+      "url": "https://sgc2027.ieee-smartgridcomm.org/call-papers",
+      "conferenceDates": "2027-10-25 to 2027-10-28",
+      "location": "Tokyo, Japan",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official SmartGridComm call for papers.",
+      "tags": [
+        "smart-grid",
+        "communications"
+      ],
+      "configuredDeadline": "2027-04-12",
+      "daysUntilDeadline": 103,
+      "deadlineStatus": "watching: 103 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper Submission Deadline 12 April 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:10:59Z",
+      "evidenceUrl": "https://sgc2027.ieee-smartgridcomm.org/call-papers"
     },
     {
       "title": "IEEE Communications Magazine — Intelligent Electromagnetic Environments and Adaptive Transceiver Design for 6G and Beyond",
@@ -1651,7 +2355,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/intelligent-electromagnetic-environments-and-adaptive-transceiver-design-6g-and-beyond"
     },
     {
@@ -1685,7 +2389,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/sovereign-ai-6g-networks"
     },
     {
@@ -1719,7 +2423,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Living_Internet_Things.pdf"
     },
     {
@@ -1753,7 +2457,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing"
     },
     {
@@ -1787,8 +2491,39 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/From_Sensing_Collaborative.pdf"
+    },
+    {
+      "title": "Asia-Pacific Network Operations and Management Symposium",
+      "acronym": "APNOMS",
+      "venueType": "Conference",
+      "track": "Networking / Management",
+      "url": "https://apnoms.org/2027/call-for-papers.html",
+      "conferenceDates": "2027-09-29 to 2027-10-01",
+      "location": "Jeju, Korea",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Official APNOMS call for papers.",
+      "tags": [
+        "networking"
+      ],
+      "configuredDeadline": "2027-04-30",
+      "daysUntilDeadline": 121,
+      "deadlineStatus": "watching: 121 days out",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Submission deadline April 30, 2027",
+        "Paper Submission Deadline (Next) April 30, 2027"
+      ],
+      "structuredDeadlineSignals": true,
+      "edition": 2027,
+      "deadlineVerified": true,
+      "lastVerifiedAt": "2026-12-30T07:11:01Z",
+      "evidenceUrl": "https://apnoms.org/2027/call-for-papers.html"
     },
     {
       "title": "IEEE Wireless Communications — Radio Environment Intelligence for Autonomous Spectrum Operations in 6G: From Perception to Closed-Loop Adaptation",
@@ -1821,7 +2556,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:55Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation"
     },
     {
@@ -1853,7 +2588,7 @@
       "structuredDeadlineSignals": true,
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:54Z",
+      "lastVerifiedAt": "2026-12-30T07:10:57Z",
       "evidenceUrl": "https://www.ieeelcn.org/Author_CfP.html"
     },
     {
@@ -1887,7 +2622,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Kind_Computing_IoT.pdf"
     },
     {
@@ -1921,7 +2656,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks"
     },
     {
@@ -1955,7 +2690,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Energy_Self_Sustainable.pdf"
     },
     {
@@ -1988,7 +2723,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:51Z",
+      "lastVerifiedAt": "2026-12-30T07:10:54Z",
       "evidenceUrl": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html"
     },
     {
@@ -2022,7 +2757,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/11/In_Orbit_IoT.pdf"
     },
     {
@@ -2056,7 +2791,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Human_Centric_IoT.pdf"
     },
     {
@@ -2090,7 +2825,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-30T05:42:53Z",
+      "lastVerifiedAt": "2026-12-30T07:10:56Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Sovereign_AIoT_Architectures.pdf"
     },
     {
@@ -2118,6 +2853,34 @@
       "fetchStatus": "fetched",
       "deadlineSignals": [],
       "edition": 2026,
+      "deadlineVerified": false,
+      "lastVerifiedAt": null,
+      "evidenceUrl": ""
+    },
+    {
+      "title": "Asilomar Conference on Signals, Systems, and Computers",
+      "acronym": "Asilomar",
+      "venueType": "Conference",
+      "track": "Communications / Signal Processing",
+      "url": "https://www.asilomarssc.org/",
+      "conferenceDates": "TBD / official page",
+      "location": "TBD / official page",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "The call usually appears as a PDF in spring. Check the official site.",
+      "tags": [
+        "signal-processing",
+        "wireless"
+      ],
+      "configuredDeadline": null,
+      "daysUntilDeadline": null,
+      "deadlineStatus": "watching official CFP page",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [],
+      "edition": null,
       "deadlineVerified": false,
       "lastVerifiedAt": null,
       "evidenceUrl": ""
@@ -2363,6 +3126,36 @@
         "Call for Papers PWM 2026-04-22T14:39:12+02:00 Papers for Regular Sessions (to be submitted to IEEE Xplore) are invited by Málaga | Spain A full list of topics is available here Papers should follow a template, available in Word and LaTeX formats. Word Template (.docx) LaTeX Template (.zip) Best Paper Awards will be given. Paper submission is open to all researchers worldwide, independently of being associated to European Framework projects. All papers are anonymously reviewed by the Technical Programme Committee (TPC) (i.e., authors are not aware of who the reviewers were). A Special Issue of EURASIP’s Journal on Wireless Communications an"
       ],
       "edition": null,
+      "deadlineVerified": false,
+      "lastVerifiedAt": null,
+      "evidenceUrl": ""
+    },
+    {
+      "title": "IEEE VTS Asia Pacific Wireless Communications Symposium",
+      "acronym": "APWCS",
+      "venueType": "Conference",
+      "track": "Wireless / Communications",
+      "url": "https://apwcs2027.org/authors",
+      "conferenceDates": "2027-08-18 to 2027-08-20",
+      "location": "Taoyuan, Taiwan",
+      "verifiedRank": "",
+      "verifiedRankSource": "",
+      "verifiedRankYear": "",
+      "impactFactor": "TBD / official page",
+      "impactFactorYear": "",
+      "publicNote": "Submission dates are not announced yet.",
+      "tags": [
+        "wireless",
+        "communications"
+      ],
+      "configuredDeadline": null,
+      "daysUntilDeadline": null,
+      "deadlineStatus": "watching official CFP page",
+      "fetchStatus": "fetched",
+      "deadlineSignals": [
+        "Paper submission deadline To be announced"
+      ],
+      "edition": 2027,
       "deadlineVerified": false,
       "lastVerifiedAt": null,
       "evidenceUrl": ""
