@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-29T04:35:17Z",
-  "issueDate": "2026-12-29",
+  "generatedAt": "2026-12-30T05:42:56Z",
+  "issueDate": "2026-12-30",
   "sourceCount": 67,
   "activeCount": 47,
   "conferenceCount": 28,
   "workshopCount": 3,
   "journalCount": 39,
   "withConfiguredDeadlineCount": 61,
-  "fetchedCount": 64,
+  "fetchedCount": 65,
   "tracks": {
     "AI / ML": 4,
     "AI / ML for Communications": 1,
@@ -66,7 +66,7 @@
         "v2x"
       ],
       "configuredDeadline": "2026-10-14",
-      "daysUntilDeadline": -76,
+      "daysUntilDeadline": -77,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -75,7 +75,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:01Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://events.vtsociety.org/vtc2027-spring/call-for-papers-2/"
     },
     {
@@ -99,7 +99,7 @@
         "mobile"
       ],
       "configuredDeadline": "2026-10-18",
-      "daysUntilDeadline": -72,
+      "daysUntilDeadline": -73,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -108,7 +108,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:06Z",
+      "lastVerifiedAt": "2026-12-30T05:42:54Z",
       "evidenceUrl": "https://www.conf-icnc.org/2027/cfp.html"
     },
     {
@@ -131,7 +131,7 @@
         "ran"
       ],
       "configuredDeadline": "2026-10-30",
-      "daysUntilDeadline": -60,
+      "daysUntilDeadline": -61,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -140,7 +140,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:01Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://icc2027.ieee-icc.org/authors/call-symposium-papers"
     },
     {
@@ -164,7 +164,7 @@
         "sensing"
       ],
       "configuredDeadline": "2026-11-05",
-      "daysUntilDeadline": -54,
+      "daysUntilDeadline": -55,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -174,7 +174,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:09Z",
+      "lastVerifiedAt": "2026-12-30T05:42:54Z",
       "evidenceUrl": "https://sensys.acm.org/2027/cfp.html"
     },
     {
@@ -199,7 +199,7 @@
       ],
       "configuredDeadline": "2026-11-05",
       "deadlineCutoff": "2026-11-05T23:59:59-12:00",
-      "daysUntilDeadline": -53,
+      "daysUntilDeadline": -54,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -209,7 +209,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:09Z",
+      "lastVerifiedAt": "2026-12-30T05:42:54Z",
       "evidenceUrl": "https://hscc-iccps2027.taylortjohnson.com/call-for-papers/"
     },
     {
@@ -233,7 +233,7 @@
         "6g"
       ],
       "configuredDeadline": "2026-11-09",
-      "daysUntilDeadline": -50,
+      "daysUntilDeadline": -51,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -242,7 +242,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:01Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://wcnc2027.ieee-wcnc.org/authors/call-papers"
     },
     {
@@ -268,7 +268,7 @@
         "communications"
       ],
       "configuredDeadline": "2026-11-15",
-      "daysUntilDeadline": -44,
+      "daysUntilDeadline": -45,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -276,7 +276,7 @@
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/AI_Driven_Network.pdf"
     },
     {
@@ -298,7 +298,7 @@
         "privacy"
       ],
       "configuredDeadline": "2026-11-17",
-      "daysUntilDeadline": -42,
+      "daysUntilDeadline": -43,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -308,7 +308,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.ieee-security.org/TC/SP2027/cfpapers.html"
     },
     {
@@ -332,7 +332,7 @@
         "automation"
       ],
       "configuredDeadline": "2026-11-30",
-      "daysUntilDeadline": -29,
+      "daysUntilDeadline": -30,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -341,7 +341,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://noms2027.ieee-noms.org/authors/call-technical-session-paper"
     },
     {
@@ -366,7 +366,7 @@
         "ran"
       ],
       "configuredDeadline": "2026-11-30",
-      "daysUntilDeadline": -29,
+      "daysUntilDeadline": -30,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -375,7 +375,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:11Z",
+      "lastVerifiedAt": "2026-12-30T05:42:54Z",
       "evidenceUrl": "https://wcnc2027.ieee-wcnc.org/call-workshop-papers-0"
     },
     {
@@ -400,7 +400,7 @@
       ],
       "configuredDeadline": "2026-12-04",
       "deadlineCutoff": "2026-12-04T23:59:00-12:00",
-      "daysUntilDeadline": -24,
+      "daysUntilDeadline": -25,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -409,7 +409,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:00Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://www.sigmobile.org/mobisys/2027/"
     },
     {
@@ -434,7 +434,7 @@
         "sdn"
       ],
       "configuredDeadline": "2026-12-18",
-      "daysUntilDeadline": -11,
+      "daysUntilDeadline": -12,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -443,7 +443,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:06Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://hpsr2027.ieee-hpsr.org/call-papers"
     },
     {
@@ -468,7 +468,7 @@
         "edge"
       ],
       "configuredDeadline": "2026-12-26",
-      "daysUntilDeadline": -3,
+      "daysUntilDeadline": -4,
       "deadlineStatus": "closed",
       "fetchStatus": "fetched",
       "deadlineSignals": [
@@ -477,7 +477,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:06Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://secon2027.ieee-secon.org/call-papers"
     },
     {
@@ -503,15 +503,15 @@
         "communications"
       ],
       "configuredDeadline": "2026-12-30",
-      "daysUntilDeadline": 1,
-      "deadlineStatus": "due in 1 day",
+      "daysUntilDeadline": 0,
+      "deadlineStatus": "due today",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Graph Representation Learning for Internet of Things. Manuscript submission deadline: 2026-12-30. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Graph_Representation_Learning.pdf"
     },
     {
@@ -537,15 +537,15 @@
         "communications"
       ],
       "configuredDeadline": "2026-12-31",
-      "daysUntilDeadline": 2,
-      "deadlineStatus": "due in 2 days",
+      "daysUntilDeadline": 1,
+      "deadlineStatus": "due in 1 day",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Fluid Antenna Systems for Autonomous IoT: Agentic AI, Edge Intelligence, and Foundation Models. Manuscript submission deadline: 2026-12-31. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/07/Fluid_Antenna_Systems.pdf"
     },
     {
@@ -571,15 +571,15 @@
         "communications"
       ],
       "configuredDeadline": "2026-12-31",
-      "daysUntilDeadline": 2,
-      "deadlineStatus": "due in 2 days",
+      "daysUntilDeadline": 1,
+      "deadlineStatus": "due in 1 day",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: AI Agent Enabled Small-Large Model Collaboration for Internet of Things. Manuscript submission deadline: 2026-12-31. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/AI_Agent_Enabled.pdf"
     },
     {
@@ -605,15 +605,15 @@
         "edge"
       ],
       "configuredDeadline": "2026-12-31",
-      "daysUntilDeadline": 2,
-      "deadlineStatus": "due in 2 days",
+      "daysUntilDeadline": 1,
+      "deadlineStatus": "due in 1 day",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Distributed Intelligence and Collaborative Inference for Foundation Models over Wireless Edge. Manuscript submission deadline: 2026-12-31. Source hub: https://www.comsoc.org/publications/magazines/ieee-network/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge"
     },
     {
@@ -636,8 +636,8 @@
         "communications"
       ],
       "configuredDeadline": "2027-01-03",
-      "daysUntilDeadline": 5,
-      "deadlineStatus": "due in 5 days",
+      "daysUntilDeadline": 4,
+      "deadlineStatus": "due in 4 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper Submission Deadline ( Firm deadline ) 3 January 2027"
@@ -645,7 +645,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:02Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://dyspan2027.ieee-dyspan.org/call-papers"
     },
     {
@@ -671,15 +671,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-01-10",
-      "daysUntilDeadline": 12,
-      "deadlineStatus": "due in 12 days",
+      "daysUntilDeadline": 11,
+      "deadlineStatus": "due in 11 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Security and Privacy of Multimodal Embodied IoT. Manuscript submission deadline: 2027-01-10. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/security-and-privacy-multimodal-embodied-iot"
     },
     {
@@ -705,15 +705,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-01-15",
-      "daysUntilDeadline": 17,
-      "deadlineStatus": "upcoming in 17 days",
+      "daysUntilDeadline": 16,
+      "deadlineStatus": "upcoming in 16 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Edge and In-Network Computing for Underwater Communication. Manuscript submission deadline: 2027-01-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/edge-and-network-computing-underwater-communication"
     },
     {
@@ -739,15 +739,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-01-15",
-      "daysUntilDeadline": 17,
-      "deadlineStatus": "upcoming in 17 days",
+      "daysUntilDeadline": 16,
+      "deadlineStatus": "upcoming in 16 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Causal AI and Counterfactual Optimization for Autonomous IoT Systems. Manuscript submission deadline: 2027-01-15. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/07/Causal_AI_Counterfactual.pdf"
     },
     {
@@ -773,15 +773,15 @@
         "6g"
       ],
       "configuredDeadline": "2027-01-15",
-      "daysUntilDeadline": 17,
-      "deadlineStatus": "upcoming in 17 days",
+      "daysUntilDeadline": 16,
+      "deadlineStatus": "upcoming in 16 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: 3D Metasurface-Assisted Wireless Communications: From Model-Based Designs to AI-Driven Approaches. Manuscript submission deadline: 2027-01-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches"
     },
     {
@@ -806,8 +806,8 @@
         "ran"
       ],
       "configuredDeadline": "2027-01-15",
-      "daysUntilDeadline": 17,
-      "deadlineStatus": "upcoming in 17 days",
+      "daysUntilDeadline": 16,
+      "deadlineStatus": "upcoming in 16 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper Submission Deadline 15 January 2027"
@@ -815,7 +815,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:02Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://netsoft2027.ieee-netsoft.org/authors/call-papers"
     },
     {
@@ -839,8 +839,8 @@
         "networking"
       ],
       "configuredDeadline": "2027-01-16",
-      "daysUntilDeadline": 18,
-      "deadlineStatus": "upcoming in 18 days",
+      "daysUntilDeadline": 17,
+      "deadlineStatus": "upcoming in 17 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper Submission Deadline 16 January 2027",
@@ -849,7 +849,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:09Z",
+      "lastVerifiedAt": "2026-12-30T05:42:54Z",
       "evidenceUrl": "https://icmlcn2027.ieee-icmlcn.org/call-papers"
     },
     {
@@ -873,8 +873,8 @@
       ],
       "configuredDeadline": "2027-01-15",
       "deadlineCutoff": "2027-01-15T23:59:00-12:00",
-      "daysUntilDeadline": 18,
-      "deadlineStatus": "upcoming in 18 days",
+      "daysUntilDeadline": 17,
+      "deadlineStatus": "upcoming in 17 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper submission deadline: January 15, 2027 (23:59 AoE) Acceptance notification : March 27, 2027 Final manuscript submission : April 17, 2027 (23:59 AoE) Early registration deadline : April 17, 2027"
@@ -882,7 +882,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:01Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://2027.ieee-isit.org/call-papers"
     },
     {
@@ -907,8 +907,8 @@
         "ran"
       ],
       "configuredDeadline": "2027-01-17",
-      "daysUntilDeadline": 19,
-      "deadlineStatus": "upcoming in 19 days",
+      "daysUntilDeadline": 18,
+      "deadlineStatus": "upcoming in 18 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Submission deadline 17 January 2027"
@@ -916,7 +916,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:02Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://icc2027.ieee-icc.org/authors/call-workshop-papers"
     },
     {
@@ -939,8 +939,8 @@
         "systems"
       ],
       "configuredDeadline": "2027-01-22",
-      "daysUntilDeadline": 24,
-      "deadlineStatus": "upcoming in 24 days",
+      "daysUntilDeadline": 23,
+      "deadlineStatus": "upcoming in 23 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Submission Deadline: January 22, 2027"
@@ -948,7 +948,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:34:59Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-papers"
     },
     {
@@ -971,8 +971,8 @@
       ],
       "configuredDeadline": "2027-01-22",
       "deadlineCutoff": "2027-01-22T23:59:00-12:00",
-      "daysUntilDeadline": 25,
-      "deadlineStatus": "upcoming in 25 days",
+      "daysUntilDeadline": 24,
+      "deadlineStatus": "upcoming in 24 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Full paper submission deadline: January 22, 2027 11:59 PM AOE or"
@@ -980,7 +980,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:34:59Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://icml.cc/Conferences/2027/CallForPapers"
     },
     {
@@ -1006,15 +1006,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-01-31",
-      "daysUntilDeadline": 33,
-      "deadlineStatus": "upcoming in 33 days",
+      "daysUntilDeadline": 32,
+      "deadlineStatus": "upcoming in 32 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Embodied Active Sensing and Environment-Aware IoT Systems in 6G. Manuscript submission deadline: 2027-01-31. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Embodied_Active_Sensing.pdf"
     },
     {
@@ -1040,15 +1040,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-02-01",
-      "daysUntilDeadline": 34,
-      "deadlineStatus": "upcoming in 34 days",
+      "daysUntilDeadline": 33,
+      "deadlineStatus": "upcoming in 33 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Internet of Agents for Communications and Networking: Architectures, Protocols, and Orchestration. Manuscript submission deadline: 2027-02-01. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/internet-agents-communications-and-networking-architectures-protocols-and-orchestration"
     },
     {
@@ -1072,8 +1072,8 @@
         "cloud"
       ],
       "configuredDeadline": "2027-02-01",
-      "daysUntilDeadline": 34,
-      "deadlineStatus": "upcoming in 34 days",
+      "daysUntilDeadline": 33,
+      "deadlineStatus": "upcoming in 33 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Full Paper Deadline 1 February 2027"
@@ -1081,7 +1081,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:09Z",
+      "lastVerifiedAt": "2026-12-30T05:42:54Z",
       "evidenceUrl": "https://iwqos2027.ieee-iwqos.org/call-papers"
     },
     {
@@ -1105,8 +1105,8 @@
         "v2x"
       ],
       "configuredDeadline": "2027-02-01",
-      "daysUntilDeadline": 34,
-      "deadlineStatus": "upcoming in 34 days",
+      "daysUntilDeadline": 33,
+      "deadlineStatus": "upcoming in 33 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Regular Paper Submission 1 February 2027"
@@ -1114,7 +1114,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:01Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/"
     },
     {
@@ -1136,8 +1136,8 @@
         "systems"
       ],
       "configuredDeadline": "2027-02-02",
-      "daysUntilDeadline": 35,
-      "deadlineStatus": "upcoming in 35 days",
+      "daysUntilDeadline": 34,
+      "deadlineStatus": "upcoming in 34 days",
       "fetchStatus": "fetched",
       "deadlineSignals": [],
       "edition": 2027,
@@ -1168,15 +1168,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-02-15",
-      "daysUntilDeadline": 48,
-      "deadlineStatus": "watching: 48 days out",
+      "daysUntilDeadline": 47,
+      "deadlineStatus": "watching: 47 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Agent Gateways: Enabling Secure, Scalable, and Autonomous Interoperability in Agentic AI Environment. Manuscript submission deadline: 2027-02-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/agent-gateways-enabling-secure-scalable-and-autonomous-interoperability-agentic-ai-environment"
     },
     {
@@ -1202,15 +1202,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-02-15",
-      "daysUntilDeadline": 48,
-      "deadlineStatus": "watching: 48 days out",
+      "daysUntilDeadline": 47,
+      "deadlineStatus": "watching: 47 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Post-Quantum Cryptography for Real-World Deployment. Manuscript submission deadline: 2027-02-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/post-quantum-cryptography-real-world-deployment"
     },
     {
@@ -1236,15 +1236,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-02-15",
-      "daysUntilDeadline": 48,
-      "deadlineStatus": "watching: 48 days out",
+      "daysUntilDeadline": 47,
+      "deadlineStatus": "watching: 47 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Ambient Intelligence for AI-Native IoT: Invisible, Context-Aware, and Autonomous Experiences. Manuscript submission deadline: 2027-02-15. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Ambient_Intelligence_AI.pdf"
     },
     {
@@ -1269,8 +1269,8 @@
         "6g"
       ],
       "configuredDeadline": "2027-02-26",
-      "daysUntilDeadline": 59,
-      "deadlineStatus": "watching: 59 days out",
+      "daysUntilDeadline": 58,
+      "deadlineStatus": "watching: 58 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper Submission Deadline 26 February 2027"
@@ -1278,7 +1278,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:05Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://meditcom2027.ieee-meditcom.org/authors/call-papers"
     },
     {
@@ -1304,15 +1304,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-02-28",
-      "daysUntilDeadline": 61,
-      "deadlineStatus": "watching: 61 days out",
+      "daysUntilDeadline": 60,
+      "deadlineStatus": "watching: 60 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Distributed Communication-Aware Agentic Artificial Intelligence for the Internet of Things. Manuscript submission deadline: 2027-02-28. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/08/Distributed_Communication_Aware.pdf"
     },
     {
@@ -1338,15 +1338,15 @@
         "6g"
       ],
       "configuredDeadline": "2027-03-01",
-      "daysUntilDeadline": 62,
-      "deadlineStatus": "watching: 62 days out",
+      "daysUntilDeadline": 61,
+      "deadlineStatus": "watching: 61 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Atomic-to-Network: Quantum Radio Front-Ends for 6G Wireless Communications and Sensing. Manuscript submission deadline: 2027-03-01. Source hub: https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/atomic-network-quantum-radio-front-ends-6g-wireless-communications-and-sensing"
     },
     {
@@ -1370,8 +1370,8 @@
         "ran"
       ],
       "configuredDeadline": "2027-03-12",
-      "daysUntilDeadline": 73,
-      "deadlineStatus": "watching: 73 days out",
+      "daysUntilDeadline": 72,
+      "deadlineStatus": "watching: 72 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Deadline for Paper Submissions 12 March 2027"
@@ -1379,7 +1379,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:01Z",
+      "lastVerifiedAt": "2026-12-30T05:42:52Z",
       "evidenceUrl": "https://pimrc2027.ieee-pimrc.org/authors/call-papers"
     },
     {
@@ -1405,15 +1405,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-03-15",
-      "daysUntilDeadline": 76,
-      "deadlineStatus": "watching: 76 days out",
+      "daysUntilDeadline": 75,
+      "deadlineStatus": "watching: 75 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Memory Poisoning Across Networked Learning-Enabled Agents: Threats, Detection, and Defense. Manuscript submission deadline: 2027-03-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/memory-poisoning-across-networked-learning-enabled-agents-threats-detection-and-defense"
     },
     {
@@ -1439,15 +1439,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-03-15",
-      "daysUntilDeadline": 76,
-      "deadlineStatus": "watching: 76 days out",
+      "daysUntilDeadline": 75,
+      "deadlineStatus": "watching: 75 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: The Upper Mid-Band (FR3) for 6G: Technologies, Systems, and Deployment. Manuscript submission deadline: 2027-03-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/upper-mid-band-fr3-6g-technologies-systems-and-deployment"
     },
     {
@@ -1473,15 +1473,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-03-15",
-      "daysUntilDeadline": 76,
-      "deadlineStatus": "watching: 76 days out",
+      "daysUntilDeadline": 75,
+      "deadlineStatus": "watching: 75 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Federated Unlearning and Model Governance for Trustworthy IoT: Selective Forgetting, Provenance, and Auditability at the Edge. Manuscript submission deadline: 2027-03-15. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/09/Federated_Unlearning_Model.pdf"
     },
     {
@@ -1507,15 +1507,15 @@
         "edge"
       ],
       "configuredDeadline": "2027-03-15",
-      "daysUntilDeadline": 76,
-      "deadlineStatus": "watching: 76 days out",
+      "daysUntilDeadline": 75,
+      "deadlineStatus": "watching: 75 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: TrustClaw: Agentic Security and Scheduling Mechanisms for Satellite-Terrestrial Integrated Networks. Manuscript submission deadline: 2027-03-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-network/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks"
     },
     {
@@ -1540,8 +1540,8 @@
         "ai-networking"
       ],
       "configuredDeadline": "2027-03-22",
-      "daysUntilDeadline": 83,
-      "deadlineStatus": "watching: 83 days out",
+      "daysUntilDeadline": 82,
+      "deadlineStatus": "watching: 82 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Workshop papers submission deadline: March 22, 2027"
@@ -1549,7 +1549,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:11Z",
+      "lastVerifiedAt": "2026-12-30T05:42:54Z",
       "evidenceUrl": "https://networking.ifip.org/2027/index.php/author-info/call-for-workshops"
     },
     {
@@ -1575,15 +1575,15 @@
         "ran"
       ],
       "configuredDeadline": "2027-03-31",
-      "daysUntilDeadline": 92,
-      "deadlineStatus": "watching: 92 days out",
+      "daysUntilDeadline": 91,
+      "deadlineStatus": "watching: 91 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Next-Generation Underwater Acoustic Communication Systems. Manuscript submission deadline: 2027-03-31. Source hub: https://www.comsoc.org/publications/journals/ieee-jsac/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-underwater-acoustic-communication-systems"
     },
     {
@@ -1609,15 +1609,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-03-31",
-      "daysUntilDeadline": 92,
-      "deadlineStatus": "watching: 92 days out",
+      "daysUntilDeadline": 91,
+      "deadlineStatus": "watching: 91 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Industrial Internet of Things Communication Networks (IIoT-CNets): Architectures, Protocols, and Intelligence for Next-Generation Industrial Systems. Manuscript submission deadline: 2027-03-31. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/09/Industrial_Internet_Things.pdf"
     },
     {
@@ -1643,15 +1643,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-04-15",
-      "daysUntilDeadline": 107,
-      "deadlineStatus": "watching: 107 days out",
+      "daysUntilDeadline": 106,
+      "deadlineStatus": "watching: 106 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Intelligent Electromagnetic Environments and Adaptive Transceiver Design for 6G and Beyond. Manuscript submission deadline: 2027-04-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/intelligent-electromagnetic-environments-and-adaptive-transceiver-design-6g-and-beyond"
     },
     {
@@ -1677,15 +1677,15 @@
         "telecom"
       ],
       "configuredDeadline": "2027-04-15",
-      "daysUntilDeadline": 107,
-      "deadlineStatus": "watching: 107 days out",
+      "daysUntilDeadline": 106,
+      "deadlineStatus": "watching: 106 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Sovereign AI for 6G Networks. Manuscript submission deadline: 2027-04-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/sovereign-ai-6g-networks"
     },
     {
@@ -1711,15 +1711,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-04-15",
-      "daysUntilDeadline": 107,
-      "deadlineStatus": "watching: 107 days out",
+      "daysUntilDeadline": 106,
+      "deadlineStatus": "watching: 106 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Living Internet of Things: A Paradigm for Lifelong Learning, Continuous Intelligence, and Autonomous Evolution. Manuscript submission deadline: 2027-04-15. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Living_Internet_Things.pdf"
     },
     {
@@ -1745,15 +1745,15 @@
         "edge"
       ],
       "configuredDeadline": "2027-04-15",
-      "daysUntilDeadline": 107,
-      "deadlineStatus": "watching: 107 days out",
+      "daysUntilDeadline": 106,
+      "deadlineStatus": "watching: 106 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Native Satellite AI: Networking Architectures for AI-Native In-Network Computing. Manuscript submission deadline: 2027-04-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-network/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing"
     },
     {
@@ -1779,15 +1779,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-04-30",
-      "daysUntilDeadline": 122,
-      "deadlineStatus": "watching: 122 days out",
+      "daysUntilDeadline": 121,
+      "deadlineStatus": "watching: 121 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: From Sensing to Collaborative Action: The Evolution of the Intelligent Internet of Things. Manuscript submission deadline: 2027-04-30. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/From_Sensing_Collaborative.pdf"
     },
     {
@@ -1813,15 +1813,15 @@
         "6g"
       ],
       "configuredDeadline": "2027-05-01",
-      "daysUntilDeadline": 123,
-      "deadlineStatus": "watching: 123 days out",
+      "daysUntilDeadline": 122,
+      "deadlineStatus": "watching: 122 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Radio Environment Intelligence for Autonomous Spectrum Operations in 6G: From Perception to Closed-Loop Adaptation. Manuscript submission deadline: 2027-05-01. Source hub: https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:03Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation"
     },
     {
@@ -1844,8 +1844,8 @@
         "iot"
       ],
       "configuredDeadline": "2027-05-02",
-      "daysUntilDeadline": 124,
-      "deadlineStatus": "watching: 124 days out",
+      "daysUntilDeadline": 123,
+      "deadlineStatus": "watching: 123 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper Submission: May 2, 2027"
@@ -1853,7 +1853,7 @@
       "structuredDeadlineSignals": true,
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:08Z",
+      "lastVerifiedAt": "2026-12-30T05:42:54Z",
       "evidenceUrl": "https://www.ieeelcn.org/Author_CfP.html"
     },
     {
@@ -1879,15 +1879,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-05-15",
-      "daysUntilDeadline": 137,
-      "deadlineStatus": "watching: 137 days out",
+      "daysUntilDeadline": 136,
+      "deadlineStatus": "watching: 136 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Kind Computing for the Internet of Things: Intelligent Sensing, Reasoning, and Human-Centered Systems. Manuscript submission deadline: 2027-05-15. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Kind_Computing_IoT.pdf"
     },
     {
@@ -1913,15 +1913,15 @@
         "edge"
       ],
       "configuredDeadline": "2027-05-15",
-      "daysUntilDeadline": 137,
-      "deadlineStatus": "watching: 137 days out",
+      "daysUntilDeadline": 136,
+      "deadlineStatus": "watching: 136 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: AI-Driven Robust and Trustworthy V2X Systems over 6G Networks. Manuscript submission deadline: 2027-05-15. Source hub: https://www.comsoc.org/publications/magazines/ieee-network/cfp"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks"
     },
     {
@@ -1947,15 +1947,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-05-31",
-      "daysUntilDeadline": 153,
-      "deadlineStatus": "watching: 153 days out",
+      "daysUntilDeadline": 152,
+      "deadlineStatus": "watching: 152 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Energy Self-Sustainable Internet of Everything for 6G. Manuscript submission deadline: 2027-05-31. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/10/Energy_Self_Sustainable.pdf"
     },
     {
@@ -1978,8 +1978,8 @@
         "edge"
       ],
       "configuredDeadline": "2027-06-04",
-      "daysUntilDeadline": 157,
-      "deadlineStatus": "watching: 157 days out",
+      "daysUntilDeadline": 156,
+      "deadlineStatus": "watching: 156 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Paper Submission: June 4, 2027",
@@ -1988,7 +1988,7 @@
       "structuredDeadlineSignals": true,
       "edition": 2027,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:34:59Z",
+      "lastVerifiedAt": "2026-12-30T05:42:51Z",
       "evidenceUrl": "https://conferences2.sigcomm.org/co-next/2027/partials/cfp.html"
     },
     {
@@ -2014,15 +2014,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-06-15",
-      "daysUntilDeadline": 168,
-      "deadlineStatus": "watching: 168 days out",
+      "daysUntilDeadline": 167,
+      "deadlineStatus": "watching: 167 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: In-Orbit Internet of Things for Autonomous Satellite Systems and Applications. Manuscript submission deadline: 2027-06-15. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/11/In_Orbit_IoT.pdf"
     },
     {
@@ -2048,15 +2048,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-06-30",
-      "daysUntilDeadline": 183,
-      "deadlineStatus": "watching: 183 days out",
+      "daysUntilDeadline": 182,
+      "deadlineStatus": "watching: 182 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Human-Centric Internet of Things: Wearable Sensing, Edge Intelligence and Privacy-Preserving Human State Monitoring. Manuscript submission deadline: 2027-06-30. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Human_Centric_IoT.pdf"
     },
     {
@@ -2082,15 +2082,15 @@
         "communications"
       ],
       "configuredDeadline": "2027-07-15",
-      "daysUntilDeadline": 198,
-      "deadlineStatus": "watching: 198 days out",
+      "daysUntilDeadline": 197,
+      "deadlineStatus": "watching: 197 days out",
       "fetchStatus": "fetched",
       "deadlineSignals": [
         "Special issue: Sovereign AIoT: Architectures, Enabling Technologies, and Applications for Sovereign Artificial Intelligence of Things. Manuscript submission deadline: 2027-07-15. Source hub: https://ieee-iotj.org/special-issues/"
       ],
       "edition": null,
       "deadlineVerified": true,
-      "lastVerifiedAt": "2026-12-29T04:35:04Z",
+      "lastVerifiedAt": "2026-12-30T05:42:53Z",
       "evidenceUrl": "https://ieee-iotj.org/wp-content/uploads/2026/12/Sovereign_AIoT_Architectures.pdf"
     },
     {
