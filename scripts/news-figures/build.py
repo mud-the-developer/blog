@@ -144,12 +144,13 @@ WALLS = {
 
 
 def number(value: float) -> str:
-    text = f"{value:.1f}".removesuffix(".0")
+    text = f"{round(value, 6):.1f}".removesuffix(".0")
     return "0" if text == "-0" else text
 
 
 def project(x: float, y: float, z: float) -> Point:
-    return (x - y) * COS, (x + y) * SIN - z
+    # Math libraries differ in the last digit. Without it, ties fall alike on every computer.
+    return round((x - y) * COS, 6), round((x + y) * SIN - z, 6)
 
 
 def circle(cx: float, cy: float, radius: float, count: int = 0) -> list[Point]:
@@ -181,7 +182,7 @@ def hull(points: Iterable[Point]) -> list[Point]:
         for px, py in run:
             while len(out) > 1:
                 (ax, ay), (bx, by) = out[-2:]
-                if (bx - ax) * (py - ay) - (by - ay) * (px - ax) > 0:
+                if (bx - ax) * (py - ay) - (by - ay) * (px - ax) > 1e-3:  # More than rounding noise.
                     break
                 out.pop()
             out.append((px, py))
