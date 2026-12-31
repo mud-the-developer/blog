@@ -1,4 +1,10 @@
-use std::{collections::BTreeMap, env, path::Path, time::Duration};
+use std::{
+    collections::{BTreeMap, HashSet},
+    env,
+    path::Path,
+    sync::Arc,
+    time::Duration,
+};
 
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -130,6 +136,13 @@ struct AiDeadlineSignal {
     signal: String,
 }
 
+/// A LaTeX template, and the official page that links to it.
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+pub struct CfpTemplate {
+    pub url: String,
+    pub page: String,
+}
+
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CfpItem {
@@ -170,6 +183,8 @@ pub struct CfpItem {
     pub last_verified_at: Option<String>,
     #[serde(default)]
     pub evidence_url: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub template: Option<CfpTemplate>,
 }
 
 // Normalize snapshots written before the singular label was fixed. Validation
@@ -1159,6 +1174,10 @@ fn trusted_cfp_url(value: &str) -> bool {
     };
     let host = url.host_str().unwrap_or_default();
     matches!(url.scheme(), "https" | "http")
+        // URLs allow `&` and `;` here, which Markdown and HTML read as a character reference.
+        && host
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'-'))
         && url.username().is_empty()
         && url.password().is_none()
         && contains_any(&value.to_ascii_lowercase(), BLOCKED_CFP_SOURCE_PATTERNS).is_none()
@@ -1668,6 +1687,12 @@ const PAGE_LIMIT: usize = 8 * 1024 * 1024;
 const SOURCE_LIMIT: usize = 16 * 1024 * 1024;
 const AI_RESPONSE_LIMIT: usize = 1024 * 1024;
 const OVERSIZED: &str = "response too large";
+const UNDATED: &str = "primary CFP has no verified submission date";
+
+/// Was there a page that has the last word on what an earlier run found?
+fn was_read(status: &str) -> bool {
+    status == "fetched" || status == UNDATED
+}
 
 #[derive(Debug, PartialEq)]
 enum BodyError {
@@ -1705,17 +1730,52 @@ async fn bounded_html(
         .unwrap_or_else(|error| String::from_utf8_lossy(error.as_bytes()).into_owned()))
 }
 
+/// Where a link leads, what it says and the page it is on.
+#[derive(Debug, Clone)]
+struct PageLink {
+    url: reqwest::Url,
+    label: String,
+    page: Arc<str>,
+}
+
+/// The first links of a page. No page of a venue needs more, and a hostile one costs no more.
+const LINK_LIMIT: usize = 3000;
+
+fn page_links(html: &str, page: &str) -> Vec<PageLink> {
+    let Ok(base) = reqwest::Url::parse(page) else {
+        return Vec::new();
+    };
+    let page: Arc<str> = page.into();
+    let anchors = scraper::Selector::parse("a[href]").expect("valid selector");
+    scraper::Html::parse_document(html)
+        .select(&anchors)
+        .take(LINK_LIMIT)
+        .filter_map(|link| {
+            let mut url = base.join(link.attr("href")?.trim()).ok()?;
+            url.set_fragment(None);
+            (url.as_str().len() <= 500).then(|| PageLink {
+                url,
+                label: element_text(link).chars().take(200).collect(),
+                page: page.clone(),
+            })
+        })
+        .collect()
+}
+
 #[derive(Debug)]
 struct CfpPage {
     status: String,
     url: String,
     html: String,
+    /// Those of every page that was read on the way here.
+    links: Vec<PageLink>,
 }
 
 impl CfpPage {
     fn oversized(mut self) -> Self {
         self.status = OVERSIZED.into();
         self.html = String::new();
+        self.links.clear();
         self
     }
 }
@@ -1736,17 +1796,25 @@ impl CfpHttpClient {
     }
 }
 
-fn cfp_http_client(system_tls: bool, user_agent: &str) -> RadarResult<reqwest::Client> {
+fn cfp_http_client(
+    system_tls: bool,
+    user_agent: &str,
+    redirects: bool,
+) -> RadarResult<reqwest::Client> {
     let builder = reqwest::Client::builder()
         .timeout(Duration::from_secs(18))
         .user_agent(user_agent)
-        .redirect(reqwest::redirect::Policy::custom(|attempt| {
-            if attempt.previous().len() >= 5 || !trusted_cfp_url(attempt.url().as_str()) {
-                attempt.stop()
-            } else {
-                attempt.follow()
-            }
-        }));
+        .redirect(if redirects {
+            reqwest::redirect::Policy::custom(|attempt| {
+                if attempt.previous().len() >= 5 || !trusted_cfp_url(attempt.url().as_str()) {
+                    attempt.stop()
+                } else {
+                    attempt.follow()
+                }
+            })
+        } else {
+            reqwest::redirect::Policy::none()
+        });
     Ok(if system_tls {
         builder.use_native_tls()
     } else {
@@ -1760,6 +1828,7 @@ async fn fetch_cfp_page(client: &CfpHttpClient, url: &str, remaining: &mut usize
         status: "fetch failed".to_string(),
         url: url.to_string(),
         html: String::new(),
+        links: Vec::new(),
     };
     if !trusted_cfp_url(url) {
         page.status = "untrusted URL".to_string();
@@ -1778,13 +1847,18 @@ async fn fetch_cfp_page(client: &CfpHttpClient, url: &str, remaining: &mut usize
             page.status = "fetched".to_string();
             let frames = cfp_frame_urls(&html, &page.url);
             let has_frames = !frames.is_empty();
+            page.links = page_links(&html, &page.url);
             page.html = html;
             for url in frames {
                 if let Ok(response) = client.get(&url).await
                     && response.status().is_success()
                 {
+                    let url = response.url().to_string();
                     match bounded_html(response, remaining).await {
-                        Ok(html) => page.html.push_str(&html),
+                        Ok(html) => {
+                            page.links.extend(page_links(&html, &url));
+                            page.html.push_str(&html);
+                        }
                         Err(BodyError::TooLarge) => return page.oversized(),
                         Err(BodyError::Read) => {}
                     }
@@ -1811,6 +1885,7 @@ async fn fetch_cfp_page(client: &CfpHttpClient, url: &str, remaining: &mut usize
                     let url = response.url().to_string();
                     match bounded_html(response, remaining).await {
                         Ok(html) => {
+                            page.links.extend(page_links(&html, &url));
                             page.html.push_str(&html);
                             page.url = url;
                         }
@@ -2038,6 +2113,421 @@ fn same_host(a: &str, b: &str) -> bool {
     host(a).is_some_and(|name| host(b) == Some(name))
 }
 
+fn same_site(a: &str, b: &str) -> bool {
+    let host = |url: &str| {
+        reqwest::Url::parse(url)
+            .ok()?
+            .host_str()
+            .map(|host| host.trim_start_matches("www.").to_string())
+    };
+    host(a).is_some_and(|name| host(b) == Some(name))
+}
+
+/// Is this the address of a repository, or of something in one?
+fn github_repository(parts: &[&str]) -> bool {
+    // Pages of GitHub itself, where others have the name of an owner
+    const SERVICES: &[&str] = &[
+        "about",
+        "account",
+        "apps",
+        "codespaces",
+        "collections",
+        "contact",
+        "copilot",
+        "customer-stories",
+        "dashboard",
+        "enterprise",
+        "events",
+        "explore",
+        "features",
+        "issues",
+        "join",
+        "login",
+        "logout",
+        "marketplace",
+        "new",
+        "notifications",
+        "organizations",
+        "orgs",
+        "pricing",
+        "pulls",
+        "search",
+        "security",
+        "sessions",
+        "settings",
+        "signup",
+        "site",
+        "solutions",
+        "sponsors",
+        "stars",
+        "team",
+        "topics",
+        "trending",
+        "users",
+    ];
+    let named = |name: &str, more: &str| {
+        name.chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || more.contains(ch))
+    };
+    let [owner, repository, below @ ..] = parts else {
+        return false;
+    };
+    !SERVICES.contains(owner)
+        && named(owner, "-")
+        && named(repository, "-_.")
+        && below
+            .first()
+            .is_none_or(|kind| ["tree", "blob", "raw", "releases", "archive"].contains(kind))
+}
+
+/// A template may be on an official site, in a GitHub repository or in the Overleaf gallery.
+fn template_url(value: &str) -> bool {
+    let Ok(url) = reqwest::Url::parse(value) else {
+        return false;
+    };
+    if url.scheme() != "https"
+        || url.port().is_some()
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || value.len() > 500
+        || value
+            .chars()
+            .any(|ch| ch.is_control() || ch.is_whitespace() || "<>\"'`()[]|\\*".contains(ch))
+    {
+        return false;
+    }
+    let parts: Vec<&str> = url
+        .path()
+        .split('/')
+        .filter(|part| !part.is_empty())
+        .collect();
+    match url.host_str() {
+        Some("github.com") => github_repository(&parts),
+        Some("www.overleaf.com") => matches!(parts.as_slice(), ["latex", "templates", _, ..]),
+        _ => trusted_cfp_url(value),
+    }
+}
+
+/// A call that is over needs no template, and a journal has the same one for all of its calls.
+fn has_template_use(item: &CfpItem) -> bool {
+    !item.is_closed() && !is_journal(item)
+}
+
+/// A page that could not be read says nothing about the template that the same call had before.
+fn kept_template(item: &CfpItem, old: Option<&CfpItem>) -> Option<CfpTemplate> {
+    let template = old?.template.clone()?;
+    (!was_read(&item.fetch_status) && has_template_use(item) && valid_template(item, &template))
+        .then_some(template)
+}
+
+fn valid_template(item: &CfpItem, template: &CfpTemplate) -> bool {
+    !is_journal(item)
+        && template_url(&template.url)
+        && trusted_cfp_url(&template.page)
+        && same_site(&template.page, &item.url)
+}
+
+/// Lowercase words, each after a space: "LaTeX_styleFiles" becomes " latex style files ".
+fn spaced_words(text: &str) -> String {
+    let mut words = String::from(" ");
+    let mut lower = false;
+    for ch in text.chars() {
+        if (!ch.is_alphanumeric() || lower && ch.is_uppercase()) && !words.ends_with(' ') {
+            words.push(' ');
+        }
+        if ch.is_alphanumeric() {
+            words.extend(ch.to_lowercase());
+        }
+        lower = ch.is_lowercase();
+    }
+    if !words.ends_with(' ') {
+        words.push(' ');
+    }
+    // Nobody writes "La TeX".
+    words.replace(" la te x", " latex")
+}
+
+/// An address with spaces for what is escaped in it, which mostly is a space.
+fn unescaped(address: &str) -> String {
+    let mut parts = address.split('%');
+    let first = parts.next().unwrap_or_default().to_string();
+    parts.fold(first, |text, part| {
+        text + " " + part.get(2..).unwrap_or_default()
+    })
+}
+
+fn path_words(url: &str) -> String {
+    reqwest::Url::parse(url).map_or_else(
+        |_| String::new(),
+        |url| spaced_words(&unescaped(url.path())),
+    )
+}
+
+/// The host and the folders of an address, without those of a day: "/uploads/2026/08/", "/2026/12/05/".
+fn folders(url: &str) -> Vec<&str> {
+    let mut folders: Vec<_> = url.split('/').skip(2).collect();
+    let digits = |folder: Option<&&str>, n: usize| {
+        folder.is_some_and(|text| text.len() == n && text.bytes().all(|byte| byte.is_ascii_digit()))
+    };
+    while let Some(at) =
+        (1..folders.len()).find(|&at| digits(folders.get(at), 4) && digits(folders.get(at + 1), 2))
+    {
+        let day = usize::from(digits(folders.get(at + 2), 2));
+        folders.drain(at..=at + 1 + day);
+    }
+    folders
+}
+
+fn other_year(source: &CfpSource, text: &str) -> bool {
+    let years = text
+        .split(|ch: char| !ch.is_ascii_digit())
+        .filter(|token| token.len() == 4)
+        .filter_map(|token| token.parse::<i32>().ok())
+        .filter(|year| (2000..=2100).contains(year));
+    source.edition.is_some_and(|edition| {
+        years
+            .chain(edition_in_url(&text.to_ascii_lowercase()))
+            .any(|year| year != edition)
+    })
+}
+
+/// Many sites keep their earlier years, and some hosts serve many venues. `call`: the page of the call.
+fn other_edition_or_venue(source: &CfpSource, call: &str, url: &str) -> bool {
+    let (ours, theirs) = (folders(call), folders(url));
+    if theirs
+        .iter()
+        .any(|folder| other_year(source, &unescaped(folder)))
+    {
+        return true;
+    }
+    // The folder with the name of the venue has those of others beside it: "/mobicom/2027/", "/conference/nsdi27/".
+    let name = |text: &str| -> String {
+        text.chars()
+            .filter(char::is_ascii_alphabetic)
+            .map(|ch| ch.to_ascii_lowercase())
+            .collect()
+    };
+    let venue = name(&source.acronym);
+    !venue.is_empty()
+        && same_site(url, call)
+        && !theirs
+            .iter()
+            .skip(1)
+            .any(|folder| name(folder).contains(&venue))
+        && ours
+            .iter()
+            .skip(1)
+            .position(|folder| name(folder) == venue)
+            .is_some_and(|at| theirs.len() > at + 1 && ours[1..=at] == theirs[1..=at])
+}
+
+/// Are these the words of something else than the papers of this call?
+fn other_call(source: &CfpSource, words: &str) -> bool {
+    has_any(
+        words,
+        &[" poster", " demo", " tutorial", " phd", " rebuttal"],
+    ) || !is_workshop_source(source) && words.contains(" workshop")
+}
+
+fn is_workshop_source(source: &CfpSource) -> bool {
+    source.venue_type.to_ascii_lowercase().contains("workshop")
+}
+
+fn has_any(words: &str, wanted: &[&str]) -> bool {
+    contains_any(words, wanted).is_some()
+}
+
+fn path_ends_with(url: &reqwest::Url, endings: &[&str]) -> bool {
+    let path = url.path().to_ascii_lowercase();
+    endings.iter().any(|ending| path.ends_with(ending))
+}
+
+const OTHER_FILES: &[&str] = &[
+    ".pdf", ".doc", ".docx", ".dotx", ".ppt", ".pptx", ".potx", ".png", ".jpg", ".jpeg", ".ics",
+];
+
+/// Finds the link to a LaTeX template that needs the least searching afterwards.
+fn official_template(source: &CfpSource, page: &CfpPage) -> Option<CfpTemplate> {
+    const TEMPLATE: &[&str] = &[
+        " template",
+        " style file",
+        " stylefile",
+        " author kit",
+        " authorkit",
+    ];
+    const LATEX: &[&str] = &[" latex", " acmart", " ieeetran", " llncs"];
+    const FILES: &[&str] = &[" style", " class", " kit", " package"];
+    const OTHER: &[&str] = &[
+        " response",
+        " slide",
+        " powerpoint",
+        " cover letter",
+        " checklist",
+        " copyright",
+        " artifact",
+        " video",
+        " newsletter",
+        " proposal",
+        " faq",
+    ];
+    let read: HashSet<&str> = page.links.iter().map(|link| &*link.page).collect();
+    page.links
+        .iter()
+        .filter_map(|link| {
+            let url = link.url.as_str();
+            let words = spaced_words(&link.label) + &path_words(url);
+            let latex = has_any(&words, LATEX);
+            let archive = path_ends_with(&link.url, &[".zip"]);
+            let file = archive || path_ends_with(&link.url, &[".cls", ".sty", ".tex"]);
+            let named = has_any(&words, TEMPLATE) && (latex || !has_any(&words, &[" word "]))
+                || latex && (file || has_any(&words, FILES));
+            if !named
+                || has_any(&words, OTHER)
+                || other_call(source, &words)
+                || path_ends_with(&link.url, OTHER_FILES)
+                || read.contains(url)
+                || !same_site(&link.page, &page.url)
+                || !trusted_cfp_url(&link.page)
+                || !template_url(url)
+                || other_year(source, &link.label)
+                || [url, &*link.page]
+                    .iter()
+                    .any(|url| other_edition_or_venue(source, &page.url, url))
+                || *link.page != page.url && other_call(source, &path_words(&link.page))
+            {
+                return None;
+            }
+            let rank = match link.url.host_str() {
+                Some("github.com") => 1,
+                Some("www.overleaf.com") => 4,
+                _ if archive => 0,
+                _ if same_site(url, &page.url) => 3,
+                _ => 2, // the general template of a publisher
+            };
+            Some((rank, link))
+        })
+        .min_by_key(|(rank, _)| *rank)
+        .map(|(_, link)| CfpTemplate {
+            url: link.url.to_string(),
+            page: link.page.to_string(),
+        })
+}
+
+/// Up to two pages of the same site that tell authors how to write a paper.
+fn author_pages(source: &CfpSource, page: &CfpPage) -> Vec<String> {
+    const WANTED: [&[&str]; 3] = [
+        &[" template", " style", " format", " latex"],
+        &[" instruction", " guideline", " author kit"],
+        &[" author", " submission", " submit"],
+    ];
+    const OTHER: &[&str] = &[
+        " call for",
+        " registration",
+        " visa",
+        " hotel",
+        " travel",
+        " sponsor",
+        " proposal",
+        " reviewer",
+        " chair",
+        " committee",
+        " camera",
+        " accepted",
+        " login",
+        " sign in",
+        " contact",
+    ];
+    let mut seen: HashSet<&str> = page.links.iter().map(|link| &*link.page).collect();
+    let mut found: Vec<(usize, &str)> = Vec::new();
+    for link in &page.links {
+        let url = link.url.as_str();
+        let name = url.trim_end_matches('/').rsplit_once('/');
+        let name = name.map_or_else(String::new, |(_, name)| {
+            path_words(&format!("https://x/{name}"))
+        });
+        let words = spaced_words(&link.label) + &name;
+        let Some(rank) = WANTED.iter().position(|wanted| has_any(&words, wanted)) else {
+            continue;
+        };
+        if !has_any(&words, OTHER)
+            && !other_call(source, &(words + &path_words(url)))
+            && !path_ends_with(&link.url, OTHER_FILES)
+            && !path_ends_with(&link.url, &[".zip", ".tex", ".sty", ".cls"])
+            && trusted_cfp_url(url)
+            && same_site(url, &page.url)
+            && !other_year(source, &link.label)
+            && !other_edition_or_venue(source, &page.url, url)
+            && seen.insert(url)
+        {
+            found.push((rank, url));
+        }
+    }
+    found.sort_by_key(|(rank, _)| *rank);
+    found.truncate(2);
+    found.into_iter().map(|(_, url)| url.to_string()).collect()
+}
+
+/// Reads a page of the site that `page` is on. It may only lead on within that site, and to the same call.
+async fn fetch_author_page(
+    client: &CfpHttpClient,
+    source: &CfpSource,
+    page: &str,
+    url: &str,
+    remaining: &mut usize,
+) -> Option<Vec<PageLink>> {
+    let mut url = url.to_string();
+    for _ in 0..3 {
+        let response = client.get(&url).await.ok()?;
+        if response.status().is_redirection() {
+            let to = response
+                .headers()
+                .get(reqwest::header::LOCATION)?
+                .to_str()
+                .ok()?;
+            url = response.url().join(to).ok()?.to_string();
+            if !trusted_cfp_url(&url)
+                || !same_site(&url, page)
+                || other_edition_or_venue(source, page, &url)
+                || other_call(source, &path_words(&url))
+            {
+                return None;
+            }
+            continue;
+        }
+        let html = response
+            .headers()
+            .get(reqwest::header::CONTENT_TYPE)?
+            .to_str()
+            .ok()?
+            .contains("html");
+        if !response.status().is_success() || !html {
+            return None;
+        }
+        let html = bounded_html(response, remaining).await.ok()?;
+        return Some(page_links(&html, &url));
+    }
+    None
+}
+
+/// Looks for the template of an open call on the pages that were read for it, then on two more.
+/// The deadline is settled by now, and nothing that goes wrong here is an error.
+async fn find_template(
+    client: &CfpHttpClient,
+    source: &CfpSource,
+    page: &mut CfpPage,
+    remaining: &mut usize,
+) -> Option<CfpTemplate> {
+    if let Some(found) = official_template(source, page) {
+        return Some(found);
+    }
+    for url in author_pages(source, page) {
+        if let Some(links) = fetch_author_page(client, source, &page.url, &url, remaining).await {
+            page.links.extend(links);
+        }
+    }
+    official_template(source, page)
+}
+
 /// Whether a call page has the last word: a date, a pending date or a struck-out one.
 fn states_submission(source: &CfpSource, page: &CfpPage, issue_date: &str) -> bool {
     let evidence = source_evidence(source, &page.html, issue_date);
@@ -2081,7 +2571,7 @@ async fn resolve_primary_cfp_page(
         let Some(url) = official_cfp_link(source, &page) else {
             break;
         };
-        let next = fetch_cfp_page(client, &url, remaining).await;
+        let mut next = fetch_cfp_page(client, &url, remaining).await;
         if next.status == OVERSIZED {
             return next;
         }
@@ -2101,8 +2591,11 @@ async fn resolve_primary_cfp_page(
             && has_edition_date(source, &page, issue_date)
             && !states_submission(source, &next, issue_date)
         {
+            page.links.append(&mut next.links);
             break;
         }
+        page.links.append(&mut next.links);
+        next.links = page.links;
         page = next;
     }
     if is_cfp_document_url(&page.url)
@@ -2118,7 +2611,7 @@ async fn resolve_primary_cfp_page(
             |date| (year - 1..=year).contains(&date.year()),
         );
         if !matches_edition {
-            page.status = "primary CFP has no verified submission date".to_string();
+            page.status = UNDATED.to_string();
             page.html.clear();
         }
     }
@@ -2418,8 +2911,7 @@ fn item_from_source(
     } = evidence.into();
     let now = now_utc();
     let cached = previous.filter(|item| {
-        fetch_status != "fetched"
-            && fetch_status != "primary CFP has no verified submission date"
+        !was_read(&fetch_status)
             && same_cfp_call(&source, item)
             && item.last_verified_at.is_some()
             && has_dated_submission_evidence(item)
@@ -2541,6 +3033,7 @@ fn item_from_source(
         deadline_verified,
         last_verified_at,
         evidence_url,
+        template: None,
     }
 }
 
@@ -2779,8 +3272,18 @@ fn venue_cell(item: &CfpItem) -> String {
     } else {
         String::new()
     };
+    let template = item
+        .template
+        .as_ref()
+        .map(|template| {
+            format!(
+                " · <a href=\"{}\">LaTeX template</a>",
+                escape(&template.url)
+            )
+        })
+        .unwrap_or_default();
     format!(
-        "<details class=\"cfp-venue\"><summary><span class=\"cfp-venue-name\">{}</span>{topic}</summary><span class=\"cfp-venue-full\">{}</span><span class=\"cfp-mobile-details\">{} · {}<br>{}<br>{}<br><a href=\"{}\">Official CFP</a>{calendar}</span></details>",
+        "<details class=\"cfp-venue\"><summary><span class=\"cfp-venue-name\">{}</span>{topic}</summary><span class=\"cfp-venue-full\">{}</span><span class=\"cfp-mobile-details\">{} · {}<br>{}<br>{}<br><a href=\"{}\">Official CFP</a>{template}{calendar}</span></details>",
         escape(&short),
         escape(full),
         escape(&item.venue_type),
@@ -2789,6 +3292,19 @@ fn venue_cell(item: &CfpItem) -> String {
         escape(&item.location),
         escape(&item.url)
     )
+}
+
+/// On a line of its own, so the column with the links stays narrow.
+fn template_link(item: &CfpItem) -> String {
+    item.template
+        .as_ref()
+        .map(|template| {
+            format!(
+                "<br>[LaTeX template]({})",
+                template.url.replace('&', "&amp;")
+            )
+        })
+        .unwrap_or_default()
 }
 
 fn render_watchlist_table(output: &mut String, items: &[&CfpItem]) {
@@ -2824,8 +3340,9 @@ fn render_watchlist_table(output: &mut String, items: &[&CfpItem]) {
     for item in items {
         let venue = venue_cell(item);
         let cfp_link = format!(
-            "[<span class=\"ui-icon\" data-icon=\"external-link\"></span> CFP]({})",
-            item.url
+            "[<span class=\"ui-icon\" data-icon=\"external-link\"></span> CFP]({}){}",
+            item.url,
+            template_link(item)
         );
         if show_rank_columns {
             output.push_str(&format!(
@@ -3083,7 +3600,7 @@ fn render_deadline_radar(output: &mut String, issue: &CfpIssue) {
             venue,
             markdown_escape(&item.venue_type),
             markdown_escape(&item.track),
-            link_col
+            link_col + &template_link(item)
         ));
     }
     output.push_str(
@@ -3304,6 +3821,17 @@ pub fn append_markdown(output: &mut String, snapshot: &CfpIssue) {
     }
 }
 
+/// What has come to its end while the other pages were read.
+fn settle(item: &mut CfpItem, issue_date: &str, now: OffsetDateTime) {
+    if let Some(cutoff) = item.deadline_cutoff {
+        (item.days_until_deadline, item.deadline_status) = cutoff_status(issue_date, cutoff, now);
+    }
+    item.deadline_verified &= verification_is_recent(item.last_verified_at.as_deref(), now);
+    if !has_template_use(item) {
+        item.template = None;
+    }
+}
+
 fn sort_items(items: &mut [CfpItem]) {
     items.sort_by(|a, b| {
         let a_days = a.days_until_deadline.unwrap_or(i64::MAX);
@@ -3330,14 +3858,18 @@ pub async fn collect(
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
         Err(error) => return Err(error.into()),
     };
-    let client = CfpHttpClient {
-        primary: cfp_http_client(false, user_agent)?,
-        system: cfp_http_client(true, user_agent)?,
-    };
+    let [client, plain_client] = [true, false].map(|redirects| -> RadarResult<_> {
+        Ok(CfpHttpClient {
+            primary: cfp_http_client(false, user_agent, redirects)?,
+            system: cfp_http_client(true, user_agent, redirects)?,
+        })
+    });
+    let (client, plain_client) = (client?, plain_client?);
     let source_count = config.conferences.len();
     let mut pending = tokio::task::JoinSet::new();
     let mut sources = config.conferences.into_iter();
     let mut items = Vec::new();
+    let mut searches = Vec::new();
     let mut tracks = BTreeMap::new();
     let mut fetched_count = 0;
     let ai_targets = cfp_ai_target_tokens();
@@ -3480,24 +4012,49 @@ pub async fn collect(
         let old = previous_items
             .into_iter()
             .find(|item| same_cfp_call(&source, item));
-        items.push(item_from_source(
-            source,
-            page.status,
+        let mut item = item_from_source(
+            source.clone(),
+            page.status.clone(),
             evidence,
             &issue_date,
             old,
             detected,
-        ));
+        );
+        if has_template_use(&item) && was_read(&page.status) {
+            page.html = String::new();
+            searches.push((items.len(), source, page, remaining));
+        } else {
+            item.template = kept_template(&item, old);
+        }
+        items.push(item);
+    }
+    // Templates come last: they only get what the search for deadlines has left.
+    let mut searches = searches.into_iter();
+    let mut pending = tokio::task::JoinSet::new();
+    loop {
+        while pending.len() < 8 {
+            let Some((index, source, mut page, mut remaining)) = searches.next() else {
+                break;
+            };
+            let client = plain_client.clone();
+            pending.spawn(async move {
+                let found = find_template(&client, &source, &mut page, &mut remaining).await;
+                (index, found)
+            });
+        }
+        let Some(result) = pending.join_next().await else {
+            break;
+        };
+        let (index, found) = result?;
+        let item: &mut CfpItem = &mut items[index];
+        item.template = found.filter(|template| valid_template(item, template));
     }
     if fetched_count == 0 {
         return Err("No official CFP pages could be fetched; keeping the previous radar".into());
     }
     let completed_at = now_utc();
     for item in &mut items {
-        if let Some(cutoff) = item.deadline_cutoff {
-            (item.days_until_deadline, item.deadline_status) =
-                cutoff_status(&issue_date, cutoff, completed_at);
-        }
+        settle(item, &issue_date, completed_at);
     }
     sort_items(&mut items);
     let issue = CfpIssue {
@@ -3722,6 +4279,13 @@ pub fn validate_issue(issue: &CfpIssue) -> RadarResult<()> {
         if !item.evidence_url.is_empty() && !trusted_cfp_url(&item.evidence_url) {
             return Err(format!("Untrusted CFP evidence URL: {}", item.acronym).into());
         }
+        if item
+            .template
+            .as_ref()
+            .is_some_and(|template| !valid_template(item, template))
+        {
+            return Err(format!("Untrusted CFP template URL: {}", item.acronym).into());
+        }
         if is_journal(item)
             && item.deadline_verified
             && !journal_special_issue_signal_evidence(item)
@@ -3917,6 +4481,7 @@ mod tests {
             deadline_verified: false,
             last_verified_at: None,
             evidence_url: String::new(),
+            template: None,
         }
     }
 
@@ -4959,6 +5524,7 @@ mod tests {
             Some("https://icc2027.ieee-icc.org/cfp")
         );
         let mut page = CfpPage {
+            links: Vec::new(),
             status: "fetched".to_string(),
             url: "https://icc2027.ieee-icc.org/cfp".to_string(),
             html: "<title>IEEE ICC 2027</title><p>Paper submission deadline: October 2, 2026</p>"
@@ -5091,6 +5657,415 @@ mod tests {
         assert!(page.contains("days ago: GONE, OVERDUE\n"));
         assert!(page.contains("check the source list: OVERDUE</p>"));
         assert!(page.contains("Inspect all 2 source evidence records"));
+    }
+
+    fn icc_page(html: &str) -> CfpPage {
+        let url = "https://icc2027.ieee-icc.org/authors/call-papers";
+        CfpPage {
+            status: "fetched".into(),
+            url: url.into(),
+            html: html.into(),
+            links: page_links(html, url),
+        }
+    }
+
+    #[test]
+    fn links_are_read_as_browsers_do_and_belong_to_their_own_page() {
+        let html = "<A class=x HREF=kit.zip#top>LaTeX\n <b>Template</b></A><!-- <a href='old.zip'>LaTeX</a> --><a name='x'>LaTeX</a>";
+        let links = page_links(html, "https://icc2027.ieee-icc.org/authors/frame.html");
+        assert_eq!(links.len(), 1);
+        assert_eq!(
+            links[0].url.as_str(),
+            "https://icc2027.ieee-icc.org/authors/kit.zip"
+        );
+        assert_eq!(links[0].label, "LaTeX Template");
+        assert_eq!(
+            &*links[0].page,
+            "https://icc2027.ieee-icc.org/authors/frame.html"
+        );
+        // A page full of links costs no more than a long one.
+        let many = "<a href=x>x</a>".repeat(LINK_LIMIT + 1);
+        assert_eq!(page_links(&many, "https://www.ieee.org/").len(), LINK_LIMIT);
+        let long = format!("https://www.ieee.org/{}/", "x".repeat(500));
+        assert!(page_links("<a href=x>x</a>", &long).is_empty());
+    }
+
+    #[test]
+    fn words_begin_where_a_reader_sees_them_begin() {
+        for (text, words) in [
+            ("LaTeX_styleFiles", " latex style files "),
+            ("General information", " general information "),
+            ("ICC2027-IEEEtran.zip", " icc2027 ieeetran zip "),
+            ("", " "),
+        ] {
+            assert_eq!(spaced_words(text), words, "{text}");
+        }
+    }
+
+    #[test]
+    fn templates_come_from_official_links_of_this_edition() {
+        let mut source = quality_test_source("ICC", "https://icc2027.ieee-icc.org/cfp");
+        source.edition = Some(2027);
+        let found = |html: &str| official_template(&source, &icc_page(html)).map(|t| t.url);
+        let general = "<a href='https://www.ieee.org/conferences/publishing/templates.html'>IEEE Templates</a>";
+        assert_eq!(
+            found(general).as_deref(),
+            Some("https://www.ieee.org/conferences/publishing/templates.html")
+        );
+        for (link, url) in [
+            (
+                "<a href='../files/icc-kit.zip#top'>LaTeX style files</a>",
+                "https://icc2027.ieee-icc.org/files/icc-kit.zip",
+            ),
+            (
+                "<a href='IEEEtran.cls'>LaTeX</a>",
+                "https://icc2027.ieee-icc.org/authors/IEEEtran.cls",
+            ),
+            // Uploaded in 2026, for 2027
+            (
+                "<a href='/wp-content/uploads/2026/08/kit.zip'>LaTeX</a>",
+                "https://icc2027.ieee-icc.org/wp-content/uploads/2026/08/kit.zip",
+            ),
+        ] {
+            assert_eq!(found(link).as_deref(), Some(url));
+        }
+        let zip = "<a href='latex.zip'>LaTeX template</a>";
+        assert_eq!(
+            found(&format!("{general}{zip}")),
+            found(zip),
+            "a ZIP file comes first"
+        );
+        for other in [
+            "<a href='/files/word.docx'>Word template</a>",
+            "<a href='/files/word.zip'>Word template</a>",
+            "<a href='/files/template.pdf'>Sample PDF</a>",
+            "<a href='/files/rebuttal.zip'>LaTeX template for the rebuttal</a>",
+            "<a href='files/LaTeX Poster.zip'>Download</a>",
+            "<a href='files/ICC 2026 LaTeX.zip'>Download</a>",
+            "<a href='/demos/latex.zip'>LaTeX template</a>",
+            "<a href='/help/latex-faq.html'>LaTeX FAQ</a>",
+            "<a href='/help/latex.html'>LaTeX</a>",
+            "<a href='#latex'>LaTeX template</a>",
+            "<a href='/workshops/latex.zip'>LaTeX template</a>",
+            "<a href='/files/icc2026-latex.zip'>LaTeX template</a>",
+            "<a href='/uploads/icc2026/latex.zip'>LaTeX template</a>",
+            "<a href='/2027/files/icc2026-latex.zip'>LaTeX template</a>",
+            "<a href='/files/icc2019-latex.zip'>LaTeX template</a>",
+            "<a href='/files/latex.zip'>LaTeX template 2026</a>",
+            "<a href='https://icc2026.ieee-icc.org/files/latex.zip'>LaTeX template</a>",
+            "<a href='http://www.ieee.org/latex.zip'>LaTeX template</a>",
+            "<a href='https://www.ieee.org:8443/latex.zip'>LaTeX template</a>",
+            "<a href='https://user@www.ieee.org/latex.zip'>LaTeX template</a>",
+            "<a href='https://evil.example/latex.zip'>LaTeX template</a>",
+            "<a href='https://evil.example&amp;sol;.ieee.org/latex.zip'>LaTeX template</a>",
+            "<a href='https://www.overleaf.com/read/abcdef'>LaTeX template</a>",
+            "<a href='https://github.com/someone'>LaTeX template</a>",
+            "<a href='https://github.com/orgs/example/people'>LaTeX template</a>",
+            "<a href='https://github.com/trending/rust'>LaTeX template</a>",
+            "<a href='https://github.com/some%20one/latex'>LaTeX template</a>",
+            "<a href='https://github.com/login/oauth/authorize?client_id=x'>LaTeX template</a>",
+            "<a href='https://www.ieee.org/latex)](https://evil.example/).zip'>LaTeX template</a>",
+            "<!-- <a href='/files/latex.zip'>LaTeX template</a> -->",
+            "<a href='/authors/call-papers'>Call for Papers</a>",
+        ] {
+            assert_eq!(found(other), None, "{other}");
+        }
+        for url in [
+            "https://github.com/acl-org/acl-style-files",
+            "https://github.com/acl-org/acl-style-files/tree/master/latex",
+            "https://www.overleaf.com/latex/templates/icc/abcdef",
+        ] {
+            assert!(template_url(url), "{url}");
+        }
+        // What this venue says of its papers is not on another site, nor on a page of another year or of its workshops.
+        for other in [
+            "https://www.ieee.org/conferences/",
+            "https://icc2027.ieee-icc.org/2026/authors",
+            "https://icc2027.ieee-icc.org/workshops/authors",
+            "https://icc2027.ieee-icc.org/rebuttal/authors",
+        ] {
+            let mut page = icc_page("");
+            page.links = page_links(general, other);
+            assert_eq!(official_template(&source, &page), None, "{other}");
+        }
+    }
+
+    #[test]
+    fn venues_on_one_host_keep_their_own_templates() {
+        let general = "<a href='https://github.com/someone/kit'>LaTeX template</a>";
+        for (acronym, call, own, other) in [
+            (
+                "MobiCom",
+                "https://www.sigmobile.org/mobicom/2027/cfp.html",
+                ["mobicom/2027/latex.zip", "files/mobicom2027-latex.zip"],
+                ["mobisys/2027/latex.zip", "latex.zip"],
+            ),
+            (
+                "NSDI",
+                "https://www.usenix.org/conference/nsdi27/call-for-papers",
+                [
+                    "sites/default/files/latex.zip",
+                    "conference/nsdi27/latex.zip",
+                ],
+                ["conference/osdi27/latex.zip", "conference/nsdi26/latex.zip"],
+            ),
+        ] {
+            let mut source = quality_test_source(acronym, call);
+            source.edition = Some(2027);
+            let root = reqwest::Url::parse(call).unwrap().join("/").unwrap();
+            for (path, wanted) in own
+                .map(|path| (path, true))
+                .into_iter()
+                .chain(other.map(|path| (path, false)))
+            {
+                let url = root.join(path).unwrap().to_string();
+                let guide = url.replace("latex.zip", "guide");
+                let html = format!(
+                    "<a href='{url}'>LaTeX template</a><a href='{guide}'>Author guidelines</a>"
+                );
+                let mut page = CfpPage {
+                    status: "fetched".into(),
+                    url: call.into(),
+                    links: page_links(&html, call),
+                    html: String::new(),
+                };
+                let found = official_template(&source, &page).map(|t| t.url);
+                assert_eq!(found, wanted.then_some(url));
+                assert_eq!(author_pages(&source, &page).len(), usize::from(wanted));
+                // Nor is it for this venue what a page in the folder of another one links to.
+                page.links = page_links(general, &guide);
+                assert_eq!(
+                    official_template(&source, &page).is_some(),
+                    wanted,
+                    "{guide}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn what_ends_during_a_run_is_told_by_the_clock_at_its_end() {
+        let now = time::macros::datetime!(2026-12-05 12:00 UTC);
+        let mut item = quality_test_item("ICC", "https://www.ieee.org/cfp/2027");
+        item.configured_deadline = Some("2026-12-20".into());
+        item.days_until_deadline = Some(15);
+        item.deadline_verified = true;
+        item.last_verified_at = Some("2026-11-28T12:00:05Z".into());
+        item.template = Some(CfpTemplate {
+            url: "https://www.ieee.org/latex.zip".into(),
+            page: "https://www.ieee.org/authors".into(),
+        });
+        settle(&mut item, "2026-12-05", now);
+        assert!(item.is_confirmed_open());
+        settle(&mut item, "2026-12-05", now + Duration::from_secs(10));
+        assert!(!item.deadline_verified);
+        assert!(item.template.is_some());
+        item.deadline_cutoff = Some(now);
+        settle(&mut item, "2026-12-05", now);
+        assert_eq!(
+            (item.deadline_status.as_str(), item.template),
+            ("closed", None)
+        );
+    }
+
+    #[tokio::test]
+    async fn templates_are_also_looked_for_on_two_author_pages_of_the_same_site() {
+        let call = "<a href='/general'>General information</a><a href='/local'>Local information</a><a href='/authors/call-tutorials'>Tutorial submission</a><a href='/workshops/guidelines'>Author Guidelines</a><a href='/authors/submission'>Paper Submission</a><a href='/authors/guidelines'>Author Guidelines</a><a href='/authors/guidelines#more'>Author Guidelines</a>";
+        let guide = "<a href='templates.zip'>LaTeX template</a>";
+        let redirect = |to: &str| {
+            format!(
+                "HTTP/1.1 302 Found\r\nLocation: {to}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            )
+        };
+        let (_, root, server) = mock_icc_responses(vec![
+            redirect("/authors/new/guidelines"),
+            format!(
+                "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{guide}",
+                guide.len()
+            ),
+            redirect("https://www.usenix.org/authors"),
+        ])
+        .await;
+        let client = plain_mock_client(&root);
+        // Requests in these tests need the port, which a published link must not have.
+        let source = quality_test_source("ICC", &format!("{root}authors/call-papers"));
+        let mut page = CfpPage {
+            status: "fetched".into(),
+            url: source.url.clone(),
+            links: page_links(call, &source.url),
+            html: String::new(),
+        };
+        assert_eq!(
+            author_pages(&source, &page),
+            [
+                format!("{root}authors/guidelines"),
+                format!("{root}authors/submission")
+            ]
+        );
+        let mut remaining = SOURCE_LIMIT;
+        find_template(&client, &source, &mut page, &mut remaining).await;
+        server.await.unwrap();
+        assert_eq!(remaining, SOURCE_LIMIT - guide.len());
+        let last = page.links.last().unwrap();
+        assert_eq!(
+            last.url.as_str(),
+            format!("{root}authors/new/templates.zip")
+        );
+        assert_eq!(&*last.page, format!("{root}authors/new/guidelines"));
+    }
+
+    #[tokio::test]
+    async fn a_template_on_the_call_page_or_an_empty_budget_ends_the_search() {
+        let (_, root, server) = mock_icc_pages(vec![(200, "<a href=x.zip>LaTeX</a>".into())]).await;
+        let client = plain_mock_client(&root);
+        let source = quality_test_source("ICC", &format!("{root}authors/call-papers"));
+        let guide = "<a href='/authors/guidelines'>Author Guidelines</a>";
+        let page = |html: &str| CfpPage {
+            status: "fetched".into(),
+            url: source.url.clone(),
+            links: page_links(html, &source.url),
+            html: String::new(),
+        };
+        let kit = "<a href='https://www.ieee.org/latex.zip'>LaTeX template</a>";
+        let mut remaining = 0;
+        let found = find_template(
+            &client,
+            &source,
+            &mut page(&format!("{guide}{kit}")),
+            &mut remaining,
+        )
+        .await;
+        assert_eq!(found.unwrap().url, "https://www.ieee.org/latex.zip");
+        assert!(!server.is_finished());
+        // The one page that is asked for is too large for what is left.
+        let mut asked = page(guide);
+        assert_eq!(
+            find_template(&client, &source, &mut asked, &mut remaining).await,
+            None
+        );
+        server.await.unwrap();
+        assert_eq!(asked.links.len(), 1);
+    }
+
+    /// Reads the pages of a mock server as they are, without following redirects.
+    fn plain_mock_client(root: &str) -> CfpHttpClient {
+        let port = reqwest::Url::parse(root).unwrap().port().unwrap();
+        let client = reqwest::Client::builder()
+            .no_proxy()
+            .resolve("icc2027.ieee-icc.org", ([127, 0, 0, 1], port).into())
+            .redirect(reqwest::redirect::Policy::none())
+            .timeout(Duration::from_secs(2))
+            .build()
+            .unwrap();
+        CfpHttpClient {
+            primary: client.clone(),
+            system: client,
+        }
+    }
+
+    #[test]
+    fn templates_go_with_a_call_that_is_over_and_outlive_only_a_failed_fetch() {
+        let template = CfpTemplate {
+            url: "https://www.ieee.org/latex.zip".into(),
+            page: "https://www.ieee.org/authors".into(),
+        };
+        let source = quality_test_source("ICC", "https://www.ieee.org/cfp/2027");
+        let read = |status: &str, signal: &str, old: Option<&CfpItem>| {
+            let signals = [signal].map(String::from).to_vec();
+            item_from_source(
+                source.clone(),
+                status.into(),
+                signals,
+                "2026-10-15",
+                old,
+                None,
+            )
+        };
+        let dated = "Paper submission deadline: November 9, 2026";
+        let mut old = read("fetched", dated, None);
+        assert!(has_template_use(&old));
+        old.template = Some(template.clone());
+        let failed = read("http 503", "", Some(&old));
+        assert_eq!(kept_template(&failed, Some(&old)), Some(template));
+        assert_eq!(kept_template(&failed, None), None);
+        // A page that was read has the last word, on the template as on the date.
+        for (status, signal) in [("fetched", dated), (UNDATED, "")] {
+            assert_eq!(
+                kept_template(&read(status, signal, Some(&old)), Some(&old)),
+                None
+            );
+        }
+        let mut moved = failed.clone();
+        moved.url = "https://icc2027.ieee-icc.org/cfp".into();
+        assert_eq!(kept_template(&moved, Some(&old)), None);
+
+        let over = "Paper submission deadline: September 9, 2026";
+        assert!(!has_template_use(&read("fetched", over, None)));
+        assert!(has_template_use(&read("fetched", "No date yet", None)));
+        let mut journal = failed;
+        journal.venue_type = "Journal special issue".into();
+        assert!(!has_template_use(&journal));
+        // The last day in Korea, before it has ended everywhere
+        old.deadline_cutoff = Some(time::macros::datetime!(2026-12-04 23:59:59 -12));
+        (old.days_until_deadline, old.deadline_status) = cutoff_status(
+            "2026-12-05",
+            old.deadline_cutoff.unwrap(),
+            time::macros::datetime!(2026-12-05 09:00 +9),
+        );
+        assert!(has_template_use(&old));
+    }
+
+    #[test]
+    fn templates_are_checked_and_shown_beside_every_official_link() {
+        let mut issue = test_issue("2026-10-29");
+        assert!(!render_markdown(&issue).contains("LaTeX template"));
+        // Snapshots of earlier versions have no such field, and none is written without need.
+        let json = serde_json::to_string(&issue).unwrap();
+        assert!(!json.contains("template"));
+        assert!(serde_json::from_str::<CfpIssue>(&json).is_ok());
+
+        issue.items[0].template = Some(CfpTemplate {
+            url: "https://www.ieee.org/latex.zip?a=1&b=2".into(),
+            page: "https://www.ieee.org/authors".into(),
+        });
+        validate_issue(&issue).unwrap();
+        let details =
+            " · <a href=\"https://www.ieee.org/latex.zip?a=1&amp;b=2\">LaTeX template</a>";
+        assert_eq!(render_report(&issue).matches(details).count(), 1);
+        // Every row has it in the details, which only phones show, and in the column with the links.
+        let page = render_markdown(&issue);
+        let rows: Vec<_> = page
+            .lines()
+            .filter(|line| line.starts_with('|') && line.contains(">TEST0<"))
+            .collect();
+        assert!(rows.len() >= 2);
+        for row in rows {
+            assert!(row.contains(details), "{row}");
+            assert!(
+                row.ends_with("<br>[LaTeX template](https://www.ieee.org/latex.zip?a=1&amp;b=2) |"),
+                "{row}"
+            );
+        }
+        for (url, page) in [
+            (
+                "https://evil.example/latex.zip",
+                "https://www.ieee.org/authors",
+            ),
+            (
+                "https://www.ieee.org/latex.zip",
+                "https://evil.example/authors",
+            ),
+            (
+                "https://www.ieee.org/latex.zip",
+                "https://www.usenix.org/authors",
+            ),
+        ] {
+            issue.items[0].template = Some(CfpTemplate {
+                url: url.into(),
+                page: page.into(),
+            });
+            assert!(validate_issue(&issue).is_err(), "{url} {page}");
+        }
     }
 
     #[test]
@@ -5309,6 +6284,7 @@ mod tests {
             .map(|day| format!("<li>Workshop paper submission deadline: June {day}, 2027</li>"))
             .collect::<String>();
         let page = CfpPage {
+            links: Vec::new(),
             status: "fetched".into(),
             url: source.url.clone(),
             html: format!(
@@ -5439,6 +6415,7 @@ mod tests {
             (200, primary.to_string()),
         ]).await;
         let catalogue = CfpPage {
+            links: Vec::new(),
             status: "fetched".to_string(),
             url: source.url.clone(),
             html: format!(
@@ -5475,6 +6452,7 @@ mod tests {
         );
         let (client, root, server) = mock_icc_pages(vec![(503, "Unavailable".to_string())]).await;
         let catalogue = CfpPage {
+            links: Vec::new(),
             status: "fetched".to_string(),
             url: source.url.clone(),
             html: format!(
@@ -5549,7 +6527,7 @@ mod tests {
         }
         let mut source = quality_test_source("ICC", "https://icc2027.ieee-icc.org/");
         source.edition = Some(2027);
-        let page = CfpPage {status: "fetched".to_string(), url: source.url.clone(), html:
+        let page = CfpPage { links: Vec::new(), status: "fetched".to_string(), url: source.url.clone(), html:
             "<a href='https://icc2026.ieee-icc.org/authors/call-papers'>Call for Papers</a><a href='/authors/call-workshop-papers'>Call for Workshop Papers</a><a href='https://evil.example/cfp'>Call for Papers</a><a href='/authors/call-symposium-papers'>Call for Symposium Papers</a>".to_string()};
         assert_eq!(
             official_cfp_link(&source, &page).as_deref(),
@@ -5666,7 +6644,7 @@ mod tests {
         let source = quality_test_source("MobiHoc AI-RAN", &previous.url);
         let item = item_from_source(
             source,
-            "primary CFP has no verified submission date".to_string(),
+            UNDATED.to_string(),
             vec![],
             "2026-10-15",
             Some(&previous),
@@ -5880,6 +6858,7 @@ mod tests {
             );
         }
         let page = CfpPage {
+            links: Vec::new(),
             status: "fetched".into(),
             url: "https://iclr.cc/Conferences/2027/CallForPapers".into(),
             html: include_str!("../tests/fixtures/cfp/iclr2027-dates.html").into(),
